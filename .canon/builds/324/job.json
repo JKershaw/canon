@@ -1,0 +1,101 @@
+{
+  "number": 324,
+  "kind": "build",
+  "part": "window",
+  "pages": [
+    "app/window.md",
+    "app/window/log.md",
+    "app/window/words.md",
+    "app/window/served.md",
+    "app/window/evidence.md",
+    "app/window/copy.md"
+  ],
+  "lines": 3,
+  "again": 3,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-28T17:38:37.947Z",
+  "ended": "2026-12-28T17:49:03.499Z",
+  "state": "failed",
+  "why": "179 lines have nothing beside them that says what was seen. It is kept and wasn't put in use. It can be all the same: `canon use window 324`.",
+  "cost": null,
+  "dollars": 12.98,
+  "minutes": 120,
+  "in_use": false,
+  "from": 320,
+  "changed": [
+    {
+      "page": "app/window.md",
+      "line": "If a part's [software was there before the app](keeper/own.md), wherever it lies, the next step is to try it and not to build it: \"Runtime is there already, and nobody has tried it yet. Check it.\""
+    },
+    {
+      "page": "app/window.md",
+      "line": "**The project's name** opens its menu, with everything else, in this order: **Picture**, what is [yours to decide](work/decide.md), the parts and how each stands, [what has changed](keeper/projects.md#what-has-changed), wishes and what could be better, the [packs](keeper/packs.md), the work and what it cost, the last explanation, **Take stock** and what was taken stock of before, **Send it** and **Get the newest** if the project is in git, **[How it stands](window/evidence.md)** in full, and the other projects. What is nought isn't mentioned. At its end stand **Take this project off the list** and how to remove the app: \"To take Canon off this computer, type `canon remove`.\""
+    },
+    {
+      "page": "app/window/log.md",
+      "line": "From the top there is one field, \"What would you like?\", then **For you**, **Under way**, **Your projects**, and last what came true in the past days, under its day: **Today**, **Yesterday**. A heading with nothing under it isn't there, and nothing says nought."
+    }
+  ],
+  "made_from": {
+    "app/window.md": "e9e88ba0c530e353fe78ca267b8ffa45924237edaec7aae3322ee9bdf9e59624",
+    "app/window/log.md": "aa09bf42f4a447a06f4b3a39ed146f3f039f275a2a0fff8e761e820a76e6934f",
+    "app/window/words.md": "b99db3853eb392a84948c55ac76ccad4d7990bf3b26d89a7482a4af6a5761e43",
+    "app/window/served.md": "9a6c0e1dbded693e96357001600da137e333d49168e40732b0c7aa13fdf838b5",
+    "app/window/evidence.md": "e0e84dc4c6ee3adde52b89867348a8cfae69f462a96629d110783e1ed49f34e9",
+    "app/window/copy.md": "254b687202e182ab5ecccb2e85cbd05047596e41a84639bee83d1a2e1c7519f5",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "4ab1766440d21047bfa670600e09d48e8981f4d5f33da9b6ccb90d98853c681f",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/picture": "f7aecb06224ea8de8f3ce9fd953408ee23afa289b62279d7cd73a1b0087c4a32",
+    "parts/workbench": "5d6a7c6017f283d3bbce810d73233ff3be23e139b9e95ecc95fe6b3b93fd3382",
+    "parts/keeper": "a2cba04d8425bc939f11e44b6295cdb390d3c8b77cb09c52d97d2bd3631c795d",
+    "parts/work": "2c77555f9f77e069277a530afffbbf42deb33507260a6ac8b8089563a993ea62",
+    "packs/static-page.md": "0d33d57a6b02d4a46145df6cf9c12e33a7d6462381316f286a696e945148a215"
+  },
+  "harbour": {
+    "job": "2dbdd299-70b1-46b4-b19e-dc5cc2fdc547",
+    "dispatch_id": "eb76a56c-e9e5-4d7d-8491-4f92bbc1c6b3",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "97dadbe71e48b04d7c2a7e3f4a5ced3a50615c76d8f55ed0332e7ac6582ccfac",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "static-page",
+      "chosen": true
+    }
+  ],
+  "used": [
+    [
+      "2026-12-28T18:01:42.639Z",
+      "2026-12-29T08:45:29.806Z"
+    ]
+  ],
+  "was_in_use": "2026-12-29T08:45:29.806Z"
+}

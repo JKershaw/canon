@@ -1,0 +1,88 @@
+{
+  "number": 221,
+  "kind": "build",
+  "part": "command",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T15:52:50.264Z",
+  "ended": "2026-12-27T15:54:48.393Z",
+  "state": "failed",
+  "why": "You've hit your 5-hour limit \u00b7 resets 5:40pm (UTC)",
+  "cost": 0.697428,
+  "dollars": 8,
+  "minutes": 45,
+  "from": 190,
+  "changed": [
+    {
+      "page": "app/command.md",
+      "line": "Without a terminal it can only be made smaller than what is left of it, and a new or larger one needs `--yes`, because otherwise an AI could renew its own."
+    },
+    {
+      "page": "app/command.md",
+      "line": "`--max DOLLARS` is the most that everything started by this command may cost together. How it is divided is in [Asking and doing](service.md#an-offer)."
+    },
+    {
+      "page": "app/command.md",
+      "line": "A message about something that went wrong says what to do next."
+    }
+  ],
+  "made_from": {
+    "app/command.md": "8b57198aed4a3a33940ad25e129ffaa67e77b557cc8667d34fef0ef34d0b7811",
+    "app/command/review.md": "5e3b4c90639cbafffa445ed337d614a5cf6ba2fdfddf6cf2c57218cf7a4843f9",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "55c0b13ea275786a7602f948fa522a68f49728c51229d0ea5b7dd8e71e9848a0",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "b6025cf087c03e0f60faf6c905a165f1c864b65b014a25dbe9daefbdf841f013",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "parts/picture": "865cd425c75627a1c0fd56da977d7dec437a893131d3cbce555e1f867ba1765a",
+    "parts/workbench": "1aed2dd722d67024f13ef77515835493cac37c928b7822fd87bb48e57e7b10e7",
+    "parts/keeper": "874d3f9f1be54860df26cd4927cdcc5a8943a3dba52accbf6fe811769111b2c9",
+    "parts/work": "9dc7554c670538ea1e6eb90a22d550ece0668c294989bc20682efc52e079e149",
+    "parts/window": "82cd57df992e10d540c62c1e99e77055deaa233ef95861a0558e6282c7dde574",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    }
+  ],
+  "hashes": {
+    "made": [
+      "297c9f3b47f218afa7c88a1c41c347e919ded5afd18c150bb12f5bfd5890db04",
+      "0a7bac1e2dd37674644110e1899d7010e59086485d2a24a5607e8a8b7a325274"
+    ],
+    "from": [
+      "297c9f3b47f218afa7c88a1c41c347e919ded5afd18c150bb12f5bfd5890db04",
+      "0a7bac1e2dd37674644110e1899d7010e59086485d2a24a5607e8a8b7a325274"
+    ]
+  }
+}

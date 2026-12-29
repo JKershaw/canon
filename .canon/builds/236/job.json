@@ -1,0 +1,97 @@
+{
+  "number": 236,
+  "kind": "build",
+  "part": "keeper",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T15:48:34.533Z",
+  "ended": "2026-12-27T15:54:15.571Z",
+  "state": "failed",
+  "why": "You've hit your 5-hour limit \u00b7 resets 5:40pm (UTC)",
+  "cost": 1.613238,
+  "dollars": 8,
+  "minutes": 45,
+  "from": 201,
+  "changed": [
+    {
+      "page": "app/keeper/files.md",
+      "line": "`data`: the folder for what the software saves. The same rules hold for it, and it isn't inside the one for what was built."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`limits`: `{ dollars, minutes, at_once }`. The first two are for one part, however many goes a check of it takes. Whoever looks with [other eyes](../work/round.md#who-looks-at-it) does a check of their own, and the offer adds them up."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`answers` is a list of `{ letter, text, does, changes }`, where `changes` is `[{ page, old, new }]`, what this answer writes onto the pages, and `does` is one of these: `right`, if the person says that the line is true, `keep`, which leaves the software as it is and writes onto the page what it does already, if there is something in `changes`, `change`, which writes there what it doesn't do yet, `build`, which says that the software is wrong, `use`, which puts the builds of that round in use, `accept` or `nothing`."
+    },
+    {
+      "page": "app/keeper/projects.md",
+      "line": "Nothing from a repository is run or can start anything. Its files aren't put on the disk as files, links that lead out of it aren't followed, and other repositories inside it are left alone. In a folder that came from somebody else, `git` is used so that the settings there can't start programs either."
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": "Each line's `observations` are all of them, the oldest first, each `{ answer, by, source, revision, when, basis, saw, superseded }`. `answer` is `yes`, `no`, `unclear` or `accepted`. (U2)"
+    }
+  ],
+  "made_from": {
+    "app/keeper.md": "c05b49fbaf4ab113db11014bd99c4f0326f465dd0eaa5a645a9fbb6be00a0838",
+    "app/keeper/files.md": "f9262c60688204c3d7401924c7a81dd3392a48fbfbb22a08fee48c9e6ac44bab",
+    "app/keeper/projects.md": "d81086719751dd23afd0563aceec6ea975600c0b428c68b88723003cf224db60",
+    "app/keeper/packs.md": "a7a17bc7dfc400d60f912e256ee2326f03305a0853e6fdfe06cb3a84db202663",
+    "app/keeper/review.md": "d464634c793fd03b0bc3e522e7bff50b4d3738465e941c1387f8e7ed9f7b12e8",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "cfc7b5a436acd0a5c185d8fdc54d6f4a9352be6f1c1411f5e2253e917bb486ee",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "b6025cf087c03e0f60faf6c905a165f1c864b65b014a25dbe9daefbdf841f013",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/reading-from-github.md": "89f980b5f4defe1b4ca761292eb1368404f7d60cdfbd9250fb3a09909dab5b76",
+    "parts/work": "9dc7554c670538ea1e6eb90a22d550ece0668c294989bc20682efc52e079e149",
+    "parts/workbench": "1aed2dd722d67024f13ef77515835493cac37c928b7822fd87bb48e57e7b10e7"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": false
+    },
+    {
+      "name": "reading-from-github",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "4612f0fd8c356ef39fa02ecc8cb3c26c67eed7fbba5088e5d2fad05eb8557f4b",
+      "35b77f4fc4580e00e6322f86580208ef10126e29fa47600022117cb4f0456cee"
+    ],
+    "from": [
+      "874d3f9f1be54860df26cd4927cdcc5a8943a3dba52accbf6fe811769111b2c9",
+      "905b146fe581c84876e34ba3fb20e8e9704d51da08b71c2c231f78076b6d94f5"
+    ]
+  },
+  "was_in_use": "2026-12-27T18:13:11.527Z"
+}

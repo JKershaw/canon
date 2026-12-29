@@ -1,0 +1,66 @@
+{
+  "number": 301,
+  "kind": "build",
+  "part": "work",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T02:07:50.836Z",
+  "ended": "2026-12-28T03:42:47.161Z",
+  "state": "stopped",
+  "why": "Harbour has confirmed that it stopped, at 2026-12-28T03:42:47.826Z, after the app had said that Stop was only asked for. Whatever came back from it is not used, and what was in use stays.",
+  "cost": null,
+  "dollars": 60,
+  "minutes": 240,
+  "made_from": {
+    "app/work.md": "b11052e1ebf7e6869f7526ccf059a4ab973b4a7f25ad70ef0b200748010de6ab",
+    "app/work/say.md": "fc32f8baeb88c1d06253e79e75619fe568f3de085bf2037bd5cb4c7f2b0d683d",
+    "app/work/tickets.md": "53639f2113d33f5583758132fa396112a1981acbd224b337ef447aa56ff0a02e",
+    "app/work/proposals.md": "e108a173adc803c8c35640e7b7006fac7e17f4c1322744c5700e6de639e57959",
+    "app/work/making.md": "52badf6daf1dbc03712ca9f7a32dec06596775f0c1a39a783b04bf91595785cd",
+    "app/work/decide.md": "58b7b0abf7f3de04018821b1219f889755f582e63beea4229cdba92319f69fca",
+    "app/work/money.md": "fdd65d91b8b2f014db07242e708900d1334c97d1dafef4c3fad98a9ce5ac0c7a",
+    "app/work/workers.md": "5630b20d9bc1adb45fe6fc562eb65c4614269543ad41320f7ee8f2e1a9ad1a71",
+    "app/work/harbour.md": "af829a2cc291396c8ea5a0719c51dbd36c89cbebeaee67e923d5b510452c0e9e",
+    "app/work/running.md": "f328c39271bcff2ffb786cf76e3042e48c73d6fe98ece14a476e7f005c07b3c9",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "a293df066f61c12ce2381d85ee593fb4bfd24455640fefb0f5d6d2053e1bc0df",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/keeper": "e3991427c8849d14d51fa8b311584e4be48f83dc525be7a9057bc19b71b0f0ba",
+    "parts/window": "07196bcb42ecbcb4f5c0882eade15e8a7e8aac78eee56103d053135c97be9608"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "acbbabc8-f76e-4ff8-b5ea-cf4a25ab6b1a",
+    "dispatch_id": "a4085140-729a-4498-bc0e-e60d501b7d4b",
+    "spool": null,
+    "refused": [],
+    "stop": "confirmed",
+    "confirmed": "2026-12-28T03:42:47.826Z"
+  }
+}

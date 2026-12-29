@@ -1,0 +1,122 @@
+{
+  "number": 322,
+  "kind": "build",
+  "part": "keeper",
+  "pages": [
+    "app/keeper.md",
+    "app/keeper/standing.md",
+    "app/keeper/lines.md",
+    "app/keeper/due.md",
+    "app/keeper/own.md",
+    "app/keeper/projects.md",
+    "app/keeper/packs.md",
+    "app/keeper/files.md",
+    "app/keeper/snapshot.md",
+    "app/keeper/calls.md"
+  ],
+  "lines": 5,
+  "again": 3,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-28T16:42:18.446Z",
+  "ended": "2026-12-28T16:53:58.559Z",
+  "state": "failed",
+  "why": "381 lines have nothing beside them that says what was seen. It is kept and wasn't put in use. It can be all the same: `canon use keeper 322`.",
+  "cost": null,
+  "dollars": 15,
+  "minutes": 120,
+  "in_use": false,
+  "from": 319,
+  "changed": [
+    {
+      "page": "app/keeper/own.md",
+      "line": "Software of one's own is whatever a computer could run or show and the app didn't put there, wherever it lies in the project: in `made/`, in a folder with another name, or right beside `canon/`. Only what is in `canon/`, `data/`, `.canon/` and `.git/` is never taken for it, and neither is a readme, a licence, another page of text, a file that git leaves out, one whose name begins with a dot, or one that a command in `canon.json` or on the command line names, such as the project's own tests."
+    },
+    {
+      "page": "app/keeper/own.md",
+      "line": "Until it has been tried, the app never says that it isn't built, and neither offers a build nor names a price for one. Whoever wants one all the same can still ask for it by name, and a `build` that leaves the part out says that this is why: there is software already, and nobody has tried it yet."
+    },
+    {
+      "page": "app/keeper/standing.md",
+      "line": "Then the fifth sentence is: \"This is a good place to stop. Two small things stay open.\" It has the button **Take stock**, and what could still be done stands below it in small."
+    },
+    {
+      "page": "app/keeper/lines.md",
+      "line": "**Somebody looked harder:** all of these files are the same, to the byte."
+    },
+    {
+      "page": "app/keeper/projects.md",
+      "line": "**What is nearby.** Folders with a description that the app finds by itself, two levels down from where it was started and in the home folder. Each is a button with its name, its place and when it last changed. Then come those opened before."
+    }
+  ],
+  "made_from": {
+    "app/keeper.md": "cfb8f1bc462910d95a934d1ec929f55135925f5f7859058b4fb22a32fc4a8cc8",
+    "app/keeper/standing.md": "be68f353c7d407879cafba2f7327a367746b0bfd3f1205f6c306b92651e2f182",
+    "app/keeper/lines.md": "dccd370b4e200396cadfe26cf25fda06830b5f8b4a47734635e6b16e297268ba",
+    "app/keeper/due.md": "20c3781112d9f423d50992542b684f61d843e9a98503472fa0ad2cc0d46b8c63",
+    "app/keeper/own.md": "9aa9afb0fc0207aaad2d5674b37f3f09a06fbfc276248ef0d218a9dce33912c8",
+    "app/keeper/projects.md": "c1402a812f67c7c18af56d785e6f76a7b6baf5c1b45f5c098cca94e53efa0e1a",
+    "app/keeper/packs.md": "29c1de1431294462490890304acd45fc0138850e04c0b5ad497f0d75847c98ad",
+    "app/keeper/files.md": "cdf87016d37d1a3d6dd7604a84b7f1ea49ae3d765dd3fb89d5d77073ccba562a",
+    "app/keeper/snapshot.md": "9072e584faf375f374a6955450ca71588b10836939847804976b8fa84b988183",
+    "app/keeper/calls.md": "8a8b04535e122896d734b6b5190c772c719116d3eb0a562211e6809c24301654",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "4ab1766440d21047bfa670600e09d48e8981f4d5f33da9b6ccb90d98853c681f",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/workbench": "5d6a7c6017f283d3bbce810d73233ff3be23e139b9e95ecc95fe6b3b93fd3382",
+    "parts/work": "37788cdcc3c14995fda926368676533a213c4c4429f70d92e6c90956b205958e",
+    "parts/window": "29c1b67b8bc106adec92298dcc2b344deb4e908a7ec09f45a7cd8062f0d046fd",
+    "parts/command": "c0913305fe1991981503f74f31ddfe8eaa6b9d8ecd02e3e8619114c91adc4cc5",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/reading-from-github.md": "89f980b5f4defe1b4ca761292eb1368404f7d60cdfbd9250fb3a09909dab5b76"
+  },
+  "harbour": {
+    "job": "2970b16b-9cf6-4e82-902e-d6d1ea528362",
+    "dispatch_id": "048bce0b-0a11-42cc-b85f-02c5d0bdab25",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "a2cba04d8425bc939f11e44b6295cdb390d3c8b77cb09c52d97d2bd3631c795d",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "reading-from-github",
+      "chosen": true
+    }
+  ],
+  "used": [
+    [
+      "2026-12-28T16:54:30.016Z",
+      "2026-12-29T08:45:29.806Z"
+    ]
+  ],
+  "was_in_use": "2026-12-29T08:45:29.806Z"
+}

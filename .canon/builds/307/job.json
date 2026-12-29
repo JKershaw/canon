@@ -1,0 +1,245 @@
+{
+  "number": 307,
+  "kind": "build",
+  "part": "work",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T07:09:11.786Z",
+  "ended": "2026-12-28T07:49:43.986Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 25,
+  "minutes": 120,
+  "from": 304,
+  "changed": [
+    {
+      "page": "app/work/say.md",
+      "line": "It is settled when every line that was added, changed or marked for it has been tried since and is true, or when the person says so."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "`COMMAND tell` gets one line of JSON for each ticket whose state has changed, as `canon tickets --json` has it, and ends with 0 when it has passed all of them on."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "What it tells becomes a comment on the ticket: `POST issues/ID/comments` with `{ body }`. *Done* then closes it: `PATCH issues/ID` with `{ stateId: \"done\" }`. If Harbour refuses that state, the comment stays, and it says that the ticket has to be closed by hand."
+    },
+    {
+      "page": "app/work/making.md",
+      "line": "**Build** what [has to be built](../keeper/due.md#building)."
+    },
+    {
+      "page": "app/work/making.md",
+      "line": "**Look once more**, if something was mended and the money is enough: every line that was only carried over is tried once, all together. What that finds isn't mended in this round."
+    },
+    {
+      "page": "app/work/making.md",
+      "line": "It works with the pages as they were when it began, or when it went on after an answer. What has been changed since is the next step afterwards."
+    },
+    {
+      "page": "app/work/making.md",
+      "line": "Whether a part is [changed or made anew](../keeper/due.md#changed-or-made-anew) is said before, and why."
+    },
+    {
+      "page": "app/work/making.md",
+      "line": "A part can be built by several builders at once. Then each is tried, and the best one is taken."
+    },
+    {
+      "page": "app/work/making.md",
+      "line": "When the words of the line change, the program is thrown away."
+    },
+    {
+      "page": "app/work/making.md",
+      "line": "What came out wrong again after it was mended goes onto the owner's list, with what was seen both times and three answers: make the part anew, accept it, or change the line."
+    },
+    {
+      "page": "app/work/decide.md",
+      "line": "There are at most five at a time, those that matter most first, then firm lines that aren't true, and matters of taste last. How many more wait is said in one sentence below, and one press shows them."
+    },
+    {
+      "page": "app/work/decide.md",
+      "line": "The sorter compares the two, because \"not true\" can be a shade of colour one time and an empty page the next. Without a sorter the answer alone decides, and the app says that it was carried over."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "A limit is there to stop something that runs away, and not to make honest work cheaper. That is done by asking for less."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "**Nobody is sent to work with too little to begin.** A build gets at least a dollar, or ten cents for each of its lines if that is more. A check gets at least 60 cents, or five cents for each line if that is more, and 40 for the sort after it. A sort, a read or a say gets at least 40, because getting to know a part costs about 40 cents before the first line is tried. When the same work was done before, the least is what its cheapest finished run cost."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "**What one uses beyond its share is taken from those that come after it**, before they start. So the whole never goes over the amount that was agreed to by more than the last worker's last step."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "A piece that would get less than its least is left out and named, with what would be enough."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "**The message** names the limits, and which other parts are being built at the same time, and only those. The others are there already, or come later, and what the pages say about how they meet is firm all the same."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "`made/NOTES.md`. Its first line says how to start what was made, as `Start: COMMAND`. For a web page that needs no server, it is `Start: index.html`. A command for a terminal has the line as well, with an example of how to use it. Words that tell a person what to do, such as \"open it in a browser\", are no command. If it needs something that git doesn't get, such as packages, the notes have a line `Prepare: COMMAND`. The app runs it before the first start, and asks as for a start. The second line names the packs that it used, as `Packs: node, storage`."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "Whoever comes [with a wish](making.md#who-looks-at-it) gets no pages and no lines, but what was made, in a folder where it can be started, and the wishes. What they find goes to the sorter, with the page that it is about if that can be told."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "In every worker's folder lies a file `.canon-worker`, and the environment has `CANON_WORKER=1`. With either of them, the app starts no worker."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "File by file it names everything that the worker gets, also `canon/canon.json`, `lines.json`, `shelf/packs.md`, and the pictures, fonts and other files that come with the pages or a pack."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "`workers` in `canon.json` holds `build` and `check`, each `{ kind, command, name, model, effort }`, all of them optional. Whoever reads, sorts, explains, looks for contradictions, or takes in what somebody said or a pile of tickets is the one that checks."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "When the time is up, or somebody presses Stop, it is asked to end, and forced after five seconds."
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "Whoever sends the job writes the ID that Harbour gave it into `dispatch.json`, as `{ dispatch_id, at }`. The app reads it and writes it into the job's record. That is the one link between the two, and it doesn't change afterwards."
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "The app then writes what became of it into `outcome.json`, `{ job, dispatch_id, at, canon_job, state, in_use, why, tests, stop, stop_at }`: the folder's name, the ID, Canon's job number, how it ended, whether it was put in use, why not, and whether the project's tests passed, or `null` where that isn't known or doesn't apply. Before that it writes only `brought.json`, when it has brought files back."
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "It first brings back what has finished, then passes on Stop, and then sends what waits."
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "**What it asks Harbour**"
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "Each address begins with `HARBOUR_LOCAL_BASE` and `/api/proxy/`, and what goes out and comes back is JSON."
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "The receipt: `GET receipts/CLIENTID`: 200 with `{ dispatchId, outcome, startedAt, finishedAt, finalMessage, use: { tokens, estimateUsd } }`. Only 404 says that there is none"
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "To send: `POST dispatch` with `{ prompt, jobName, kind: \"custom\", clientId, target, harness, room, model, effort, subscription, appendProxyContext, reportsTo }`, without those that nobody chose: `id`. With 403 and `error: \"DISPATCH_GRANT_REQUIRED\"` the grant to send work is missing, and with 401 nobody is signed in"
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "How a job stands: `GET dispatch/ID`: `{ id, clientId, status, finishedAt }`, or the same inside `item`"
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "Stop: `POST dispatch` with `{ abort: true, abortTo: ID, target }`: 200 or 201 says that Harbour has taken it"
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "A job has ended when its `status` is `done`, `failed`, `aborted`, `cancelled`, `closed` or `expired`. `queued`, `taken` and `blocked` go on. One that is `blocked` waits for a person, and `--pending` and `--report` say so, with what it asks as `finalMessage` has it."
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "An answer about another ID or another `clientId` than the one that was asked for is never used, and the relay says so."
+    },
+    {
+      "page": "app/work/running.md",
+      "line": "It runs in the background, and goes on when the window is closed or when the command that started it has ended."
+    },
+    {
+      "page": "app/work/running.md",
+      "line": "That is only for work that was started here. Work that goes on at another computer, and came here with git, is left as it is, also in the files, and shown as going on there, with when it began."
+    }
+  ],
+  "made_from": {
+    "app/work.md": "b11052e1ebf7e6869f7526ccf059a4ab973b4a7f25ad70ef0b200748010de6ab",
+    "app/work/say.md": "fc32f8baeb88c1d06253e79e75619fe568f3de085bf2037bd5cb4c7f2b0d683d",
+    "app/work/tickets.md": "53639f2113d33f5583758132fa396112a1981acbd224b337ef447aa56ff0a02e",
+    "app/work/proposals.md": "e108a173adc803c8c35640e7b7006fac7e17f4c1322744c5700e6de639e57959",
+    "app/work/making.md": "52badf6daf1dbc03712ca9f7a32dec06596775f0c1a39a783b04bf91595785cd",
+    "app/work/decide.md": "58b7b0abf7f3de04018821b1219f889755f582e63beea4229cdba92319f69fca",
+    "app/work/money.md": "9e2d0989fd564f0072e711623c57b6db12d95af6ad3851c3b3bc6563c95a2262",
+    "app/work/workers.md": "5630b20d9bc1adb45fe6fc562eb65c4614269543ad41320f7ee8f2e1a9ad1a71",
+    "app/work/harbour.md": "d316987083571402481045a2f12d8999fd06574eae5b3b0bbe337192ed9f1da5",
+    "app/work/running.md": "40146c7f35096a07fda5460ea9024f10cf4aa10b3c8429910ba35cf18d97d649",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "8a7bf8e4c585f7a5077d472c176ee7eea4f2ff8a1c4b0f3a6f928da8ff41d603",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/keeper": "533e92d1fcd232293c6e3c5e5e4dcf23adee5abe712b1b5cd47837c036244a88",
+    "parts/window": "5491d17cd59bd3cc0e2481a390c8e829c4a381a2cfbea3fe070dc2835dca74bf",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    }
+  ],
+  "harbour": {
+    "job": "b9b8dd1b-28af-4d3e-8aa7-bf11965d58fe",
+    "dispatch_id": "46d2fcaf-53cd-485c-878a-af73ab431b7c",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "6fa36db83738d1563e03ea4f59b288abbca520dedc6e3159cda746976a5ec17b",
+  "hashes": {
+    "made": [
+      "40eb112a84d486cac835eb952efcee5bc9a9ddfaaae1342060eb63cae4627a8a",
+      "6fa36db83738d1563e03ea4f59b288abbca520dedc6e3159cda746976a5ec17b"
+    ],
+    "from": [
+      "abdd1aad7f8e5578c76382a8d7d8896ed803e92868adf64a7bf732d32c88568b",
+      "8178bb6aa09c0ca3eec97141800ea616eb335b1d386807cbb6cde9d6387220ee"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "extra": true,
+  "was_in_use": "2026-12-28T15:09:45.483Z",
+  "used": [
+    [
+      "2026-12-28T07:49:43.986Z",
+      "2026-12-28T15:09:45.483Z"
+    ]
+  ]
+}

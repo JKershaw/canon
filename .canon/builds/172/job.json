@@ -1,0 +1,25 @@
+{
+  "number": 172,
+  "kind": "check",
+  "part": "*",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T08:53:11.699Z",
+  "ended": "2026-12-27T08:57:05.274Z",
+  "state": "done",
+  "why": null,
+  "cost": 0.623691,
+  "dollars": 0.76,
+  "minutes": 20,
+  "made_from": {
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "132b08101b3997cf57a38f5ac3800480ed50b163abfa4e46b9d1944c63a48467",
+    "parts/website": "8b95635e8f50292cf6692524dce41b296b6b37ad46b4d5510f63e2863c7f6756",
+    "parts/picture": "46527c7e5c93ec9e9ff3b287c98cbabedce0b975e286f67361e52d67c18e8029",
+    "parts/workbench": "547ae62441f0ec4bebb5c93c3afe55589180ea4ee5d1ee9bc2c5bf4fd5a404fd",
+    "parts/keeper": "169ff53c203fec2f1d78854e3c3df0d67cfc0c788f0d86beccdf573f1226b475",
+    "parts/work": "9739b9ec07ebeb542cc695f560439141dc5729e2ae4886e469c5dec65fd8d187",
+    "parts/window": "8826d71607d23355342dad523f50ab6d5ba38ffc34762f981558c69902371a02",
+    "parts/command": "809a4dc5535490e3ca583640b25b8483a1334963b23a827575005a267d18b5e6"
+  }
+}

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="Canon">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>%%TITLE%%</title>
+<link rel="icon" href="data:,">
+<style>
+:root { --ground: #ffffff; --ink: #14222e; --quiet: #50606c; --lines: #d3dde0; --true: #0f766e; --waits: #a83c0c }
+@media (prefers-color-scheme: dark) { :root { --ground: #0e151c; --ink: #e8edf0; --quiet: #a7b4bd; --lines: #2a3944; --true: #5eead4; --waits: #ffa679 } }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-wrap: anywhere; -webkit-text-size-adjust: 100% }
+main { max-width: 860px; margin: 0 auto; padding: 24px 16px 96px }
+h1 { font-size: 24px; line-height: 1.25; margin: 0 0 8px }
+h2 { font-size: 18px; line-height: 1.3; margin: 40px 0 8px }
+h3 { font-size: 16px; margin: 0 0 4px }
+p, ul, ol, dl { margin: 8px 0 }
+ul, ol { padding-left: 24px }
+a { color: inherit; text-decoration-color: var(--quiet); text-underline-offset: 3px }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid var(--true); outline-offset: 2px; border-radius: 4px }
+.quiet { color: var(--quiet); font-size: 14px }
+.about { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; font-size: 14px }
+.about dt { color: var(--quiet) }
+.about dd { margin: 0 }
+.numbers { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 }
+.numbers a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border: 1px solid var(--lines); border-radius: 9px; text-decoration: none; font-size: 14px }
+.numbers a b { font-size: 18px }
+.numbers a:hover { border-color: var(--quiet) }
+.numbers a[aria-expanded="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink) }
+.go { display: inline-block; min-height: 44px; padding: 10px 0 }
+.card { border: 1px solid var(--lines); border-radius: 9px; padding: 12px 16px; margin: 12px 0 }
+.card.here { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink) }
+.card > p { margin: 4px 0 }
+.state { font-weight: 600 }
+.state.works { color: var(--true) } .state.fails, .state.conflicting { color: var(--waits) }
+.record { list-style: none; padding: 0; margin: 8px 0 0; font-size: 14px }
+.record li { border-top: 1px solid var(--lines); padding: 8px 0 }
+.record li:last-child { padding-bottom: 0 }
+.record p { margin: 2px 0 }
+.past { color: var(--quiet) }
+.open-list { margin: 8px 0 24px }
+@media (max-width: 480px) { .about { grid-template-columns: 1fr; gap: 0 } .about dd { margin-bottom: 6px } .numbers a { flex: 1 1 140px } ul, ol { padding-left: 20px } .card { padding: 12px } }
+@media print { .numbers a { border-color: #888 } }
+</style>
+</head>
+<body>
+<main id="page"><p>This page is put together from what it holds by a small program in it. If you read this, that program couldn't run. Everything is in the file as JSON all the same, in the element with the id %%ID%%.</p></main>
+<script type="application/json" id="%%ID%%">%%OBJECT%%</script>
+<script type="application/json" id="about-this-page">%%ABOUT%%</script>
+<script>
+(() => {
+  const about = JSON.parse(document.getElementById('about-this-page').textContent), v = JSON.parse(document.getElementById('canon-' + about.kind).textContent), main = document.getElementById('page')
+  const h = (tag, props, ...kids) => { const one = document.createElement(tag); for (const [key, value] of Object.entries(props ?? {})) if (value !== undefined && value !== null && value !== false) one.setAttribute(key, value === true ? '' : value); one.append(...kids.flat(9).filter(kid => kid !== null && kid !== undefined && kid !== false)); return one }
+  const p = (...kids) => h('p', null, ...kids), many = (n, word, more) => n + ' ' + (n === 1 ? word : more ?? word + 's'), end = text => /[.!?…:]["')\]]*$/.test(String(text).trim()) ? String(text).trim() : String(text).trim() + '.', capital = text => text ? text[0].toUpperCase() + text.slice(1) : text
+  const when = iso => { const t = new Date(iso ?? NaN); return isNaN(t) ? 'not recorded' : t.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) }, known = text => text === null || text === undefined || text === '' ? 'not recorded' : text
+  const money = n => n === null || n === undefined ? 'not known' : '$' + n.toFixed(2), commit = one => one.revision ? one.revision.slice(0, 12) + (one.dirty ? ', with not committed changes' : '') : 'Not in git'
+  const STATE = { works: 'True', fails: 'Not true', conflicting: 'Two answers disagree', unclear: 'Nobody could tell', untried: 'Not tried', stale: 'Out of date' }, KEYS = Object.keys(STATE)
+  const ANSWER = { yes: 'True', no: 'Not true', unclear: 'Couldn’t tell', accepted: 'Accepted' }, BY = by => by === null || by === undefined ? 'not recorded' : { person: 'the owner', ai: 'an AI', builder: 'the builder', program: 'a program' }[by] ?? 'a checker'
+  const lines = new Map(), lists = new Map(), at = ref => '#line=' + encodeURIComponent(ref)
+
+  // ---- one line, with the record behind it
+  const record = all => !all.length ? h('p', { class: 'quiet' }, 'Nobody has ever answered it in these words.') : h('ol', { class: 'record', 'aria-label': 'The record behind it' }, all.map(one => h('li', { class: one.superseded ? 'past' : null },
+    p(h('b', null, ANSWER[one.answer] ?? one.answer), ', by ' + BY(one.by) + '. Source: ' + known(one.source) + '. Revision: ' + (one.revision ? one.revision.slice(0, 12) : 'not recorded') + '. When: ' + when(one.when) + '.'),
+    p('Seen: ' + end(known(one.saw))), p((one.superseded ? 'Why it counted: ' : 'Why it counts: ') + end(known(one.basis))),
+    one.superseded ? p('Past. ' + (one.superseded.by ? 'In its place came ' + end(one.superseded.by === 'owner' ? 'the owner’s answer' : one.superseded.by) : 'What took its place isn’t recorded.')) : null)))
+  const stateOf = line => line.state === 'works' && line.observations?.findLast(one => !one.superseded)?.answer === 'accepted' ? 'Accepted' : STATE[line.state]
+  function card(ref, before) {
+    const line = lines.get(ref) ?? { ref }
+    return h('article', { class: 'card', 'data-ref': ref },
+      h('p', { class: 'quiet' }, h('a', { href: at(ref) }, ref), line.page ? ', on ' + line.page : '', line.firm ? ', firm' : ''),
+      line.text ? p(line.text) : null, before ?? null,
+      line.state ? p('State: ', h('span', { class: 'state ' + line.state }, stateOf(line)), line.carried !== null && line.carried !== undefined ? ', carried over from build ' + line.carried : '') : p('State: ' + (about.kind === 'compare' ? 'this file doesn’t hold what is known about it on that side.' : 'not recorded.')),
+      line.why ? p(end(line.why)) : null, line.turned !== undefined && line.turned !== null ? p({ software: 'It was true before, and the software has changed since.', harder: 'It was called true before, and somebody looked harder.' }[line.turned] ?? 'It was true before.') : null,
+      line.observations ? record(line.observations) : null)
+  }
+  const list = (key, title, refs, before) => { lists.set(key, { title, refs, before }); return refs.length }
+  const number = (key, n, word) => h('a', { href: '#' + key, 'data-list': key, 'aria-expanded': 'false' }, h('b', null, String(n)), word)
+  /** A number in the middle of a sentence that leads to its lines. */
+  const link = (key, text) => h('a', { href: '#' + key }, text)
+  const place = name => h('div', { 'data-place': name, 'aria-live': 'polite' })
+  const refs = (all, words) => all.length ? h('p', { class: 'quiet' }, words, all.map((ref, i) => [i ? ', ' : '', h('a', { href: lines.has(ref) ? at(ref) : null }, ref)])) : null
+  const section = (title, ...kids) => h('section', null, h('h2', null, title), ...kids)
+
+  // ---- how it stands
+  function review() {
+    for (const key of KEYS) for (const line of v[key]) lines.set(line.ref, { ...line, state: key })
+    const s = v.snapshot, t = v.totals, all = [...lines.values()], order = all.map(line => line.ref)
+    list('lines', 'All lines', order); for (const key of KEYS) list(key, { works: 'What works', fails: 'What isn’t true', conflicting: 'Where two answers disagree', unclear: 'What nobody could tell', untried: 'What nobody has tried', stale: 'What is out of date' }[key], v[key].map(line => line.ref))
+    list('carried', 'What was carried over', all.filter(line => line.carried !== null && line.carried !== undefined && !['untried', 'stale', 'conflicting'].includes(line.state)).map(line => line.ref))
+    list('norevision', 'What has evidence without a revision', all.filter(line => line.observations.some(one => one.revision === null)).map(line => line.ref))
+    const none = lists.get('norevision').refs.length
+    v.sentences.forEach((one, i) => { if (one.lines?.length) list('sentence-' + (i + 1), one.text, one.lines) })
+    main.replaceChildren(
+      h('h1', null, v.project.name), p('How it stands, in full. This is only a snapshot, and doesn’t change by itself.'),
+      h('dl', { class: 'about' }, [['Revision', commit(s)], ['Snapshot', h('span', { title: s.id }, s.id.slice(0, 12))], ['Taken', when(s.taken)], ['By', 'Canon ' + s.app]].map(([name, is]) => [h('dt', null, name), h('dd', null, is)])),
+      section('In a few sentences', v.sentences.filter(one => one.kind !== 'help').map((one) => { const i = v.sentences.indexOf(one); return p(one.text, one.lines?.length ? [' ', link('sentence-' + (i + 1), many(one.lines.length, 'line'))] : null) }), v.sentences.some(one => one.kind !== 'help') ? null : p('Nothing is known yet that could be said here.'), place('sentence')),
+      section('The lines', h('div', { class: 'numbers' }, number('works', t.works, 'work'), number('fails', t.fails, t.fails === 1 ? 'fails' : 'fail'), number('conflicting', t.conflicting, 'with two answers that disagree'), number('unclear', t.unclear, 'nobody could tell'), number('untried', t.untried, 'not tried'), number('stale', t.stale, 'out of date')),
+        p('There are ', link('lines', many(t.lines, 'line')), ' in all. ', link('carried', String(t.carried)), ' of the answers ' + (t.carried === 1 ? 'was' : 'were') + ' carried over.'), place('lines')),
+      v.gaps.length ? section('The gaps that matter most', h('ul', null, v.gaps.map(ref => h('li', null, h('a', { href: at(ref) }, ref), ' ' + (lines.get(ref)?.text ?? '') + ' ', h('span', { class: 'quiet' }, lines.has(ref) ? stateOf(lines.get(ref)) + '.' : ''))))) : p('There are no gaps.'),
+      v.decisions.length ? section('Yours to decide', v.decisions.map(decision)) : p('Nothing waits for the owner.'),
+      v.working.length ? section('Work that is going on', h('ul', null, v.working.map(one => h('li', null, 'Job ' + one.number + ', ' + one.kind + (one.part ? ' of ' + (one.part === '*' ? v.project.name : one.part) : '') + ', since ' + when(one.started) + (one.dispatch ? ', dispatch ' + one.dispatch : ''))))) : p('No work is going on.'),
+      section('What was spent', p((v.spend.reported === null ? 'No worker has told a cost.' : money(v.spend.reported) + ', as the workers reported it.') + ' ' + (v.spend.limit === 'none' || v.spend.limit === null ? 'No budget is set.' : money(v.spend.left) + ' of ' + money(v.spend.limit) + ' may still be spent.'))),
+      v.unknown.length ? section('What isn’t known', h('ul', null, v.unknown.map(text => h('li', null, none && /revision/i.test(text) ? linked(text, none, 'norevision') : end(text))))) : p('Nothing is named as unknown.'), place('unknown'))
+  }
+  /** The same sentence, with its number as a link. */
+  function linked(text, n, key) { const hit = new RegExp('(^|\\D)(' + n + ')(?!\\d)').exec(text); if (!hit) return [end(text), ' ', link(key, many(n, 'line'))]; const i = hit.index + hit[1].length; return [text.slice(0, i), link(key, String(n)), text.slice(i + String(n).length).trimEnd() + (/[.!?…]$/.test(text.trim()) ? '' : '.')] }
+  const decision = one => h('article', { class: 'card' }, h('h3', null, one.number + '. ' + one.question), one.options?.length ? h('ul', null, one.options.map(({ letter, text }) => h('li', null, letter + ': ' + end(text)))) : p('No answers are given, so it is answered in the owner’s own words.'),
+    p(one.recommended ? 'Recommended: ' + one.recommended + '.' + (one.reason ? ' The sorter’s reason: ' + end(one.reason) : '') : 'Nothing is recommended.' + (one.reason ? ' The sorter’s reason: ' + end(one.reason) : '')),
+    p(one.continues ? 'Without an answer: ' + end(one.continues) : 'What goes on without an answer isn’t recorded.', one.by_itself ? ' Canon takes what it recommends on ' + String(one.by_itself).slice(0, 10) + '.' : ''), one.about?.length ? refs(one.about, 'It is about: ') : h('p', { class: 'quiet' }, 'It names no line.'))
+
+  // ---- two versions
+  function compare() {
+    const KIND = { committed: 'As it was last committed', now: 'As it is now', revision: 'An earlier revision', stock: 'When somebody took stock', snapshot: 'A snapshot from a file' }, CHANGE = { added: 'Added', removed: 'Removed', edited: 'Edited', moved: 'Moved', unchanged: 'Unchanged' }, c = v.counts
+    const by = { added: [], removed: [], edited: [], moved: [], unchanged: [] }, was = new Map(), records = about.records ?? {}
+    let i = 0
+    for (const page of v.pages) for (const line of page.lines) {
+      // What was removed has no place in the newer version, so it can share a ref with another line there.
+      const own = line.change === 'removed' ? 'from' : 'to', side = records[own], id = line.change === 'removed' ? 'removed ' + (line.ref ?? ++i) : line.ref ?? 'line ' + ++i, known = side?.[line.ref]
+      lines.set(id, { ref: id, page: page.page, text: line.is ?? line.was, ...(known && known.text === (line.is ?? line.was) ? known : {}) }); by[line.change].push(id)
+      if (line.change === 'edited') was.set(id, p('Before: ', line.was))
+    }
+    for (const name of ['from', 'to']) for (const [ref, one] of Object.entries(records[name] ?? {})) if (!lines.has(ref)) lines.set(ref, { ref, ...one })
+    for (const one of [...v.behaviour, ...v.evidence, ...v.disagreements]) if (!lines.has(one.ref)) lines.set(one.ref, { ref: one.ref, text: one.text, page: one.page })
+    const note = f => new Map(f.map(([ref, text]) => [ref, h('p', null, text)]))
+    for (const key of Object.keys(by)) list(key, CHANGE[key], by[key], was)
+    list('behaviour', 'What behaves differently', v.behaviour.map(one => one.ref), note(v.behaviour.map(one => [one.ref, end(one.says ?? 'It was ' + one.was + ', and is ' + one.is)])))
+    list('evidence', 'Where something else is known', v.evidence.map(one => one.ref), note(v.evidence.map(one => [one.ref, end(one.says ?? '')])))
+    list('disagreements', 'Where two answers disagree', v.disagreements.map(one => one.ref), note(v.disagreements.map(one => [one.ref, end(one.says ?? 'Two answers disagree')])))
+    v.unknowns.forEach((text, i) => { if (v.unknownLines[i]?.length) list('unknown-' + (i + 1), text, v.unknownLines[i]) })
+    const side = (name, one) => h('article', { class: 'card' }, h('h3', null, name + ': ' + (KIND[one.kind] ?? one.kind)), h('dl', { class: 'about' }, [['Revision', commit(one)], ['Snapshot', one.snapshot ? h('span', { title: one.snapshot }, one.snapshot.slice(0, 12)) : 'none'], ['Built', { true: 'from these pages', partly: 'partly from these pages', false: 'not from these pages' }[one.built] ?? 'not recorded']].map(([name, is]) => [h('dt', null, name), h('dd', null, is)])), one.label ? p(end(one.label)) : null)
+    const changed = v.pages.filter(page => page.change !== 'unchanged' || page.lines.some(line => line.change !== 'unchanged'))
+    main.replaceChildren(h('h1', null, about.file || 'Two versions'), p('Two versions side by side. This is only a snapshot, and doesn’t change by itself.'), h('p', { class: 'quiet' }, 'Made by Canon ' + about.app + '.'),
+      side('From', v.from), side('To', v.to),
+      section('The lines', h('div', { class: 'numbers' }, Object.keys(by).map(key => number(key, c[key], key))), place('lines'),
+        changed.length ? h('ul', null, changed.map(page => h('li', null, page.page + ', ' + page.change + ': ', Object.keys(by).map(key => [key, page.lines.filter(line => line.change === key).length]).filter(one => one[1]).map(([key, n], i) => [i ? ', ' : '', link(key, n + ' ' + key)])))) : p('Every page is the same on both sides.')),
+      section('What is different about them', h('div', { class: 'numbers' }, number('behaviour', v.behaviour.length, v.behaviour.length === 1 ? 'behaves differently' : 'behave differently'), number('evidence', v.evidence.length, 'with other evidence'), number('disagreements', v.disagreements.length, 'with two answers that disagree')), place('difference')),
+      v.unknowns.length ? section('What isn’t known', h('ul', null, v.unknowns.map((text, i) => { const n = v.unknownLines[i]?.length ?? 0; return h('li', null, n ? linked(text, n, 'unknown-' + (i + 1)) : end(text)) }))) : p('Nothing is named as unknown.'), place('unknown'))
+  }
+
+  // ---- the list that is open is in the address
+  const placeOf = key => ['behaviour', 'evidence', 'disagreements'].includes(key) ? 'difference' : /^(unknown-|norevision)/.test(key) ? 'unknown' : /^sentence-/.test(key) ? 'sentence' : 'lines'
+  let shown = null
+  function show(first) {
+    let key = '', ref = null; try { key = decodeURIComponent(location.hash.slice(1)) } catch {}
+    if (key.startsWith('line=')) { ref = key.slice(5); key = shown && lists.get(shown)?.refs.includes(ref) ? shown : lines.get(ref)?.state && lists.get(lines.get(ref).state)?.refs.includes(ref) ? lines.get(ref).state : [...lists].find(([, one]) => one.refs.includes(ref))?.[0] ?? '' }
+    if (!lists.has(key)) key = null
+    if (key !== shown) {
+      for (const one of main.querySelectorAll('[data-place]')) one.replaceChildren()
+      for (const one of main.querySelectorAll('[data-list]')) one.setAttribute('aria-expanded', String(one.dataset.list === key))
+      if (key) { const { title, refs, before } = lists.get(key); main.querySelector('[data-place="' + placeOf(key) + '"]').replaceChildren(h('section', { class: 'open-list', tabindex: '-1' }, h('h3', null, end(title) + ' ' + capital(many(refs.length, 'line')) + '.'), refs.length ? refs.map(ref => card(ref, before?.get(ref)?.cloneNode(true))) : p('There is none.'), h('a', { class: 'go', href: '#', 'data-close': true }, 'Close this list'))) }
+      shown = key
+    }
+    for (const one of main.querySelectorAll('.card.here')) one.classList.remove('here')
+    const goal = ref ? [...main.querySelectorAll('[data-ref]')].find(one => one.dataset.ref === ref) : key && first ? main.querySelector('.open-list') : null
+    if (goal) { if (ref) goal.classList.add('here'); goal.scrollIntoView({ block: 'start' }) } else if (key) { const one = main.querySelector('.open-list'), { top } = one.getBoundingClientRect(); if (top < 0 || top > innerHeight - 80) one.scrollIntoView({ block: 'start' }) }
+  }
+  addEventListener('hashchange', () => show(false))
+  main.addEventListener('click', event => {
+    const one = event.target.closest('a'); if (!one) return
+    // Pressing an open one again closes it. The address then has no list any more, and nothing jumps.
+    if (one.dataset.close !== undefined || (one.dataset.list && one.dataset.list === shown)) { event.preventDefault(); const from = shown; history.pushState(null, '', location.pathname + location.search); show(false); main.querySelector('[data-list="' + from + '"]')?.focus() }
+  })
+  addEventListener('popstate', () => show(false))
+  if (about.kind === 'review') review(); else compare()
+  show(true)
+})()
+</script>
+</body>
+</html>

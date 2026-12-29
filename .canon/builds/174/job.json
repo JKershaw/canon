@@ -1,0 +1,14 @@
+{
+  "number": 174,
+  "kind": "sort",
+  "part": null,
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T08:59:42.870Z",
+  "ended": "2026-12-27T09:09:43.008Z",
+  "state": "cut_off",
+  "why": "The 10 minutes for it were up.",
+  "cost": null,
+  "dollars": 2,
+  "minutes": 10
+}

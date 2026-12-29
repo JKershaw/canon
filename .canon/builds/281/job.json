@@ -1,0 +1,126 @@
+{
+  "number": 281,
+  "kind": "build",
+  "part": "work",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T22:53:42.549Z",
+  "ended": "2026-12-27T23:08:30.609Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 20.3,
+  "minutes": 75,
+  "from": 254,
+  "changed": [
+    {
+      "page": "app/work/workers.md",
+      "line": "**A change carries all that was seen.** Whoever changes a part gets, beside the old and the new words, every line of it that isn't true, with what was seen there and by whom: also a line whose words have changed since, with the words that it had then, and also what a check found and nobody has answered yet. A line that the owner has accepted isn't among them."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "If something that was seen is left out of a change all the same, the app says before it asks which line that is and why."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "The checker is asked to write each answer down as soon as it has it, as one line of the file `tries/answers.jsonl`: `{ \"line\": 12, \"answer\": true, \"saw\": \"…\", \"with\": [\"keeper\"] }`, with `null` for \"can't tell\". `with` names those of the other parts that it used or saw at work while it tried this line, and is an empty list if there were none. The checker is told the names to choose from, and that it can leave `with` out if it isn't sure. So a check that is cut off keeps what it has found."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "It failed if its last line has `is_error`, if it ended by itself with anything but 0, or if a builder left nothing in the folder for the part except notes. A checker that has answered no line has failed as well. If a worker says why, the app shows that. If the cost that it told is as much as it was given, or it says itself that its limit was reached, the app says that and the amount, \"The 13 cents for it were used up\", and never that it ended with a number and said nothing."
+    },
+    {
+      "page": "app/work/decide.md",
+      "line": "**First, what has happened**: three or four sentences since somebody last looked. What was built and tried, what can be done now that couldn't before, what was true and isn't any more, and what it cost. The app writes this from what it knows, without asking anybody."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "**The same in other words.** Of a line that would read differently, somebody can say that it means the same as before. Then its answer stays, and nothing is built or tried for it."
+    }
+  ],
+  "made_from": {
+    "app/work.md": "06dc4113b52474d1908b92b623511c533d4b54fe363a3a1310b696a0c2658332",
+    "app/work/workers.md": "13900532562ee4faa214ded58acf29b1de56e44237236efccdf480d76b8b557b",
+    "app/work/round.md": "8fdd2079eb417d5c06a7a1360a9b71ab4576c83f0300976bc409c771a88d5acf",
+    "app/work/decide.md": "d13dd818c9cc4f62f4aeae145a1a0cac9547a0ab770819093b1a577f2ea69f46",
+    "app/work/say.md": "28dde34260584b644e9a673239648e8d2357c1c90d9fa79315b36ce7fa5f12cb",
+    "app/work/proposals.md": "f1c37692ceb8b3d436f57d4ec9e960fc467b042aea85c5e279d57330e3c929cc",
+    "app/work/tickets.md": "1658ca0230b8a76a930d31ea3dd4de9a576b9985d7a5d3183cdb5a5f5ca40333",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "c7f0ae633194cc2b508a0f12c04195dce86c95a69e9efb139d6cf0b4b2df52ae",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "b6025cf087c03e0f60faf6c905a165f1c864b65b014a25dbe9daefbdf841f013",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "packs/dispatch-api.md": "b9f194e492b7783f35ac8f8285be39112a379865896128a1c103e7f7caddaa3c",
+    "parts/keeper": "50bdb72259205bb2aa7ca9fbd92be04a526abb4a832b7c8310ffeaa8160516c1",
+    "parts/window": "07196bcb42ecbcb4f5c0882eade15e8a7e8aac78eee56103d053135c97be9608",
+    "parts/command": "76ef14807495221066eec692794b401d188064a8039cec47b85f9ae3baa6af1f",
+    "parts/workbench": "1aed2dd722d67024f13ef77515835493cac37c928b7822fd87bb48e57e7b10e7",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/building-agent.md": "2bb2dc9e78c0e78531139107d8c943b5f37bcaacaf462b350b23cc54929ff059"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "dispatch-api",
+      "chosen": false
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "building-agent",
+      "chosen": true
+    }
+  ],
+  "harbour": {
+    "job": "ac6ce9c4-33f0-452c-9a52-7d0ca589278d",
+    "dispatch_id": "bee214a1-29d3-4edd-8175-3dd4de1822ef",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "hashes": {
+    "made": [
+      "55f575654aa50d69e9a576c22e44b256cd8dacc5416e3120a6dfe8c6409f4223",
+      "5f8154daed9c113e086b3a3e4a2205124f3bfdcbaadde1d3e3bce37f69309143"
+    ],
+    "from": [
+      "5635a828e0b021693316de15bd41b405767f15373b4f50a91b1fd533ea17719e",
+      "9a837ff5bb3b0d44c77bc0c60a8a507090a5666c1d1f9b49619486bae842496f"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "was_in_use": "2026-12-28T05:36:51.201Z"
+}

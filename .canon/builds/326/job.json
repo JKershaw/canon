@@ -1,0 +1,102 @@
+{
+  "number": 326,
+  "kind": "build",
+  "part": "website",
+  "pages": [
+    "website.md",
+    "website/example.md",
+    "examples/bakery.md",
+    "website/try-it.md",
+    "website/app.md",
+    "website/explorer.md"
+  ],
+  "lines": 3,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T08:34:06.471Z",
+  "ended": "2026-12-29T08:36:11.303Z",
+  "state": "done",
+  "why": null,
+  "cost": 0.45,
+  "dollars": 2,
+  "minutes": 45,
+  "in_use": true,
+  "from": 297,
+  "changed": [
+    {
+      "page": "website.md",
+      "line": "Heading: What goes wrong? > The AI has to guess anything you leave out, and it guesses differently each time. Some of its guesses are bad. A detail you liked can also change the next time the code is written, unless you add it to the description. To find those details, we have the same description built several times and compare the results. > > This is an experiment. We have used it on small projects like the ones on this page, and we don't know yet how well it works on large ones. The code and the description are on [GitHub](https://github.com/JKershaw/canon)."
+    },
+    {
+      "page": "website/app.md",
+      "line": "Button: Demo > To install it, you need [Node](https://nodejs.org) 22 or later and [Claude Code](https://code.claude.com). Type this in a terminal: ``` npm install -g @jkershaw/canon ``` > Then type `canon`. In your home folder it asks which project to open. In an empty folder it asks what you would like to make. To take it off your computer again, type `canon remove`. > > Building costs money, or counts towards your Claude subscription. The app says what it usually costs and the most it can cost, and asks before it starts. It has been tried on Linux. On a Mac it has only been used in a terminal, without its window. Nobody has tried it on Windows yet."
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "A link is relative to the page it is on. A link to another of the pages opens it in the explorer. Any other relative link goes to `https://github.com/JKershaw/canon/blob/main/canon/tree/` followed by the page's folder and the link. Web addresses go where they say."
+    }
+  ],
+  "made_from": {
+    "website.md": "f5e831ca625608a268253453445e7b2b07fdc23f1cde58f4a2de391bade44315",
+    "website/example.md": "396dee4c9d5e9625ca904d79a2b32e2223c45fa17eca5e3e4f4d7a30a9e1d1f9",
+    "examples/bakery.md": "e1a84dce5ad1827139b4eb68a38064d0f218a56689509f62c905ee195a578d8e",
+    "website/try-it.md": "71050159c8c9ef8e01338e6851f53ce7979d5f76fcc34d31d0485d5de40c233d",
+    "website/app.md": "ba61ac4a555c1b5aea9f113007737fd97491554529d16326372dcdd1a89ba6cb",
+    "website/explorer.md": "02a2c8795a7df1c95ac58888a59aa26c2d411d7f059d4e50ae72fb899603bc02",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "4ab1766440d21047bfa670600e09d48e8981f4d5f33da9b6ccb90d98853c681f",
+    "packs/static-page.md": "0d33d57a6b02d4a46145df6cf9c12e33a7d6462381316f286a696e945148a215",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/window": "97dadbe71e48b04d7c2a7e3f4a5ced3a50615c76d8f55ed0332e7ac6582ccfac",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/calm-page.md": "cb2f6eed12cd345e72f3c5d500abafd2e548fd97b09c27fac45257551f8c3e59",
+    "packs/fairground-poster.md": "b83f5d8f375e673dc7245fdd975cbe322b9dc9c0b3e75b69dedf122515ce4dca",
+    "packs/till-receipt.md": "10ede6a1e2cb79f8e101e82c7a51e3efb1c8651e1ca76a2d00e1be0b7abe41ba"
+  },
+  "harbour": {
+    "job": "3230a697-0e99-49e3-b3d0-4150241e4fa8",
+    "dispatch_id": "a8f7071e-6f5e-4b7d-89d5-863fa022cf99",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "66e04850fc39603e79a492069e36181212a54eab12700360e3836587143efcc8",
+  "packs": [
+    {
+      "name": "static-page",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": true
+    },
+    {
+      "name": "calm-page",
+      "chosen": true
+    },
+    {
+      "name": "fairground-poster",
+      "chosen": true
+    },
+    {
+      "name": "till-receipt",
+      "chosen": true
+    }
+  ],
+  "used": [
+    [
+      "2026-12-29T08:45:29.806Z",
+      null
+    ]
+  ]
+}

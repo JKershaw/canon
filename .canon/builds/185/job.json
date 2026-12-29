@@ -1,0 +1,76 @@
+{
+  "number": 185,
+  "kind": "build",
+  "part": "picture",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T12:19:48.255Z",
+  "ended": "2026-12-27T12:37:37.780Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.173148,
+  "dollars": 18.32,
+  "minutes": 120,
+  "from": 182,
+  "changed": [
+    {
+      "page": "app/picture.md",
+      "line": "`p.stand({ pages, pale })` shows one side of how things stand, without moving anything: no circle changes its place or its size. `pages` goes by `id`, and each is `{ ring, edge, fill, mark }`, all of which can be left out: `ring`, from 0 to 1, is how far a ring around it is closed, `edge` and `fill` are colours, and `mark` is a few signs under its name, such as `+3`. With `pale`, all other pages are pale, and their names stay readable. `p.stand()` ends that."
+    }
+  ],
+  "made_from": {
+    "app/picture.md": "897b9cd83294291d95b222db1aec95b6acedd49be49131cbde5d9fcdf3fd3e42",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "309eac1d58df0889f596d9cef54a96ad2548005c4a30e5aeaedb9c10558782fe",
+    "packs/clear-picture.md": "904dd711fd7f213316c497266f4c61064f3d498ba52bd1a8e764ba75bf310ecc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "248968745966c46ff0ce3993deb31669d75df5fa7fdde9496818c0375a632aec",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "parts/workbench": "547ae62441f0ec4bebb5c93c3afe55589180ea4ee5d1ee9bc2c5bf4fd5a404fd",
+    "parts/window": "8826d71607d23355342dad523f50ab6d5ba38ffc34762f981558c69902371a02"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "clear-picture",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "81d68b54b8376ce7cdc2419fe8a39481c4f35b09aaaed4fe49537a0d75abec3b",
+      "afdd4f3dec03c86aaa649bba64538f0b7440aa781312da09a00006ddf6122fbc"
+    ],
+    "from": [
+      "46527c7e5c93ec9e9ff3b287c98cbabedce0b975e286f67361e52d67c18e8029",
+      "eaff7516a2e83de4e3d48f4c64e014b13a85bd33af50872d2b2db3cc13de2e17"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "was_in_use": "2026-12-27T13:59:28.988Z"
+}

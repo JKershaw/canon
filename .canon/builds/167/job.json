@@ -1,0 +1,93 @@
+{
+  "number": 167,
+  "kind": "build",
+  "part": "keeper",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-26T19:37:38.003Z",
+  "ended": "2026-12-26T19:50:29.943Z",
+  "state": "done",
+  "why": null,
+  "cost": 3.71641,
+  "dollars": 16,
+  "minutes": 40,
+  "from": 148,
+  "changed": [
+    {
+      "page": "app/keeper/files.md",
+      "line": "`MADE` names a folder with everything that was built, the new part in its place, and `DATA_DIR` an empty one. It ends with 0 if all is well, and every line it prints that begins with `not ok` is shown beside the answers."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "A line that a check is trying at this moment isn't tried by a second one. A check that is asked for meanwhile leaves these lines out and says which job tries them. If none are left it doesn't begin, and says so with `nothing`."
+    },
+    {
+      "page": "app/keeper/projects.md",
+      "line": "Repositories are fetched with the `git` on this computer, which is signed in as the person is. So private ones work. The app never asks for a password or a token, and `git` can't ask either. If it can't get a repository, the app says what `git` said and what to do, and doesn't try again until somebody presses or an hour has gone by. No password that is in an address is shown or kept."
+    },
+    {
+      "page": "app/keeper/review.md",
+      "line": "A check that finds a line not so, or can't tell, after the owner had accepted it or said that it is so, is the checker's observation with the checker's own answer, and its `basis` says that the owner had accepted it, or said yes, before. The owner's word that holds on until somebody compares what was seen is the owner's observation, with the owner's own words and time, never those of the checker, and it is listed once, where the owner gave it, so that the list stays oldest first. (U2, B2)"
+    }
+  ],
+  "made_from": {
+    "app/keeper.md": "0c1f756a90d64e01dabd945b258c014bf3ef48fdf01f2d56e13b40178e945dab",
+    "app/keeper/files.md": "2b7d34a05758c181f8c50f25dd85fcbb094a73d254cc7f3a7fad4e6a6e86c069",
+    "app/keeper/projects.md": "d81086719751dd23afd0563aceec6ea975600c0b428c68b88723003cf224db60",
+    "app/keeper/packs.md": "a7a17bc7dfc400d60f912e256ee2326f03305a0853e6fdfe06cb3a84db202663",
+    "app/keeper/review.md": "d464634c793fd03b0bc3e522e7bff50b4d3738465e941c1387f8e7ed9f7b12e8",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "132b08101b3997cf57a38f5ac3800480ed50b163abfa4e46b9d1944c63a48467",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/quiet-tool.md": "8469c3463788d422de2ac37c0b0c41f95eb5c872def331f4049ba5128cd4cbd7",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/reading-from-github.md": "89f980b5f4defe1b4ca761292eb1368404f7d60cdfbd9250fb3a09909dab5b76",
+    "parts/work": "16169387f73168a1be6278accaa4feab37e661ed042fe91271a75c0b04414b2b",
+    "parts/workbench": "547ae62441f0ec4bebb5c93c3afe55589180ea4ee5d1ee9bc2c5bf4fd5a404fd"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "quiet-tool",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": false
+    },
+    {
+      "name": "reading-from-github",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "169ff53c203fec2f1d78854e3c3df0d67cfc0c788f0d86beccdf573f1226b475",
+      "c2cfc1878df46e7205707235e7247308732d43026fbfe764bab85c863a1270c5"
+    ],
+    "from": [
+      "8b95f455a2c56ba2fdb27edd7cb80ea27c9be70dbb9aaf49c9779a641d2a6cfc",
+      "a83d302b2b0b143db6ddffef7ceb1e3c0c302bd9dfeb8761fafe214a4730337e"
+    ]
+  },
+  "was_in_use": "2026-12-27T12:33:28.561Z"
+}

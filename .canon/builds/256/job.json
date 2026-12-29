@@ -1,0 +1,78 @@
+{
+  "number": 256,
+  "kind": "build",
+  "part": "window",
+  "worker": "a command of your own",
+  "model": null,
+  "started": null,
+  "ended": "2026-12-27T19:32:12.193Z",
+  "state": "stopped",
+  "why": "Somebody stopped it.",
+  "cost": 0,
+  "dollars": 6,
+  "minutes": 21,
+  "from": 244,
+  "changed": [
+    {
+      "page": "app/window.md",
+      "line": "A proposal in the log opens here at **Could be**, and a project at **Now**, or at **Wrong** if a line isn't true any more that was true before. One that is only for looking always opens at **Now**."
+    },
+    {
+      "page": "app/window.md",
+      "line": "**The project's name** opens its menu, with everything else. **Picture** is always the first, so that from the menu, the builder's notes and every other view one is back in the picture with a press or two. Then what is [yours to decide](work/decide.md), one thing after another with what has happened above it, then the parts and how many of their lines are true, [what has changed](keeper/projects.md), the [packs](keeper/packs.md), the work and what it cost, the last explanation, [how it stands](window/review.md) in full, and the other projects. What is nought isn't mentioned."
+    },
+    {
+      "page": "app/window.md",
+      "line": "Before a build is agreed to, the window shows what goes out: the pages, the packs and the neighbours, the message and the limits, which other parts are built in the same round, and whether the worker is on this computer or Harbour. When Stop has been asked of Harbour, it says \"asked\" until Harbour has confirmed it, also when that comes later. A Harbour job shows which dispatch it is linked to, or that it isn't yet, and while nothing that came back has been taken in, \"Not this dispatch\" refuses that link."
+    },
+    {
+      "page": "app/window/log.md",
+      "line": "**For you** has one card for each thing that needs the person, at most three, and then \"5 more\", which opens the rest. What is lost or broken comes first, then what waits longest. A card has what it is about in its own words, such as the line that isn't true, in up to two rows. What all cards would have in common, such as \"This line isn't true\", stands small above it, with the part. Below is one sentence with where it comes from and the most it can cost, and nothing else. The project's name is there when there is more than one project. Three cards are three also when something was cut off, which has its card under **Under way**. Pressing it goes to where one can see it and answer: a proposal to the picture, at [Could be](../window.md#now-wrong-and-could-be), a line to its words, and a question to [the list](../work/decide.md)."
+    },
+    {
+      "page": "app/window/log.md",
+      "line": "**Your projects** has each with its name and one sentence about how it stands, the one that needs something first: \"Works, with one thing to look at.\" \"Two lines proposed.\" \"Nobody has tried it yet.\" Pressing one opens its picture. At the end stands **Open another**, with [what can be opened](../keeper/projects.md) and a new one."
+    },
+    {
+      "page": "app/window/words.md",
+      "line": "**What is proposed stands in the page itself**, where it would be: a new line on a ground of its own, with an orange dot, and one that would change with its old words above it, struck through. Each has **Take it out**, which has room for a reason that one may leave empty, and can be changed like any other line. **Add a line** there adds one to the same proposal. A line that has been agreed to and isn't made yet looks the same, but its dot is only a ring."
+    }
+  ],
+  "made_from": {
+    "app/window.md": "9d521bf81af292f37eaf5fc2c0894db9e7cc355ce1dce94d2332d64f177207c3",
+    "app/window/log.md": "ff895761cf743cf4149536ff058466efa83c790fb592746495d1243e074d5009",
+    "app/window/words.md": "7b66ce5dc7d348493a3cdc53d943ea8fe6dac6e7951ae3ace7be1415c9eaddd3",
+    "app/window/review.md": "a22469383c5203190169578c584e72b4115c218244c100c9bb1b608745992eda",
+    "app/window/copy.md": "aadf8fa3fb4ddc8dc2025331871e09a4b5d9c36a4289b72002042a3904f35e29",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "cfc7b5a436acd0a5c185d8fdc54d6f4a9352be6f1c1411f5e2253e917bb486ee",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "b6025cf087c03e0f60faf6c905a165f1c864b65b014a25dbe9daefbdf841f013",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ]
+}

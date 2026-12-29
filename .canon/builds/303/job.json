@@ -1,0 +1,60 @@
+{
+  "number": 303,
+  "kind": "build",
+  "part": "command",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T03:42:48.242Z",
+  "ended": "2026-12-28T03:45:09.439Z",
+  "state": "stopped",
+  "why": "Harbour has confirmed that it stopped, at 2026-12-28T03:45:10.032Z, after the app had said that Stop was only asked for. Whatever came back from it is not used, and what was in use stays.",
+  "cost": null,
+  "dollars": 38.58,
+  "minutes": 240,
+  "made_from": {
+    "app/command.md": "04291f2d21b740a1b5d137e8251025e9c97b634e00766cf69dfcfbf42f7227f1",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "a293df066f61c12ce2381d85ee593fb4bfd24455640fefb0f5d6d2053e1bc0df",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/picture": "e56e7a17712b4d0cd1ac3c97d1ad265cbdcdce322027502ef9f7e7dc199d4861",
+    "parts/workbench": "c0ed10b1e1dc286ffc8f1f48034f20e1a90c6be2a0306c3a2fbca7ca050997c0",
+    "parts/keeper": "e3991427c8849d14d51fa8b311584e4be48f83dc525be7a9057bc19b71b0f0ba",
+    "parts/work": "55f575654aa50d69e9a576c22e44b256cd8dacc5416e3120a6dfe8c6409f4223",
+    "parts/window": "5491d17cd59bd3cc0e2481a390c8e829c4a381a2cfbea3fe070dc2835dca74bf"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "58977fad-4bff-408f-bb87-598a946b6e34",
+    "dispatch_id": "4a94b166-ba2f-4f05-85ed-f963c38d1b1b",
+    "spool": null,
+    "refused": [],
+    "stop": "confirmed",
+    "confirmed": "2026-12-28T03:45:10.032Z"
+  }
+}

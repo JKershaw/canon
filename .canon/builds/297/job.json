@@ -1,0 +1,89 @@
+{
+  "number": 297,
+  "kind": "build",
+  "part": "website",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T00:51:35.439Z",
+  "ended": "2026-12-28T01:13:38.475Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 17.07,
+  "minutes": 240,
+  "made_from": {
+    "website.md": "2b074d18922ad36de7764fe108312ca62c5d73fc28cb3d33a474749cdd553e0d",
+    "website/example.md": "396dee4c9d5e9625ca904d79a2b32e2223c45fa17eca5e3e4f4d7a30a9e1d1f9",
+    "examples/bakery.md": "e1a84dce5ad1827139b4eb68a38064d0f218a56689509f62c905ee195a578d8e",
+    "website/try-it.md": "71050159c8c9ef8e01338e6851f53ce7979d5f76fcc34d31d0485d5de40c233d",
+    "website/app.md": "98cc4ea03fb52f8479509f1aeed44fab5da2d37f27afa38921f0faf3c459774e",
+    "website/explorer.md": "72f81c03744c4094ceb085aa758ac64ff026fede31f4c2228d7c56131c6ae6a1",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "a293df066f61c12ce2381d85ee593fb4bfd24455640fefb0f5d6d2053e1bc0df",
+    "packs/static-page.md": "0d33d57a6b02d4a46145df6cf9c12e33a7d6462381316f286a696e945148a215",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/calm-page.md": "cb2f6eed12cd345e72f3c5d500abafd2e548fd97b09c27fac45257551f8c3e59",
+    "packs/fairground-poster.md": "b83f5d8f375e673dc7245fdd975cbe322b9dc9c0b3e75b69dedf122515ce4dca",
+    "packs/till-receipt.md": "10ede6a1e2cb79f8e101e82c7a51e3efb1c8651e1ca76a2d00e1be0b7abe41ba",
+    "parts/window": "07196bcb42ecbcb4f5c0882eade15e8a7e8aac78eee56103d053135c97be9608",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "static-page",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "calm-page",
+      "chosen": false
+    },
+    {
+      "name": "fairground-poster",
+      "chosen": false
+    },
+    {
+      "name": "till-receipt",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": true
+    }
+  ],
+  "harbour": {
+    "job": "bf35dea6-0041-45ac-84ce-2ed2295e78bd",
+    "dispatch_id": "03510030-e630-432d-84e2-0b1a4b14e7e6",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "995a2c992a41aa86ad3b168e157f8bcce9b04490e18b78e0b517116408c55ea0",
+  "hashes": {
+    "made": [
+      "2e11c038e6f2e95752fb06d49d73c6b7faded6cd2dcd5ab6d297afdef0c53483",
+      "995a2c992a41aa86ad3b168e157f8bcce9b04490e18b78e0b517116408c55ea0"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "extra": true,
+  "was_in_use": "2026-12-29T08:45:29.806Z",
+  "used": [
+    [
+      "2026-12-28T01:13:38.475Z",
+      "2026-12-29T08:45:29.806Z"
+    ]
+  ]
+}

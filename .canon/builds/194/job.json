@@ -1,0 +1,121 @@
+{
+  "number": 194,
+  "kind": "build",
+  "part": "window",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T13:52:52.930Z",
+  "ended": "2026-12-27T14:11:35.791Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.481294,
+  "dollars": 15,
+  "minutes": 60,
+  "from": 188,
+  "changed": [
+    {
+      "page": "app/window.md",
+      "line": "The worker and the model can be changed there. If there is no Claude Code, it says once how to get it, and the field for another command is open below that already. It is remembered for the next time."
+    },
+    {
+      "page": "app/window.md",
+      "line": "A [project that is only for looking](keeper/projects.md) says so in its first sentence, in the picture as well as in the words, with where it is from and of which day, and offers **Make my own copy**. Nothing is shown there that would change, build or check it. (O1)"
+    },
+    {
+      "page": "app/window.md",
+      "line": "Started in a folder that has nothing to do with software, such as one's home folder, `canon` shows [what can be opened](keeper/projects.md) and two ways: **Start something new**, which asks for a name and makes the folder, and **Choose a folder\u2026**. Canon's own project, which comes with the app, is called \"Canon itself\" there, so that nobody takes it for one of theirs. In a window of 640 by 480 the first three of them and both ways are in view without scrolling."
+    },
+    {
+      "page": "app/window.md",
+      "line": "In a folder that has software and no description, it says that first, and that nothing which is there will be touched. The question is what this software is for, in one sentence. That becomes the first page. After that it never says that this was not built. It says: \"Your own Snake stays as it is. Building makes a second one beside it, from these pages alone, so that you can see whether they say everything.\" And it leads to how to go on from there: Canon's page on [existing software](../process/existing.md)."
+    },
+    {
+      "page": "app/window/log.md",
+      "line": "A project that is only for looking, such as Canon's own, stands under **Your projects** and nowhere else. Nothing of it is for this person, under way or come true, and it can't be chosen under the field."
+    },
+    {
+      "page": "app/window/words.md",
+      "line": "Above the heading stands where the page is, as names one can press. Under it is one sentence about how it stands, and one button for what comes next, if there is anything. **Edit** is always in view."
+    },
+    {
+      "page": "app/window/words.md",
+      "line": "In a wide window the sentence, the button and **Edit** aren't under the heading but in the column at the right, as in the drawing above. So they are always in view, and nothing lies over the text or moves it."
+    },
+    {
+      "page": "app/window/words.md",
+      "line": "On a phone **Edit** is in the row at the bottom, and the sentence and the button scroll away with the heading."
+    },
+    {
+      "page": "app/window/words.md",
+      "line": "The builder's notes of a part can be opened here as well, and what is only for looking says so in its first sentence."
+    },
+    {
+      "page": "app/window/words.md",
+      "line": "**Build**, **Check** and **Is it clear?** stand at the end of the page, each with a sentence that says what it does."
+    },
+    {
+      "page": "app/window/copy.md",
+      "line": "It opens on the [picture](../picture.md), and not on the [log](log.md), because it knows of no other project. **How it stands**, the [review](review.md), is one press away from there, and leads back."
+    },
+    {
+      "page": "app/window/copy.md",
+      "line": "The review is taken from the snapshot in `project.json`, and says above it that this is how the project stood when the copy was made: the day, the revision and the snapshot's `id`. Every failure in it is labelled with when it was seen and on which revision, or that this wasn't recorded, so that an old failure isn't taken for one of today. (O5, S1)"
+    }
+  ],
+  "made_from": {
+    "app/window.md": "030bd50820b63cbbfc7e6543685cd2be30cd16f5df12bd285dbffff52055a11f",
+    "app/window/log.md": "2943c7f78abf757a37e8d20999f8a98f59fed5620f6f7c74567f47d6032627b1",
+    "app/window/words.md": "786d1cfa3abc013a6856c12cf0b1256bfc2623a84f83589d3cb4b725602fe64d",
+    "app/window/review.md": "a22469383c5203190169578c584e72b4115c218244c100c9bb1b608745992eda",
+    "app/window/copy.md": "aadf8fa3fb4ddc8dc2025331871e09a4b5d9c36a4289b72002042a3904f35e29",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "0c9f97579c4a8e19eb551ef6b6c70544fa226730ddf7c5567ffd6e067a2b94fe",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "b6025cf087c03e0f60faf6c905a165f1c864b65b014a25dbe9daefbdf841f013",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "parts/picture": "81d68b54b8376ce7cdc2419fe8a39481c4f35b09aaaed4fe49537a0d75abec3b",
+    "parts/workbench": "abaa3b3b37e0fbe9cc5e6f68f70a4bdda41ab569f08da453b801c7d2b61bb067",
+    "parts/work": "67088cf31f5d84fd81672b9a10ad1637395f33fc3779bad979a7635155125989",
+    "parts/keeper": "c325f8c62902be94cbb8284aee2f435d94a6e9ac4ce5863140a97b58aa4b0a17"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "884087a80c262859735157737caadd9ebc467e30ad21b9910f89455642253cd4",
+      "fd5da26c2b7538dbe9aa62feb042cb1ad617df06bb75ff749cfaf183e6cb70f1"
+    ],
+    "from": [
+      "709845b67e04ae67b59bd5972bb06ded4626e82948417dec540a0b8390473cac",
+      "5ebad6a8fee73655ca02c68545d0ca4ea525fe81c524fbdde6b90bd61186a24a"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "was_in_use": "2026-12-27T15:22:04.906Z"
+}

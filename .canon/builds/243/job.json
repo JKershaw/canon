@@ -1,0 +1,113 @@
+{
+  "number": 243,
+  "kind": "build",
+  "part": "command",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T18:43:41.764Z",
+  "ended": "2026-12-27T19:01:06.556Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.516237,
+  "dollars": 8,
+  "minutes": 60,
+  "from": 190,
+  "changed": [
+    {
+      "page": "app/command.md",
+      "line": "`canon decide [NUMBER ANSWER]`: What is [the owner's to decide](work/decide.md), or an answer to one of these. With `--all` also what was decided for the owner beyond the first three, and with `--old` also those that are settled. Without `--all` it says how many more were decided for the owner and that `--all` shows them, and so does the list of what is to decide that `check`, `read` and `say` print. What still has answers to choose and didn't fit isn't counted there: a sentence of its own says how many more wait for the owner, and `--all` shows them too. `--again` has the list made once more from what the last check found, for example when that failed"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon propose`: Makes a [proposal](work/proposals.md) from other pages: `--from BRANCH` in git, or `--from FOLDER`. `canon proposed [NUMBER]` prints what is proposed, line by line with the old words, what else it touches and the most it can cost, `--without LINE` takes one out, `--why \"…\"` keeps the reason with it, and `--add PAGE \"LINE\"` adds a line to that page. `canon make [NUMBER]` agrees to it and has it built and tried, `--try` does that beside what is in use, and `canon make NUMBER --take` or `--leave` ends that"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon take [FILE]`: Takes [a pile of tickets](work/tickets.md) and makes one proposal of it. Without a file, from the project's own list, and with `-` from what is written into it. It has `--max` as well. `canon tickets` says what became of each"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon stop [NUMBER]`: Stops the work that is going on, or with a number only that job, in the same way as Stop in the window, also for Harbour. A job that isn't going on is named, with how it ended. `--all` ends the app for this project as well, and `--everywhere` for every project. When the app is ended for one and still runs for others, it says for which. For work somewhere else, such as Harbour, it says that Stop was asked for and not that it stopped, until that has been confirmed"
+    },
+    {
+      "page": "app/command.md",
+      "line": "Whatever has work done says what it will do and the most it can cost, and asks. This is so for `round`, `read`, `build`, `check`, `say`, `light` and `explain`, and for `decide --again`."
+    },
+    {
+      "page": "app/command.md",
+      "line": "Without a terminal it can only be made smaller than what is left of it, and a new or larger one needs `--yes`, because otherwise an AI could renew its own."
+    },
+    {
+      "page": "app/command.md",
+      "line": "`--max DOLLARS` is the most that everything started by this command may cost together. How it is divided is in [Asking and doing](service.md#an-offer)."
+    },
+    {
+      "page": "app/command.md",
+      "line": "A message about something that went wrong says what to do next."
+    }
+  ],
+  "made_from": {
+    "app/command.md": "3e0543b087ea9a48c72336479a8af1d7a3851c7aef64b221b1001023639dfd95",
+    "app/command/review.md": "5e3b4c90639cbafffa445ed337d614a5cf6ba2fdfddf6cf2c57218cf7a4843f9",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "cfc7b5a436acd0a5c185d8fdc54d6f4a9352be6f1c1411f5e2253e917bb486ee",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "b6025cf087c03e0f60faf6c905a165f1c864b65b014a25dbe9daefbdf841f013",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "parts/picture": "38452508eca949eb6003fd91b4cb09638a51b99df38f83c1779d4cbd5e7b02ad",
+    "parts/workbench": "1aed2dd722d67024f13ef77515835493cac37c928b7822fd87bb48e57e7b10e7",
+    "parts/keeper": "57a79d0a7dce2213300ca4114068ae46937d29c87e1f8ed45349dde24da985bd",
+    "parts/work": "9b1083b8a210f4321bf4162bd5898b862fee5387bec64f9755dbd0b8d503881f",
+    "parts/window": "82cd57df992e10d540c62c1e99e77055deaa233ef95861a0558e6282c7dde574",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    }
+  ],
+  "hashes": {
+    "made": [
+      "4cd5c4edb0334dbbfb0a120007256c18f6cc89f4e582417c3ba59b25583a2647",
+      "4da72b468b309b01c2945ed0f509870b07aaf60901151fe4095c8ee2ffb4021e"
+    ],
+    "from": [
+      "297c9f3b47f218afa7c88a1c41c347e919ded5afd18c150bb12f5bfd5890db04",
+      "0a7bac1e2dd37674644110e1899d7010e59086485d2a24a5607e8a8b7a325274"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "was_in_use": "2026-12-27T23:16:54.832Z"
+}

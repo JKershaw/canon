@@ -1,0 +1,93 @@
+{
+  "number": 202,
+  "kind": "build",
+  "part": "window",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T14:43:21.920Z",
+  "ended": "2026-12-27T15:22:04.705Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.39006,
+  "dollars": 14,
+  "minutes": 60,
+  "from": 194,
+  "changed": [
+    {
+      "page": "app/window.md",
+      "line": "**The project's name** opens its menu, with everything else. **Picture** is always the first, so that from the menu, the builder's notes and every other view one is back in the picture with a press or two. Then what is [yours to decide](work/decide.md), one thing after another with what has happened above it, then the parts and how many of their lines are true, [what has changed](keeper/projects.md), the [packs](keeper/packs.md), the work and what it cost, the last explanation, [how it stands](window/review.md) in full, and the other projects. What is nought isn't mentioned."
+    },
+    {
+      "page": "app/window.md",
+      "line": "A [project that is only for looking](keeper/projects.md) says so in its first sentence, in the picture as well as in the words, with where it is from and of which day, and offers **Make my own copy**. Nothing is shown there that would change, build or check it. (O1)"
+    },
+    {
+      "page": "app/window.md",
+      "line": "Started in a folder that has nothing to do with software, such as one's home folder, `canon` shows [what can be opened](keeper/projects.md) and two ways: **Start something new**, which asks for a name and makes the folder, and **Choose a folder\u2026**. Canon's own project, which comes with the app, is called \"Canon itself\" there, so that nobody takes it for one of theirs. In a window of 640 by 480 the first three of them and both ways are in view without scrolling."
+    },
+    {
+      "page": "app/window/log.md",
+      "line": "When something changes while somebody looks, a card changes in its place, and nothing jumps. New ones wait behind a small line at the top, \"2 new\", until it is pressed or the log is opened again."
+    },
+    {
+      "page": "app/window/words.md",
+      "line": "Above the heading stands where the page is, as names one can press, and each leads to the words of its page. Under it is one sentence about how it stands, and one button for what comes next, if there is anything. **Edit** is always in view."
+    }
+  ],
+  "made_from": {
+    "app/window.md": "d47fdef5fc2fb6cdf061519874c7967a45d33cf7f871753eaeb7592b0c1e1c15",
+    "app/window/log.md": "2943c7f78abf757a37e8d20999f8a98f59fed5620f6f7c74567f47d6032627b1",
+    "app/window/words.md": "eec296649d2b25dac072d76a33e29896add383ca981a6f731b90c2392ebdeb79",
+    "app/window/review.md": "a22469383c5203190169578c584e72b4115c218244c100c9bb1b608745992eda",
+    "app/window/copy.md": "aadf8fa3fb4ddc8dc2025331871e09a4b5d9c36a4289b72002042a3904f35e29",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "3532ac0c1c5e935c2331bd4dbaa5dd4a8c7bacbe7bcd1f5c3787ee70004000e1",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "b6025cf087c03e0f60faf6c905a165f1c864b65b014a25dbe9daefbdf841f013",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "parts/picture": "865cd425c75627a1c0fd56da977d7dec437a893131d3cbce555e1f867ba1765a",
+    "parts/workbench": "abaa3b3b37e0fbe9cc5e6f68f70a4bdda41ab569f08da453b801c7d2b61bb067",
+    "parts/work": "9dc7554c670538ea1e6eb90a22d550ece0668c294989bc20682efc52e079e149",
+    "parts/keeper": "874d3f9f1be54860df26cd4927cdcc5a8943a3dba52accbf6fe811769111b2c9"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "82cd57df992e10d540c62c1e99e77055deaa233ef95861a0558e6282c7dde574",
+      "78dadec55102bac503a01f3ce8a74031674904c0728ccee0cd49e4eeb2da8a0f"
+    ],
+    "from": [
+      "884087a80c262859735157737caadd9ebc467e30ad21b9910f89455642253cd4",
+      "fd5da26c2b7538dbe9aa62feb042cb1ad617df06bb75ff749cfaf183e6cb70f1"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "was_in_use": "2026-12-27T18:57:57.901Z"
+}

@@ -1,0 +1,62 @@
+{
+  "number": 182,
+  "kind": "build",
+  "part": "picture",
+  "worker": null,
+  "model": null,
+  "started": "2026-12-27T12:19:30.830Z",
+  "ended": "2026-12-27T12:19:30.830Z",
+  "state": "done",
+  "why": "It was there already, and somebody said that it was built from these pages.",
+  "cost": null,
+  "dollars": null,
+  "minutes": null,
+  "in_use": false,
+  "opened": "2026-12-27T12:19:30.830Z",
+  "made_from": {
+    "app/picture.md": "155de90b31767438505e198ec50f8471bb19835b8efae079f91050c864be9dea",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "86186a19f13affa5f46d9bd6e509b6497036383921774a5402c7e9690eca453c",
+    "packs/clear-picture.md": "904dd711fd7f213316c497266f4c61064f3d498ba52bd1a8e764ba75bf310ecc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/quiet-tool.md": "8469c3463788d422de2ac37c0b0c41f95eb5c872def331f4049ba5128cd4cbd7",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "parts/workbench": "547ae62441f0ec4bebb5c93c3afe55589180ea4ee5d1ee9bc2c5bf4fd5a404fd",
+    "parts/window": "8826d71607d23355342dad523f50ab6d5ba38ffc34762f981558c69902371a02"
+  },
+  "hashes": {
+    "made": [
+      "46527c7e5c93ec9e9ff3b287c98cbabedce0b975e286f67361e52d67c18e8029",
+      "eaff7516a2e83de4e3d48f4c64e014b13a85bd33af50872d2b2db3cc13de2e17"
+    ]
+  },
+  "packs": [
+    {
+      "name": "clear-picture",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "quiet-tool",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "was_in_use": "2026-12-27T12:37:38.115Z"
+}

@@ -1,0 +1,103 @@
+{
+  "number": 200,
+  "kind": "build",
+  "part": "work",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T14:22:09.073Z",
+  "ended": "2026-12-27T14:34:14.858Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.599712,
+  "dollars": 14,
+  "minutes": 38,
+  "from": 193,
+  "changed": [
+    {
+      "page": "app/work/decide.md",
+      "line": "If something else was seen, or if the line is firm and its part was made anew, it is shown again, with the reason that was given, and doesn't count as accepted until then. A small change somewhere else in the part asks nobody again."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "`canon tickets` lists them, with `--json` for a program: `[{ id, title, from, state, lines: [{ page, line, text, answer, saw }], question }]`."
+    }
+  ],
+  "made_from": {
+    "app/work.md": "06dc4113b52474d1908b92b623511c533d4b54fe363a3a1310b696a0c2658332",
+    "app/work/workers.md": "c50d96ecd92640e41f02bd0612e0f7163bc4a64c8846696659910ad3113ea108",
+    "app/work/round.md": "0d058509a94a894e856877e96f271f30a3ae71765d0fe4b401ba92833eddb6a0",
+    "app/work/decide.md": "d13dd818c9cc4f62f4aeae145a1a0cac9547a0ab770819093b1a577f2ea69f46",
+    "app/work/say.md": "28dde34260584b644e9a673239648e8d2357c1c90d9fa79315b36ce7fa5f12cb",
+    "app/work/proposals.md": "a5b8826c56411cce713d3b5cee2c4adfb61dd098a1934e6ccc4e9eac31f26995",
+    "app/work/tickets.md": "1658ca0230b8a76a930d31ea3dd4de9a576b9985d7a5d3183cdb5a5f5ca40333",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "3532ac0c1c5e935c2331bd4dbaa5dd4a8c7bacbe7bcd1f5c3787ee70004000e1",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "b6025cf087c03e0f60faf6c905a165f1c864b65b014a25dbe9daefbdf841f013",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "packs/dispatch-api.md": "b9f194e492b7783f35ac8f8285be39112a379865896128a1c103e7f7caddaa3c",
+    "parts/keeper": "7c3b96d52c9d22c03e2dc58daa6005f5a1832eda085389f208f4c544e396ec2e",
+    "parts/window": "884087a80c262859735157737caadd9ebc467e30ad21b9910f89455642253cd4",
+    "parts/command": "297c9f3b47f218afa7c88a1c41c347e919ded5afd18c150bb12f5bfd5890db04",
+    "parts/workbench": "abaa3b3b37e0fbe9cc5e6f68f70a4bdda41ab569f08da453b801c7d2b61bb067",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/building-agent.md": "2bb2dc9e78c0e78531139107d8c943b5f37bcaacaf462b350b23cc54929ff059"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "dispatch-api",
+      "chosen": false
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "building-agent",
+      "chosen": true
+    }
+  ],
+  "hashes": {
+    "made": [
+      "9dc7554c670538ea1e6eb90a22d550ece0668c294989bc20682efc52e079e149",
+      "b327ced093c657655914b3f5585ec1bfbccda76b4d2790d1842f6a62900f54ca"
+    ],
+    "from": [
+      "67088cf31f5d84fd81672b9a10ad1637395f33fc3779bad979a7635155125989",
+      "4992ea5ac1b6a847962968bbd95df2c0ea300eaeec89ed72474e67a40ad9e651"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "was_in_use": "2026-12-27T18:04:44.575Z"
+}

@@ -1,0 +1,116 @@
+{
+  "number": 314,
+  "kind": "build",
+  "part": "command",
+  "pages": [
+    "app/command.md"
+  ],
+  "lines": 12,
+  "again": 10,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-28T13:32:32.891Z",
+  "ended": "2026-12-28T13:32:53.761Z",
+  "state": "stopped",
+  "why": "It was stopped. What it had made so far is kept, and the next build goes on from there.",
+  "cost": null,
+  "dollars": 20,
+  "minutes": 120,
+  "in_use": false,
+  "from": 310,
+  "changed": [
+    {
+      "page": "app/command.md",
+      "line": "`canon help` prints the commands in the groups below. So do `--help`, and a mistake. `canon --version` prints the number of this version, and the command that gets the newest one. Where something else keeps the app up to date, as a store does, the environment names it in `CANON_UPDATES`, such as \"Harbour OS's Store\", and `--version` says that this looks after new versions, in place of the command. The app doesn't look for a newer one by itself."
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon adopt [PART...]`: Says that what is there already, [wherever it lies](keeper/own.md), was built from the pages as they are now. That doesn't copy or move it. If the files are the same as those that were tried last, the answers of then still count. If the parts aren't known yet, it suggests them from the pages and folders, and asks"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon wishes`: What was kept for later and what could be better. `--drop NUMBER` takes one off"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon proposed [NUMBER]`: What is proposed, line by line with the old words, what else it touches, and what it costs. `--without LINE` takes one out, with `--why \"…\"`, `--add PAGE \"LINE\"` adds one, and `--same LINE` says that it means the same as before. `--contradictions` has two readers look for them"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon make [NUMBER]`: Agrees to it and has it [made](work/making.md). `--back` puts back one that was made. `--try` does that beside what is in use, and `canon make NUMBER --take` or `--leave` ends that"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon build [PART...]`: Builds these parts, or without a name those that need it. It says beforehand for each whether it is [changed or made anew](keeper/due.md#changed-or-made-anew), and why. `--new` and `--change` choose the other. `--inputs` prints what goes out to each builder, file by file, and starts nothing"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon projects`: The list of [projects](keeper/projects.md), and how each stands. `--forget NAME` takes one off"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon bring`: Gets the newest from where the project is kept in git, if nothing here is lost by that, and says which pages and lines have changed, and which parts have to be built now. If something here isn't kept yet, it changes nothing and says what"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon` alone starts the app for this folder if it isn't running, opens its window, prints the address and ends."
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon stock [\"NAME\"]`: [Takes stock](keeper/standing.md#taking-stock): prints what it would say, and keeps it under this name. Without a name it only prints it. `--list` shows the earlier ones, and `--edit FILE` takes the words from a file of the form that `--json` prints"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon pack [NAME]`: Shows a [pack](keeper/packs.md): what it says, what it leads to and what uses it. Without a name, lists all of them. `--keep PART` puts it on that part's page and a copy into `canon/packs/`, `--without PART` says on that page that it isn't wanted, `--from ADDRESS` gets it from another project, and `--update` takes over what has changed where it came from"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon remove`: Takes the app off this computer. It ends it for every project, says what it has kept for itself, where, and how much room that takes, and deletes it once somebody has agreed. A `.canon/` in a project's folder is deleted only if somebody says so for that project. Descriptions and what was built stay. Last it prints the command that takes away the program itself. `--yes` agrees to deleting what the app has kept for itself, and never to a `.canon/`"
+    }
+  ],
+  "made_from": {
+    "app/command.md": "5d4805672c08e08c8cc39ac64eed57506efc9c9347800dcfe8a4c5ca676fbd8f",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "4ab1766440d21047bfa670600e09d48e8981f4d5f33da9b6ccb90d98853c681f",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/picture": "f7aecb06224ea8de8f3ce9fd953408ee23afa289b62279d7cd73a1b0087c4a32",
+    "parts/workbench": "5d6a7c6017f283d3bbce810d73233ff3be23e139b9e95ecc95fe6b3b93fd3382",
+    "parts/keeper": "3c2bef4f0761393110e97b2cd76398ad5291a9d27e8a67a1edc467191342207e",
+    "parts/work": "6fa36db83738d1563e03ea4f59b288abbca520dedc6e3159cda746976a5ec17b",
+    "parts/window": "dd60e06ca6d8e0ad908753341f74965d83f87d4db7664e5c5323f3bb0c905dcc"
+  },
+  "harbour": {
+    "job": "9baac095-b832-4204-bc02-f3bee9cb1f10",
+    "dispatch_id": null,
+    "refused": [],
+    "stop": "confirmed",
+    "stop_at": "2026-12-28T13:33:02.305Z"
+  },
+  "files": "6b61dfe0ad7c65248f1117ea5cf8ecc85dea7a424e435dee9db2bbe9db5f6179",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ]
+}

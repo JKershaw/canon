@@ -1,0 +1,57 @@
+Start: node canon.js help
+Packs: node, plain-words, phone, ships-log, claude-code
+
+The command `canon` and `pack.js`, which makes the package. By itself this folder can only show its help, its version and its mistakes. Everything else needs the other five parts beside it, as `pack.js` puts them.
+
+## Packs
+
+The pages name them all or lead to them; I chose none. Node for the whole, Plain words for everything that it says, Phone and Ship's log for the page that `--page` writes. Claude Code only where the settings speak of it: this part starts no AI itself.
+
+## What is where
+
+- `canon.js` begins, `args.js` reads the command and holds the help, `terminal.js` prints and asks, `reach.js` finds or starts the app.
+- The commands are in `stands.js`, `review.js`, `wants.js`, `work.js`, `built.js` and `others.js`, in the groups of the help.
+- `page.html` is the page that `review` and `compare` write.
+- `bring.js` keeps the app's own files from standing in the way of `canon bring`.
+
+What the pages left open is in `decided.jsonl`.
+
+## How it was tried
+
+- After the list of things that weren't as the pages say: again with test projects, git repositories on this disk, a pretend worker, `remove` with `--yes` and in a pretend terminal. No real AI, no network, no browser window.
+- With small test projects and the finished parts, through the package installed into a test folder. All work was done by a **pretend worker**, a small program that answers in the right form. No real AI, neither Claude Code nor another, has worked through this command yet.
+- Harbour: with my own stand-in on this computer, and with jobs that I put into a test spool by hand. The real Harbour was never called.
+- Repositories were on this disk. An https address was sent there by git's settings, so nothing was fetched from a network.
+- `open` was a stand-in that wrote the address down. The window and the two pages were looked at in a real Chromium. `xdg-open`, Linux and Windows weren't tried.
+
+- A second pass over that list, after the first was cut off: test projects with one and two parts, nested new pages, a local git remote, a pretend worker and a pretend terminal. Tests that start work from inside a worker's folder need `--worker "node FILE"`, with FILE in that folder.
+- After the owner's list of 28 December 2026: the same kind of test projects and pretend worker, `remove` in a real terminal, and `xdg-open` only as a stand-in with the platform set to linux.
+- After the list about cents, proposals, `make` under a budget and `adopt`: test projects with one and two parts, a pretend worker, and a pretend terminal for the question about folders. No real AI, network or browser.
+
+## Where this part makes up for a finished one
+
+- `build` and `round` without a name: Work would build the only part although nothing has changed, and names only the parts that stand as perhaps to be built again. A part with untried lines doesn't stand so, also when the first page changed. So `work.js` looks first and names what is left out.
+- `make` under too little money: Work writes the pages before it finds that out, so `wants.js` asks it for an offer of the same round first. For a page that isn't there yet, `wants.js` reads in `.canon/proposals.json` which page will lead to it. Under a budget that another job uses up in between, the old message still comes.
+- `bring`: Keeper refuses over any file that isn't committed. `bring.js` hides the app's own for that long, with git's `skip-worktree`, `info/exclude` and a `.canon/.gitignore` that says `*`, and puts all back. If the command is killed outright in that moment (`kill -9`), they stay hidden.
+
+- `make` under a budget: Work says whether each part is changed or made anew only when it asks for the cost. So `wants.js` counts the lines itself, by the rule in `keeper/due.md`, from what `offer` and `status` say. A change of that rule in Work has to be made here too.
+- `adopt`: Keeper suggests parts only from folders in `made/`. For folders elsewhere that are called like the pages under the first one, `built.js` suggests them.
+
+## What isn't right yet
+
+- Keeper and Work word their own sums, and say "1 cents", such as for a budget that is too small. The command prints their sentences as they are.
+- `canon open` of software that was adopted outside `made/` says that it isn't built: Work starts only what lies in `made/`.
+- `adopt` has no `copy`, because the line about it says that it doesn't copy or move.
+- `bring` still refuses if the newest changes a file of `.canon/` that was changed here too, because bringing it would lose what is here.
+- `make --try` and `--take` of a proposal that adds a page to which nothing leads ends in Work with "Cannot read properties of undefined", and it then isn't clear which page is the first.
+- An AI's answer after an earlier one given in a terminal stands as two answers that disagree: the Keeper records only checks as seen.
+- `--first` with `review` or `compare` in a folder also makes the Keeper write `.canon/.gitignore` and `.canon/history/` (line 79).
+
+- Who set `matters --care` isn't recorded, because the Keeper has no place for it. So an AI's choice there looks like anybody's (line 63).
+- Canon's own package with `docs/demo` couldn't be made, because `docs/demo` isn't here. A small test folder went in unchanged (line 97).
+
+## Seen in the finished parts, which I left as they are
+
+- Work's `make` puts the lines onto the pages before it finds that the budget is too small. The command says so, and how to go on.
+- After `make --back`, Work writes "on undefined" for a line that a proposal took out. The command leaves these two words out.
+- The Keeper can say that a repository "has nothing in it" if it is asked while it still fetches. The command now refuses work in such a project before the app is started, so it wasn't seen again there. In the window it may still happen.

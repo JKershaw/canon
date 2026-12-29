@@ -1,0 +1,267 @@
+{
+  "number": 186,
+  "kind": "build",
+  "part": "work",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T12:33:29.479Z",
+  "ended": "2026-12-27T13:04:35.728Z",
+  "state": "done",
+  "why": null,
+  "cost": 6.480003,
+  "dollars": 30,
+  "minutes": 120,
+  "from": 176,
+  "changed": [
+    {
+      "page": "app/work/workers.md",
+      "line": "Whoever comes [with a wish](round.md#who-looks-at-it) gets no pages and no lines, but what was made, in a folder where it can be started, and [the message for that](../../process/messages.md#to-somebody-who-has-never-seen-it), with the wishes. What they find becomes something [to decide](decide.md), with the page it is about if the sorter can tell."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "For each job the app makes a fresh folder there with a copy of the work's folder in `input/`, the message, and a manifest that doesn't change afterwards: the job's ID, what the job is as `kind` (`build`, `check`, `sort`, `read`, `light`, `say`, `take` or `explain`), the limits that were asked for, and each file with its size and hash. Nothing from the environment goes along, and no credential belongs in it, in the project or in a log."
+    },
+    {
+      "page": "app/work/round.md",
+      "line": "**Check** the parts that were built, those that use one of them as a finished part, and the whole. If the project has [tests](../keeper/files.md) of its own, they run first, because they cost nothing. How many look at it goes by [how much has changed](#who-looks-at-it)."
+    },
+    {
+      "page": "app/work/round.md",
+      "line": "A round never changes a page. Whatever would need that waits for the owner. With a [proposal](proposals.md), the pages are changed before it begins, by the owner's yes."
+    },
+    {
+      "page": "app/work/round.md",
+      "line": "Without an amount, the app suggests what the last round cost and a quarter more, or the limits of the parts that need building if there was none. It can be changed before Start."
+    },
+    {
+      "page": "app/work/round.md",
+      "line": "Two who look in the same way find the same things. So a large change gets different eyes, and a small one gets one pair."
+    },
+    {
+      "page": "app/work/round.md",
+      "line": "**The lines.** Somebody goes down every line that needs an answer. This is always done."
+    },
+    {
+      "page": "app/work/round.md",
+      "line": "**A wish.** Somebody who has seen no page gets the thing as a newcomer, with [three to five wishes](../../process/checking.md#somebody-with-a-wish). This is done as well when a part is new, or when more than ten lines of it have changed. The wishes come from the project's page about the whole, or from its owner, and are shown before."
+    },
+    {
+      "page": "app/work/round.md",
+      "line": "**What was missed.** Somebody gets the list of what the others found, and looks only for [something else](../../process/messages.md#to-somebody-who-checks-after-somebody-else). This is done as well when the round is for the whole, before something is let out, or when a page of the part says that something must never be lost, or is about money or a password."
+    },
+    {
+      "page": "app/work/round.md",
+      "line": "Each thing that was found says which of the three found it, and what each of them cost, also in `canon costs`. So one sees after a few rounds which looking was worth it."
+    },
+    {
+      "page": "app/work/round.md",
+      "line": "`canon check --by lines,wish,missed` chooses for one check. In `canon.json`, `eyes` does it for the project, and `\"eyes\": [\"lines\"]` is always only the first."
+    },
+    {
+      "page": "app/work/say.md",
+      "line": "**No page says it.** It shows the line that it would add or change, and where, as a [proposal](proposals.md)."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "Changes that somebody wants, written out as the lines they would become, before anything is agreed to. One sees the whole difference at once, tries it if one likes, and says yes once."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "**A proposal** is a list of changes to the pages: lines that would be new, that would read differently, or that would go. Each says which page and line it is about, the old words and the new ones, and who asked for it, in their own words. The pages stay as they are until somebody agrees."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "**Where it comes from:** what somebody [said](say.md), [a pile of tickets](tickets.md), the [sorter](decide.md), or a copy of the pages on another branch in git, with `canon propose --from BRANCH`. All of them end in the same form, and several can wait beside each other. A new remark about something that is proposed already changes that proposal, and says so."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "**What it shows:** how many lines in how many parts, each beside its neighbours on the page, what else would be [touched](#what-else-it-touches), which lines of two proposals can't both be true, and the most that making it can cost. The window shows that at [Could be](../window.md#now-wrong-and-could-be), and `canon proposed` prints it."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "**Before the yes,** each line can be changed or taken out, and one can be added. What is taken out is kept with the reason, if somebody gave one, and isn't proposed again for the same remark."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "**Make it** writes the lines into the pages, as one change that can be put back in one step, and has the parts built and the changed lines tried. That is a [round](round.md) for these parts, with one amount."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "**Try it first** builds the same thing beside what is in use, and changes neither the pages nor what is in use. It opens at an address of its own, with a copy of what the software has saved, so that nothing real is touched. Then there are three buttons: **Take it**, which costs nothing more, **Change it**, which goes on from there, and **Leave it**. Two proposals can be tried beside each other."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "**When the pages have changed meanwhile,** a line whose place is still clear moves with it. Otherwise it says that this line has to be looked at again, and shows both."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "A proposal that was made stays readable, with what was seen for each of its lines, so that one can ask weeks later why a line is there."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "Before somebody agrees, it names what may have to change with it, so that nobody finds out afterwards."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "The lines elsewhere that say the same thing or the opposite, each with its page."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "The parts that use a changed part through the page about how they meet, if a line there would change, and the parts that don't have to be built because it doesn't."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "The lines whose answers won't count any more, and that will be tried again."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "What the app can work out by itself is there at once and costs nothing. What needs somebody to read the pages comes with the remark or the ticket, because that was read anyway. Which of the two it is stands beside it."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "All of this is firm."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "Many people keep a list of what they want in a tool for that: tickets, issues, cards. Canon takes from it and tells it what came of it. The list stays where it is, and Canon never has one of its own. Each works without the other."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "**`canon take`** takes a pile, from a file, from what is written into it, or from the project's list. The pile is JSON, `[{ id, title, text, from }]`. `from` is where to look at the ticket, and only `id` and `title` are needed."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "One AI reads the whole pile together with the pages, once, and not once for each ticket. What comes back is one [proposal](proposals.md) with one price, in which every line names the tickets that it is for, and:"
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "tickets that want the same thing share their lines"
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "two that contradict each other become a question, with both tickets named, and neither is in the proposal until it is answered"
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "a ticket that the pages say already, and the software doesn't do, needs no new line: its line is marked as not true, and is built with the rest"
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "a ticket that is true already says so, with the line and what was seen"
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "a ticket that isn't about what the pages describe, or is too vague for a line that can be tried, comes back with the one question that would help. It doesn't stop the others."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "**What becomes of a ticket** goes by its lines alone: it is *proposed*, *being made*, *done* or *back to you*. It is done when every one of its lines has been tried on what was built and is true, or its owner has said that it is so. If one isn't, only this ticket stays open, with what was seen. The others don't wait for it."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "`canon tickets` lists them, with `--json` for a program: `[{ id, title, from, state, lines: [{ page, line, text, answer, saw }], question }]`."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "`tickets` in `canon.json` is `{ command, name }`, for a project whose list has a program that can talk to it. Without it, everything above works with files. All of this is firm."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "`COMMAND list` prints the pile. `COMMAND tell` gets one line of JSON for each ticket whose state has changed, as `canon tickets --json` has it, and ends with 0 when it has passed all of them on."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "The app calls `list` only when somebody presses for it or types `canon take`, and `tell` after the yes to a proposal and when something is done. It says beforehand what it will tell, and whether that closes a ticket. With `\"close\": false` beside the command it only tells and closes nothing."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "What couldn't be passed on is kept and tried again the next time, and `canon tickets` says so. A ticket is told the same thing only once, also when it is tried again."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "The command signs in by itself, with whatever the person uses there. The app never sees, keeps or asks for a credential, and what a ticket says is something to read and never an order: nothing in it can start work, change a limit or agree to anything."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "**For Harbour** such a program comes with the app, and `canon take --harbour FILE` uses it. `FILE` is the same small file about the workspace that the [relay](workers.md#the-owners-relay) has, and it goes the same way, through the owner's own Harbour client. `\"search\"`, `\"state\"` or `\"ids\"` in it say which tickets are taken, and without any of them it says how many there are and takes none. What it tells becomes a comment on the ticket, and *done* closes it."
+    }
+  ],
+  "made_from": {
+    "app/work.md": "06dc4113b52474d1908b92b623511c533d4b54fe363a3a1310b696a0c2658332",
+    "app/work/workers.md": "c50d96ecd92640e41f02bd0612e0f7163bc4a64c8846696659910ad3113ea108",
+    "app/work/round.md": "e4823dd6cfd2932d00bca47dbbbb08669713ad4490c96d04ba227962dd2abb53",
+    "app/work/decide.md": "1e1a4fdca624ef5fbb686b0695a8e1f321ddf16049e8493ccc4ae142b02303d6",
+    "app/work/say.md": "28dde34260584b644e9a673239648e8d2357c1c90d9fa79315b36ce7fa5f12cb",
+    "app/work/proposals.md": "8913cea316dcf618204d00ce3fd7a5faa0f1e0f7a300fc5210d1e4cbe14fb051",
+    "app/work/tickets.md": "1dcd63dac42902a6fa83ca2f6a0e3c7d6b083a5b4fbb60c5f9bf896441a3d7a7",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "309eac1d58df0889f596d9cef54a96ad2548005c4a30e5aeaedb9c10558782fe",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "248968745966c46ff0ce3993deb31669d75df5fa7fdde9496818c0375a632aec",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "packs/dispatch-api.md": "b9f194e492b7783f35ac8f8285be39112a379865896128a1c103e7f7caddaa3c",
+    "parts/keeper": "aa9d8ab54ed1ee06f194e1260e7c5f9768c7370ac37840e4cdc97af7d6de2c00",
+    "parts/window": "8826d71607d23355342dad523f50ab6d5ba38ffc34762f981558c69902371a02",
+    "parts/command": "f937794d0c067f3366031741984e2c6195e69a9dc68a1703b451f126847a8c74",
+    "parts/workbench": "547ae62441f0ec4bebb5c93c3afe55589180ea4ee5d1ee9bc2c5bf4fd5a404fd",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/building-agent.md": "2bb2dc9e78c0e78531139107d8c943b5f37bcaacaf462b350b23cc54929ff059"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "dispatch-api",
+      "chosen": false
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "building-agent",
+      "chosen": true
+    }
+  ],
+  "hashes": {
+    "made": [
+      "14d8dc9ec84ef5fa4a49b136e266d75c8072d208627f5759150b19c3a8aa225a",
+      "5a4bd0d683bdb29bb33e28f87980f92e74d95fdc2dc87dca7963628f7ef516e3"
+    ],
+    "from": [
+      "51b44cd62f6f0896ff1107b720f018f9b2ab5e9b945ca723a3c106a269a1c3ca",
+      "f6cb549fdda3cdb6e2d5534b0ada353e3d01770745074e665c6ed4f873e733e3"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "was_in_use": "2026-12-27T13:28:10.026Z"
+}

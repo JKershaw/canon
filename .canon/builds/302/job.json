@@ -1,0 +1,80 @@
+{
+  "number": 302,
+  "kind": "build",
+  "part": "window",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T01:34:33.032Z",
+  "ended": "2026-12-28T02:34:50.111Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 23.35,
+  "minutes": 240,
+  "made_from": {
+    "app/window.md": "e9367cfad7848cd571c7ad433c9438f17bd8f00ada7f7cb5ff3522246c409f22",
+    "app/window/log.md": "912441d57272f0ad59e15913a3da059e5e175d16d863717c0cab3b58a7e98d9c",
+    "app/window/words.md": "b99db3853eb392a84948c55ac76ccad4d7990bf3b26d89a7482a4af6a5761e43",
+    "app/window/served.md": "9a6c0e1dbded693e96357001600da137e333d49168e40732b0c7aa13fdf838b5",
+    "app/window/evidence.md": "e0e84dc4c6ee3adde52b89867348a8cfae69f462a96629d110783e1ed49f34e9",
+    "app/window/copy.md": "9713fb51e49da7a67b9c4d4fdc4194ac6441feae78449d0c82204210ac348c02",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "a293df066f61c12ce2381d85ee593fb4bfd24455640fefb0f5d6d2053e1bc0df",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/picture": "e56e7a17712b4d0cd1ac3c97d1ad265cbdcdce322027502ef9f7e7dc199d4861",
+    "parts/workbench": "c0ed10b1e1dc286ffc8f1f48034f20e1a90c6be2a0306c3a2fbca7ca050997c0",
+    "parts/keeper": "50bdb72259205bb2aa7ca9fbd92be04a526abb4a832b7c8310ffeaa8160516c1",
+    "parts/work": "55f575654aa50d69e9a576c22e44b256cd8dacc5416e3120a6dfe8c6409f4223",
+    "packs/static-page.md": "0d33d57a6b02d4a46145df6cf9c12e33a7d6462381316f286a696e945148a215"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "static-page",
+      "chosen": true
+    }
+  ],
+  "harbour": {
+    "job": "ec7ed781-fe2f-4b61-89ec-ca161b0d4060",
+    "dispatch_id": "d073f208-fa1a-4fb1-9f4b-6d295e5c0f7c",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "24ff8edcccde2473bade82858de4794197b9bb6836268293a803cf0148424a6c",
+  "hashes": {
+    "made": [
+      "5491d17cd59bd3cc0e2481a390c8e829c4a381a2cfbea3fe070dc2835dca74bf",
+      "24ff8edcccde2473bade82858de4794197b9bb6836268293a803cf0148424a6c"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "was_in_use": "2026-12-28T07:57:12.569Z"
+}

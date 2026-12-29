@@ -1,0 +1,86 @@
+{
+  "number": 220,
+  "kind": "build",
+  "part": "workbench",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T15:07:57.487Z",
+  "ended": "2026-12-27T15:19:20.095Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.052459,
+  "dollars": 5,
+  "minutes": 30,
+  "from": 187,
+  "changed": [
+    {
+      "page": "app/workbench.md",
+      "line": "What has come to rest, and is as it really is, gets its own colours back. So a page that is quite clear looks just like the original."
+    },
+    {
+      "page": "app/workbench.md",
+      "line": "It fills `element`, whatever its size and shape, from 320 points wide, and changes nothing outside it."
+    }
+  ],
+  "made_from": {
+    "app/workbench.md": "d66097f94995ad7f10bd89950b38cba36919262231572cc9ee44f200d0195e5c",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "3532ac0c1c5e935c2331bd4dbaa5dd4a8c7bacbe7bcd1f5c3787ee70004000e1",
+    "packs/clear-picture.md": "904dd711fd7f213316c497266f4c61064f3d498ba52bd1a8e764ba75bf310ecc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "b6025cf087c03e0f60faf6c905a165f1c864b65b014a25dbe9daefbdf841f013",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "parts/picture": "865cd425c75627a1c0fd56da977d7dec437a893131d3cbce555e1f867ba1765a",
+    "parts/window": "884087a80c262859735157737caadd9ebc467e30ad21b9910f89455642253cd4",
+    "parts/keeper": "874d3f9f1be54860df26cd4927cdcc5a8943a3dba52accbf6fe811769111b2c9",
+    "packs/static-page.md": "0d33d57a6b02d4a46145df6cf9c12e33a7d6462381316f286a696e945148a215"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "clear-picture",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "static-page",
+      "chosen": true
+    }
+  ],
+  "hashes": {
+    "made": [
+      "1aed2dd722d67024f13ef77515835493cac37c928b7822fd87bb48e57e7b10e7",
+      "b1a7a5181cb6b236da97fc02aeab8ab54e5b5fcdb035fa9bf6a931e4fd6fc507"
+    ],
+    "from": [
+      "abaa3b3b37e0fbe9cc5e6f68f70a4bdda41ab569f08da453b801c7d2b61bb067",
+      "522235de152f2deaa49789467638322c7053ca335a84feaecbf544515719981b"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "was_in_use": "2026-12-28T01:08:45.743Z"
+}

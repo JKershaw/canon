@@ -1,0 +1,60 @@
+Start: index.html
+Packs: ships-log, phone, plain-words, static-page
+
+# The window
+
+A folder of plain files without a framework and without a build step. It needs what serves it: the app (`/ask`, `/do`, `/news`, the word behind `#`), and beside it `picture/` and `workbench/`. Beside a `project.json` it is a copy to show.
+
+## Packs
+
+Named by the pages: Ship's log. Chosen, because they fit: Phone, Plain words and Static page. The two fonts and their licences lie in `fonts/`.
+
+## What the pages left open, and what I decided
+
+- The log never opens a project by itself. A folder that isn't a project opens Starting.
+- A changed line is saved at once, and the three choices stand below it afterwards. Without a choice the software follows.
+- A picture that a page shows is told in words ("A picture: …"), because `service.md` has no call that gives the file.
+- In **Wrong** the parts with something that matters most have ★ beside the number and a teal edge.
+- Flying closer until the words can be read opens the words, but not while lines are lit, at the bench, or in a project of one page.
+- Messages have a row of their own. So they can't lie over anything.
+- A next step that would only build is offered as "Until it's right", as `window.md` asks.
+- Software that was there already is told by `own` at each part in `status`, wherever it lies. Until a line of it has an answer, no Build stands beside it, and a step that only tries it says that it is there already (`own.js`).
+- While the description is only one sentence, `status` gives no `own`. A folder that was started so in the window is remembered by this browser (in its storage, and as a short mark in a cookie that all projects on this computer see). Another browser, or a first sentence written in a terminal, doesn't have the mark.
+- Seen stands wherever something is marked as new, and under What has changed (`newRow` in `line.js`).
+- The log opens what is beyond three cards of this project in place, worked out from `status`, `decide` and `proposed`. `projects` gives only three of another project and no call gives more, so "2 more in Shop" opens Shop's log with all of them open.
+- A folder that is opened, and a copy that was made, open at the picture, or at the same page of words.
+
+`decided.jsonl` has those that somebody would notice.
+
+## What was wrong, missing or impossible
+
+- **What came true** (`log.md`): the Keeper gives a line in `came` only if it was not true before, or was asked for in a proposal. The window adds, for the open project alone, the lines that were true at their first check. For other projects it can't; that is decided in `parts/keeper/tell.js` (tried again on 28 December with two projects: `came` had nothing for such a line).
+- **One sentence beside software** (`own.md`): the Keeper gives no `own` then, so only the browser's memory knows it was there.
+- A proposal's `line` is the number where it would stand, not that of a line of the page. The window goes by the words (`standing` in `model.js`).
+- `canon share` (`parts/work/share.js`) writes `standing` as `{ sentences, pages }` and `status` flat with `pages` in it. `copy.md` says `{ project, pages }` for both. The window reads both forms.
+- The Keeper answers `messages: null` when nobody has chosen, and refuses it when it is given back. The window leaves it out then.
+- There is no call for changing a proposal's new line. It is proposed anew with the changed words, and the old one is taken out. It stays behind the new line that stood before it, but the first of several that were added at one place goes behind the others.
+- `proposed` doesn't promise what a new line follows, and `propose` takes a number for it. `model.js` works it out from `line` if `after` isn't given. To put a line right after one that is only proposed, `words.js` gives its words, as the Keeper in `parts/` takes them, and the number if that is refused.
+- In `lines.json`, `open` is filled for what isn't true or isn't decided here.
+
+## What doesn't work yet, or wasn't tried
+
+- The last mending was tried with a script as the worker, which the app allows from a worker's folder only when the command is given with the offer. So the yes was pressed after typing the command anew each time. The script doesn't answer "go through what came of it", so those jobs show as failed in such a try.
+
+- Tried together with the Keeper and Work in `parts/`, with a pretended worker (a script), also once in a git repository. No AI, Claude Code, Harbour or real cost was used. "Make my own copy" was tried with a stand-in for `copy`, because nothing that is only for looking can be had without the network.
+- Tried only in Chromium. Not in Safari or Firefox, not on a real phone, not with a real screen reader, not in Harbour OS itself.
+- A white square can be seen at the edge of the page about the whole while one is inside a part. It is probably drawn by `picture.js`, which was left as it is; I didn't look into it.
+
+The mending of 28 December for `own`, Seen and what came true was tried in Chromium with the Keeper and Work in `parts/`, with a script as the builder, and git with a second author. No AI was used. A check by a stand-in was not run, so answers were given as the owner's own. With software in more than one folder, Check is still offered and wasn't pressed. A teal square lies over the start of an opened line in a wide window, with and without this mending; it was left.
+
+## One thing about how it was made
+
+Early on, a search command of mine went outside the work folder: `find /` and a listing of `/Applications`, `~/Library/Caches` and `~/node_modules`. It only read names, and nothing of it was used or changed. The task forbade it. The browser that the tries ran in also lies outside the folder, in the Playwright cache.
+
+While mending it on 28 December 2026, two commands of mine also reached outside the work folder, against the task: a listing of the home folder, whose output was thrown away, and `npm ls -g playwright`, which named the global npm folder and showed it empty. Nothing was changed there.
+
+In a later mending on 28 December 2026, `npx --offline -p playwright@1.66.1` put a copy of Playwright from the npm cache into a new folder under `~/.npm/_npx/` (6304770a6992a137), outside the work folder, against the task. No network was used. It was left there.
+
+In the last mending of 28 December 2026, Playwright 1.63.0 wasn't looked for where it already lies: `npm install` fetched it from the npm registry into a temporary folder inside the work folder, as `service.md` says to where it isn't there, and that folder was removed. It started the browser from Playwright's usual place.
+
+In that mending, Playwright 1.63.0 was fetched again with `npm install` into a temporary folder inside the work folder, with npm's cache there too, and removed with it. The browser came from Playwright's usual place.

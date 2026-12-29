@@ -1,0 +1,189 @@
+{
+  "number": 273,
+  "kind": "build",
+  "part": "window",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T20:16:19.782Z",
+  "ended": "2026-12-27T20:46:52.022Z",
+  "state": "done",
+  "why": null,
+  "cost": 4.149971,
+  "dollars": 16,
+  "minutes": 75,
+  "from": 244,
+  "changed": [
+    {
+      "page": "app/window.md",
+      "line": "**[The words](window/words.md)**: Is that really what I meant?: A part in the picture, or a line anywhere"
+    },
+    {
+      "page": "app/window.md",
+      "line": "**Could be**: the parts in which something is proposed, or agreed to and not made yet, have an orange edge, with how many lines, as \"+3\". All others are pale. The sentence says how many lines in how many parts, and where they come from: \"7 new lines in 5 parts, from what you said on Monday\". The button makes them, with the most it can cost, and **Read the lines** goes to the first in the [words](window/words.md). Something can be taken out before."
+    },
+    {
+      "page": "app/window.md",
+      "line": "Pressing a part goes into it, and the switch stays. In a part, the same is shown of the pages in it, and of its lines when they can be seen."
+    },
+    {
+      "page": "app/window.md",
+      "line": "**Build** and **Check** stand where somebody is in a part, or in the whole, and name it: \"Build App\"."
+    },
+    {
+      "page": "app/window.md",
+      "line": "**After a build**, **Open** starts what was made."
+    },
+    {
+      "page": "app/window.md",
+      "line": "Beside it are **What is different**, which opens the one before as well and says which lines were true there and aren't now, and **Put the earlier one back**, with its day."
+    },
+    {
+      "page": "app/window.md",
+      "line": "A [project that is only for looking](keeper/projects.md) says so in its first sentence, in the picture as well as in the words, with where it is from and of which day, or that it came with the app and in which version, and offers **Make my own copy**. Nothing is shown there that would change, build or check it. (O1)"
+    },
+    {
+      "page": "app/window.md",
+      "line": "Before a build is agreed to, the window shows what goes out: the pages, the packs and the neighbours, the message and the limits, which other parts are built in the same round, and whether the worker is on this computer or Harbour. When Stop has been asked of Harbour, it says \"asked\" until Harbour has confirmed it, also when that comes later. A Harbour job shows which dispatch it is linked to, or that it isn't yet, and while nothing that came back has been taken in, \"Not this dispatch\" refuses that link."
+    },
+    {
+      "page": "app/window/log.md",
+      "line": "**The field** is [Say it](../work/say.md), with what that says about pictures, costs and agreeing. Under it stands which project it is for, as names that can be pressed, with the last one chosen. When the words name another project or something that only another one has, that one is offered."
+    },
+    {
+      "page": "app/window/log.md",
+      "line": "**For you** has one card for each thing that needs the person, at most three, and then \"5 more\", which opens the rest. What is lost or broken comes first, then what waits longest. A card has what it is about in its own words, such as the line that isn't true, in up to two rows. What all cards would have in common, such as \"This line isn't true\", stands small above it, with the part. Below is one sentence with where it comes from and the most it can cost, and nothing else. The project's name is there when there is more than one project. Three cards are three also when something was cut off, which has its card under **Under way**. Pressing it goes to where one can see it and answer: a proposal to the picture, at [Could be](../window.md#now-wrong-and-could-be), a line to its words, and a question to [the list](../work/decide.md)."
+    },
+    {
+      "page": "app/window/log.md",
+      "line": "**Your projects** has each with its name and one sentence about how it stands, the one that needs something first: \"Works, with one thing to look at.\" \"Two lines proposed.\" \"Nobody has tried it yet.\" Pressing one opens its picture. At the end stands **Open another**, with [what can be opened](../keeper/projects.md) and a new one."
+    },
+    {
+      "page": "app/window/log.md",
+      "line": "In a wide window the projects are in a column at the left, and the rest is beside them. On a phone everything is one column, in the order above. The first card for somebody is in view without scrolling, at 390 by 780 as well. That is so with many projects too: their names under the field take up two rows at most, and **More** shows the others."
+    },
+    {
+      "page": "app/window/log.md",
+      "line": "**The sign at the top left**, the cannon, is in view everywhere in the window, and leads back here."
+    },
+    {
+      "page": "app/window/words.md",
+      "line": "**Pages.** All pages as a tree, with a field that finds names and words. In a wide window it is a column at the left. On a phone it opens from the page's name at the top. Each row has the page's name and, if there is one, how many lines below it are proposed, or aren't true or couldn't be told. Pressing a row opens the page, and the small arrow beside it opens and closes what belongs to it. At first only the page about the whole is open, with what belongs to it. What was open stays open as long as the window is."
+    },
+    {
+      "page": "app/window/words.md",
+      "line": "**What is proposed stands in the page itself**, where it would be: a new line on a ground of its own, with an orange dot, and one that would change with its old words above it, struck through. Each has **Take it out**, which has room for a reason that one may leave empty, and can be changed like any other line. **Add a line** there adds one to the same proposal. A line that has been agreed to and isn't made yet looks the same, but its dot is only a ring."
+    },
+    {
+      "page": "app/window/words.md",
+      "line": "It reads like any good page of text, with a heading, paragraphs and lists, in one column that isn't wider than 85 letters."
+    },
+    {
+      "page": "app/window/words.md",
+      "line": "Above the heading stands where the page is, as names one can press, and each leads to the words of its page. Under it is one sentence about how it stands, and one button for what comes next, if there is anything. **Edit** is always in view."
+    },
+    {
+      "page": "app/window/words.md",
+      "line": "Every line that can be true has its sign at its left edge: true, not true, nobody could tell, changed since it was tried, or nothing if it was never tried. The cross and the word \"Not true\" stand only where something isn't."
+    },
+    {
+      "page": "app/window/words.md",
+      "line": "A table fits the column. What stands in it goes on to the next line, no column gets narrower than its longest word needs, and nothing is cut off, also while one of its rows is open. Only a table with more columns than fit that way moves sideways by itself."
+    },
+    {
+      "page": "app/window/words.md",
+      "line": "Editing happens in the same place, with **Save** and **Cancel** in view. **Change the line** turns only that line into a field. **Edit** turns the whole page into plain text, and begins where somebody was reading. After saving, the changed line shows what it said before, and **Put it back**. **Cancel** doesn't ask, and offers **Bring it back**."
+    },
+    {
+      "page": "app/window/words.md",
+      "line": "Whatever one can do in the picture one can do here, in the same words. Only holding the whole project to the light at once, and seeing at once where something is proposed or wrong, needs the picture."
+    },
+    {
+      "page": "app/window/words.md",
+      "line": "Everything can be reached with the keyboard, and read out by a screen reader. Headings, lists and buttons are what they look like."
+    },
+    {
+      "page": "app/window/words.md",
+      "line": "Nothing moves by itself, and nothing opens over what somebody is reading, except a question before money is spent."
+    },
+    {
+      "page": "app/window/review.md",
+      "line": "Everything that is known about how a project stands, for somebody who wants to look closely or check whether the short sentence is right. It opens from **How it stands**, at the end of a project's menu and beside its sentence in the picture. It is from the `review` of [Asking and doing](../service.md), the same snapshot that `canon review --json` and `canon review --page` give, as [Review](../keeper/review.md) says. (S1, S4)"
+    },
+    {
+      "page": "app/window/review.md",
+      "line": "Then **Compare**, which puts two versions side by side: the agreed description, the proposed one, an earlier revision from [what has changed](../keeper/projects.md#what-has-changed), or, in a copy, the side that it was made with. It shows what each side is, its revision and snapshot, how many lines were added, removed, edited and are unchanged, the lines themselves with their old and new words, what behaves or is known differently, the disagreements and what is unknown. A side that isn't built says that it is a proposal without a build. Neither side is replaced. (S2, D2, E2)"
+    },
+    {
+      "page": "app/window/copy.md",
+      "line": "What can't be done there isn't shown. One line, on every page of the copy, says that this is a copy to look at, from which day, and where to get Canon."
+    },
+    {
+      "page": "app/window/copy.md",
+      "line": "Nothing in a copy can start, stop or refuse work, or change anything: no **Build**, **Check**, **Stop**, **Edit** or answer to a decision is shown, and the work that was going on when it was made isn't shown as going on. (O1)"
+    },
+    {
+      "page": "app/window/copy.md",
+      "line": "For somebody who hasn't seen a copy before, the next step is **Show me how it works**: three stops in the picture, with a sentence at each. They are a line that somebody wrote, what was seen when somebody else tried it, and a loose page on the workbench, or, if nothing has been held to the light, something that a page leaves open. It never starts by itself, and ends when somebody goes elsewhere."
+    },
+    {
+      "page": "app/window/copy.md",
+      "line": "It replaces only what it wrote there itself. If something else is in the way, it says what, and asks first."
+    }
+  ],
+  "made_from": {
+    "app/window.md": "0f5fb845932d77942a92cdb0714d2ab2852ee58529e9a3fe93646cf8907745fe",
+    "app/window/log.md": "6d9a764fff2a144978458e49329b585f3aaddcfe0d7188d3a5acd87bc0647442",
+    "app/window/words.md": "7b66ce5dc7d348493a3cdc53d943ea8fe6dac6e7951ae3ace7be1415c9eaddd3",
+    "app/window/review.md": "a22469383c5203190169578c584e72b4115c218244c100c9bb1b608745992eda",
+    "app/window/copy.md": "aadf8fa3fb4ddc8dc2025331871e09a4b5d9c36a4289b72002042a3904f35e29",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "cfc7b5a436acd0a5c185d8fdc54d6f4a9352be6f1c1411f5e2253e917bb486ee",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "b6025cf087c03e0f60faf6c905a165f1c864b65b014a25dbe9daefbdf841f013",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "parts/picture": "cbc5a5956844b64a62f2139b7d487b67ae263d2b59ba1b38e76387a2e36dba97",
+    "parts/workbench": "1aed2dd722d67024f13ef77515835493cac37c928b7822fd87bb48e57e7b10e7",
+    "parts/work": "5635a828e0b021693316de15bd41b405767f15373b4f50a91b1fd533ea17719e",
+    "parts/keeper": "57a79d0a7dce2213300ca4114068ae46937d29c87e1f8ed45349dde24da985bd"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "4330c78b42971cc5fbb10884c07f0ce802e6df461c43d9a7203987f251175def",
+      "35d5c23c92ee0bb2e0017096459ea1258e231f2d139a48b4e7eda0c143875505"
+    ],
+    "from": [
+      "882e68160e32601d17d3d7e0f65ecac2373120faead4879c914e2238282d3f13",
+      "3652cb183e65e799dd5b3f847339ce7d3e5ba01cc243f53da203998ecfcfe453"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "was_in_use": "2026-12-27T21:40:51.372Z"
+}

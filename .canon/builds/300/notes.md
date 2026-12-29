@@ -1,0 +1,46 @@
+Start: node keeper.js
+Packs: node, storage, reading-from-github
+
+The Keeper has no window and no server. Other programs use it: `import { keeper } from './keeper.js'`.
+By hand, `node keeper.js FOLDER` says how a project stands, for example `node keeper.js ~/plant-diary`. Without a folder it says how to use it, and ends.
+
+It needs Node 22 or later and nothing else. With `git` it reads histories and repositories, without it only folders and GitHub.
+What it knows goes into the project's `.canon/` and into `~/.canon-app/` (or where `CANON_HOME` says).
+
+## Packs
+
+All three are named by the pages or fit them. I chose none beyond them.
+
+## What the pages left open, and what I decided
+
+- Writing: every change is prepared as a whole, noted in `.canon/tmp/unfinished.json`, and then put in place. Whoever opens the project next finishes it or takes it back. `.canon/lock` holds who is writing, and a lock of a program that is gone is passed.
+- Beside the files on the pages there are `.canon/last.json` (the highest numbers ever used, so that none comes twice), `.canon/packs/NAME.md` (a copied pack as it was, to see what changed since) and `history/by.json`.
+- A few names more in the files: `also_fits`, `used` and `trying` in `job.json`, `in` and `sorted` in answers. A builder who tries its own work has `check: null`, and the answer's source is then its build. An AI's answer in a terminal has the source `terminal`.
+- After a check that nobody has sorted yet, the Keeper puts what came out wrong on the owner's list itself, without a recommendation. A sorter's list takes its place.
+- The question whether packs that a builder chose shall stay is asked by the Keeper when the build is put in use, because no other part does it.
+- If it isn't known what a neighbour was, an answer isn't called out of date for that.
+- A job whose cost isn't known counts against the budget with its whole limit.
+- Work, proposals and wishes that failed or wait on another computer aren't part of the next step here.
+- What a worker explains about a project that is only for looking is kept in the home folder, beside the copy of the repository.
+- Files that somebody put into the folder for what was built are kept with the build that goes out.
+- Putting a stock back also takes away pages that came later. They stay in the history.
+- An unused picture is deleted once it is an hour old, because a younger one may be about to be named.
+- Some names that the parts Work and Command use aren't in Its calls. They are there: `whole`, `goes`, `since`, `file`, `data`, `proposal`, `tickets`, `agreed`, `agree`, and `parse` in `pages.js`.
+
+## What was wrong, missing or impossible
+
+- `canon proposed` prints "It came from [object Object]": the page about the service says that `from` is `{ kind, when, name }`, and Command puts it into a sentence. I kept to the page. Command should print its `name`.
+- `canon projects` can print two full stops, because the sentence from the Keeper has one already, as in the page about the log.
+- With the pretend worker, `canon share` ended with "The window that belongs into the copy isn't there", because that part isn't here.
+
+## Lines that aren't true
+
+- "**Choose a folder…** opens the computer's own window for that": that is in Work. The Keeper only gives the list of folders for the app's own window.
+- Several lines have a half that belongs to the window or to Work, such as how something looks or that somebody is asked first. In `lines.json` each of these says which half I saw.
+
+## What I couldn't try
+
+- Real workers: all building and checking was done by a small pretend one.
+- The real GitHub and private repositories. A repository on this computer and a pretend GitHub stood in for them.
+- A power cut (programs were killed in the middle of writing instead), a full disk, Linux and Windows.
+- The window, and a copy to show.

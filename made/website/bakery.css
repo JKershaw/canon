@@ -1,0 +1,89 @@
+/* The bakery's website in its three styles. The bakery is the same in each. */
+.site { position: relative; padding: 16px; line-height: 1.4; border-radius: 9px; border: 1px solid var(--line); background: var(--paper); color: var(--b-ink); }
+.site p { margin: 0; }
+.site svg { display: block; width: 100%; height: auto; }
+.site .shopname { font-size: clamp(1.5rem, 9cqw, 2.75rem); line-height: 1.05; font-weight: 700; }
+.site .title { font-weight: 700; font-size: 1.125rem; }
+.site .scene { margin: 8px 0; max-width: 34rem; }
+.site .foot { font-size: .875rem; margin-top: 16px; }
+.site .about, .site .reads { font-size: .875rem; }
+.site .path svg { max-width: 26rem; margin: 0 auto; }
+.site .ring { position: absolute; border: 3px solid var(--waits); border-radius: 8px; box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #fff; pointer-events: none; }
+
+.items { display: grid; gap: 12px; }
+.item { display: grid; grid-template-columns: 84px 1fr; gap: 12px; align-items: center; }
+.what { display: flex; justify-content: space-between; gap: 8px; }
+.knobs { display: flex; gap: 8px; margin-bottom: 8px; }
+.knobs i { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+@container (min-width: 26rem) {
+  .items.n2 { grid-template-columns: 1fr 1fr; } .items.n3 { grid-template-columns: repeat(3, 1fr); }
+  .n2 .item, .n3 .item { grid-template-columns: 1fr; gap: 4px; align-content: start; }
+  .n3 .what { display: block; }
+  .n1 .item { grid-template-columns: 140px 1fr; }
+}
+
+/* Drawings */
+.site .line, .site .thin, .site .hops, .site .ripple, .site .rain, .site .road, .site .tail, .site .collar, .site .shine { fill: none; stroke: var(--b-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.site .thin { stroke-width: 2; }
+.site .rain { stroke: var(--water); stroke-width: 2; }
+.site .cloud { fill: var(--cloud); }
+.site .wall { fill: var(--wall); } .site .roof, .site .door { fill: var(--a); }
+.site .glass { fill: var(--dark); } .site .lit .glass { fill: var(--glow); }
+.site .aw1 { fill: var(--b); } .site .aw2 { fill: var(--white); }
+.site .wall, .site .roof, .site .door, .site .glass, .site .aw1, .site .aw2, .site .board, .site .dough, .site .crumb, .site .icing, .site .coat, .site .arrow, .site .lamp, .site .leaf { stroke: var(--b-ink); stroke-width: 2; stroke-linejoin: round; }
+.site .dot { fill: var(--b-ink); }
+.site .leaf { fill: var(--leaf); } .site .lamp { fill: var(--glow); }
+.site .board { fill: var(--white); stroke-width: 3; }
+.site .open { font: 800 26px Inter, system-ui, sans-serif; fill: var(--b-ink); }
+.site .coat { fill: var(--coat); } .site .spot { fill: var(--spot); }
+.site .tail { stroke-width: 6; } .site .collar { stroke: var(--b); stroke-width: 4; }
+.site .dough { fill: var(--dough); } .site .crumb { fill: var(--dough); } .site .icing { fill: var(--white); }
+.site .dip { fill: var(--jam); stroke: var(--b-ink); stroke-width: 1.5; } .site .shine { stroke: var(--white); stroke-width: 2; }
+.site .bolt { fill: var(--glow); stroke: var(--b-ink); stroke-width: 2; stroke-linejoin: round; }
+.site .road { stroke: var(--cloud); stroke-width: 9; } .site .pin, .site .arrow { fill: var(--a); } .site .hole { fill: var(--paper); } .site .wheel2 { fill: var(--b-ink); }
+.site .water { fill: var(--water); } .site .ripple { stroke: var(--white); stroke-width: 2; }
+.site .hops { stroke-width: 2.5; stroke-dasharray: 1 7; }
+
+/* Calm page: warm, one accent colour, and every part well apart from the next */
+.calm { --paper: #fbf4e8; --b-ink: #38291d; --a: #a4492c; --b: var(--a); --wall: #f1dfc2; --cloud: #dccdb6; --white: #fffaf0; --dark: #b9a68b; --glow: #f7cf7a; --water: #84a9b8; --leaf: #b9bd94; --dough: #dca765; --jam: var(--a); --coat: #cda277; --spot: #7d5637; font-family: Georgia, 'Iowan Old Style', 'Times New Roman', serif; padding: 24px 20px; }
+.calm.c1 { --a: #35664f; } .calm.c2 { --a: #7b3f61; } .calm.c3 { --a: #2f5c7e; }
+.calm .tag { margin-top: 4px; }
+.calm .state { margin: 16px 0 0; padding-left: 12px; border-left: 4px solid var(--a); font-size: 1.125rem; }
+.calm .good { color: var(--a); font-size: 1.25rem; font-weight: 700; margin-bottom: 12px; }
+.calm .part { margin-top: 32px; padding-top: 24px; border-top: 1px solid #dccdb6; }
+.calm .oven { margin-top: 12px; padding: 12px; border: 2px solid var(--b-ink); border-radius: 12px; background: #fdeccb; }
+.calm .path { margin-top: 12px; }
+.calm .foot { margin-top: 32px; color: #6a5643; }
+
+/* Fairground poster: enormous letters, bright inks, thick borders */
+.poster { --paper: #ffdf3d; --b-ink: #1d1436; --a: #d4202c; --b: #0b67b5; --wall: #fff3c4; --cloud: #ffffff; --white: #ffffff; --dark: #6d5fa0; --glow: #ffb400; --water: #0b67b5; --leaf: #1f9d57; --dough: #ff9d2e; --jam: #d4202c; --coat: #ffffff; --spot: #1d1436; --loud: Impact, 'Haettenschweiler', 'Anton', 'Arial Narrow Bold', Inter, sans-serif; border: 10px solid var(--a); border-radius: 4px; padding: 12px; text-align: center; font-family: Inter, system-ui, sans-serif; font-weight: 600; outline: 3px solid var(--b-ink); outline-offset: -5px; }
+.poster.c1 { --paper: #ff8fb4; --a: #1b3fae; --b: #c21d3a; --water: #1b3fae; } .poster.c2 { --paper: #55d6c8; --a: #c3176e; --b: #5b2bb5; --water: #1b4fae; } .poster.c3 { --paper: #ff9a3c; --a: #0d6b4f; --b: #b3123b; --water: #14549c; --dough: #ffd23f; }
+.poster .shopname { font: 900 clamp(2.75rem, 19cqw, 7rem)/.92 var(--loud); text-transform: uppercase; color: var(--a); text-shadow: 2px 2px 0 var(--b-ink); }
+.poster.c0 .shopname, .poster .shopname { letter-spacing: -.01em; }
+.poster .tag { margin-top: 8px; font-size: 1.125rem; }
+.poster .scene { margin: 8px auto; }
+.poster .good, .poster .state { font: 900 clamp(1.5rem, 8cqw, 2.75rem)/1.05 var(--loud); text-transform: uppercase; }
+.poster .good { background: var(--b); color: #fff; margin: 0 0 12px; padding: 8px; }
+.poster .state { background: var(--b-ink); color: #fff; padding: 8px; margin-top: 12px; }
+.poster .part { margin-top: 12px; border: 5px solid var(--b-ink); background: #fff; padding: 8px; }
+.poster .title { font: 900 clamp(1.75rem, 10cqw, 3.5rem)/1 var(--loud); text-transform: uppercase; color: var(--a); }
+.poster .oven { margin-top: 8px; padding: 8px; background: #ffe98a; border: 3px solid var(--b-ink); }
+.poster .item { text-align: left; } .poster .price { color: #a3101b; font-weight: 800; }
+.poster .path { margin-top: 8px; }
+
+/* Till receipt: a narrow strip, plain type, dashed lines, one thing on each row */
+.receipt { --paper: #fdfdfb; --b-ink: #22221f; --a: #d9d9d3; --b: #55554f; --wall: #fdfdfb; --cloud: #e2e2dc; --white: #fff; --dark: #c9c9c2; --glow: #fff; --water: #8b8b84; --leaf: #e2e2dc; --dough: #ecece6; --jam: #55554f; --coat: #fff; --spot: #55554f; font: 400 .875rem/1.45 var(--mono); width: min(100%, 20rem); margin: 0 auto; padding: 22px 16px; border-radius: 0; border-width: 0 1px;
+  background: linear-gradient(135deg, var(--ground) 5px, transparent 0) top left / 10px 7px repeat-x, linear-gradient(225deg, var(--ground) 5px, transparent 0) top left / 10px 7px repeat-x, linear-gradient(45deg, var(--ground) 5px, transparent 0) bottom left / 10px 7px repeat-x, linear-gradient(315deg, var(--ground) 5px, transparent 0) bottom left / 10px 7px repeat-x, var(--paper); }
+.receipt .shopname { font-size: 1.125rem; font-weight: 500; text-transform: uppercase; text-align: center; line-height: 1.3; }
+.receipt.c1 .shopname { text-align: left; } .receipt.c2 .shopname { text-transform: none; } .receipt.c3 .shopname { letter-spacing: .15em; }
+.receipt .tag { text-align: center; } .receipt.c1 .tag { text-align: left; }
+.receipt .scene, .receipt .state, .receipt .good, .receipt .part, .receipt .foot, .receipt .reads { border-top: 1px dashed var(--b-ink); padding-top: 8px; margin: 8px 0 0; }
+.receipt .good { border-top: 0; border-bottom: 1px dashed var(--b-ink); padding: 0 0 8px; margin: 0 0 8px; }
+.receipt .title { font-size: .875rem; font-weight: 500; text-transform: uppercase; }
+.receipt .title::after { content: ':'; }
+.receipt .knobs { display: none; }
+.receipt .items.items { grid-template-columns: 1fr; gap: 0; }
+.receipt .item.item { grid-template-columns: 64px 1fr; gap: 12px; padding: 8px 0; border-top: 1px dashed #a5a59d; }
+.receipt .item:first-child { border-top: 0; } .receipt .what.what { display: flex; } .receipt b { font-weight: 500; }
+.receipt .foot { text-align: center; }
+.receipt .road { stroke: #c9c9c2; } .receipt .pin { fill: var(--b); } .receipt .lit .glass { stroke-width: 3; }

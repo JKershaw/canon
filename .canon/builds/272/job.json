@@ -1,0 +1,14 @@
+{
+  "number": 272,
+  "kind": "sort",
+  "part": null,
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T20:15:14.925Z",
+  "ended": "2026-12-27T20:15:39.892Z",
+  "state": "failed",
+  "why": "It ended with 0 and said nothing.",
+  "cost": 0.142083,
+  "dollars": 0.09,
+  "minutes": 10
+}

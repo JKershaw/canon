@@ -1,0 +1,14 @@
+{
+  "number": 179,
+  "kind": "sort",
+  "part": null,
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T09:51:21.766Z",
+  "ended": "2026-12-27T09:52:50.060Z",
+  "state": "failed",
+  "why": "the work door was closed",
+  "cost": null,
+  "dollars": 2,
+  "minutes": 10
+}

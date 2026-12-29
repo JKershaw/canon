@@ -1,0 +1,73 @@
+{
+  "number": 299,
+  "kind": "build",
+  "part": "workbench",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T00:51:36.153Z",
+  "ended": "2026-12-28T01:08:45.300Z",
+  "state": "done",
+  "why": null,
+  "cost": 4.178845,
+  "dollars": 12.87,
+  "minutes": 240,
+  "made_from": {
+    "app/workbench.md": "cbc2e51e0e2fe963fb9430f470986c2332a39a0c595adfc79b365220a93220d9",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "a293df066f61c12ce2381d85ee593fb4bfd24455640fefb0f5d6d2053e1bc0df",
+    "packs/clear-picture.md": "904dd711fd7f213316c497266f4c61064f3d498ba52bd1a8e764ba75bf310ecc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/picture": "cbc5a5956844b64a62f2139b7d487b67ae263d2b59ba1b38e76387a2e36dba97",
+    "parts/window": "07196bcb42ecbcb4f5c0882eade15e8a7e8aac78eee56103d053135c97be9608",
+    "parts/keeper": "50bdb72259205bb2aa7ca9fbd92be04a526abb4a832b7c8310ffeaa8160516c1"
+  },
+  "in_use": true,
+  "packs": [
+    {
+      "name": "clear-picture",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "c4f3b2d5-b653-4f24-8797-e91146547d4d",
+    "dispatch_id": "422bab63-ddeb-439c-9284-527c67352417",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "5d6a7c6017f283d3bbce810d73233ff3be23e139b9e95ecc95fe6b3b93fd3382",
+  "hashes": {
+    "made": [
+      "c0ed10b1e1dc286ffc8f1f48034f20e1a90c6be2a0306c3a2fbca7ca050997c0",
+      "5d6a7c6017f283d3bbce810d73233ff3be23e139b9e95ecc95fe6b3b93fd3382"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  }
+}

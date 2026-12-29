@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Canon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Canon is a way to make software. You describe what you want in plain English, and an AI writes the code.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="bakery.css">
+</head>
+<body>
+<header class="top">
+  <a class="name" href="#intro">
+    <svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 6.2 5.6 10.4a3 3 0 0 0 2.2 5.6L18.4 11.8z"/><path d="M15.2 4.4l4.3 9"/><circle class="wheel" cx="9" cy="18" r="3.6"/><path d="M2 21.6h3"/></g><circle class="ball" cx="22" cy="5" r="1.6"/></svg>
+    <span>canon</span>
+  </a>
+</header>
+<nav class="jump" aria-label="Parts of this page">
+  <a href="#intro">Intro</a>
+  <a href="#example">Example</a>
+  <a href="#try">Try it</a>
+  <a href="#app">App</a>
+  <a href="#explorer">Explorer</a>
+</nav>
+
+<main>
+<div class="first">
+  <section id="intro" class="intro">
+    <h1>Canon</h1>
+    <p>Canon is a way to make software. You describe what you want in plain English, and an AI writes the code.</p>
+    <p>You save the description. When you want to change the software, you edit the description, and the AI changes the code or writes it again.</p>
+    <p>You need some text files and an AI that can write code. There is also an app that makes it easier.</p>
+    <p class="row"><a class="button" href="demo/">Demo</a> <a class="button" href="#app">Get the app</a></p>
+  </section>
+
+  <section id="example" class="example">
+    <h2>An example</h2>
+    <p class="lead">This made-up bakery's website starts as one sentence. Add lines to the description and watch the website change.</p>
+    <div class="stage" id="stage">
+      <div class="side words">
+        <div class="bar"><h3 id="l-desc">The description</h3><span class="far"><svg id="arc" viewBox="0 0 120 26" aria-hidden="true"></svg><span id="count" class="quiet"></span></span></div>
+        <div class="tools"><button class="button filled" id="add" type="button">Add the next line</button><button class="button" id="again" type="button">Start again</button></div>
+        <div class="paper" id="paper" tabindex="0" role="group" aria-labelledby="l-desc"></div>
+      </div>
+      <div class="side result">
+        <div class="bar"><h3 id="l-site">The website</h3><button class="button" id="rebuild" type="button">Build it again</button></div>
+        <div class="styles" role="group" aria-label="Style" id="styles">
+          <button type="button" data-style="calm">Calm page</button><button type="button" data-style="poster">Fairground poster</button><button type="button" data-style="receipt">Till receipt</button>
+        </div>
+        <div class="window" id="window" tabindex="0" role="group" aria-labelledby="l-site"><div id="site"></div></div>
+      </div>
+    </div>
+    <p class="note quiet" id="note"></p>
+    <p class="sr" id="told" role="status"></p>
+  </section>
+</div>
+
+<div class="after">
+  <p class="measure">To make this quick, the demonstration uses pieces prepared in advance. The three websites below were really written by an AI.</p>
+  <h2>What a real AI made</h2>
+  <div class="three">
+    <div><a class="shot" href="bakery/one-line.html"><img src="bakery/one-line.jpg" width="1200" height="900" alt="Open the website made from the first sentence only"></a>
+      <p><strong>From the first sentence only.</strong> The description doesn't say where the bakery is. The AI put it in Bergen, Norway, and checks the real weather there to decide whether it is open.</p></div>
+    <div><a class="shot" href="bakery/opened.html"><img src="bakery/opened.jpg" width="1200" height="900" alt="Open the website made from the whole description"></a>
+      <p><strong>From the whole description.</strong> The description now mentions an OPEN sign, three things in the oven and directions by puddle, so the website has all of them.</p></div>
+    <div><a class="shot" href="bakery/poster.html"><img src="bakery/poster.jpg" width="1200" height="900" alt="Open the website made from the whole description, in another style"></a>
+      <p><strong>From the whole description, in another style.</strong> The same description, plus a few words about what an old fairground poster looks like.</p></div>
+  </div>
+</div>
+
+<div class="why">
+  <section>
+    <h2>Why work this way?</h2>
+    <p>A description is much shorter than the code. We described a small web server in about 520 words. An AI turned that into 478 lines of JavaScript, 480 lines of Python and 1,374 lines of Rust. All three passed the same tests.</p>
+    <p>You also don't need to know how to program to read a description, spot a mistake in it or suggest a change.</p>
+    <p>At its smallest, this is the same as saving a prompt. The difference comes when the description grows. You can split it into pages, reuse a page in another project, or swap the page about Python for one about Rust.</p>
+  </section>
+  <section>
+    <h2>What goes wrong?</h2>
+    <p>The AI has to guess anything you leave out, and it guesses differently each time. Some of its guesses are bad. A detail you liked can also change the next time the code is written, unless you add it to the description. To find those details, we have the same description built several times and compare the results.</p>
+    <p>This is an experiment. We have used it on small projects like the ones on this page, and we don't know yet how well it works on large ones. The code and the description are on <a href="https://github.com/JKershaw/canon">GitHub</a>.</p>
+  </section>
+</div>
+
+<section id="try" class="part">
+  <h2>Try it yourself</h2>
+  <p class="measure">You need an AI assistant that can write code, such as Claude or ChatGPT.</p>
+  <ol class="steps">
+    <li><p><label for="idea"><strong>Describe something small.</strong> One sentence is enough.</label></p>
+      <textarea id="idea" rows="3">A web page that tells me which of my houseplants needs watering today.</textarea></li>
+    <li><p><strong>Copy this message and send it to the AI.</strong></p>
+      <div class="message" id="message"></div>
+      <p class="row"><button class="button" type="button" id="copy-message">Copy the message</button> <span class="quiet" role="status" id="copied-message"></span></p></li>
+    <li><p><strong>Look at what it made.</strong> If something isn't what you wanted, add a line to your description that says what you did want. Then send the whole message again in a new chat.</p></li>
+  </ol>
+</section>
+
+<section id="app" class="part">
+  <h2>The Canon app</h2>
+  <div class="measure">
+    <p>The app opens a description in your browser. You read and change it there, have an AI build it and somebody else check it, and see which lines are true. It runs on your own computer, and the work is done by Claude Code.</p>
+    <p>In the demo you can look at Canon's own description in the app. You can't change or build anything there.</p>
+    <p class="row"><a class="button" href="demo/">Demo</a></p>
+    <p>To install it, you need <a href="https://nodejs.org">Node</a> 22 or later and <a href="https://code.claude.com">Claude Code</a>. Type this in a terminal:</p>
+    <div class="command"><pre><code id="install">npm install -g @jkershaw/canon</code></pre><button class="button" type="button" data-copy="install">Copy</button></div>
+    <p>Then type <button class="inline-copy" type="button" data-copy="start" aria-label="canon, copy this command"><code id="start">canon</code><svg viewBox="0 0 16 16" aria-hidden="true"><path class="sheets" d="M5.5 5.5h8v8h-8zM10.5 5V2.5h-8v8H5"/><path class="tick" d="M3 8.5l3.5 3.5L13 4.5"/></svg></button>. In your home folder it asks which project to open. In an empty folder it asks what you would like to make. To take it off your computer again, type <code>canon remove</code>.</p>
+    <p>Building costs money, or counts towards your Claude subscription. The app says what it usually costs and the most it can cost, and asks before it starts. It has been tried on Linux. On a Mac it has only been used in a terminal, without its window. Nobody has tried it on Windows yet.</p>
+    <p class="sr" role="status" id="copied-command"></p>
+  </div>
+</section>
+
+<section id="explorer" class="part">
+  <h2>Canon's own description</h2>
+  <p class="measure">We wrote a description of Canon too, and an AI built this website from it. A bigger description like this one is a set of pages that link to each other. You can read all of them here.</p>
+  <div id="book"></div>
+  <div id="shelf">
+    <h2>Packs</h2>
+    <p class="measure">A pack is a page that many projects can reuse. Some describe a programming language, some describe a style, and some describe a feature such as signing in.</p>
+    <div id="packs"></div>
+  </div>
+</section>
+</main>
+
+<script type="application/json" id="pages">{}</script>
+<script src="markdown.js"></script>
+<script src="bakery.js"></script>
+<script src="example.js"></script>
+<script src="explorer.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

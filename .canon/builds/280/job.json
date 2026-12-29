@@ -1,0 +1,140 @@
+{
+  "number": 280,
+  "kind": "build",
+  "part": "keeper",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T22:44:30.727Z",
+  "ended": "2026-12-27T22:53:41.149Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.368095,
+  "dollars": 10.95,
+  "minutes": 75,
+  "from": 242,
+  "changed": [
+    {
+      "page": "app/keeper/files.md",
+      "line": "An answer belongs to the exact text of its line, within its part. When the text changes, the answer no longer counts, and when it is changed back, it counts again."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "When a line moves to another place on its page or to another page of the same part, its answer goes with it, and the line needs neither building nor checking. If the same words stand in several lines, each keeps the answer that was given on its page, and one that has moved takes that of the line that is gone."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "When a line says the same as before in other words, its answer goes along once somebody has said so: with `same` when the page is saved, or at a line of a [proposal](../work/proposals.md) that is agreed to. Such a line needs neither building nor checking. The answer then holds the words that it was given on, as `was`, and wherever it is shown the app says that the line is said in other words since."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "When a line was true and isn't any more, the app says which of two things it was, wherever it shows the answer. \"The software has changed\", if the files of the part, or of a neighbour that was in play, are other ones than when it was true. \"Somebody looked harder\", if all of them are the same, to the byte. If the record doesn't hold enough to tell, it says neither."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "When a part is made anew, its old answers don't count any more, but the app still shows what they were, and which lines were true before and aren't now. When it was changed instead, [some are carried over](#what-needs-building-and-checking). What the owner decided stays, as [Yours to decide](../work/decide.md) says. When an earlier build is put back, its answers count again."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "An answer can name the neighbours that were in play when the line was tried, as `with`. Only those count for it: when any other neighbour is built again, nothing happens to the answer. One without `with` counts as if all neighbours of its part had been in play."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "A line whose answer was found with a neighbour that was in play and was made anew since is `stale`: it is tried again, and is counted only as that. If the neighbour was only changed since, the answer goes on counting and is `carried`, and if its files are the same, to the byte, nothing happens. A line that nobody has tried is not tried, and not `stale`."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`files` is there for every build that was finished: one hash over the names and the bytes of what was made, without `NOTES.md`. So a fresh copy from git, which has no `made/` of its own in `.canon/`, can tell that what lies in the folder for what was built is what that build made. Then nothing there counts as saved or changed, and the project stands exactly as it does for whoever made it: the same counts, the same states and the same next step."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "Of the tickets that a `take` was given, it holds only `id` and what became of each. Their titles and words are in `tickets.json` alone, which a git repository doesn't get, because a list can be private where the repository isn't. The same holds for what somebody said."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`answers.json`: an object with a list for every part, `{ page, line, answer, saw, picture, by, build, check, accepted, mend, sorted, with, was }`."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`with` is the list of names of the neighbours that were in play, if whoever tried it named them, and an empty list if none was. `was` is there if the line is said in other words since, and holds the words that the answer was given on."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`proposals.json`: [what could be](../work/proposals.md), a list of `{ number, when, name, from, state, lines, touches, round, beside }`, with the states of `proposed` in [Asking and doing](../service.md#what-can-be-asked). `lines` is `[{ page, text, was, after, for, out, same }]`: `same` is true if it only says in other words what the line said before, `after` is the text of the line before it, or its heading, so that its place is found again, and `out` is the reason if it was taken out. `touches` holds only what a reader said, because the rest is worked out each time."
+    },
+    {
+      "page": "app/keeper/projects.md",
+      "line": "The newest is fetched every time it is opened, also by a command, then every five minutes while it is in view, and with a button. When that has failed, the five minutes stop, and it is fetched again only when somebody presses the button. It shows the branch that the repository shows first, and others can be chosen."
+    }
+  ],
+  "made_from": {
+    "app/keeper.md": "c05b49fbaf4ab113db11014bd99c4f0326f465dd0eaa5a645a9fbb6be00a0838",
+    "app/keeper/files.md": "e067761ed04b50aaf08295fc43323ab759a4a29249418f654602216775695f3d",
+    "app/keeper/projects.md": "d81086719751dd23afd0563aceec6ea975600c0b428c68b88723003cf224db60",
+    "app/keeper/packs.md": "a7a17bc7dfc400d60f912e256ee2326f03305a0853e6fdfe06cb3a84db202663",
+    "app/keeper/review.md": "d464634c793fd03b0bc3e522e7bff50b4d3738465e941c1387f8e7ed9f7b12e8",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "c7f0ae633194cc2b508a0f12c04195dce86c95a69e9efb139d6cf0b4b2df52ae",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "b6025cf087c03e0f60faf6c905a165f1c864b65b014a25dbe9daefbdf841f013",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/reading-from-github.md": "89f980b5f4defe1b4ca761292eb1368404f7d60cdfbd9250fb3a09909dab5b76",
+    "parts/work": "5635a828e0b021693316de15bd41b405767f15373b4f50a91b1fd533ea17719e",
+    "parts/workbench": "1aed2dd722d67024f13ef77515835493cac37c928b7822fd87bb48e57e7b10e7"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": false
+    },
+    {
+      "name": "reading-from-github",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "a8220bb1-9ae0-4a6d-81e6-0778dee9dfdd",
+    "dispatch_id": "1ebbdbd6-56e8-4a51-b8ec-5fcea7fe8a06",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "hashes": {
+    "made": [
+      "50bdb72259205bb2aa7ca9fbd92be04a526abb4a832b7c8310ffeaa8160516c1",
+      "515c8e0f0946864d8d02f2ab8c556ec04e123979353df9a1189f02150f1f4ef4"
+    ],
+    "from": [
+      "57a79d0a7dce2213300ca4114068ae46937d29c87e1f8ed45349dde24da985bd",
+      "90335b7d979c9886ba179bd90bc8bb1438937e5ba051b191a89e80249b2358b3"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "was_in_use": "2026-12-28T02:07:49.427Z"
+}

@@ -1,0 +1,87 @@
+{
+  "number": 300,
+  "kind": "build",
+  "part": "keeper",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T00:51:37.843Z",
+  "ended": "2026-12-28T02:07:48.954Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 60,
+  "minutes": 240,
+  "made_from": {
+    "app/keeper.md": "a0d43272c5e70a36c1735b021ce06725eb13abb847a58739d7a4ad858fddb619",
+    "app/keeper/standing.md": "13ef5946998a936844e3c6cd5d0fda1cda3d8bb8980b940a2a4ea00f0013df5d",
+    "app/keeper/lines.md": "dccd370b4e200396cadfe26cf25fda06830b5f8b4a47734635e6b16e297268ba",
+    "app/keeper/due.md": "63bdd3f2300f14869ed7c6a234f671eb5dcbb70eef89a99f02a333358aee9e97",
+    "app/keeper/projects.md": "c1402a812f67c7c18af56d785e6f76a7b6baf5c1b45f5c098cca94e53efa0e1a",
+    "app/keeper/packs.md": "29c1de1431294462490890304acd45fc0138850e04c0b5ad497f0d75847c98ad",
+    "app/keeper/files.md": "e9accc748fcd1253e08b6bcbe65cf1214313dedc975f8b5e1fea5c291b7a4e49",
+    "app/keeper/snapshot.md": "9072e584faf375f374a6955450ca71588b10836939847804976b8fa84b988183",
+    "app/keeper/calls.md": "8a8b04535e122896d734b6b5190c772c719116d3eb0a562211e6809c24301654",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "a293df066f61c12ce2381d85ee593fb4bfd24455640fefb0f5d6d2053e1bc0df",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "packs/reading-from-github.md": "89f980b5f4defe1b4ca761292eb1368404f7d60cdfbd9250fb3a09909dab5b76",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "parts/work": "55f575654aa50d69e9a576c22e44b256cd8dacc5416e3120a6dfe8c6409f4223",
+    "parts/command": "27691398eef116e1d188d587ff886ca7069100ae101a21cecfc307e40d9b894f",
+    "parts/workbench": "1aed2dd722d67024f13ef77515835493cac37c928b7822fd87bb48e57e7b10e7"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "reading-from-github",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "8ed0b13b-9c45-4af3-8b2f-3f650e62f323",
+    "dispatch_id": "6ca9ff39-963c-4381-a79f-b7ed2b603b08",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "3e5c84d2133c6b4df751d782627b37e68f86e4d99f46bb2d98ad1afe5cff8c40",
+  "hashes": {
+    "made": [
+      "e3991427c8849d14d51fa8b311584e4be48f83dc525be7a9057bc19b71b0f0ba",
+      "3e5c84d2133c6b4df751d782627b37e68f86e4d99f46bb2d98ad1afe5cff8c40"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "was_in_use": "2026-12-28T07:09:10.947Z"
+}

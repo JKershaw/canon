@@ -1,0 +1,129 @@
+{
+  "number": 310,
+  "kind": "build",
+  "part": "command",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T07:57:13.520Z",
+  "ended": "2026-12-28T08:12:06.093Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 25,
+  "minutes": 120,
+  "from": 305,
+  "changed": [
+    {
+      "page": "app/command.md",
+      "line": "`canon stock [\"NAME\"]`: [Takes stock](keeper/standing.md#taking-stock): prints what it would say, and keeps it under this name. Without a name it only prints it. `--list` shows the earlier ones, and `--edit FILE` takes the words from a file of the form that `--json` prints"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon build [PART...]`: Builds these parts, or without a name those that need it. It says beforehand for each whether it is [changed or made anew](keeper/due.md#changed-or-made-anew), and why. `--new` and `--change` choose the other. `--inputs` prints what goes out to each builder, file by file, and starts nothing"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon check [PART...]`: Has the lines tried that need it. `--matters` tries only those that matter most, `--again` all of them, `--carried` those whose answer was carried over, and `--lines 12,15` only these. `--by lines,wish,missed` says [who looks](work/making.md#who-looks-at-it), and `--missed` has somebody look for what the last one missed. `--inputs` as for `build`"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon answer PART LINE yes\\|no\\|mend [\"WHAT WAS SEEN\"]`: One's own answer to a line: it is so, it isn't, or it isn't and the software is wrong. `LINE` is the number that `status` and `check` show"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon projects`: The list of [projects](keeper/projects.md), and how each stands. `--forget NAME` takes one off"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon remove`: Takes the app off this computer. It ends it for every project, says what it has kept for itself, where, and how much room that takes, and deletes it once somebody has agreed. A `.canon/` in a project's folder is deleted only if somebody says so for that project. Descriptions and what was built stay. Last it prints the command that takes away the program itself. `--yes` agrees to deleting what the app has kept for itself, and never to a `.canon/`"
+    },
+    {
+      "page": "app/command.md",
+      "line": "If it isn't clear which page is about the whole, a command that needs to know says so, names the pages to choose from, and ends. `canon` opens the window, where it can be chosen. `--first PAGE` chooses one and writes it down. `stop` and `budget` work without it."
+    },
+    {
+      "page": "app/command.md",
+      "line": "Neither writes anything but the file that `--page` names and what `--first` chooses, or starts work, and neither needs a running app or a network, also in a project that was never opened before."
+    },
+    {
+      "page": "app/command.md",
+      "line": "A decision shows its question, its answers, the recommended one or that there is none, and the reason as a sentence of its own: \"Recommended: b. The sorter's reason: The bell is too loud.\" A sentence that has its own mark at the end gets no second one. Then comes what goes on without an answer, and the lines that it is about, as links."
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon/` holds Canon's own pages with the shelf of packs, and what is known about them, as far as a git repository gets it, in `canon/.canon/`. They are the pages of the nearest project above this part, where its [`canon.json`](keeper/files.md) says that they are, and nothing else that lies in its `canon/`. In the package they lie in `canon/` itself, beside a `canon.json` without `pages`, `made`, `workers`, `tests`, `start` and `data`."
+    },
+    {
+      "page": "app/command.md",
+      "line": "If there is a `PORT` in the environment, the app listens there. It opens its window by handing the whole address to `open` on a Mac and to `xdg-open` elsewhere, because only that address holds the secret word. With a `PORT` it does so also when it wasn't started from a terminal."
+    }
+  ],
+  "made_from": {
+    "app/command.md": "067a75991c8d6299f63ef91fd971e3da2fad8b0c0c93fd572c6d9dfcd03a0c69",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "8a7bf8e4c585f7a5077d472c176ee7eea4f2ff8a1c4b0f3a6f928da8ff41d603",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/picture": "ed408e445738bdf4bdc099040595ea4843dd4cb8b56305e75fc25c11206b4abc",
+    "parts/workbench": "c0ed10b1e1dc286ffc8f1f48034f20e1a90c6be2a0306c3a2fbca7ca050997c0",
+    "parts/keeper": "533e92d1fcd232293c6e3c5e5e4dcf23adee5abe712b1b5cd47837c036244a88",
+    "parts/work": "40eb112a84d486cac835eb952efcee5bc9a9ddfaaae1342060eb63cae4627a8a",
+    "parts/window": "1d345e6a6647b106bffcd520fa96464a45cd3869d36f772fbe438bb3771925f7"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "3f030cd6-79ea-4c7d-b020-9164bfcf1ce4",
+    "dispatch_id": "10c952d4-735b-47ea-adb7-afe5cba31461",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "7e34b88ff67fe4ee578136ebdb7e0bfb3ccd5fc36251f51ebf408329250d919b",
+  "hashes": {
+    "made": [
+      "4617185af9b2e0c6d9a1931d7426e6094ba56a882b0980caa695beb32ea47820",
+      "7e34b88ff67fe4ee578136ebdb7e0bfb3ccd5fc36251f51ebf408329250d919b"
+    ],
+    "from": [
+      "ec962c1605f30fe0d0348ad987788d2f024ffaa37652aac2cceafe78a11307c5",
+      "596b6adefe48e06265c9b8f23bc59036f53d6e267aa58ee117068c9730157014"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "extra": true,
+  "was_in_use": "2026-12-28T16:32:44.766Z",
+  "used": [
+    [
+      "2026-12-28T08:12:06.093Z",
+      "2026-12-28T16:32:44.766Z"
+    ]
+  ]
+}

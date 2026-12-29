@@ -1,0 +1,76 @@
+{
+  "number": 196,
+  "kind": "build",
+  "part": "picture",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T13:59:50.453Z",
+  "ended": "2026-12-27T14:36:34.959Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.31336,
+  "dollars": 12,
+  "minutes": 45,
+  "from": 195,
+  "changed": [
+    {
+      "page": "app/picture.md",
+      "line": "With 100 pages in one circle it is there within a second on an ordinary computer, and coming closer is as smooth as with ten."
+    }
+  ],
+  "made_from": {
+    "app/picture.md": "81ae4cfa8d85f4bf054d376da556ec84f24ea001fe3d1e8edf98e611f4c2d2db",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "0c9f97579c4a8e19eb551ef6b6c70544fa226730ddf7c5567ffd6e067a2b94fe",
+    "packs/clear-picture.md": "904dd711fd7f213316c497266f4c61064f3d498ba52bd1a8e764ba75bf310ecc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "b6025cf087c03e0f60faf6c905a165f1c864b65b014a25dbe9daefbdf841f013",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "parts/workbench": "abaa3b3b37e0fbe9cc5e6f68f70a4bdda41ab569f08da453b801c7d2b61bb067",
+    "parts/window": "709845b67e04ae67b59bd5972bb06ded4626e82948417dec540a0b8390473cac"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "clear-picture",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "865cd425c75627a1c0fd56da977d7dec437a893131d3cbce555e1f867ba1765a",
+      "e884055dc6e09f9cb9bf0cff649647acbd8da5b5fe09dc1a68d70f97ca904d1d"
+    ],
+    "from": [
+      "270b514d571163e8d9d8d6c3962114b0f50ddf640bef03d5f4b93b6bbaed4a1b",
+      "aba4f7ca84009f0770391e8bcd89f39b4fd8d0df6aaacf17a9443d71ebc03215"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "was_in_use": "2026-12-27T15:53:27.774Z"
+}

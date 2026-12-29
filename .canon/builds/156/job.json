@@ -1,0 +1,25 @@
+{
+  "number": 156,
+  "kind": "check",
+  "part": "*",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-26T18:38:37.633Z",
+  "ended": "2026-12-26T18:43:28.260Z",
+  "state": "failed",
+  "why": "It has answered no line. It said: None of the four lines I was given came out as not true. I tried lines 29, 36 and 77 with a pretend worker that I wrote, so no real AI ran and nothing was charged.\n\n| Line | Answer | What I saw |\n|---|---|---|\n| — | **Not true** | None |\n| 8 (Readme) | True, with reservations | `made/app/README.md` introduces Canon and says how to try it. It reads as the package's readme, links to no software made",
+  "cost": 0.890694,
+  "dollars": 2.7,
+  "minutes": 30,
+  "made_from": {
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "132b08101b3997cf57a38f5ac3800480ed50b163abfa4e46b9d1944c63a48467",
+    "parts/website": "8b95635e8f50292cf6692524dce41b296b6b37ad46b4d5510f63e2863c7f6756",
+    "parts/picture": "46527c7e5c93ec9e9ff3b287c98cbabedce0b975e286f67361e52d67c18e8029",
+    "parts/workbench": "547ae62441f0ec4bebb5c93c3afe55589180ea4ee5d1ee9bc2c5bf4fd5a404fd",
+    "parts/keeper": "8b95f455a2c56ba2fdb27edd7cb80ea27c9be70dbb9aaf49c9779a641d2a6cfc",
+    "parts/work": "5c8a516342db162c3423fab262875e901c32ca5ca18f79b41b6ae9cd742ae3d1",
+    "parts/window": "8826d71607d23355342dad523f50ab6d5ba38ffc34762f981558c69902371a02",
+    "parts/command": "809a4dc5535490e3ca583640b25b8483a1334963b23a827575005a267d18b5e6"
+  }
+}

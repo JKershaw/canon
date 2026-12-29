@@ -1,0 +1,139 @@
+{
+  "number": 323,
+  "kind": "build",
+  "part": "work",
+  "pages": [
+    "app/work.md",
+    "app/work/say.md",
+    "app/work/tickets.md",
+    "app/work/proposals.md",
+    "app/work/making.md",
+    "app/work/decide.md",
+    "app/work/money.md",
+    "app/work/workers.md",
+    "app/work/harbour.md",
+    "app/work/running.md"
+  ],
+  "lines": 9,
+  "again": 7,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-28T16:54:35.369Z",
+  "ended": "2026-12-28T17:37:59.580Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 15,
+  "minutes": 119.99,
+  "in_use": true,
+  "from": 316,
+  "changed": [
+    {
+      "page": "app/work/harbour.md",
+      "line": "Every request that starts or stops a job carries the header `X-Harbour-Intent: write`. Harbour's client refuses it otherwise."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "**When the builder says that it is finished,** the app looks whether every line that it was given to make or to mend has something in `seen` or `open`, and whether what was made starts. In a part that was only changed, those are the lines that are new, changed or to mend, and the others may stay empty. It is started in a new folder with its finished neighbours beside it, each in the folder of its part, as it would lie in the project."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "If the amount isn't enough for everybody's least, fewer are started, in the order of the parts. The app says before it asks which ones wait, and what amount would be enough for all."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "**Take it** after a trial writes the lines into the pages and puts in use what was tried, in one step that can be put back, without building again. If the pages or the builds have changed meanwhile so that it no longer fits, it says so and asks before it builds."
+    },
+    {
+      "page": "app/work/making.md",
+      "line": "One that was cut off keeps what is finished and what is left of its money. The next step is **Go on with it**, which begins at the piece that broke off and needs no new yes."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "A build that was stopped or cut off is kept with what it has. The next build of that part goes on from there, unless the pages have changed since, and says so before it starts. `--new` begins again."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "Otherwise it failed if its last line has `is_error`, if it ended by itself with anything but 0, if a builder left nothing in the folder for the part except notes, or if a checker has answered no line. If a worker says why, the app shows that."
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "It can be run at any time, also after a restart, after a lost answer, or twice at once: nothing is sent twice or brought back twice. If a relay was ended in the middle, in whatever way, the next one goes on at once: it leaves a job alone only while another relay is really running and at it."
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "When `stop.requested` appears, it writes `work/STOP` and cancels the job at Harbour, and writes `stop.confirmed` only when Harbour has taken that. If the job had ended already, `stop.confirmed` says that, and when. A job that was stopped before it was linked is over at once."
+    }
+  ],
+  "made_from": {
+    "app/work.md": "b11052e1ebf7e6869f7526ccf059a4ab973b4a7f25ad70ef0b200748010de6ab",
+    "app/work/say.md": "fc32f8baeb88c1d06253e79e75619fe568f3de085bf2037bd5cb4c7f2b0d683d",
+    "app/work/tickets.md": "53639f2113d33f5583758132fa396112a1981acbd224b337ef447aa56ff0a02e",
+    "app/work/proposals.md": "e108a173adc803c8c35640e7b7006fac7e17f4c1322744c5700e6de639e57959",
+    "app/work/making.md": "52badf6daf1dbc03712ca9f7a32dec06596775f0c1a39a783b04bf91595785cd",
+    "app/work/decide.md": "58b7b0abf7f3de04018821b1219f889755f582e63beea4229cdba92319f69fca",
+    "app/work/money.md": "ab2643ae25e9a21eecd74a003def8d924f9a31a6837e29ff4a657c9081406fc2",
+    "app/work/workers.md": "ee7ea91d2755fcc2aa0c401f21f76b280514f2d96884f81cf9dc9e33b90001ec",
+    "app/work/harbour.md": "11bf5e60aaa1d19aa2173a37f7a9afe32042d08104622ec7e2bc3802b0d08f4c",
+    "app/work/running.md": "40146c7f35096a07fda5460ea9024f10cf4aa10b3c8429910ba35cf18d97d649",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "4ab1766440d21047bfa670600e09d48e8981f4d5f33da9b6ccb90d98853c681f",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/keeper": "a2cba04d8425bc939f11e44b6295cdb390d3c8b77cb09c52d97d2bd3631c795d",
+    "parts/window": "29c1b67b8bc106adec92298dcc2b344deb4e908a7ec09f45a7cd8062f0d046fd",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d"
+  },
+  "harbour": {
+    "job": "ae99a2ab-6cb5-4a89-9fc1-ca498c58798c",
+    "dispatch_id": "b4bcbbbe-9b01-40fe-b477-fc4db8be666e",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "2c77555f9f77e069277a530afffbbf42deb33507260a6ac8b8089563a993ea62",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-28T17:37:59.739Z",
+      null
+    ]
+  ]
+}

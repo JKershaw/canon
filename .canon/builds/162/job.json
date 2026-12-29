@@ -1,0 +1,14 @@
+{
+  "number": 162,
+  "kind": "sort",
+  "part": null,
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-26T19:00:11.041Z",
+  "ended": "2026-12-26T19:02:16.088Z",
+  "state": "done",
+  "why": null,
+  "cost": 0.472975,
+  "dollars": 2,
+  "minutes": 10
+}

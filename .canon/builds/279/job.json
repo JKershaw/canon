@@ -1,0 +1,71 @@
+{
+  "number": 279,
+  "kind": "take",
+  "part": null,
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T22:38:27.973Z",
+  "ended": "2026-12-27T22:40:13.703Z",
+  "state": "done",
+  "why": "Proposal 1 has 6 lines, and making it costs at most $90.00. 2 tickets come back with a question.",
+  "cost": 0.714198,
+  "dollars": 6,
+  "minutes": 10,
+  "harbour": {
+    "job": "0a8aa9ab-f6b3-4681-b90c-0e1c0b8787c2",
+    "dispatch_id": "9cd6f811-e2aa-4655-ad9c-cbe3f0c99b58",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "tickets": [
+    {
+      "id": "CANON-26",
+      "taken": "2026-12-27T22:40:12.656Z",
+      "lines": [
+        {
+          "page": "process/messages.md",
+          "text": "If the pages have changed, the findings stay, also those at a line that has changed, and the first paragraph has this as well: \"Since it was made, these lines of the description are new or have changed: THE OLD WORDS AND THE NEW ONES.\""
+        },
+        {
+          "page": "app/keeper/files.md",
+          "text": "When something that was seen at a line that isn't true is left out of a change, the app says before it asks which line that is, and why."
+        }
+      ],
+      "question": "The line that it is about couldn't be found on the pages. What should be different?"
+    },
+    {
+      "id": "CANON-29",
+      "taken": "2026-12-27T22:40:12.656Z",
+      "lines": [
+        {
+          "page": "app/window.md",
+          "text": "**Work that is going on** can be seen from everywhere: which part, how long so far, which files it has written and how long ago the last one was, what it has cost if the worker tells, whether the window can be closed meanwhile, and **Stop**. When it failed, it says why and what to do next, for example that Claude Code isn't signed in."
+        },
+        {
+          "page": "app/service.md",
+          "text": "No piece of work is started with less than such work has ever been done for. If the amount isn't enough for everybody, fewer are started, and the app says which wait and for what, and how much would be enough for all."
+        },
+        {
+          "page": "app/service.md",
+          "text": "A check with only one line to try gets enough to begin: getting to know the part costs about 40 cents before the first line is tried."
+        },
+        {
+          "page": "app/work/workers.md",
+          "text": "When a worker's money was used up, the app says that, with the amount, such as \"The 13 cents for it were used up\"."
+        },
+        {
+          "page": "app/window/copy.md",
+          "text": "Work that broke off because its money was used up isn't the first thing that a visitor of the copy reads about the project."
+        }
+      ],
+      "question": null
+    },
+    {
+      "id": "CANON-30",
+      "taken": "2026-12-27T22:40:12.656Z",
+      "lines": [],
+      "question": "When an old answer says \"where\" it was tried, do you mean the system or browser (assumed in the proposed line), the machine or folder, or the place in the software?"
+    }
+  ]
+}

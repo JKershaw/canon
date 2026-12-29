@@ -1,0 +1,88 @@
+{
+  "number": 308,
+  "kind": "build",
+  "part": "picture",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T06:43:57.182Z",
+  "ended": "2026-12-28T07:30:02.102Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 11.84,
+  "minutes": 120,
+  "from": 298,
+  "changed": [
+    {
+      "page": "app/picture.md",
+      "line": "All of this is firm, because the [window](window.md) uses it, and anybody else can who has the same information."
+    },
+    {
+      "page": "app/picture.md",
+      "line": "`p.stand({ pages, pale })` shows one side of how things stand, without moving anything: no circle changes its place or its size. `pages` goes by `id`, and each is `{ ring, stale, edge, fill, mark }`, all of which can be left out: `ring`, from 0 to 1, is how far a ring around it is closed, `stale`, from 0 to 1, how much of the rest is a second ring, thin and pale, `edge` and `fill` are colours, and `mark` is a few signs under its name, such as `+3`. On a dark `fill` the name and the mark are light. With `pale`, all other pages are pale, and their names stay readable. `p.stand()` ends that."
+    }
+  ],
+  "made_from": {
+    "app/picture.md": "c34fdba1436d0f4d9247430b3ee158f46bc30ab834d373299bfde5694f8b3399",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "8a7bf8e4c585f7a5077d472c176ee7eea4f2ff8a1c4b0f3a6f928da8ff41d603",
+    "packs/clear-picture.md": "904dd711fd7f213316c497266f4c61064f3d498ba52bd1a8e764ba75bf310ecc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/window": "5491d17cd59bd3cc0e2481a390c8e829c4a381a2cfbea3fe070dc2835dca74bf",
+    "parts/keeper": "e3991427c8849d14d51fa8b311584e4be48f83dc525be7a9057bc19b71b0f0ba",
+    "parts/workbench": "c0ed10b1e1dc286ffc8f1f48034f20e1a90c6be2a0306c3a2fbca7ca050997c0"
+  },
+  "in_use": true,
+  "packs": [
+    {
+      "name": "clear-picture",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "8fcaf367-8ff3-4632-a8bf-7c31a4f6cf75",
+    "dispatch_id": "834b2ce0-ca49-48e0-8546-ca408142b929",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "f7aecb06224ea8de8f3ce9fd953408ee23afa289b62279d7cd73a1b0087c4a32",
+  "hashes": {
+    "made": [
+      "ed408e445738bdf4bdc099040595ea4843dd4cb8b56305e75fc25c11206b4abc",
+      "f7aecb06224ea8de8f3ce9fd953408ee23afa289b62279d7cd73a1b0087c4a32"
+    ],
+    "from": [
+      "e56e7a17712b4d0cd1ac3c97d1ad265cbdcdce322027502ef9f7e7dc199d4861",
+      "dddf15dd8e118932431f37ce41c029dcf43415113dce92d8ae1cc26ba0eb93ed"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  }
+}

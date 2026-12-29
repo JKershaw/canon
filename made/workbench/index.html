@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Canon’s workbench, with examples</title>
+<style>
+:root { color-scheme: light dark; --desk: #edebdf; --ink: #2b2523; --line: #cfcabb; --press: #dedacb }
+@media (prefers-color-scheme: dark) { :root { --desk: #11161a; --ink: #ece8df; --line: #3a444b; --press: #2b353c } }
+* { box-sizing: border-box }
+html, body { height: 100%; margin: 0 }
+body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--desk); color: var(--ink); font: 400 1rem/1.4 Georgia, "Times New Roman", serif }
+nav { flex: none; display: flex; align-items: center; gap: 12px; padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left)); border-bottom: 1px solid var(--line) }
+nav p { flex: 1; margin: 0; min-width: 0; font-size: .9375rem }
+nav button { font: inherit; color: inherit; flex: none; min-width: 48px; min-height: 48px; border: 1px solid var(--ink); border-radius: 9px; background: none; cursor: pointer }
+nav button:active { background: var(--press) }
+nav button:focus-visible { outline: 3px solid #2f9db6; outline-offset: 2px }
+#bench { flex: 1; min-height: 0; min-width: 0; margin-bottom: env(safe-area-inset-bottom) }
+@media (max-width: 420px) { nav p { font-size: .875rem; line-height: 1.3 } }
+@media (max-height: 480px) and (min-width: 560px) { body { flex-direction: row } nav { flex-direction: column; justify-content: center; width: 176px; overflow: auto; border: 0; border-right: 1px solid var(--line) } nav p { flex: none; font-size: .875rem } }
+</style>
+</head>
+<body>
+<nav aria-label="Examples"><button id="before" aria-label="The example before">←</button><p id="about" aria-live="polite">One moment.</p><button id="after" aria-label="The next example">→</button></nav>
+<div id="bench"></div>
+<noscript>The workbench needs JavaScript.</noscript>
+<script type="module">
+import { bench } from './bench.js'
+const $ = id => document.getElementById(id)
+try {
+  const answer = await fetch('examples.json')
+  if (!answer.ok) throw new Error(answer.status)
+  const { examples } = await answer.json()
+  let now = -1, b = null, held = null
+  const read = () => { const [n, thing] = location.hash.slice(1).split('/'); return { n: Math.min(examples.length, Math.max(1, parseInt(n) || 1)) - 1, thing: thing ? decodeURIComponent(thing) : null } }
+  const address = thing => `#${now + 1}${thing ? '/' + encodeURIComponent(thing) : ''}`
+  // The browser's Back closes what is open, and then leads to the example before.
+  const follow = () => {
+    const { n, thing } = read()
+    if (n !== now) {
+      now = n; held = null
+      $('about').textContent = `${n + 1} of ${examples.length}. ${examples[n].about}`
+      b = bench($('bench'), examples[n].view, {
+        touched({ thing }) { if (thing === held) return; history[held && thing ? 'replaceState' : 'pushState'](null, '', address(thing)); held = thing },
+        chosen(what) { console.log('chosen', what) }, // Here is no page that the sentence could go to.
+      })
+      window.canonBench = b // to try it by hand
+    }
+    if (thing !== held) { held = thing; b.show(thing ? { thing } : undefined) }
+  }
+  const go = d => { location.hash = String((now + d + examples.length) % examples.length + 1) }
+  $('before').onclick = () => go(-1); $('after').onclick = () => go(1)
+  addEventListener('hashchange', follow); addEventListener('popstate', follow)
+  follow()
+} catch (e) {
+  $('about').textContent = 'The examples couldn’t be opened. Load this page again.'
+  console.error(e)
+}
+</script>
+</body>
+</html>

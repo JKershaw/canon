@@ -1,0 +1,160 @@
+{
+  "number": 316,
+  "kind": "build",
+  "part": "work",
+  "pages": [
+    "app/work.md",
+    "app/work/say.md",
+    "app/work/tickets.md",
+    "app/work/proposals.md",
+    "app/work/making.md",
+    "app/work/decide.md",
+    "app/work/money.md",
+    "app/work/workers.md",
+    "app/work/harbour.md",
+    "app/work/running.md"
+  ],
+  "lines": 14,
+  "again": 4,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-28T14:03:28.322Z",
+  "ended": "2026-12-28T14:20:18.553Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 20,
+  "minutes": 120,
+  "in_use": false,
+  "from": 307,
+  "changed": [
+    {
+      "page": "app/work/harbour.md",
+      "line": "What the project keeps names the job's folder by this ID alone, and never where the spool lies on this computer."
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "`job` is the folder's name, `dispatch_id` the one in `dispatch.json`, and `manifest_sha256` the SHA-256 of `manifest.json`, byte for byte. `files` is a list of `{ path, sha256 }` with every file in `result/` but `answer.json`, each under `made/`, `lines.json` or `tries/`. `cost` is a number or `null`. When it is known only later, it comes as `cost.json`, `{ dispatch_id, cost }`, beside `answer.json`."
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "A message of more than 200 KB doesn't go into the request. It goes along as `input/message.md`, and the request says in a sentence that this is to be read first."
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "When the same request would be refused again, as with 400, 413 or 422, it isn't sent again. The job ends at once, with what Harbour said and what one can do."
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "When the job has ended, or `DONE.json` is there and nothing in `work/` has changed for two minutes, it brings back `made/`, `lines.json` and `tries/` for a builder, and `lines.json` and `tries/` for anybody else. `--return` changes that."
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "Beside the answer it writes Harbour's state, when the job finished, its clientId, the model that was sent, and the use and estimated cost from the receipt. If the receipt has no cost yet, each later pass asks for it again, for a day. If one job has several receipts that all name the same use, it counts once. If that model isn't the one that was asked for, the job's record and `canon costs` show the one that was sent."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "What a job in [Harbour](harbour.md) cost is what its receipt says, whatever the worker says itself. If the two are more than a tenth apart, the work shows both."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "A receipt can come after the work was taken in, and then the cost is written down afterwards, also for work that failed, was stopped or came too late."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "When nobody tells what something cost, the app says \"not known\" and never guesses, and the whole limit counts as spent."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "A sum in which something isn't known says so, with how many: \"About $116, without 3 that nobody knows.\""
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "What it tells becomes a comment on the ticket: `POST issues/ID/comments` with `{ body }`. *Done* then closes it: `PATCH issues/ID` with `{ stateId: \"done\" }`. If Harbour refuses that state, the comment stays, and it says that the ticket has to be closed by hand."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "**Nobody is sent to work with too little to begin.** A build gets at least a dollar, or ten cents for each of its lines if that is more. A check gets at least 60 cents, or five cents for each line if that is more, and 40 for the sort after it. A sort, a read or a say gets at least 40, because getting to know a part costs about 40 cents before the first line is tried. When the same work was done before, the least is what its cheapest finished run cost."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "What is shown for the single steps never adds up to more than the whole."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "Otherwise it failed if its last line has `is_error`, if it ended by itself with anything but 0, if a builder left nothing in the folder for the part except notes, or if a checker has answered no line. If a worker says why, the app shows that."
+    }
+  ],
+  "made_from": {
+    "app/work.md": "b11052e1ebf7e6869f7526ccf059a4ab973b4a7f25ad70ef0b200748010de6ab",
+    "app/work/say.md": "fc32f8baeb88c1d06253e79e75619fe568f3de085bf2037bd5cb4c7f2b0d683d",
+    "app/work/tickets.md": "53639f2113d33f5583758132fa396112a1981acbd224b337ef447aa56ff0a02e",
+    "app/work/proposals.md": "e108a173adc803c8c35640e7b7006fac7e17f4c1322744c5700e6de639e57959",
+    "app/work/making.md": "52badf6daf1dbc03712ca9f7a32dec06596775f0c1a39a783b04bf91595785cd",
+    "app/work/decide.md": "58b7b0abf7f3de04018821b1219f889755f582e63beea4229cdba92319f69fca",
+    "app/work/money.md": "ab2643ae25e9a21eecd74a003def8d924f9a31a6837e29ff4a657c9081406fc2",
+    "app/work/workers.md": "5630b20d9bc1adb45fe6fc562eb65c4614269543ad41320f7ee8f2e1a9ad1a71",
+    "app/work/harbour.md": "781704c0aa8e32ef79b4bfe3d354cfe89eda1beffbd00f728ffb2ab4c3457a8b",
+    "app/work/running.md": "40146c7f35096a07fda5460ea9024f10cf4aa10b3c8429910ba35cf18d97d649",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "4ab1766440d21047bfa670600e09d48e8981f4d5f33da9b6ccb90d98853c681f",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/keeper": "3c2bef4f0761393110e97b2cd76398ad5291a9d27e8a67a1edc467191342207e",
+    "parts/window": "dd60e06ca6d8e0ad908753341f74965d83f87d4db7664e5c5323f3bb0c905dcc",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d"
+  },
+  "harbour": {
+    "job": "f0866d3f-8eef-4fd2-97df-f612d6873884",
+    "dispatch_id": "76eed53b-2e67-4b82-85bd-d18e110ec170",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "37788cdcc3c14995fda926368676533a213c4c4429f70d92e6c90956b205958e",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-28T15:09:45.483Z",
+      "2026-12-28T17:37:59.739Z"
+    ]
+  ],
+  "was_in_use": "2026-12-28T17:37:59.739Z"
+}

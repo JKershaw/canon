@@ -1,0 +1,66 @@
+{
+  "number": 188,
+  "kind": "build",
+  "part": "window",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T13:07:57.620Z",
+  "ended": "2026-12-27T13:44:50.333Z",
+  "state": "done",
+  "why": null,
+  "cost": 5.855573,
+  "dollars": 30,
+  "minutes": 110,
+  "made_from": {
+    "app/window.md": "7fd872ed48cf491b334e4f17f62cec3ef9cc6dfec6b336a82280bb7c976c2faa",
+    "app/window/log.md": "8fe028a529d025fa7352b9957cf6e0363f49830d073d409a8213cf890d0e8a52",
+    "app/window/words.md": "722469afb62ea2372478d5726c06684952038ef5dd5565f9d2da619b1fed1ca1",
+    "app/window/review.md": "a22469383c5203190169578c584e72b4115c218244c100c9bb1b608745992eda",
+    "app/window/copy.md": "dcf0291305bdbb5e89c6cb8ec01556f93834a60f878a38eb7f792a76ec01e579",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "a136b331bebc80fe1b9ab884b3bcc71a505d527b09cd2c5b3072df82f5bd22d7",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "b6025cf087c03e0f60faf6c905a165f1c864b65b014a25dbe9daefbdf841f013",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "parts/picture": "81d68b54b8376ce7cdc2419fe8a39481c4f35b09aaaed4fe49537a0d75abec3b",
+    "parts/workbench": "abaa3b3b37e0fbe9cc5e6f68f70a4bdda41ab569f08da453b801c7d2b61bb067",
+    "parts/work": "14d8dc9ec84ef5fa4a49b136e266d75c8072d208627f5759150b19c3a8aa225a",
+    "parts/keeper": "aa9d8ab54ed1ee06f194e1260e7c5f9768c7370ac37840e4cdc97af7d6de2c00"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "709845b67e04ae67b59bd5972bb06ded4626e82948417dec540a0b8390473cac",
+      "5ebad6a8fee73655ca02c68545d0ca4ea525fe81c524fbdde6b90bd61186a24a"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "was_in_use": "2026-12-27T14:11:36.072Z"
+}

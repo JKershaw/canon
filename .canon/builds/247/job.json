@@ -1,0 +1,17 @@
+{
+  "number": 247,
+  "kind": "sort",
+  "part": null,
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T18:56:43.208Z",
+  "ended": "2026-12-27T18:58:16.523Z",
+  "state": "done",
+  "why": null,
+  "cost": 0.348397,
+  "dollars": 2,
+  "minutes": 10,
+  "read_notes": [
+    238
+  ]
+}

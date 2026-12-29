@@ -1,0 +1,97 @@
+{
+  "number": 168,
+  "kind": "build",
+  "part": "work",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-26T23:57:06.915Z",
+  "ended": "2026-12-27T00:04:45.166Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.340577,
+  "dollars": 5,
+  "minutes": 40,
+  "from": 165,
+  "changed": [
+    {
+      "page": "app/work/workers.md",
+      "line": "Whoever changes something that was made is told the two lines as they are now, such as `Start: index.html`, and to leave them so unless it is started in another way afterwards. The words that say to a person how to start it, such as \"open it in a browser\", are no command, and nobody is asked to write them there."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "It does one pass over the jobs and ends, so that it can be run whenever somebody is woken: after a restart, after a lost answer, or twice at once, and nothing is sent twice or brought back twice. It is not a service and keeps nothing running. `--wait MINUTES` makes it go on with passes until nothing is waiting any more, or the minutes are up. After it has brought something back it looks for another 30 seconds, because the app first tries what came, and may then send the next round of the same job."
+    }
+  ],
+  "made_from": {
+    "app/work.md": "b1742cff5f00be0f8495c9e46f14407d6efcef838d51a6962d449710940d44b9",
+    "app/work/workers.md": "1cd19b5e4802027fe8476a112659de5d94fa459ac22a83eafb3100f2c8efa72c",
+    "app/work/round.md": "d863f659b126064b602fc75d541399e44fd784b013a0694d58c9cf229a220c51",
+    "app/work/decide.md": "1e1a4fdca624ef5fbb686b0695a8e1f321ddf16049e8493ccc4ae142b02303d6",
+    "app/work/say.md": "8360694cd103cbb49f50d33d6866780816c530a0bc85767a8bbc293473da05e0",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "132b08101b3997cf57a38f5ac3800480ed50b163abfa4e46b9d1944c63a48467",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/quiet-tool.md": "8469c3463788d422de2ac37c0b0c41f95eb5c872def331f4049ba5128cd4cbd7",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "packs/dispatch-api.md": "b9f194e492b7783f35ac8f8285be39112a379865896128a1c103e7f7caddaa3c",
+    "parts/keeper": "169ff53c203fec2f1d78854e3c3df0d67cfc0c788f0d86beccdf573f1226b475",
+    "parts/window": "8826d71607d23355342dad523f50ab6d5ba38ffc34762f981558c69902371a02",
+    "parts/command": "809a4dc5535490e3ca583640b25b8483a1334963b23a827575005a267d18b5e6",
+    "parts/workbench": "547ae62441f0ec4bebb5c93c3afe55589180ea4ee5d1ee9bc2c5bf4fd5a404fd",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/building-agent.md": "2bb2dc9e78c0e78531139107d8c943b5f37bcaacaf462b350b23cc54929ff059"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "quiet-tool",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "dispatch-api",
+      "chosen": false
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "building-agent",
+      "chosen": true
+    }
+  ],
+  "hashes": {
+    "made": [
+      "9328ea147627e4523b8444f3a4b9949842c87ba47dfba8fed458afababcebc51",
+      "42612f081ddd049efb0d9bcf3c649eea0141411881dc78a881bd8da1a549a67e"
+    ],
+    "from": [
+      "16169387f73168a1be6278accaa4feab37e661ed042fe91271a75c0b04414b2b",
+      "1e21279b326450330df52c8f99c96cbe0d91b7a3ee5e33189c33044b7b77acd0"
+    ]
+  },
+  "was_in_use": "2026-12-27T00:33:33.352Z"
+}

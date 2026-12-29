@@ -1,0 +1,109 @@
+{
+  "number": 190,
+  "kind": "build",
+  "part": "command",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T13:44:51.192Z",
+  "ended": "2026-12-27T14:10:50.263Z",
+  "state": "done",
+  "why": null,
+  "cost": 5.61495,
+  "dollars": 15,
+  "minutes": 60,
+  "from": 151,
+  "changed": [
+    {
+      "page": "app/command.md",
+      "line": "`canon propose`: Makes a [proposal](work/proposals.md) from other pages: `--from BRANCH` in git, or `--from FOLDER`. `canon proposed [NUMBER]` prints what is proposed, line by line with the old words, what else it touches and the most it can cost, and `--without LINE` takes one out. `canon make [NUMBER]` agrees to it and has it built and tried, `--try` does that beside what is in use, and `canon make NUMBER --take` or `--leave` ends that"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon take [FILE]`: Takes [a pile of tickets](work/tickets.md) and makes one proposal of it. Without a file, from the project's own list, and with `-` from what is written into it. `canon tickets` says what became of each"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon check [PART...]`: Has the lines of these parts tried that have no answer yet. `--again` tries all of them, `--carried` those whose answer was [carried over](keeper/files.md#what-needs-building-and-checking), and `--lines 12,15` only these, by somebody new. `--by lines,wish,missed` says [who looks](work/round.md#who-looks-at-it). `--missed` has somebody [look for what the last one missed](work/workers.md). Without a name, those that need it. `--inputs` prints what goes out to each checker, file by file, also `canon/canon.json` and what comes with the pages, and starts nothing"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon wait [NUMBER]`: Waits for the work that is going on, or for the job with this number, and says how it ended. For a Harbour job it says which dispatch it is linked to, as soon as it is, and whether Stop was confirmed. With `--minutes` it waits no longer than that, and gives 3 if it isn't finished. Without a number it prints one line for each piece of work as soon as that has ended: its number, its part, how it ended, how many lines, what it cost and the first sentence of what the worker said"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon bring`: Gets the newest from where the project is kept in git, if nothing here is lost by that, and says which pages have changed, which lines, and which parts need building now. If something here isn't kept yet, it changes nothing and says what"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon send \"WHAT\"`: Puts the pages, what was built and what is known about it into one commit with these words, and sends it to a branch of its own, never to the one that people get the software from. It names the branch and says what is in it. It leaves out what `.gitignore` names, and refuses if there is something in it that looks like a key or a password, and says where"
+    },
+    {
+      "page": "app/command.md",
+      "line": "If the limits of all pieces of work come to more than that, it is divided among them, so that as many as possible are done. Each gets twice what the same work cost last time."
+    }
+  ],
+  "made_from": {
+    "app/command.md": "b3becca28d2972b27734a94595d702a5d11a4e350f195d8097ce27c678f25a62",
+    "app/command/review.md": "5e3b4c90639cbafffa445ed337d614a5cf6ba2fdfddf6cf2c57218cf7a4843f9",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "a136b331bebc80fe1b9ab884b3bcc71a505d527b09cd2c5b3072df82f5bd22d7",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "b6025cf087c03e0f60faf6c905a165f1c864b65b014a25dbe9daefbdf841f013",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "parts/picture": "81d68b54b8376ce7cdc2419fe8a39481c4f35b09aaaed4fe49537a0d75abec3b",
+    "parts/workbench": "abaa3b3b37e0fbe9cc5e6f68f70a4bdda41ab569f08da453b801c7d2b61bb067",
+    "parts/keeper": "c325f8c62902be94cbb8284aee2f435d94a6e9ac4ce5863140a97b58aa4b0a17",
+    "parts/work": "67088cf31f5d84fd81672b9a10ad1637395f33fc3779bad979a7635155125989",
+    "parts/window": "709845b67e04ae67b59bd5972bb06ded4626e82948417dec540a0b8390473cac",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    }
+  ],
+  "hashes": {
+    "made": [
+      "297c9f3b47f218afa7c88a1c41c347e919ded5afd18c150bb12f5bfd5890db04",
+      "0a7bac1e2dd37674644110e1899d7010e59086485d2a24a5607e8a8b7a325274"
+    ],
+    "from": [
+      "f937794d0c067f3366031741984e2c6195e69a9dc68a1703b451f126847a8c74",
+      "7665e171e523d043502d7e6c3032e4c7cd1a22fb5bdc663e53219fb0f3031848"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "was_in_use": "2026-12-27T19:01:06.775Z"
+}

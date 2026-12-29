@@ -1,0 +1,119 @@
+{
+  "number": 286,
+  "kind": "check",
+  "part": "*",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-27T23:19:47.863Z",
+  "ended": "2026-12-27T23:22:48.904Z",
+  "state": "done",
+  "why": null,
+  "cost": null,
+  "dollars": 1,
+  "minutes": 120,
+  "eyes": "wish",
+  "made_from": {
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "c7f0ae633194cc2b508a0f12c04195dce86c95a69e9efb139d6cf0b4b2df52ae",
+    "parts/website": "d7a99794eec4f2c9eb20489544c12fa49fb6d7ee3747cddfe8d6c0221367f179",
+    "parts/picture": "cbc5a5956844b64a62f2139b7d487b67ae263d2b59ba1b38e76387a2e36dba97",
+    "parts/workbench": "1aed2dd722d67024f13ef77515835493cac37c928b7822fd87bb48e57e7b10e7",
+    "parts/keeper": "50bdb72259205bb2aa7ca9fbd92be04a526abb4a832b7c8310ffeaa8160516c1",
+    "parts/work": "55f575654aa50d69e9a576c22e44b256cd8dacc5416e3120a6dfe8c6409f4223",
+    "parts/window": "07196bcb42ecbcb4f5c0882eade15e8a7e8aac78eee56103d053135c97be9608",
+    "parts/command": "41d2b97423338c649348e4b7895a9e4dfda52631f83ce165fcbefbd4b06c7c81"
+  },
+  "harbour": {
+    "job": "6b603fb7-10e3-4d3d-8e71-ff5d0ff69902",
+    "dispatch_id": "aa2f2078-c908-46a2-94cc-62b477efe45d",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "found": [
+    {
+      "wish": 1,
+      "text": "Nothing was built: it stops at needing Claude Code and its sign-in.",
+      "saw": "Build Bakery: a box about an AI already at work and no Claude Code on this computer",
+      "job": 286
+    },
+    {
+      "wish": 1,
+      "text": "The first paragraph of the Build box is meant for someone else: 'name a pretend one with --worker FILE' is nonsense to a person, and it sits above a second, different explanation.",
+      "saw": "Build Bakery box (probably because of where this test ran, but that is what the screen said)",
+      "job": 286
+    },
+    {
+      "wish": 1,
+      "text": "Demo, the easiest button on the first screen, gives the browser's 'Your file couldn't be accessed'.",
+      "saw": "website/index.html > Demo: ERR_FILE_NOT_FOUND",
+      "job": 286
+    },
+    {
+      "wish": 1,
+      "text": "Explorer promises all of Canon's own pages and then says this copy doesn't have them.",
+      "saw": "website > Explorer",
+      "job": 286
+    },
+    {
+      "wish": 1,
+      "text": "Picture and workbench were said to need no server, and both open to an empty page saying they need a web server and a terminal command.",
+      "saw": "made/picture/index.html and made/workbench/index.html",
+      "job": 286
+    },
+    {
+      "wish": 1,
+      "text": "Installing means Node, Claude Code, a terminal and a long npm address, and the page says nobody has tried it on a Mac, which is what I use.",
+      "saw": "website > Get the app",
+      "job": 286
+    },
+    {
+      "wish": 1,
+      "text": "Typing canon opened no browser that I could see; it printed a long address to copy. I had put a stand-in for the Mac's open command in its way, so this may be my doing.",
+      "saw": "terminal: 'This is the window. Put this address into a browser' although help says it opens the window in the browser",
+      "job": 286
+    },
+    {
+      "wish": 1,
+      "text": "My houseplant page was called 'Bakery', after the folder, and I was never asked for a name.",
+      "saw": "the window after Write it down",
+      "job": 286
+    },
+    {
+      "wish": 1,
+      "text": "I had to guess what the other folders (keeper, work, window) are for; keeper prints raw data with nulls.",
+      "saw": "their terminal commands",
+      "job": 286
+    },
+    {
+      "wish": 2,
+      "text": "Typing canon in another folder showed 'What can be opened' with path, NAME/PROJECT and Branch fields that I did not understand.",
+      "saw": "window opened from my home folder",
+      "job": 286
+    },
+    {
+      "wish": 3,
+      "text": "canon remove does not remove the program: after two yes/no questions it tells me to type npm uninstall -g canon-app myself.",
+      "saw": "terminal after canon remove",
+      "job": 286
+    },
+    {
+      "wish": 3,
+      "text": "I had to guess what '.canon/' is and whether deleting it would lose my work, until the last lines said descriptions stay.",
+      "saw": "canon remove questions",
+      "job": 286
+    },
+    {
+      "wish": 4,
+      "text": "There is no account or sign-in for Canon, and nothing says that none is needed.",
+      "saw": "website, app window and menu, canon help",
+      "job": 286
+    }
+  ],
+  "wishes": [
+    "Get it, and do with it what it is there for.",
+    "Come back to it another day, and find what you did.",
+    "Get rid of it again.",
+    "Get in with an account."
+  ]
+}

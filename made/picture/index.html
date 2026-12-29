@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The picture of Canon</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23b3a7e6'/%3E%3Ccircle cx='9' cy='14' r='4' fill='%234a3a93'/%3E%3Ccircle cx='16' cy='8' r='3' fill='%234a3a93'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: light dark; --ground: #fffefc; --ink: #1d1b2b; --quiet: #565264; --line: #d9d5cf; }
+  @media (prefers-color-scheme: dark) { :root { --ground: #18212a; --ink: #eceff3; --quiet: #b0bac4; --line: #34424e; } }
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100dvh; background: var(--ground); color: var(--ink); font: 1rem/1.35 Inter, system-ui, sans-serif; }
+  footer { display: flex; gap: 16px; align-items: center; min-height: 60px; box-sizing: border-box; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+  footer button { all: unset; box-sizing: border-box; flex: none; max-width: 45%; min-height: 44px; padding: 8px 18px; border: 1px solid var(--ink); border-radius: 22px; font-weight: 600; cursor: pointer; }
+  footer button:active { background: var(--line); }
+  footer button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  footer button[hidden] { display: none; }
+  footer p { margin: 0; color: var(--quiet); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+  footer b { color: var(--ink); margin-right: 6px; }
+  @media (max-width: 599px) { footer { min-height: 94px; gap: 12px; padding-inline: 12px; } footer p { font-size: .875rem; } footer b { display: block; font-size: 1rem; } footer .to { display: none; } }
+  @media (max-height: 420px) { footer { min-height: 0; padding-block: 4px; } footer p { -webkit-line-clamp: 1; } }
+</style>
+</head>
+<body>
+<main id="picture"></main>
+<footer><button type="button" id="back" hidden>Back<span class="to"></span></button><p aria-live="polite"><b id="where"></b><span id="about">The picture is on its way.</span></p></footer>
+<script type="module">
+import { picture } from './picture.js'
+const $ = id => document.getElementById(id)
+const wanted = () => { try { return decodeURIComponent(location.hash.slice(1)) } catch { return location.hash.slice(1) } }
+const answer = await fetch('picture.json').catch(() => null)
+if (!answer?.ok) $('about').textContent = 'The example could not be loaded. Load this page again.'
+else {
+  const project = await answer.json(), pages = new Map(project.pages.map(p => [p.id, p]))
+  const first = text => { const p = text.split('\n').find(r => r.trim() && !/^\s*[#|]/.test(r)) ?? ''; const s = p.replace(/^\s*[-*]\s+/, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`]/g, ''); return /^.*?[.!?](?=\s|$)/.exec(s)?.[0] ?? s }
+  let page = project.first
+  const say = (id, place) => {
+    page = id
+    const p = pages.get(id), whole = !place
+    const up = whole ? null : id === project.first || place !== id && project.pages.some(q => q.parent === id) ? p : pages.get(p.parent)
+    $('where').textContent = p.title; $('about').textContent = first(p.text)
+    $('back').hidden = whole
+    $('back').querySelector('.to').textContent = !up || up.id === project.first ? ' to the whole' : ` to ${up.title}`
+    document.title = whole ? 'The picture of Canon' : `${p.title}, in the picture of Canon`
+  }
+  const p = picture($('picture'), project, {
+    moved({ place, page: id, reading }) {
+      const same = wanted() === place, scrolled = reading && id === page && /@r/.test(place)
+      if (!same) history[scrolled ? 'replaceState' : 'pushState'](null, '', place ? '#' + encodeURI(place).replace(/#/g, '%23') : location.pathname + location.search)
+      say(id, place)
+    },
+  })
+  say(project.first, '')
+  $('back').addEventListener('click', () => p.back())
+  addEventListener('popstate', () => p.go(wanted()))
+  if (wanted()) p.go(wanted())
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+{
+  "number": 193,
+  "kind": "build",
+  "part": "work",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T13:15:55.414Z",
+  "ended": "2026-12-27T13:28:09.830Z",
+  "state": "done",
+  "why": null,
+  "cost": 3.648013,
+  "dollars": 20,
+  "minutes": 90,
+  "from": 186,
+  "changed": [
+    {
+      "page": "app/work/round.md",
+      "line": "**Check** the parts that were built, those that use one of them as a finished part, and the whole. If the project has [tests](../keeper/files.md) of its own, they run first, because they cost nothing. How many look at it goes by [how much has changed](#who-looks-at-it)."
+    },
+    {
+      "page": "app/work/round.md",
+      "line": "**Sort** what came out wrong. What the pages say clearly is **[mended](../../process/faults.md#mended-or-built-again)** if it is a few lines, which is five at most and no more than half of the part, and otherwise **built again**, the worst first, and checked and sorted again. After a mend only the lines that were mended are checked, and the others are [carried over](../keeper/files.md#what-needs-building-and-checking). This goes on until nothing of that kind is left, or the next turn wouldn't fit into the money. A line that was tried and is true isn't built for, whatever the sorter says about it. What came out wrong again after it was mended is built again, and what came out wrong twice isn't built a third time, where changing a part counts like making it anew."
+    },
+    {
+      "page": "app/work/round.md",
+      "line": "Without an amount, the app suggests what the last round cost and a quarter more, or the limits of the parts that need building if there was none. It can be changed before Start."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "**Make it** writes the lines into the pages, as one change that can be put back in one step, and has the parts built and the changed lines tried. That is a [round](round.md) for these parts, with one amount."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "**Try it first** builds the same thing beside what is in use, and changes neither the pages nor what is in use. It opens at an address of its own, with a copy of what the software has saved, so that nothing real is touched. Then there are three buttons: **Take it**, which costs nothing more, **Change it**, which goes on from there, and **Leave it**. Two proposals can be tried beside each other."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "**Take it** after that writes the lines into the pages and puts in use what was tried, in one step that can be put back, without building again. If the pages or the builds have changed meanwhile so that it no longer fits, it says so and builds instead, after another yes."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "**What becomes of a ticket** goes by its lines alone: it is *proposed*, *being made*, *done* or *back to you*. It is done when every one of its lines has been tried on what was built and is true, or its owner has said that it is so. If one isn't, only this ticket stays open, with what was seen. The others don't wait for it."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "**For Harbour** such a program comes with the app, and `canon take --harbour FILE` uses it. `FILE` is the same small file about the workspace that the [relay](workers.md#the-owners-relay) has, and it goes the same way, through the owner's own Harbour client. `\"search\"`, `\"state\"` or `\"ids\"` in it say which tickets are taken, and without any of them it says how many there are and takes none."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "It asks that client for `GET issues?limit=250`, and for the next page with `after` as long as `pageInfo.hasNextPage` says so, and gets `{ issues: [{ id, identifier, title, description, state: { name, type }, url }], pageInfo }`. With `\"search\"` it asks for `GET search?q=WORDS`, which has no further pages. `\"state\"` is the name or the type of a state, and `\"ids\"` are identifiers such as `ENG-42`."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "In the pile, `id` is the identifier, `text` the description and `from` the address, or the identifier if there is none. Tickets that are done or cancelled aren't taken unless `\"ids\"` names them."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "What it tells becomes a comment on the ticket, and *done* closes it: `POST issues/ID/comments` with `{ body }`, and then `PATCH issues/ID` with `{ stateId: \"done\" }`. If Harbour refuses that state, the comment stays, and it says that the ticket has to be closed by hand."
+    }
+  ],
+  "made_from": {
+    "app/work.md": "06dc4113b52474d1908b92b623511c533d4b54fe363a3a1310b696a0c2658332",
+    "app/work/workers.md": "c50d96ecd92640e41f02bd0612e0f7163bc4a64c8846696659910ad3113ea108",
+    "app/work/round.md": "0d058509a94a894e856877e96f271f30a3ae71765d0fe4b401ba92833eddb6a0",
+    "app/work/decide.md": "1e1a4fdca624ef5fbb686b0695a8e1f321ddf16049e8493ccc4ae142b02303d6",
+    "app/work/say.md": "28dde34260584b644e9a673239648e8d2357c1c90d9fa79315b36ce7fa5f12cb",
+    "app/work/proposals.md": "a5b8826c56411cce713d3b5cee2c4adfb61dd098a1934e6ccc4e9eac31f26995",
+    "app/work/tickets.md": "1658ca0230b8a76a930d31ea3dd4de9a576b9985d7a5d3183cdb5a5f5ca40333",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "a136b331bebc80fe1b9ab884b3bcc71a505d527b09cd2c5b3072df82f5bd22d7",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "b6025cf087c03e0f60faf6c905a165f1c864b65b014a25dbe9daefbdf841f013",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "packs/dispatch-api.md": "b9f194e492b7783f35ac8f8285be39112a379865896128a1c103e7f7caddaa3c",
+    "parts/keeper": "c325f8c62902be94cbb8284aee2f435d94a6e9ac4ce5863140a97b58aa4b0a17",
+    "parts/window": "8826d71607d23355342dad523f50ab6d5ba38ffc34762f981558c69902371a02",
+    "parts/command": "f937794d0c067f3366031741984e2c6195e69a9dc68a1703b451f126847a8c74",
+    "parts/workbench": "abaa3b3b37e0fbe9cc5e6f68f70a4bdda41ab569f08da453b801c7d2b61bb067",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/building-agent.md": "2bb2dc9e78c0e78531139107d8c943b5f37bcaacaf462b350b23cc54929ff059"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "dispatch-api",
+      "chosen": false
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "building-agent",
+      "chosen": true
+    }
+  ],
+  "hashes": {
+    "made": [
+      "67088cf31f5d84fd81672b9a10ad1637395f33fc3779bad979a7635155125989",
+      "4992ea5ac1b6a847962968bbd95df2c0ea300eaeec89ed72474e67a40ad9e651"
+    ],
+    "from": [
+      "14d8dc9ec84ef5fa4a49b136e266d75c8072d208627f5759150b19c3a8aa225a",
+      "5a4bd0d683bdb29bb33e28f87980f92e74d95fdc2dc87dca7963628f7ef516e3"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "was_in_use": "2026-12-27T14:34:15.056Z"
+}

@@ -1,0 +1,26 @@
+{
+  "number": 296,
+  "kind": "sort",
+  "part": null,
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T00:25:51.729Z",
+  "ended": "2026-12-28T00:27:55.536Z",
+  "state": "done",
+  "why": null,
+  "cost": 0.444859,
+  "dollars": 0.56,
+  "minutes": 10,
+  "harbour": {
+    "job": "f05a84ca-be8a-4789-ac48-1b51b48362af",
+    "dispatch_id": "b6d6dec2-8139-41ef-8c16-d15a5e34f52d",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "read_notes": [
+    280,
+    281,
+    282
+  ]
+}

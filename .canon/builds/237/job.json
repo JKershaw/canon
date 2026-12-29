@@ -1,0 +1,14 @@
+{
+  "number": 237,
+  "kind": "sort",
+  "part": null,
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T15:56:57.586Z",
+  "ended": "2026-12-27T15:57:00.493Z",
+  "state": "failed",
+  "why": "You've hit your 5-hour limit \u00b7 resets 5:40pm (UTC)",
+  "cost": 0,
+  "dollars": 2,
+  "minutes": 10
+}

@@ -1,0 +1,97 @@
+{
+  "number": 189,
+  "kind": "build",
+  "part": "keeper",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T13:08:04.758Z",
+  "ended": "2026-12-27T13:14:36.040Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.086113,
+  "dollars": 15,
+  "minutes": 60,
+  "from": 184,
+  "changed": [
+    {
+      "page": "app/keeper.md",
+      "line": "`k.begin`, `k.folder`, `k.whole` and `k.goes` also take `proposal`, a number. Then they work with the pages as they would be if that [proposal](work/proposals.md) were agreed to, and `job.json` names it. Nothing in `canon/` changes by that. What is built so is kept and isn't put in use, and what a check finds about it counts for the project only once it is in use."
+    },
+    {
+      "page": "app/keeper.md",
+      "line": "`k.proposal(number, changes)` writes down what became of a proposal: `state`, the `round` that makes it, and `beside`, the address where it is being tried. `k.tickets(list)` adds tickets, or changes those with the same `id`. So whoever has only the Keeper, such as the log for the other projects, also knows what waits, what is being made and what is done."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`kind` is `read`, `build`, `check`, `sort`, `say`, `take`, `light` or `explain`. A check also has `eyes`, which is `lines`, `wish` or `missed`. `proposal` is there if it was built or checked with the lines of a proposal that nobody has agreed to yet. The jobs of a [round](../work/round.md) have the same `round`, a number."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`proposals.json`: [what could be](../work/proposals.md), a list of `{ number, when, name, from, state, lines, touches, round, beside }`, with the states of `proposed` in [Asking and doing](../service.md#what-can-be-asked). `lines` is `[{ page, text, was, after, for, out }]`: `after` is the text of the line before it, or its heading, so that its place is found again, and `out` is the reason if it was taken out. `touches` holds only what a reader said, because the rest is worked out each time."
+    }
+  ],
+  "made_from": {
+    "app/keeper.md": "c05b49fbaf4ab113db11014bd99c4f0326f465dd0eaa5a645a9fbb6be00a0838",
+    "app/keeper/files.md": "e7955c15cbae9e36e5b0b4fc803d27b525033ca7c1a62a63a6fdce35d1900101",
+    "app/keeper/projects.md": "d81086719751dd23afd0563aceec6ea975600c0b428c68b88723003cf224db60",
+    "app/keeper/packs.md": "a7a17bc7dfc400d60f912e256ee2326f03305a0853e6fdfe06cb3a84db202663",
+    "app/keeper/review.md": "d464634c793fd03b0bc3e522e7bff50b4d3738465e941c1387f8e7ed9f7b12e8",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "a136b331bebc80fe1b9ab884b3bcc71a505d527b09cd2c5b3072df82f5bd22d7",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "b6025cf087c03e0f60faf6c905a165f1c864b65b014a25dbe9daefbdf841f013",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/reading-from-github.md": "89f980b5f4defe1b4ca761292eb1368404f7d60cdfbd9250fb3a09909dab5b76",
+    "parts/work": "14d8dc9ec84ef5fa4a49b136e266d75c8072d208627f5759150b19c3a8aa225a",
+    "parts/workbench": "abaa3b3b37e0fbe9cc5e6f68f70a4bdda41ab569f08da453b801c7d2b61bb067"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": false
+    },
+    {
+      "name": "reading-from-github",
+      "chosen": false
+    }
+  ],
+  "hashes": {
+    "made": [
+      "c325f8c62902be94cbb8284aee2f435d94a6e9ac4ce5863140a97b58aa4b0a17",
+      "cb1b4ea653749ebbffdba790f879659aaffcf188d955699583987db8091982be"
+    ],
+    "from": [
+      "aa9d8ab54ed1ee06f194e1260e7c5f9768c7370ac37840e4cdc97af7d6de2c00",
+      "df01a0e29005f5a137d70d086e557f9066a63b582c3bac1cc75dbd837bd0a1d8"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "was_in_use": "2026-12-27T14:21:33.311Z"
+}

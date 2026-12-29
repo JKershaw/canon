@@ -1,0 +1,217 @@
+{
+  "number": 306,
+  "kind": "build",
+  "part": "keeper",
+  "worker": "Harbour (through the owner's relay)",
+  "model": null,
+  "started": "2026-12-28T06:43:56.650Z",
+  "ended": "2026-12-28T07:09:10.605Z",
+  "state": "done",
+  "why": null,
+  "cost": 6.511888,
+  "dollars": 20.81,
+  "minutes": 120,
+  "from": 300,
+  "changed": [
+    {
+      "page": "app/keeper.md",
+      "line": "Whatever it writes appears complete or not at all, also when the computer goes off in the middle. What that leaves behind, such as a lock that nobody holds any more, never keeps anybody from writing afterwards."
+    },
+    {
+      "page": "app/keeper/standing.md",
+      "line": "The first one is written by whoever [sorts](../work/decide.md#who-makes-the-list) after a check, who also says which lines it rests on, is kept with its day, and costs nothing extra. Until there is one, it is the opening paragraph of the first page, and says that nobody has tried it yet if that is so."
+    },
+    {
+      "page": "app/keeper/standing.md",
+      "line": "**Little**: What matters most, and with it the whole used once from beginning to end, the way its owner would. What is wrong there is written down like anything else that [a checker saw](../../process/checking.md): A game, a sketch, something for one evening"
+    },
+    {
+      "page": "app/keeper/standing.md",
+      "line": "Then the fifth sentence is: \"This is a good place to stop. Two small things stay open.\" It has the button **Take stock**, and what could still be done stands below it in small."
+    },
+    {
+      "page": "app/keeper/lines.md",
+      "line": "A quote or a block of code belongs to the paragraph or the point before it. If there is none before it under the same heading, it is a line of its own."
+    },
+    {
+      "page": "app/keeper/lines.md",
+      "line": "When the part was **changed**, it goes on counting unless its line was given to the builder, to change or as a [mend](due.md#building). It is then called **carried over**, whether it was yes, no or can't tell."
+    },
+    {
+      "page": "app/keeper/lines.md",
+      "line": "When the files of a build are the same, to the byte, as those of the one before, everything goes on counting and nothing is carried over. `NOTES.md` doesn't count as one of these files."
+    },
+    {
+      "page": "app/keeper/lines.md",
+      "line": "**A neighbour has changed.** Each answer names the finished parts that were in play when the line was tried. If none of these is another one now, the answer goes on counting. If one was changed, it goes on counting and is carried over. If one was made anew, the answer is **out of date**: \"It was true when somebody last tried it, on 27 December. Since then Command was made anew.\""
+    },
+    {
+      "page": "app/keeper/lines.md",
+      "line": "**The software has changed:** the files of the part, or of a neighbour that was in play, are other ones than when the line was true."
+    },
+    {
+      "page": "app/keeper/due.md",
+      "line": "A part has to be built when it never was, or when one of its pages has changed since, or a pack that it was made with."
+    },
+    {
+      "page": "app/keeper/due.md",
+      "line": "In a project with `parts`, when the first page or the page about how the parts meet has changed, the app says so at every part, and a person decides which ones to build again. `build` without a name leaves those out and names them."
+    },
+    {
+      "page": "app/keeper/due.md",
+      "line": "When a part was changed five times in a row, the mends of one round counting as one, the app says that making it anew would show whether the pages still say everything, and what that costs. It changes the part all the same, unless somebody chooses that."
+    },
+    {
+      "page": "app/keeper/due.md",
+      "line": "A person can always choose the other way, and sees what each may cost."
+    },
+    {
+      "page": "app/keeper/due.md",
+      "line": "A line that a check is trying at this moment isn't tried by a second one. A check that is asked for meanwhile leaves it out and says which job tries it. If none are left, it doesn't begin and says so."
+    },
+    {
+      "page": "app/keeper/due.md",
+      "line": "`perhaps_changed`: Only the first page or the page about how the parts meet has changed, or a finished part that it uses is another one than when it was built or last checked, or nobody can tell"
+    },
+    {
+      "page": "app/keeper/projects.md",
+      "line": "Each says how it stands in a few words and when it last changed. Those that are open now are marked."
+    },
+    {
+      "page": "app/keeper/projects.md",
+      "line": "Taking one off the list deletes nothing."
+    },
+    {
+      "page": "app/keeper/projects.md",
+      "line": "**What is nearby.** Folders with a description that the app finds by itself, two levels down from where it was started and in the home folder. Each is a button with its name, its place and when it last changed. Then come those opened before."
+    },
+    {
+      "page": "app/keeper/projects.md",
+      "line": "The first sentence says what this is, where it is from, of which day, and that it is only for looking. For one that came with the app it says that, and with which version."
+    },
+    {
+      "page": "app/keeper/projects.md",
+      "line": "In a project that is only for looking, whoever explains is Claude Code, which may only read and search there, or the person's own command. It is never one that the project names. With a command of their own, the app says first that somebody else's words go to it, and that they could ask it to do something."
+    },
+    {
+      "page": "app/keeper/projects.md",
+      "line": "If a repository can't be had, the app says what `git` said and what to do. It doesn't try again until somebody presses or an hour has gone by."
+    },
+    {
+      "page": "app/keeper/projects.md",
+      "line": "No password that is in an address is shown or kept."
+    },
+    {
+      "page": "app/keeper/packs.md",
+      "line": "**A pack's own page** shows what it leads to, and which pages use it, here and in the other projects on the list. Before somebody changes it, the app says how many parts would then have to be built again."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`data`: the folder for what the software saves. The same rules hold for it, and it isn't inside the one for what was built, nor the same one in other letters, as `Made` and `made` are on many computers."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`history/`: Every version of a page that was saved with the app, or that the app found changed, as `DAY-TIME/` and the page's path: no"
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`kind` is `not_true`, `cannot_tell`, `decided`, `contradiction`, `light`, `packs`, `said` or `round`, for a round whose result is worse than what is in use. `sort` is one of the [five kinds](standing.md#five-kinds-of-open-things): `wrong`, `in_the_way`, `question`, `better` or `wish`. `about` is `[{ page, line }]`."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`recommended` is a letter, `reason` why in the sorter's own words, and `continues` what goes on without an answer. `by_itself` is the day on which Canon takes the recommended one, or `null` if it never does."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`matters.json` is a list of `{ page, line, why, behind, by, not }`: `behind` is a list of `{ part }` or `{ page, line }`, what is of no use while the line isn't true. `by` is `canon`, `person`, or `ai` if an AI has said it [in a terminal](../command.md#for-every-command), and `not` is true if the owner has said that the line doesn't matter that much."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`stocks.json` is `{ can, care, stocks }`. `care` is `{ proposed, why, job }`, what Canon proposes. `can` is `{ text, when, job, lines }`, the first sentence of how it stands, where `lines` is `[{ page, line }]`, the lines that it rests on. `stocks` is a list of `{ number, name, when, revision, can, wrong, unknown, why, cost, open }`, where `open` is `[{ page, line, sort }]`."
+    }
+  ],
+  "made_from": {
+    "app/keeper.md": "a0d43272c5e70a36c1735b021ce06725eb13abb847a58739d7a4ad858fddb619",
+    "app/keeper/standing.md": "be68f353c7d407879cafba2f7327a367746b0bfd3f1205f6c306b92651e2f182",
+    "app/keeper/lines.md": "dccd370b4e200396cadfe26cf25fda06830b5f8b4a47734635e6b16e297268ba",
+    "app/keeper/due.md": "63bdd3f2300f14869ed7c6a234f671eb5dcbb70eef89a99f02a333358aee9e97",
+    "app/keeper/projects.md": "c1402a812f67c7c18af56d785e6f76a7b6baf5c1b45f5c098cca94e53efa0e1a",
+    "app/keeper/packs.md": "29c1de1431294462490890304acd45fc0138850e04c0b5ad497f0d75847c98ad",
+    "app/keeper/files.md": "99fe98bd233898f2f249f06667477d340d2a438956ebb812fed3b71ee7acd291",
+    "app/keeper/snapshot.md": "9072e584faf375f374a6955450ca71588b10836939847804976b8fa84b988183",
+    "app/keeper/calls.md": "8a8b04535e122896d734b6b5190c772c719116d3eb0a562211e6809c24301654",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "8a7bf8e4c585f7a5077d472c176ee7eea4f2ff8a1c4b0f3a6f928da8ff41d603",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "packs/reading-from-github.md": "89f980b5f4defe1b4ca761292eb1368404f7d60cdfbd9250fb3a09909dab5b76",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "parts/work": "abdd1aad7f8e5578c76382a8d7d8896ed803e92868adf64a7bf732d32c88568b",
+    "parts/command": "ec962c1605f30fe0d0348ad987788d2f024ffaa37652aac2cceafe78a11307c5",
+    "parts/workbench": "c0ed10b1e1dc286ffc8f1f48034f20e1a90c6be2a0306c3a2fbca7ca050997c0"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "reading-from-github",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": false
+    }
+  ],
+  "harbour": {
+    "job": "ebbe6538-5720-4cac-9a15-ee610871ac67",
+    "dispatch_id": "ce7010db-cdf3-426f-b306-6b6834c71033",
+    "spool": null,
+    "refused": [],
+    "stop": null
+  },
+  "files": "3c2bef4f0761393110e97b2cd76398ad5291a9d27e8a67a1edc467191342207e",
+  "hashes": {
+    "made": [
+      "533e92d1fcd232293c6e3c5e5e4dcf23adee5abe712b1b5cd47837c036244a88",
+      "3c2bef4f0761393110e97b2cd76398ad5291a9d27e8a67a1edc467191342207e"
+    ],
+    "from": [
+      "e3991427c8849d14d51fa8b311584e4be48f83dc525be7a9057bc19b71b0f0ba",
+      "3e5c84d2133c6b4df751d782627b37e68f86e4d99f46bb2d98ad1afe5cff8c40"
+    ]
+  },
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "extra": true,
+  "was_in_use": "2026-12-28T16:32:29.604Z",
+  "used": [
+    [
+      "2026-12-28T07:09:10.605Z",
+      "2026-12-28T16:32:29.604Z"
+    ]
+  ]
+}

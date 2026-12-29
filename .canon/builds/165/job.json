@@ -1,0 +1,105 @@
+{
+  "number": 165,
+  "kind": "build",
+  "part": "work",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-26T19:16:39.978Z",
+  "ended": "2026-12-26T19:25:24.912Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.548848,
+  "dollars": 8,
+  "minutes": 40,
+  "from": 149,
+  "changed": [
+    {
+      "page": "app/work/workers.md",
+      "line": "To check, it holds the pages in `canon/`, a copy of everything that is in use in `made/`, or, in a round, of what the round would put in its place, without the builders' notes, and an empty folder `tries/` for whatever the checker makes. Its message ends with the lines to try, each starting with its number and a full stop, as `12. The text`. Where it also says which numbers they are, it names no line that isn't among them: \"6 to 9\" stands there only if 7 and 8 are to be tried as well."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "Stop writes `stop.requested`, also when the answer has come already or the app was started again since, so that it reaches the driver. That is so as well while the app starts what came back or runs the project's tests with it: then it isn't put in use, whatever the tests say, what was in use stays, and the tests count as not run, and not as ended with something. The app says that Stop is confirmed only when the driver has written `stop.confirmed`, also after it was started again, and until then it says that Stop was asked for and not that somebody stopped it. A `stop.confirmed` that comes later counts all the same: also after the app has stopped waiting for it, after the job has ended, or after the app was started again. From then on the job's record, `canon wait`, the status, the window and `outcome.json` say that Harbour has confirmed it, and when. A result that comes for a job that was stopped, or that names another job, is never used."
+    },
+    {
+      "page": "app/work/decide.md",
+      "line": "**Nobody sorts when there is nothing to sort.** When every line that was tried is true, and no builder's notes have come since the last sort, the list stays as it is. What was set aside for the sorter isn't spent, and the app says \"Nothing new to decide\"."
+    },
+    {
+      "page": "app/work/decide.md",
+      "line": "When several checks of a project run at the same time, one sort after the last of them goes through what came of all."
+    }
+  ],
+  "made_from": {
+    "app/work.md": "b1742cff5f00be0f8495c9e46f14407d6efcef838d51a6962d449710940d44b9",
+    "app/work/workers.md": "fdbc3d1782f035d1b254e35c073c1de7a8a56de4341799781b64b3c9f1b3e0a3",
+    "app/work/round.md": "d863f659b126064b602fc75d541399e44fd784b013a0694d58c9cf229a220c51",
+    "app/work/decide.md": "1e1a4fdca624ef5fbb686b0695a8e1f321ddf16049e8493ccc4ae142b02303d6",
+    "app/work/say.md": "8360694cd103cbb49f50d33d6866780816c530a0bc85767a8bbc293473da05e0",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "132b08101b3997cf57a38f5ac3800480ed50b163abfa4e46b9d1944c63a48467",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/quiet-tool.md": "8469c3463788d422de2ac37c0b0c41f95eb5c872def331f4049ba5128cd4cbd7",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "packs/dispatch-api.md": "b9f194e492b7783f35ac8f8285be39112a379865896128a1c103e7f7caddaa3c",
+    "parts/keeper": "8b95f455a2c56ba2fdb27edd7cb80ea27c9be70dbb9aaf49c9779a641d2a6cfc",
+    "parts/window": "8826d71607d23355342dad523f50ab6d5ba38ffc34762f981558c69902371a02",
+    "parts/command": "809a4dc5535490e3ca583640b25b8483a1334963b23a827575005a267d18b5e6",
+    "parts/workbench": "547ae62441f0ec4bebb5c93c3afe55589180ea4ee5d1ee9bc2c5bf4fd5a404fd",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/building-agent.md": "2bb2dc9e78c0e78531139107d8c943b5f37bcaacaf462b350b23cc54929ff059"
+  },
+  "in_use": false,
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "quiet-tool",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "dispatch-api",
+      "chosen": false
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "building-agent",
+      "chosen": true
+    }
+  ],
+  "hashes": {
+    "made": [
+      "16169387f73168a1be6278accaa4feab37e661ed042fe91271a75c0b04414b2b",
+      "1e21279b326450330df52c8f99c96cbe0d91b7a3ee5e33189c33044b7b77acd0"
+    ],
+    "from": [
+      "5c8a516342db162c3423fab262875e901c32ca5ca18f79b41b6ae9cd742ae3d1",
+      "fb51224cba1ece71bb248fedfe8d1338ac881be6266df006fad41aaa850b465e"
+    ]
+  },
+  "was_in_use": "2026-12-27T00:04:45.328Z"
+}

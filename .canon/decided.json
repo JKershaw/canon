@@ -1,0 +1,748 @@
+{
+  "website": [
+    {
+      "page": "website/explorer.md",
+      "line": "A page's title is its `#` heading, and its opening paragraph is the first paragraph under it. The groups and order of the packs come from the headings and links in `packs.md`. Which page belongs to which is as [Pages](../mechanics/pages.md) says: to the one whose folder it is in, or else to the first page that links to it, reading from `canon.md` downwards.",
+      "asked": "In which order do the pages under another page stand, and where does one go that lies in its folder but isn't named on it?",
+      "decided": "In the order in which the page names them. Those in its folder that it doesn't name come after them.",
+      "answer": "Yes, write that down, so that it stays so"
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "A page's title is its `#` heading, and its opening paragraph is the first paragraph under it. The groups and order of the packs come from the headings and links in `packs.md`. Which page belongs to which is as [Pages](../mechanics/pages.md) says: to the one whose folder it is in, or else to the first page that links to it, reading from `canon.md` downwards.",
+      "asked": "What if there is no page for the folder that a page is in, but there is one for a folder further up?",
+      "decided": "It belongs to the nearest page further up. No page is in that position now.",
+      "answer": "Yes, write that down, so that it stays so"
+    },
+    {
+      "page": "website/example.md",
+      "line": "The visitor can swap the style between Calm page, [Fairground poster](../packs/fairground-poster.md) and [Till receipt](../packs/till-receipt.md). The style changes and the bakery stays the same. The styles go by their full names, on a phone as well.",
+      "asked": "Where do \"Build it again\" and \"Start again\" go when they don't fit beside the three style names?",
+      "decided": "Into a row of their own below the names. This is so from 641 to 929 pixels wide and from 1180 to 1279. Between 1180 and 1279 the website's panel is 52 pixels lower, so that everything stays in the first view.",
+      "answer": "keep"
+    },
+    {
+      "page": "website/example.md",
+      "line": "The description is the [bakery](../examples/bakery.md), exactly as written there, starting with only its first sentence showing. Each press adds one more line. A visitor who does not want to choose can press \"Add the next line\" all the way to the end.",
+      "asked": "How does somebody choose which line to add, if only the first one shows?",
+      "decided": "'+ more' beside a line adds the next line under it. 'Add the next line' goes from top to bottom."
+    },
+    {
+      "page": "website/example.md",
+      "line": "The description is the [bakery](../examples/bakery.md), exactly as written there, starting with only its first sentence showing. Each press adds one more line. A visitor who does not want to choose can press \"Add the next line\" all the way to the end.",
+      "asked": "How does one get back to the beginning?",
+      "decided": "A button, 'Start again', appears as soon as a line was added."
+    },
+    {
+      "page": "website/example.md",
+      "line": "Every line that is added changes something the visitor can see, and the change is picked out for a moment. The website is drawn as well as written: the buns, the dog, the puddles. The new line and the thing that changed are on screen together, every time, without the visitor scrolling. That holds from a small phone to a large monitor, and from the first line to the last.",
+      "asked": "How do the new line and the change stay on screen together on a small phone?",
+      "decided": "The description and the website each have a box that fits the screen and moves to what is new."
+    },
+    {
+      "page": "website.md",
+      "line": "It has five parts, in this order: the introduction, the [example](website/example.md), [try it](website/try-it.md), the [app](website/app.md) and the [explorer](website/explorer.md). A visitor can jump between them from anywhere on the page.",
+      "asked": "Where are the ways to the five parts?",
+      "decided": "At the bottom on a phone and at the top on a computer, as Intro, Example, Try it, App and Explorer."
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "It starts at the top page, Canon. Following a link opens that page here. The visitor can always see where they are in the tree, go back up, and see the whole tree at a glance. No part of the tree is cut off or hidden behind a scroll of its own.",
+      "asked": "Where does the tree stand?",
+      "decided": "Under the open page. 'All pages' beside the way to the page leads to it."
+    },
+    {
+      "page": "website/explorer.md",
+      "line": "The pages use headings, paragraphs, tables, bold, italics, inline code, blocks of code, links, quotes, and bulleted and numbered lists. Lists can be nested, by two spaces under a bullet and three under a number. A quote can hold paragraphs and lists. Nothing else.",
+      "asked": "Two pages contain pictures. What becomes of them?",
+      "decided": "Each is a link with its description, leading to the picture on GitHub."
+    },
+    {
+      "page": "website.md",
+      "line": null,
+      "asked": "What if somebody comes back to the tab?",
+      "decided": "The lines, the style and the typed idea are kept until the tab is closed."
+    }
+  ],
+  "keeper": [
+    {
+      "page": "app/keeper.md",
+      "line": "Whatever it writes appears complete or not at all, also when the computer goes off in the middle. What that leaves behind, such as a lock that nobody holds any more, never keeps anybody from writing afterwards.",
+      "asked": "What is done with a folder or a link that lies where the lock belongs?",
+      "decided": "After two seconds it is removed, with what is in it: nobody holds it."
+    },
+    {
+      "page": "app/keeper/lines.md",
+      "line": "A quote or a block of code belongs to the paragraph or the point before it. If there is none before it under the same heading, it is a line of its own.",
+      "asked": "What counts as a quote or a block of code?",
+      "decided": "Also code set in four places further than what it follows, and a row without '>' that goes on a quote."
+    },
+    {
+      "page": "app/keeper/lines.md",
+      "line": "When the part was **changed**, it goes on counting unless its line was given to the builder, to change or as a [mend](due.md#building). It is then called **carried over**, whether it was yes, no or can't tell.",
+      "asked": "Which lines were given to the builder, if whoever begins the build doesn't say?",
+      "decided": "The new, changed and mended ones."
+    },
+    {
+      "page": "app/keeper/lines.md",
+      "line": "**A neighbour has changed.** Each answer names the finished parts that were in play when the line was tried. If none of these is another one now, the answer goes on counting. If one was changed, it goes on counting and is carried over. If one was made anew, the answer is **out of date**: \"It was true when somebody last tried it, on 27 December. Since then Command was made anew.\"",
+      "asked": "Does the owner's yes go out of date when a neighbour is made anew, and what of an accepted line?",
+      "decided": "The yes goes out of date like any answer. What was accepted is a decision, and holds as carried over."
+    },
+    {
+      "page": "app/keeper/standing.md",
+      "line": "Then the fifth sentence is: \"This is a good place to stop. Two small things stay open.\" It has the button **Take stock**, and what could still be done stands below it in small.",
+      "asked": "Which lines that matter most need the second look, with usual or great care?",
+      "decided": "Those that a checker or the builder called true. What the owner answered or accepted needs none."
+    },
+    {
+      "page": "app/keeper/standing.md",
+      "line": "**Little**: What matters most, and with it the whole used once from beginning to end, the way its owner would. What is wrong there is written down like anything else that [a checker saw](../../process/checking.md): A game, a sketch, something for one evening",
+      "asked": "How often is the whole used with little care?",
+      "decided": "Once since it was last made anew, not again after every change."
+    },
+    {
+      "page": "app/keeper/projects.md",
+      "line": "Taking one off the list deletes nothing.",
+      "asked": "What opens a project again that was taken off the list?",
+      "decided": "Anything asked or done with it by one who opened it afterwards. Listing the projects doesn't, and neither does an app that was open already."
+    },
+    {
+      "page": "app/keeper/projects.md",
+      "line": "**What is nearby.** Folders with a description that the app finds by itself, two levels down from where it was started and in the home folder. Each is a button with its name, its place and when it last changed. Then come those opened before.",
+      "asked": "Where was the app started from, if it runs in the home folder?",
+      "decided": "Also the folder that the shell's PWD names."
+    },
+    {
+      "page": "app/keeper/projects.md",
+      "line": "The first sentence says what this is, where it is from, of which day, and that it is only for looking. For one that came with the app it says that, and with which version.",
+      "asked": "What does the list say of a project that is only for looking, besides that?",
+      "decided": "How it stands, without saying a second time that it is only for looking."
+    },
+    {
+      "page": "app/keeper/projects.md",
+      "line": "No password that is in an address is shown or kept.",
+      "asked": "How much of an address is hidden if the password holds / or @?",
+      "decided": "Everything up to the last @."
+    },
+    {
+      "page": "app/keeper/packs.md",
+      "line": "**A pack's own page** shows what it leads to, and which pages use it, here and in the other projects on the list. Before somebody changes it, the app says how many parts would then have to be built again.",
+      "asked": "Where do the pages of other projects come from?",
+      "decided": "Folders are read as they are now. For an address, only that it uses the pack, as last seen."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`data`: the folder for what the software saves. The same rules hold for it, and it isn't inside the one for what was built, nor the same one in other letters, as `Made` and `made` are on many computers.",
+      "asked": "How are data and made compared?",
+      "decided": "By where they really lead, links followed."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`history/`: Every version of a page that was saved with the app, or that the app found changed, as `DAY-TIME/` and the page's path: no",
+      "asked": "How are the words from before known in a project with no history yet?",
+      "decided": "They are remembered in the person's folder, and written into .canon/history/ only once a page has changed."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`kind` is `not_true`, `cannot_tell`, `decided`, `contradiction`, `light`, `packs`, `said` or `round`, for a round whose result is worse than what is in use. `sort` is one of the [five kinds](standing.md#five-kinds-of-open-things): `wrong`, `in_the_way`, `question`, `better` or `wish`. `about` is `[{ page, line }]`.",
+      "asked": "What of a question that names a line in words that no page has?",
+      "decided": "It is kept as a question about that page."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`matters.json` is a list of `{ page, line, why, behind, by, not }`: `behind` is a list of `{ part }` or `{ page, line }`, what is of no use while the line isn't true. `by` is `canon`, `person`, or `ai` if an AI has said it [in a terminal](../command.md#for-every-command), and `not` is true if the owner has said that the line doesn't matter that much.",
+      "asked": "Can an AI change what the owner said matters most?",
+      "decided": "No, it is refused."
+    },
+    {
+      "number": 815,
+      "page": "app/keeper/projects.md",
+      "line": "No password that is in an address is shown or kept.",
+      "asked": "What about a token behind the ? or # of an address?",
+      "decided": "Such an address isn't taken either, because the commands repeat what was typed. One with another question in it, such as ?tab=readme, is taken as before.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 319
+    },
+    {
+      "number": 816,
+      "page": "app/keeper/standing.md",
+      "line": "Then the fifth sentence is: \"This is a good place to stop. Two small things stay open.\" It has the button **Take stock**, and what could still be done stands below it in small.",
+      "asked": "What is said when it is good enough and stock was just taken?",
+      "decided": "Still that this is a good place to stop, without asking to take stock again. It also goes before opening a build, what is new and a job that failed.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 319
+    },
+    {
+      "number": 817,
+      "page": "app/keeper/projects.md",
+      "line": "**What is nearby.** Folders with a description that the app finds by itself, two levels down from where it was started and in the home folder. Each is a button with its name, its place and when it last changed. Then come those opened before.",
+      "asked": "Is every folder in the home folder looked into?",
+      "decided": "All but hidden ones, node_modules, the recycle bin, and Library and AppData in the home folder, where the system keeps its own and may ask for permission.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 319
+    },
+    {
+      "number": 822,
+      "page": "app/keeper/own.md",
+      "line": "Software of one's own is whatever a computer could run or show and the app didn't put there, wherever it lies in the project: in `made/`, in a folder with another name, or right beside `canon/`. Only what is in `canon/`, `data/`, `.canon/` and `.git/` is never taken for it, and neither is a readme, a licence, another page of text, a file that git leaves out, one whose name begins with a dot, or one that a command in `canon.json` or on the command line names, such as the project's own tests.",
+      "asked": "Is what `start` in canon.json names left out of software of one's own, like what other commands name?",
+      "decided": "No. It starts the software itself, so what it names is the software.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 322
+    },
+    {
+      "number": 823,
+      "page": "app/keeper/own.md",
+      "line": "Software of one's own is whatever a computer could run or show and the app didn't put there, wherever it lies in the project: in `made/`, in a folder with another name, or right beside `canon/`. Only what is in `canon/`, `data/`, `.canon/` and `.git/` is never taken for it, and neither is a readme, a licence, another page of text, a file that git leaves out, one whose name begins with a dot, or one that a command in `canon.json` or on the command line names, such as the project's own tests.",
+      "asked": "When does a folder that a command names count for the files in it?",
+      "decided": "When it is a folder of tests (test, tests, spec, specs, __tests__) or is written with a `/`, and isn't the folder that the software is meant to lie in.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 322
+    },
+    {
+      "number": 824,
+      "page": "app/keeper/projects.md",
+      "line": "**What is nearby.** Folders with a description that the app finds by itself, two levels down from where it was started and in the home folder. Each is a button with its name, its place and when it last changed. Then come those opened before.",
+      "asked": "Is the open project's folder a place where the app was started?",
+      "decided": "Yes. Folders nearby are looked for from there as well, wherever the program that calls the Keeper runs.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 322
+    },
+    {
+      "number": 825,
+      "page": "app/keeper/lines.md",
+      "line": "**Somebody looked harder:** all of these files are the same, to the byte.",
+      "asked": "What was whoever looks for what was missed shown?",
+      "decided": "Every answer that was there when they began, also several and a builder's own.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 322
+    },
+    {
+      "number": 837,
+      "page": "app/keeper/projects.md",
+      "line": "\"Canon itself\" is there from the start, from `https://github.com/JKershaw/canon`. It is fetched when somebody opens it, and until then the pages and answers that came with the app are shown.",
+      "asked": "What becomes of the old address where it was already written down, in the list of projects or for a copied pack in canon.json?",
+      "decided": "Nothing is rewritten, and the old address is not taken for Canon itself. It is treated like any other repository.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 327
+    }
+  ],
+  "command": [
+    {
+      "page": "app/command.md",
+      "line": "`canon build [PART...]`: Builds these parts, or without a name those that need it. It says beforehand for each whether it is [changed or made anew](keeper/due.md#changed-or-made-anew), and why. `--new` and `--change` choose the other. `--inputs` prints what goes out to each builder, file by file, and starts nothing",
+      "asked": "When should `build` say that somebody should read the pages first?",
+      "decided": "When nothing is built yet or more than one part is to be built, and no reading has finished here. It also names `--new` for each part that would be changed, and `--inputs` says both too."
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon check [PART...]`: Has the lines tried that need it. `--matters` tries only those that matter most, `--again` all of them, `--carried` those whose answer was carried over, and `--lines 12,15` only these. `--by lines,wish,missed` says [who looks](work/making.md#who-looks-at-it), and `--missed` has somebody look for what the last one missed. `--inputs` as for `build`",
+      "asked": "Which parts are suggested after one was built again, and how?",
+      "decided": "Every other part in use that wasn't built along with it and hasn't been checked since, whether it was `build` or a round of one part. `build`, `round` and `status` name a `check` command, with `--again` if the lines have answers already."
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon answer PART LINE yes\\|no\\|mend [\"WHAT WAS SEEN\"]`: One's own answer to a line: it is so, it isn't, or it isn't and the software is wrong. `LINE` is the number that `status` and `check` show",
+      "asked": "What does `answer` say when the line still doesn't stand as answered?",
+      "decided": "It keeps the answer, says why the line stands otherwise, and tells an AI how to pass on the owner's words. The exit code stays 0."
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon stock [\"NAME\"]`: [Takes stock](keeper/standing.md#taking-stock): prints what it would say, and keeps it under this name. Without a name it only prints it. `--list` shows the earlier ones, and `--edit FILE` takes the words from a file of the form that `--json` prints",
+      "asked": "Is the old file with headings still taken by `stock --edit`?",
+      "decided": "No. Only a file of the form that `--json` prints."
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon projects`: The list of [projects](keeper/projects.md), and how each stands. `--forget NAME` takes one off",
+      "asked": "What does `projects --forget NAME` do when two projects have that name?",
+      "decided": "It takes none off, names their places and asks for one of them."
+    },
+    {
+      "page": "app/command.md",
+      "line": "A decision shows its question, its answers, the recommended one or that there is none, and the reason as a sentence of its own: \"Recommended: b. The sorter's reason: The bell is too loud.\" A sentence that has its own mark at the end gets no second one. Then comes what goes on without an answer, and the lines that it is about, as links.",
+      "asked": "How much of a decision does `review` show in the terminal?",
+      "decided": "All of it, as the page does: the question in full, the answers, the recommended one, the reason, what goes on, and the lines."
+    },
+    {
+      "page": "app/command.md",
+      "line": "If there is a `PORT` in the environment, the app listens there. It opens its window by handing the whole address to `open` on a Mac and to `xdg-open` elsewhere, because only that address holds the secret word. With a `PORT` it does so also when it wasn't started from a terminal.",
+      "asked": "Is `PORT=0` a `PORT`?",
+      "decided": "Yes. Anything in PORT that isn't empty opens the window, also without a terminal."
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon/` holds Canon's own pages with the shelf of packs, and what is known about them, as far as a git repository gets it, in `canon/.canon/`. They are the pages of the nearest project above this part, where its [`canon.json`](keeper/files.md) says that they are, and nothing else that lies in its `canon/`. In the package they lie in `canon/` itself, beside a `canon.json` without `pages`, `made`, `workers`, `tests`, `start` and `data`.",
+      "asked": "Which project is the nearest above this part?",
+      "decided": "The first folder above it that has a `canon/`. If there are no packs where its pages should be, packing stops and doesn't look further up."
+    },
+    {
+      "number": 819,
+      "page": "app/command.md",
+      "line": "`canon build [PART...]`: Builds these parts, or without a name those that need it. It says beforehand for each whether it is [changed or made anew](keeper/due.md#changed-or-made-anew), and why. `--new` and `--change` choose the other. `--inputs` prints what goes out to each builder, file by file, and starts nothing",
+      "asked": "Which parts count as left out by `build` or `round` without a name?",
+      "decided": "Every part that isn't built by it is named with why, also one whose own pages haven't changed. When nothing at all has to be built, the command says so and ends with 1.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 321
+    },
+    {
+      "number": 820,
+      "page": "app/command.md",
+      "line": "`canon wishes`: What was kept for later and what could be better. `--drop NUMBER` takes one off",
+      "asked": "What does `--drop` do with a number that isn't on the list?",
+      "decided": "It says so, changes nothing and ends with 1.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 321
+    },
+    {
+      "number": 821,
+      "page": "app/command.md",
+      "line": "If it isn't clear which page is about the whole, a command that needs to know says so, names the pages to choose from, and ends. `canon` opens the window, where it can be chosen. `--first PAGE` chooses one and writes it down. `stop` and `budget` work without it.",
+      "asked": "Does `canon` alone also name the pages in the terminal?",
+      "decided": "No. It opens the window and prints the address, as the page says. `canon status` names them.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 321
+    },
+    {
+      "number": 834,
+      "page": "app/command.md",
+      "line": "`canon adopt [PART...]`: Says that what is there already, [wherever it lies](keeper/own.md), was built from the pages as they are now. That doesn't copy or move it. If the files are the same as those that were tried last, the answers of then still count. If the parts aren't known yet, it suggests them from the pages and folders, and asks",
+      "asked": "What does `adopt` do when software lies in several folders?",
+      "decided": "In a terminal it asks which is meant and writes it as `own` into canon.json. Without one it names the folders and says to write `own` there.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 325
+    },
+    {
+      "number": 835,
+      "page": "app/command.md",
+      "line": "`canon adopt [PART...]`: Says that what is there already, [wherever it lies](keeper/own.md), was built from the pages as they are now. That doesn't copy or move it. If the files are the same as those that were tried last, the answers of then still count. If the parts aren't known yet, it suggests them from the pages and folders, and asks",
+      "asked": "Are folders beside canon/ that are called like pages parts, or choices of which one is meant?",
+      "decided": "If two or more are called like pages under the first one, they are suggested as parts, and somebody has to agree.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 325
+    },
+    {
+      "number": 836,
+      "page": "app/command.md",
+      "line": "`canon make [NUMBER]`: Agrees to it and has it [made](work/making.md). `--back` puts back one that was made. `--try` does that beside what is in use, and `canon make NUMBER --take` or `--leave` ends that",
+      "asked": "When is it said how a proposal that is being tried is built again, under a budget?",
+      "decided": "Once it has begun, from the job, because it can go on from what was tried or build nothing.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 325
+    },
+    {
+      "number": 838,
+      "page": "app/command.md",
+      "line": "`package.json` has the name `@jkershaw/canon`, the licence MIT of \"The Canon authors\" from 2026, no dependencies, and the command `canon`, which is this part. Its `repository` is `git+https://github.com/JKershaw/canon.git`, exactly so, because npm only takes a version from there if the two are the same. Its `homepage` is `https://www.jkershaw.com/canon/`.",
+      "asked": "In which form `repository` stands in package.json.",
+      "decided": "As npm writes it itself: type git, and the address as url.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 329
+    },
+    {
+      "number": 839,
+      "page": "app/command.md",
+      "line": "`package.json` has the name `@jkershaw/canon`, the licence MIT of \"The Canon authors\" from 2026, no dependencies, and the command `canon`, which is this part. Its `repository` is `git+https://github.com/JKershaw/canon.git`, exactly so, because npm only takes a version from there if the two are the same. Its `homepage` is `https://www.jkershaw.com/canon/`.",
+      "asked": "Whether pack.js may replace a folder that holds a package of the earlier name canon-app.",
+      "decided": "No. It is something else now, so it says to name an empty or new folder.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 329
+    },
+    {
+      "number": 840,
+      "page": "app/command.md",
+      "line": "`npm install -g @jkershaw/canon` installs it and gets the newest one, and `npm uninstall -g @jkershaw/canon` takes it away. Wherever the app gives one of these commands, it is this one.",
+      "asked": "Whether pack.js, after putting the package together, gives the command with the name too.",
+      "decided": "No. It still says `npm install -g FOLDER`, which installs what was just put together and not the newest one from npm.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 329
+    }
+  ],
+  "work": [
+    {
+      "page": "app/work.md",
+      "line": "**Look once more**, if something was mended and the money is enough: every line that was only carried over is tried once, all together. What that finds isn't mended in this round.",
+      "asked": "Is a line that the owner has accepted tried at that look too?",
+      "decided": "No. It was decided already, and isn't asked again."
+    },
+    {
+      "page": "app/work.md",
+      "line": "A part can be built by several builders at once. Then each is tried, and the best one is taken.",
+      "asked": "Two builds of the same lines can't be tried at the same moment. How are they all tried?",
+      "decided": "One after the other, each with its share of what is left."
+    },
+    {
+      "page": "app/work.md",
+      "line": "It works with the pages as they were when it began, or when it went on after an answer. What has been changed since is the next step afterwards.",
+      "asked": "Is a line that was changed during a round tried in that round?",
+      "decided": "No, neither the old words nor the new ones, unless a check of it had begun. It is due afterwards."
+    },
+    {
+      "page": "app/work.md",
+      "line": "`made/NOTES.md`. Its first line says how to start what was made, as `Start: COMMAND`. For a web page that needs no server, it is `Start: index.html`. A line `Prepare: COMMAND` names what has to run once before that. Its second line names the packs that were used, as `Packs: node, plain-words`.",
+      "asked": "How are words for a person told from a command?",
+      "decided": "A line such as \"visit … with a browser\" or \"… in your browser\" is not run, and the builder is told to write `Start: index.html` or a command."
+    },
+    {
+      "page": "app/work.md",
+      "line": null,
+      "asked": "What does Stop for one job of a round stop?",
+      "decided": "That job alone, and the round goes on. If nothing else of the round is at work, the round is stopped."
+    },
+    {
+      "page": "app/work.md",
+      "line": "The first command that needs it starts it, and everybody after that joins it. So nothing is built or paid for twice.",
+      "asked": "What if a second yes asks for some of the same parts and others too?",
+      "decided": "It is refused as busy, and says which parts are being built."
+    },
+    {
+      "page": "app/work.md",
+      "line": "That is only for work that was started here. Work that goes on at another computer, and came here with git, is left as it is, also in the files, and shown as going on there, with when it began.",
+      "asked": "Can it be stopped from here?",
+      "decided": "No. The app says to stop it where it was started."
+    },
+    {
+      "page": "app/work.md",
+      "line": "The sorter compares the two, because \"not true\" can be a shade of colour one time and an empty page the next. Without a sorter the answer alone decides, and the app says that it was carried over.",
+      "asked": "Where does the app say it?",
+      "decided": "Among what has happened, above the owner's list."
+    },
+    {
+      "page": "app/work.md",
+      "line": "If the amount isn't enough for everybody's least, fewer are started, in the order of the parts. The app says before it asks which ones wait, and what amount would be enough for all.",
+      "asked": "And when it is enough for one of several builders of a part, and not for all?",
+      "decided": "Fewer build it, and the app says so before the yes."
+    },
+    {
+      "page": "app/work.md",
+      "line": "What came out wrong again after it was mended goes onto the owner's list, with what was seen both times and three answers: make the part anew, accept it as it is, or change the line.",
+      "asked": "How long does \"make it anew\" hold?",
+      "decided": "Until the part has been built once after that."
+    },
+    {
+      "number": 808,
+      "page": "app/work/tickets.md",
+      "line": null,
+      "asked": "Where does it say that a ticket has to be closed by hand?",
+      "decided": "Among the sentences about what has happened (`decide`), until somebody has looked, and as `untold` in `tickets` as before.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 316
+    },
+    {
+      "number": 809,
+      "page": "app/work/money.md",
+      "line": "What one doesn't use goes to those that come after it.",
+      "asked": "May the amounts handed to workers add up to more than the whole?",
+      "decided": "Yes, by what an earlier one didn't use. What is spent and running never does.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 316
+    },
+    {
+      "number": 810,
+      "page": "app/work/workers.md",
+      "line": null,
+      "asked": "What is a round in which a checker answered no line?",
+      "decided": "Failed, if nobody else answered those lines. What was built is put in use as before, and what failed is tried again from its job.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 316
+    },
+    {
+      "number": 811,
+      "page": "app/work/harbour.md",
+      "line": null,
+      "asked": "How much is 200 KB?",
+      "decided": "200,000 bytes.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 316
+    },
+    {
+      "number": 812,
+      "page": "app/work/harbour.md",
+      "line": null,
+      "asked": "Which answers are those, besides 400, 413 and 422?",
+      "decided": "411, 414, 415 and 431. A missing grant or sign-in (401, 403) is sent again.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 316
+    },
+    {
+      "number": 813,
+      "page": "app/work/harbour.md",
+      "line": null,
+      "asked": "Do receipts of a link that the owner refused count?",
+      "decided": "Yes, with their cost, once for each use that differs: Harbour got them for this job.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 316
+    },
+    {
+      "number": 814,
+      "page": "app/work/harbour.md",
+      "line": null,
+      "asked": "What if a worker writes the path of its folder into what it gives back?",
+      "decided": "The path is replaced by the job's ID, also in the files that were made.",
+      "why": null,
+      "undone": "hardly",
+      "by": "builder",
+      "build": 316
+    },
+    {
+      "number": 826,
+      "page": "app/work/proposals.md",
+      "line": null,
+      "asked": "What had to be decided about a new page that nothing leads to",
+      "decided": "A new page that nothing leads to leaves the first page as it was, and Canon writes `first` into canon.json if it has to. In a project with parts it is built with the part of the first page.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 323
+    },
+    {
+      "number": 827,
+      "page": "app/work/proposals.md",
+      "line": null,
+      "asked": "Whether Take it may build again under a budget without asking, when what was tried no longer fits",
+      "decided": "No. It says so and asks, also under a budget.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 323
+    },
+    {
+      "number": 828,
+      "page": "app/work/money.md",
+      "line": null,
+      "asked": "Where it is said which parts wait, if nothing has to be asked because there is a budget",
+      "decided": "In the answer to the yes, and for one that waits for another round in what it says then.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 323
+    },
+    {
+      "number": 829,
+      "page": "app/work/workers.md",
+      "line": null,
+      "asked": "What happens if the same part is asked to be built while it is being built",
+      "decided": "The very same request gets the jobs of the first. Another one is refused as busy until the part is built. Once it is built, a new request is a build of its own.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 323
+    },
+    {
+      "number": 830,
+      "page": "app/work/workers.md",
+      "line": null,
+      "asked": "When whoever comes with a wish, and gets no lines, has failed",
+      "decided": "Only if they left neither a result nor a single word.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 323
+    },
+    {
+      "number": 831,
+      "page": "app/work/harbour.md",
+      "line": null,
+      "asked": "Who confirms the Stop of a job that was never sent",
+      "decided": "The relay, as the pages have it, now also with --no-send or without a Harbour client. Until a relay has run, the app says that Stop was asked for.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 323
+    }
+  ],
+  "window": [
+    {
+      "page": "app/window.md",
+      "line": "**The project's name** opens its menu, with everything else, in this order: **Picture**, what is [yours to decide](work/decide.md), the parts and how each stands, [what has changed](keeper/projects.md#what-has-changed), wishes and what could be better, the [packs](keeper/packs.md), the work and what it cost, the last explanation, **Take stock** and what was taken stock of before, **Send it** and **Get the newest** if the project is in git, **[How it stands](window/evidence.md)** in full, and the other projects. What is nought isn't mentioned. At its end stand **Take this project off the list** and how to remove the app: \"To take Canon off this computer, type `canon remove`.\"",
+      "asked": "Is the work named in the menu when nothing was done yet?",
+      "decided": "No: \"What is nought isn't mentioned\", so \"Work, and what it cost\" is there once there is work or a budget. Until then the menu has no way to set a first budget or to ask for messages."
+    },
+    {
+      "page": "app/window.md",
+      "line": "**The project's name** opens its menu, with everything else, in this order: **Picture**, what is [yours to decide](work/decide.md), the parts and how each stands, [what has changed](keeper/projects.md#what-has-changed), wishes and what could be better, the [packs](keeper/packs.md), the work and what it cost, the last explanation, **Take stock** and what was taken stock of before, **Send it** and **Get the newest** if the project is in git, **[How it stands](window/evidence.md)** in full, and the other projects. What is nought isn't mentioned. At its end stand **Take this project off the list** and how to remove the app: \"To take Canon off this computer, type `canon remove`.\"",
+      "asked": "Which sum stands beside the work, if some of it didn't tell its cost?",
+      "decided": "\"at least $2\"; and \"what it cost isn't known\" if none told."
+    },
+    {
+      "page": "app/window.md",
+      "line": "There one can also choose by how many builders, to **Look for what was missed**, and the most that it may cost.",
+      "asked": "What does the box \"Look for what was missed\" show when that would be done anyway?",
+      "decided": "It is ticked, and unticking it leaves that second look out. It and the number of builders are no longer behind \"More choices\"."
+    },
+    {
+      "page": "app/window.md",
+      "line": "**Work that is going on** can be seen from everywhere: which part, how long so far, which files it has written and how long ago the last one was, what it has cost if the worker tells, whether the window can be closed meanwhile, and **Stop**.",
+      "asked": "How are many file names shown in the strip at the bottom?",
+      "decided": "The three newest by name, and how many more. All of them are on the work's own page."
+    },
+    {
+      "page": "app/window.md",
+      "line": "**Is it clear?** holds what is in view to the light, and pressing it again puts the light out. It stands in the project's menu, and at a page beside **Edit**.",
+      "asked": "What does \"Is it clear?\" do at a page in the picture that has no others in it, from the menu?",
+      "decided": "It opens the workbench, as at a page. It also stands in the bottom row of the words on a phone, beside Edit."
+    },
+    {
+      "page": "app/window.md",
+      "line": "After that it never says that this was not built. It says: \"Your own Snake stays as it is. Building makes a second one beside it, from these pages alone, so that you can see whether they say everything.\"",
+      "asked": "What stands where the app says that nothing was built, for software that was there?",
+      "decided": "\"Have a second one built beside your own, from these pages.\", and in the parts \"your own is there, and no second one yet\"."
+    },
+    {
+      "page": "app/window/log.md",
+      "line": "There is one card for each thing that needs the person, at most three, and then \"5 more\", which opens the rest.",
+      "asked": "What does \"2 more in Shop\" do when Shop isn't the project of this window?",
+      "decided": "It opens Shop's log with all its cards, because the app gives only three of another project."
+    },
+    {
+      "page": "app/window.md",
+      "line": "A project that is [only for looking](keeper/projects.md#only-for-looking) says so in its first sentence, in the picture as well as in the words, and offers **Make my own copy**. Nothing is shown there that would change, build or try it.",
+      "asked": "Where does a folder or a copy open that is opened from the window?",
+      "decided": "At the picture, or for a copy at the same page of words, and no longer at the log."
+    },
+    {
+      "number": 818,
+      "page": "app/window.md",
+      "line": null,
+      "asked": "What do the menu and the list of parts say about software that was there before and hasn’t been tried?",
+      "decided": "“There already, and not tried yet”, as the next step says it, and not “Nobody knows what was built”.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 320
+    },
+    {
+      "number": 832,
+      "page": "app/keeper/projects.md",
+      "line": null,
+      "asked": "Where is Seen, which takes the marks of what is new away?",
+      "decided": "Wherever something is marked as new: beside the picture and over the words of a marked page, with a button that goes from one to the next, as well as under What has changed.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 324
+    },
+    {
+      "number": 833,
+      "page": "app/window.md",
+      "line": "If a part's [software was there before the app](keeper/own.md), wherever it lies, the next step is to try it and not to build it: \"Runtime is there already, and nobody has tried it yet. Check it.\"",
+      "asked": "Is Build offered beside software that was there already and that nobody has tried?",
+      "decided": "No. Build of the whole leaves that part out, and it comes back once a line of it has been answered.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 324
+    }
+  ],
+  "picture": [
+    {
+      "page": "app/picture.md",
+      "line": "`p.stand({ pages, pale })` shows one side of how things stand, without moving anything: no circle changes its place or its size. `pages` goes by `id`, and each is `{ ring, stale, edge, fill, mark }`, all of which can be left out: `ring`, from 0 to 1, is how far a ring around it is closed, `stale`, from 0 to 1, how much of the rest is a second ring, thin and pale, `edge` and `fill` are colours, and `mark` is a few signs under its name, such as `+3`. On a dark `fill` the name and the mark are light. With `pale`, all other pages are pale, and their names stay readable. `p.stand()` ends that.",
+      "asked": "A mark stands under a name, and the sentence begins there. What makes room?",
+      "decided": "The sentence of that page isn't shown while it has a mark. The name and the mark stand still, and the sentence comes back with p.stand()."
+    }
+  ],
+  "workbench": [
+    {
+      "page": "app/workbench.md",
+      "line": "Several builders get only the words. What they make of them is laid over what is really there, sheet upon sheet. Where they all understood the same, the sheets fall together into one sharp picture. Where they didn't, it is loose and sways. You say one sentence, and that place comes to rest. When everything is still, it turns round: what is red now may be wrong in the software, and not in the words. Somebody who has never heard of Canon looks at it for ten seconds and understands what a description does, and what it leaves out.",
+      "asked": "Two builders who mean the same still drew it a little differently. What lies on the bench?",
+      "decided": "One picture for each group, as strong as it has builders, so that only what differs lies beside. What each builder really made is on the cards."
+    },
+    {
+      "page": "app/workbench.md",
+      "line": "What one sees lies where it is on the screen, cut out, each builder's sign upon the original's sign.",
+      "asked": "The builders' pages have other sizes and places. How do they lie on it?",
+      "decided": "Each is brought to about the size of the original and laid on its place."
+    },
+    {
+      "page": "app/workbench.md",
+      "line": "**Close up, a page opens into its things**, a few for each page, the loosest first.",
+      "asked": "Things on a screen have a place already. What does the loosest first mean for them?",
+      "decided": "They keep their place. Words are sorted, and the button 'Show the loosest' and the keyboard go from the loosest on."
+    },
+    {
+      "page": "app/workbench.md",
+      "line": "For all else, their answers lie on each other: what they have in common is there once and sharp, and where they part one sees each way.",
+      "asked": "Answers printed on each other can't be read.",
+      "decided": "The common words stand there once, and the ways lie under each other as slips. A slip has as many edges as builders."
+    },
+    {
+      "page": "app/workbench.md",
+      "line": "**Every line is a pin.** Touch one, and the things that it holds light up. Touch a thing, and its lines do. A thing that no line holds says so, also when all the builders did the same with it: that isn't agreement about the words. It is something that nobody has said.",
+      "asked": "How does it say so on a small picture?",
+      "decided": "With an open pin at its corner, and in words when it is opened and in the list of lines."
+    },
+    {
+      "page": "app/workbench.md",
+      "line": "Sheets can be pulled off, one or all, to see only the original, and laid on again. Whoever shakes them feels what is loose.",
+      "asked": "How does one do that?",
+      "decided": "The numbered sheets at the top pull off one, a button all. Dragging the paper sideways shakes them, and dragging it far lifts them."
+    },
+    {
+      "page": "app/workbench.md",
+      "line": "It is made for a finger first. On a phone nothing has sides, so the sheets lie on the original like tracing paper. Words beside it are few, and there are no scores. For somebody who hasn't touched it yet, it once shows by itself how it comes to rest.",
+      "asked": "When is that, and with a single round?",
+      "decided": "Once in each browser. With several rounds it goes from the first to today, with one the loose sheets settle."
+    },
+    {
+      "page": "app/workbench.md",
+      "line": "What has come to rest, and is as it really is, gets its own colours back. So a page that is quite clear looks just like the original.",
+      "asked": "The original has dark letters on nothing, which can't be seen in the dark.",
+      "decided": "In the dark, what is at rest lies on a light slip of paper."
+    },
+    {
+      "page": "app/workbench.md",
+      "line": "**The versions come into one's hand like cards**, with the original among them, each with the sentence that would lead to it. Choosing one, or saying something of one's own, puts the sentence on the page.",
+      "asked": "Can something be decided while an earlier round is shown?",
+      "decided": "No, only at today's round."
+    }
+  ]
+}

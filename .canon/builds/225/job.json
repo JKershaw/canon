@@ -1,0 +1,30 @@
+{
+  "number": 225,
+  "kind": "check",
+  "part": "keeper",
+  "worker": "a command of your own",
+  "model": null,
+  "started": null,
+  "ended": "2026-12-27T15:31:15.428Z",
+  "state": "failed",
+  "why": "It didn't work: 1 is not a function",
+  "cost": 0,
+  "dollars": 1.46,
+  "minutes": 15,
+  "made_from": {
+    "app/keeper.md": "c05b49fbaf4ab113db11014bd99c4f0326f465dd0eaa5a645a9fbb6be00a0838",
+    "app/keeper/files.md": "b8c7443b42bd8335cd16a2d7b963c9a2b1cb3f6e15007c4696c3ae249c08a247",
+    "app/keeper/projects.md": "d81086719751dd23afd0563aceec6ea975600c0b428c68b88723003cf224db60",
+    "app/keeper/packs.md": "a7a17bc7dfc400d60f912e256ee2326f03305a0853e6fdfe06cb3a84db202663",
+    "app/keeper/review.md": "d464634c793fd03b0bc3e522e7bff50b4d3738465e941c1387f8e7ed9f7b12e8",
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "cfc7b5a436acd0a5c185d8fdc54d6f4a9352be6f1c1411f5e2253e917bb486ee",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "b6025cf087c03e0f60faf6c905a165f1c864b65b014a25dbe9daefbdf841f013",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "8c47e9a9027076d67291be0f68f1967a9c428fd138b98e93544814b6cf21e0a0",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/reading-from-github.md": "89f980b5f4defe1b4ca761292eb1368404f7d60cdfbd9250fb3a09909dab5b76"
+  }
+}

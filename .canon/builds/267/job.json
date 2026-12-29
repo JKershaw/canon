@@ -1,0 +1,94 @@
+{
+  "number": 267,
+  "kind": "check",
+  "part": "*",
+  "worker": "a command of your own",
+  "model": null,
+  "started": "2026-12-27T19:40:54.385Z",
+  "ended": "2026-12-27T19:45:30.350Z",
+  "state": "done",
+  "why": null,
+  "cost": 0.505373,
+  "dollars": 1,
+  "minutes": 60,
+  "eyes": "wish",
+  "made_from": {
+    "canon.md": "46c26109737da8307dea15ecbc417a02b99bce63017f49dab78bf2c60e905ba7",
+    "app/service.md": "cfc7b5a436acd0a5c185d8fdc54d6f4a9352be6f1c1411f5e2253e917bb486ee",
+    "parts/website": "d7a99794eec4f2c9eb20489544c12fa49fb6d7ee3747cddfe8d6c0221367f179",
+    "parts/picture": "cbc5a5956844b64a62f2139b7d487b67ae263d2b59ba1b38e76387a2e36dba97",
+    "parts/workbench": "1aed2dd722d67024f13ef77515835493cac37c928b7822fd87bb48e57e7b10e7",
+    "parts/keeper": "57a79d0a7dce2213300ca4114068ae46937d29c87e1f8ed45349dde24da985bd",
+    "parts/work": "5635a828e0b021693316de15bd41b405767f15373b4f50a91b1fd533ea17719e",
+    "parts/window": "882e68160e32601d17d3d7e0f65ecac2373120faead4879c914e2238282d3f13",
+    "parts/command": "4cd5c4edb0334dbbfb0a120007256c18f6cc89f4e582417c3ba59b25583a2647"
+  },
+  "found": [
+    {
+      "wish": 1,
+      "text": "Building was refused, so the thing Canon is for never happened.",
+      "saw": "Pressed 'Build Mything'. A box said: 'This is the folder of an AI that is at work already, and no other is started from here. To try something here, name a pretend one with `--worker FILE`. The file has to lie in this same folder.' It offered 'Another worker or model' (I did not open it) and 'Not now'.",
+      "job": 267
+    },
+    {
+      "wish": 1,
+      "text": "The refusal is written for a program, not a person: I did not know what AI was 'at work', what a 'pretend one' is, or what to do next.",
+      "saw": "Same box, with `--worker FILE` in a window that has no terminal. The folder was a new, empty one. This computer may well be why it refused, but the box does not say how it knows.",
+      "job": 267
+    },
+    {
+      "wish": 1,
+      "text": "The website's way to get it is a download, and it does not mention that the app is also in the folder, so I had to guess.",
+      "saw": "'Get the app' shows 'npm install -g https://www.jkershaw.com/canon-research/canon-app.tgz'. No internet here; not tried.",
+      "job": 267
+    },
+    {
+      "wish": 1,
+      "text": "Installing the folder I was given with npm fails with an error that means nothing to a person.",
+      "saw": "npm install -g made/app: \"Cannot destructure property 'name' of '.for' as it is undefined.\" I then ran it without installing.",
+      "job": 267
+    },
+    {
+      "wish": 1,
+      "text": "The workbench and picture pages are supposed to need no server, and both say that they do.",
+      "saw": "Opened as files: 'This page has to come from a web server... run \"npx serve\" or \"python3 -m http.server\"', and nothing else but the workbench's top bar. Both worked from a server.",
+      "job": 267
+    },
+    {
+      "wish": 1,
+      "text": "The workbench's first screen is hard to read.",
+      "saw": "Served workbench, example 1: red and blue text printed over each other in the middle and right columns.",
+      "job": 267
+    },
+    {
+      "wish": 3,
+      "text": "The window has no way to delete a project or take the app off; it sends you to a terminal.",
+      "saw": "Menu 'Mything': Picture, The parts, What has changed, Packs, Explain, How it stands, Is it clear?, Find, Other projects, Open another, then a line about 'canon remove'.",
+      "job": 267
+    },
+    {
+      "wish": 3,
+      "text": "After 'canon remove --yes' the app forgets which folders held projects, so a later 'canon remove' no longer offers to delete their .canon/.",
+      "saw": "--yes said 'Each .canon/ stays... delete one yourself, or type `canon remove` in a terminal, where you are asked about each.' I did that and was asked only about the app's own data; Mything/.canon is still there.",
+      "job": 267
+    },
+    {
+      "wish": 3,
+      "text": "'Remove' does not remove the program, and the descriptions stay, so getting rid of it takes more steps by hand.",
+      "saw": "'Your descriptions and what was built are still where they were. This takes away the program itself: npm uninstall -g canon-app'.",
+      "job": 267
+    },
+    {
+      "wish": 4,
+      "text": "There is no sign-in anywhere I looked, and nothing says whether an account is needed beyond Claude's.",
+      "saw": "No 'Sign in' on the website, in the app or on the other pages. The website only says the work is done by Claude Code and counts towards 'your Claude subscription'.",
+      "job": 267
+    }
+  ],
+  "wishes": [
+    "Get it, and do with it what it is there for.",
+    "Come back to it another day, and find what you did.",
+    "Get rid of it again.",
+    "Get in with an account."
+  ]
+}
