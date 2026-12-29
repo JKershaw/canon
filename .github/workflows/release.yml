@@ -1,8 +1,10 @@
-# A tag such as v2.1.1 publishes that version on npm. No key is kept anywhere: npm knows this repository and this file.
+# A version that comes here for the first time is put together, tried and published on npm. One that npm has already is only
+# put together and tried. No key is kept anywhere: npm knows this repository and this file.
 name: Release
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+concurrency: { group: release }
 permissions:
   contents: read
   id-token: write
@@ -17,9 +19,7 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 24, registry-url: 'https://registry.npmjs.org' }
       - run: bash docs/package.sh "$RUNNER_TEMP/package"
-      - name: The tag is the version
-        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('$RUNNER_TEMP/package/package.json').version")"
       - name: Publish, unless npm has this version already
         run: |
-          V="@jkershaw/canon@${GITHUB_REF_NAME#v}"
+          V="@jkershaw/canon@$(node -p "require('$RUNNER_TEMP/package/package.json').version")"
           if [ -n "$(npm view "$V" version 2>/dev/null)" ]; then echo "$V is on npm already."; else npm publish "$RUNNER_TEMP/package" --access public; fi
