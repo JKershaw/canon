@@ -1,5 +1,5 @@
 // Having it made: what it would cost and the yes, the work that is going on, and what one does after a build.
-import { h, morph, children, many, few, Up, list, stop, money, price, withPrice, minutes, moment, since, dayOf, clock, kept, cut, ago } from './dom.js'
+import { h, morph, children, many, few, Up, list, stop, money, price, withPrice, minutes, moment, since, dayOf, clock, kept, cut, ago, without, untold } from './dom.js'
 import { view, go, wayTo, lay, close, closing, covered, draw, say, doing, press, failed, cost, agree, visit, absent, choose, wide, here } from './app.js'
 import { ask, get, maybe, act, forget, copy } from './api.js'
 import { known, stateOf, wrong } from './model.js'
@@ -165,10 +165,11 @@ export async function openPart(k, part, more = {}) {
 }
 /** What the work on a part has cost so far, all together, and how much of it nobody knows. */
 function spentOn(k, part) {
-  const jobs = (k.costs?.jobs ?? []).filter(j => k.parts.size === 1 ? j.part && j.part !== '*' : j.part === part), unknown = jobs.filter(j => typeof j.cost !== 'number').length
+  const jobs = (k.costs?.jobs ?? []).filter(ofPart(k, part)), unknown = untold(jobs)
   if (!jobs.length) return null
-  return h('p.quiet', { key: 'spent' }, unknown === jobs.length ? 'What it cost isn’t known.' : `Building and trying it has cost ${money(jobs.reduce((all, j) => all + (j.cost ?? 0), 0))}${unknown ? `, without ${few(unknown)} that nobody knows` : ''}.`)
+  return h('p.quiet', { key: 'spent' }, unknown === jobs.length ? 'What it cost isn’t known.' : `Building and trying it has cost ${money(jobs.reduce((all, j) => all + (j.cost ?? 0), 0))}${without(unknown)}.`)
 }
+const ofPart = (k, part) => j => k.parts.size === 1 ? j.part && j.part !== '*' : j.part === part
 function after(k, part) {
   return h('div.row', { key: 'after ' + part.name }, spentOn(k, part.name), h('button', { onclick: press(() => openPart(k, part.name)) }, `Open ${k.call(part.name)}`), part.back ? [h('button', { onclick: press(() => different(k, part)) }, 'What is different'), h('button', { onclick: press(() => putBack(k, part)) }, `Put the earlier one back, from ${dayOf(part.back).toLowerCase().replace(/^(\w+day)$/, (m, d) => /yester|to/.test(d) ? d : Up(d))}`)] : null, h('button', { onclick: () => go(wayTo('notes', part.name)) }, 'The builder’s notes'))
 }
@@ -206,6 +207,7 @@ export async function ribbon() {
   const box = document.getElementById('work'), at = here()
   if (copy || !at) { box.hidden = true; return }
   const status = await maybe('status', undefined, null), all = status?.working ?? []
+  if (status) passOn(status)
   box.hidden = !all.length || at.name === 'job' || at.name === 'log'
   if (box.hidden) return children(box, [])
   const k = await known().catch(() => null), running = all.filter(x => x.state === 'running'), rows = running.length ? running : all.slice(0, 1), waiting = all.length - rows.length
@@ -217,7 +219,14 @@ export async function ribbon() {
   if (running.length) later()
 }
 
-let before = null
+let before = null, passed = null
+/** Another project's log knows of this work only from what was kept when `projects` was last asked here. So it is asked
+ * whenever the work that is going on has changed. */
+export function passOn(s) {
+  const is = (s.working ?? []).map(j => `${j.number} ${j.state}`).join()
+  if (copy || is === passed) return
+  passed = is; maybe('projects', undefined, [])
+}
 view('work', {
   ribbon: () => ribbon(),
   crumbs: () => [{ text: 'Work and what it cost', go: () => go('/work') }],
@@ -225,6 +234,7 @@ view('work', {
   async news() {
     ribbon()
     const s = await maybe('status', undefined, null); if (!s) return
+    passOn(s)
     const nowOn = new Map((s.working ?? []).map(j => [j.number, j])), ended = before ? [...before.values()].filter(j => !nowOn.has(j.number)) : []
     before = nowOn
     if (!ended.length || nowOn.size && ended[0].round) return
@@ -246,19 +256,21 @@ export function spent(k, costs, jobs = []) {
   if (!costs?.jobs?.length) return jobs.some(j => j.ended) ? null : h('p.quiet', 'Nothing has cost anything yet.')
   const sum = kinds => { const l = costs.kinds.filter(x => kinds(x.kind)); return [l.reduce((a, x) => a + (x.cost ?? 0), 0), l.reduce((a, x) => a + (x.unknown ?? 0), 0)] }
   const cell = (words, [n, unknown]) => n || unknown ? h('li', n ? h('b', money(n)) : 'It isn’t known', n ? ` ${words}` : ` what it cost ${words}`, n && unknown ? h('span.quiet', `, and ${few(unknown)} didn’t tell`) : null) : null
+  const used = new Set(jobs.filter(j => j.in_use || j.was_in_use).map(j => j.number))
+  const lost = untold(costs.jobs.filter(j => j.state === 'failed' || j.kind === 'build' && !used.has(j.number) && (j.state !== 'done' || jobs.some(x => x.number === j.number))))
   return h('section', { key: 'spent' }, h('h2', 'What it cost'), h('p.quiet', 'As the AI reported it. None of this is what somebody was charged.'),
-    h('ul.sums', cell('for building', sum(x => x === 'build')), cell('for trying', sum(x => x === 'check')), cell('for everything else', sum(x => !['build', 'check'].includes(x))), costs.thrown ? h('li', h('b', money(costs.thrown)), ' of that was thrown away: it failed, or was never put in use') : null),
+    h('ul.sums', cell('for building', sum(x => x === 'build')), cell('for trying', sum(x => x === 'check')), cell('for everything else', sum(x => !['build', 'check'].includes(x))), costs.thrown ? h('li', h('b', money(costs.thrown)), ` of that was thrown away${without(lost)}: it failed, or was never put in use`) : lost ? h('li', `What was thrown away isn’t known: ${few(lost)} that failed or ${lost === 1 ? 'was' : 'were'} never put in use didn’t tell.`) : null),
     h('ul.plain.costs', costs.jobs.map(j => h('li', { key: 'j' + j.number }, h('button.job', { onclick: () => go(wayTo('job', j.number)) }, h('span', h('b', KIND[j.kind] ?? j.kind), j.part ? ` ${k.call(j.part)}` : '', { missed: ', for what was missed', wish: ', with a wish' }[j.eyes] ?? ''), h('span.mono', j.cost === null || j.cost === undefined ? 'cost not known' : money(j.cost)),
       h('span.quiet', [j.ended ? moment(j.ended) : null, j.lines ? many(j.lines, 'line') + (j.again ? `, ${j.again} of them tried before` : '') : null, typeof j.minutes === 'number' ? minutes(j.minutes) : null, { failed: 'failed', cut_off: 'cut off', stopped: 'stopped' }[j.state]].filter(Boolean).join(', ')))))))
 }
 view('job', {
   crumbs: at => [{ text: 'Work', go: () => go('/work') }, { text: `Piece ${at.rest}`, go: () => {} }],
   async draw(at) {
-    const [k, one] = await Promise.all([known(), get('job', { number: Number(at.rest) })]), j = one.job, on = ['waiting', 'running'].includes(j.state), hb = j.harbour, name = k.call(j.part), stays = k.status.stays
+    const [k, one] = await Promise.all([known(), get('job', { number: Number(at.rest) })]), j = one.job, going = ['waiting', 'running'].includes(j.state), on = going && !copy, hb = j.harbour, name = k.call(j.part), stays = k.status.stays
     if (on) { clearTimeout(view.t); view.t = setTimeout(() => { if (here()?.name === 'job') { forget(['job']); draw() } }, 5000) }
     const usual = (await maybe('costs', undefined, null))?.jobs?.find(x => x.kind === j.kind && x.part === j.part && x.state === 'done')?.minutes
-    return h('div.page', { 'data-name': 'job', 'data-scroll': true }, h('h1', on ? doingWhat(k, j) : j.kind === 'build' && j.state !== 'done' && thereAlready(k.project.place, k.parts.has(j.part) ? [k.parts.get(j.part)] : k.parts.values()) ? `Building the second ${name} didn’t finish` : j.state !== 'done' && { build: 1, check: 1, read: 1 }[j.kind] ? `${Up(name)} wasn’t ${{ build: 'built', check: 'tried to the end', read: 'read to the end' }[j.kind]}` : `${KIND[j.kind] ?? 'Work'}${j.part ? ` ${name}` : ''}`), absent(),
-      h('p', { key: 'state' }, STATE[j.state] ?? '', j.why ? ` ${stop(j.why)}` : ''),
+    return h('div.page', { 'data-name': 'job', 'data-scroll': true }, h('h1', on ? doingWhat(k, j) : going ? `Work on ${name}` : j.kind === 'build' && j.state !== 'done' && thereAlready(k.project.place, k.parts.has(j.part) ? [k.parts.get(j.part)] : k.parts.values()) ? `Building the second ${name} didn’t finish` : j.state !== 'done' && { build: 1, check: 1, read: 1 }[j.kind] ? `${Up(name)} wasn’t ${{ build: 'built', check: 'tried to the end', read: 'read to the end' }[j.kind]}` : `${KIND[j.kind] ?? 'Work'}${j.part ? ` ${name}` : ''}`), absent(),
+      h('p', { key: 'state' }, going && !on ? 'It wasn’t finished when this copy was made.' : STATE[j.state] ?? '', j.why ? ` ${stop(j.why)}` : ''),
       on ? h('ul.plain', { key: 'on' }, h('li', 'So far: ', h('span', { 'data-since': j.started ?? '' }, j.started ? minutes((Date.now() - new Date(j.started)) / 6e4) : 'it waits'), typeof usual === 'number' ? h('span.quiet', `. The last time it took ${minutes(usual)}.`) : '.'), h('li', { key: 'files' }, `${written(one.files)}.`), h('li', typeof j.cost === 'number' ? `It has cost ${money(j.cost)} so far.` : 'What it has cost isn’t told while it runs.', h('span.quiet', ` ${money(j.dollars)} at most.`)), h('li', stays ? 'This window can be closed meanwhile. The work goes on as long as the computer is on.' : 'Keep this window open: the work ends with it.'))
         : h('p.quiet', { key: 'over' }, [j.ended ? Up(moment(j.ended)) : null, j.worker ? `by ${j.worker}${j.model ? ` with ${j.model}` : ''}` : null, typeof j.cost === 'number' ? money(j.cost) : 'the cost isn’t known'].filter(Boolean).join(', ') + '.'),
       ['failed', 'cut_off'].includes(j.state) && !copy ? h('div.card.waits', { key: 'failed' }, h('p', /logged in|sign/i.test(j.why ?? '') ? ['Claude Code has a sign-in of its own. Start ', h('code', 'claude'), ' once in a terminal and sign in there. Then try again.'] : 'What was finished is kept, and what is in use stays as it was. Trying again does only what failed.'), h('button.main', { onclick: () => offer({ kind: j.round ? 'round' : j.kind, failed: j.number, ...(j.part ? { parts: [j.part] } : {}) }, { title: 'Try again' }) }, 'Try again')) : null,
@@ -283,7 +295,7 @@ view('parts', {
   async draw() {
     const k = await known()
     return h('div.page', { 'data-name': 'parts', 'data-scroll': true }, h('h1', k.parts.size > 1 ? 'The parts' : 'The one part'), absent(), [...k.parts.values()].map(p => h('section.part', { key: p.name }, h('h2', h('button.link', { onclick: () => go(wayTo('words', p.page ?? k.first)) }, k.call(p.name))), h('p', h('b', `${p.name === '*' && p.state === 'never_built' ? 'About the whole' : p.state === 'never_built' && isOwn(k.project.place) ? 'Your own is there, and no second one yet' : howStands(p)}. `), p.name === '*' || k.looking ? stop(p.why ?? '') : ''),
-      h('p.quiet', [p.true && `${p.true} true`, p.accepted && `${p.accepted} accepted`, p.not_true && `${p.not_true} not true`, p.cannot_tell && `${p.cannot_tell} that nobody could tell`, p.conflicting && `${p.conflicting} with two answers that disagree`, p.stale && `${p.stale} out of date`, p.lines?.filter(l => stateOf(l) === 'untried').length && `${p.lines.filter(l => stateOf(l) === 'untried').length} not tried`, p.carried && `${p.carried} of the answers carried over`, typeof p.cost === 'number' && p.cost && money(p.cost)].filter(Boolean).join(', '), p.built ? `. Built ${moment(p.built)}` : '', '.'),
+      h('p.quiet', [p.true && `${p.true} true`, p.accepted && `${p.accepted} accepted`, p.not_true && `${p.not_true} not true`, p.cannot_tell && `${p.cannot_tell} that nobody could tell`, p.conflicting && `${p.conflicting} with two answers that disagree`, p.stale && `${p.stale} out of date`, p.lines?.filter(l => stateOf(l) === 'untried').length && `${p.lines.filter(l => stateOf(l) === 'untried').length} not tried`, p.carried && `${p.carried} of the answers carried over`, typeof p.cost === 'number' && p.cost && money(p.cost) + without(untold((k.costs?.jobs ?? []).filter(j => ofPart(k, p.name)(j))))].filter(Boolean).join(', '), p.built ? `. Built ${moment(p.built)}` : '', '.'),
       p.built && k.looking && p.name !== '*' ? h('button', { onclick: () => go(wayTo('notes', p.name)) }, 'The builder’s notes') : null, k.looking ? null : buildRow(k, p.name === '*' ? k.first : p.page))), k.looking ? null : h('p.quiet', { key: 'day' }, h('button', { onclick: () => import('./more.js').then(m => m.day()) }, 'Put everything back as it was on a day')))
   },
 })

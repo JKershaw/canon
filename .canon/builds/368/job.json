@@ -1,0 +1,113 @@
+{
+  "number": 368,
+  "kind": "build",
+  "part": "keeper",
+  "pages": [
+    "app/keeper.md",
+    "app/keeper/standing.md",
+    "app/keeper/lines.md",
+    "app/keeper/due.md",
+    "app/keeper/own.md",
+    "app/keeper/projects.md",
+    "app/keeper/packs.md",
+    "app/keeper/files.md",
+    "app/keeper/snapshot.md",
+    "app/keeper/calls.md"
+  ],
+  "lines": 2,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-30T08:05:13.597Z",
+  "ended": "2026-12-30T08:18:52.026Z",
+  "state": "done",
+  "why": null,
+  "cost": 3,
+  "dollars": 5,
+  "minutes": 120,
+  "in_use": true,
+  "from": 361,
+  "changed": [
+    {
+      "page": "app/keeper/files.md",
+      "line": "If `pages/` is gone, as in a fresh checkout, the old words are the page in `words/` whose name is the SHA-256 in `made_from`. If it isn't there either, as in a project from an earlier version, the app looks for it in everything that git has here: every branch and every ref, and not only the history of the one that is checked out. What it didn't find it looks for again as soon as git has something new, also while the app goes on running, and not before."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "All pages are asked for together, and not one by one. So a project with 100 pages whose old words only git has opens as quickly as one that has them in `words/`, in about a second on an ordinary computer."
+    }
+  ],
+  "made_from": {
+    "app/keeper.md": "cfb8f1bc462910d95a934d1ec929f55135925f5f7859058b4fb22a32fc4a8cc8",
+    "app/keeper/standing.md": "be68f353c7d407879cafba2f7327a367746b0bfd3f1205f6c306b92651e2f182",
+    "app/keeper/lines.md": "dccd370b4e200396cadfe26cf25fda06830b5f8b4a47734635e6b16e297268ba",
+    "app/keeper/due.md": "20c3781112d9f423d50992542b684f61d843e9a98503472fa0ad2cc0d46b8c63",
+    "app/keeper/own.md": "9aa9afb0fc0207aaad2d5674b37f3f09a06fbfc276248ef0d218a9dce33912c8",
+    "app/keeper/projects.md": "3a90b36a002f83722716316d4b7476a601a9f66d11c5c43f3fa08cca018665ab",
+    "app/keeper/packs.md": "29c1de1431294462490890304acd45fc0138850e04c0b5ad497f0d75847c98ad",
+    "app/keeper/files.md": "81dbd114cf86a8af108917d0de0aea7ecce8976d8799130895049a516f1f6a7d",
+    "app/keeper/snapshot.md": "9072e584faf375f374a6955450ca71588b10836939847804976b8fa84b988183",
+    "app/keeper/calls.md": "8a8b04535e122896d734b6b5190c772c719116d3eb0a562211e6809c24301654",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "4ab1766440d21047bfa670600e09d48e8981f4d5f33da9b6ccb90d98853c681f",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/workbench": "0042705f20aa4591c10e51529b915c67c51c49f00791fec245a90f33151a0b86",
+    "parts/work": "a099d1513b079a408a986a4454194b83d72c6b768ecfb20a39395306d489a16a",
+    "parts/window": "efc67bd88e36c20ee55f1c4b5e2c428679e961abfaaabf6f880d123e792d4bee",
+    "parts/command": "0fd3d36d3ba95aa7e7fae93582fb1cc99a44ba950de1c2f03d80a291a4a596e3",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/reading-from-github.md": "89f980b5f4defe1b4ca761292eb1368404f7d60cdfbd9250fb3a09909dab5b76"
+  },
+  "harbour": {
+    "job": "50427087-3f13-4ae5-928f-7d1fc50356f1",
+    "dispatch_id": "7e1d6195-844a-4ea0-9f1c-279de55f4e5f",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "4a18658f4717522c958ab4ff79bb4f1e208a61e1e38ac13d91e7b1674b19ac76",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "reading-from-github",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-30T08:45:19.617Z",
+      null
+    ]
+  ]
+}

@@ -27,12 +27,15 @@ What the pages left open is in `decided.jsonl`.
 - A second pass over that list, after the first was cut off: test projects with one and two parts, nested new pages, a local git remote, a pretend worker and a pretend terminal. Tests that start work from inside a worker's folder need `--worker "node FILE"`, with FILE in that folder.
 - After the owner's list of 28 December 2026: the same kind of test projects and pretend worker, `remove` in a real terminal, and `xdg-open` only as a stand-in with the platform set to linux.
 - After the list about cents, proposals, `make` under a budget and `adopt`: test projects with one and two parts, a pretend worker, and a pretend terminal for the question about folders. No real AI, network or browser.
+- After the list of 30 December 2026: test projects, a pretend worker, a git setting that sends an https address to a folder here, a terminal of set height, the package installed with `npm install -g` into a test folder, and Playwright's Chromium for the compare page. No real AI, no network, no window opened in a browser.
 - After the change of name and addresses (29 December 2026): `pack.js`, then `npm pack`, `npm install -g` and `npm uninstall -g` with a prefix inside a test folder, and `new`, `round`, `check`, `status`, `review`, `projects`, `stop` and `remove` with the installed command and a pretend worker. The package isn't in npm's registry, so getting the newest one from there wasn't tried. No browser.
 
 ## Where this part makes up for a finished one
 
 - `build` and `round` without a name: Work would build the only part although nothing has changed, and names only the parts that stand as perhaps to be built again. A part with untried lines doesn't stand so, also when the first page changed. So `work.js` looks first and names what is left out.
 - `make` under too little money: Work writes the pages before it finds that out, so `wants.js` asks it for an offer of the same round first. For a page that isn't there yet, `wants.js` reads in `.canon/proposals.json` which page will lead to it. Under a budget that another job uses up in between, the old message still comes.
+- Too little money: Work names the least of one piece, which can be far less than what it must be given. `work.js` (`enoughFor`) asks for offers until it knows the least that is taken. Under a budget, and for `--inputs` when the money isn't enough, `reach.js` (`unbudgeted`) asks a Work of its own on a copy of the project that has no budget, tickets or rounds.
+- The last time a check cost: Work's figure adds up earlier checks, so `work.js` reads it from the jobs.
 - `bring`: Keeper refuses over any file that isn't committed. `bring.js` hides the app's own for that long, with git's `skip-worktree`, `info/exclude` and a `.canon/.gitignore` that says `*`, and puts all back. If the command is killed outright in that moment (`kill -9`), they stay hidden.
 
 - `make` under a budget: Work says whether each part is changed or made anew only when it asks for the cost. So `wants.js` counts the lines itself, by the rule in `keeper/due.md`, from what `offer` and `status` say. A change of that rule in Work has to be made here too.
@@ -41,8 +44,10 @@ What the pages left open is in `decided.jsonl`.
 ## What isn't right yet
 
 - Where the earlier package `canon-app` is still installed, `npm install -g @jkershaw/canon` stops with `EEXIST`, because both bring the command `canon`. `npm uninstall -g canon-app` first, and it installs.
-- Keeper and Work word their own sums, and say "1 cents", such as for a budget that is too small. The command prints their sentences as they are.
-- `canon open` of software that was adopted outside `made/` says that it isn't built: Work starts only what lies in `made/`.
+- What a check usually costs adds up checks that were made one after another (Keeper, `price.js`, `whole`). The window shows the same figure.
+- `canon open` can't start software of one's own outside `made/`, because Work starts only what lies there. It says so.
+- While the description has one line, `adopt` finds software only in `made/`, because the Keeper looks no further (`own.js`, `softwareOf`). It says so.
+- The copy to show is large because Work's `share.js` copies the workbench with its examples and the whole picture. The package takes it in unchanged, as its line says.
 - `adopt` has no `copy`, because the line about it says that it doesn't copy or move.
 - `bring` still refuses if the newest changes a file of `.canon/` that was changed here too, because bringing it would lose what is here.
 - `make --try` and `--take` of a proposal that adds a page to which nothing leads ends in Work with "Cannot read properties of undefined", and it then isn't clear which page is the first.
@@ -54,7 +59,16 @@ What the pages left open is in `decided.jsonl`.
 
 ## Seen in the finished parts, which I left as they are
 
-- The Keeper still looks for a `package.json` named `canon-app` to say which version this is (`core.js`, `versionOf`). In the package it then takes the number from `app/pack.js`, which is the same, so nothing shows. It also still calls itself `canon-app` to GitHub.
+- The Keeper calls itself `canon-app` to GitHub (`remote.js`, `User-Agent`). The addresses are the new ones.
 - Work's `make` puts the lines onto the pages before it finds that the budget is too small. The command says so, and how to go on.
 - After `make --back`, Work writes "on undefined" for a line that a proposal took out. The command leaves these two words out.
 - The Keeper can say that a repository "has nothing in it" if it is asked while it still fetches. The command now refuses work in such a project before the app is started, so it wasn't seen again there. In the window it may still happen.
+
+## The faults of 30 December 2026 that were for the command
+
+- `explain` with one's own command in a project only for looking: done.
+- `open` of software of one's own outside `made/`: it no longer says that it isn't built. Opening it is Work's.
+- What `status` says while a build goes on: done, the part says that it is being built.
+- The copy to show and the package are large: not done. It is Work's `share.js`, and the package takes the copy unchanged.
+- The old address: the command had the new one already. What is left is the Keeper's name to GitHub.
+

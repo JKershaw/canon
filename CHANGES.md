@@ -1,5 +1,15 @@
 # Changes
 
+## 2.2.0
+
+- A project opens faster. One with 128 pages was read in 0.6 seconds instead of 0.85.
+- A part that is only being changed no longer keeps the others waiting: they can be built at the same time.
+- Money and time that are left over at the end of a check go to the lines that nobody could tell.
+- Git keeps the words that each build was made from, so a fresh copy of a project knows them too.
+- Nothing that Canon writes for git names a folder of your computer, and the title and words of a ticket stay on it.
+- Looking at somebody else's project never runs a command that came with it.
+- A newer proposal from the same place takes the place of the one before it.
+
 ## 2.1.2
 
 - The program is the same as 2.1.1. From this version on GitHub builds and publishes Canon, so npm shows which commit each version was made from.

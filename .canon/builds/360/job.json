@@ -1,0 +1,89 @@
+{
+  "number": 360,
+  "kind": "build",
+  "part": "workbench",
+  "pages": [
+    "app/workbench.md"
+  ],
+  "lines": 2,
+  "again": 2,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T22:52:01.308Z",
+  "ended": "2026-12-29T23:14:13.882Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.57,
+  "dollars": 20,
+  "minutes": 120,
+  "in_use": true,
+  "from": 299,
+  "changed": [
+    {
+      "page": "app/workbench.md",
+      "line": "It is made for a finger first. On a phone nothing has sides, so the sheets lie on the original like tracing paper. Words beside it are few, and there are no scores. For somebody who hasn't touched it yet, it once shows by itself how it comes to rest."
+    },
+    {
+      "page": "app/workbench.md",
+      "line": "`b.update(view)` shows new information, and what somebody is looking at stays where it is."
+    }
+  ],
+  "made_from": {
+    "app/workbench.md": "cbc2e51e0e2fe963fb9430f470986c2332a39a0c595adfc79b365220a93220d9",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "4ab1766440d21047bfa670600e09d48e8981f4d5f33da9b6ccb90d98853c681f",
+    "packs/clear-picture.md": "904dd711fd7f213316c497266f4c61064f3d498ba52bd1a8e764ba75bf310ecc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/picture": "f651deb8f5d7a82b9cc56cf63868354e38e1831313e9505593c6019fd90279f3",
+    "parts/keeper": "d43459b12d61acf3e3b1effda351450583bb53301d90a6858e9f8be84b36d7ff",
+    "parts/window": "753fc61d5ef4583e40d86d37256f9476f8ddabfae756b693cfab54663ad02056"
+  },
+  "harbour": {
+    "job": "c1a35741-2069-4cd9-b2f1-5cc77c4f28c2",
+    "dispatch_id": "4ca1a52e-162a-4083-8659-4bad943442fd",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "0042705f20aa4591c10e51529b915c67c51c49f00791fec245a90f33151a0b86",
+  "packs": [
+    {
+      "name": "clear-picture",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-30T00:24:06.142Z",
+      null
+    ]
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "number": 333,
+  "kind": "check",
+  "part": "workbench",
+  "pages": [
+    "app/workbench.md"
+  ],
+  "eyes": "lines",
+  "lines": 46,
+  "again": 45,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T13:57:33.528Z",
+  "ended": "2026-12-29T14:25:58.406Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.8,
+  "dollars": 8,
+  "minutes": 549.89,
+  "made_from": {
+    "app/workbench.md": "cbc2e51e0e2fe963fb9430f470986c2332a39a0c595adfc79b365220a93220d9",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "4ab1766440d21047bfa670600e09d48e8981f4d5f33da9b6ccb90d98853c681f",
+    "packs/clear-picture.md": "904dd711fd7f213316c497266f4c61064f3d498ba52bd1a8e764ba75bf310ecc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/picture": "f7aecb06224ea8de8f3ce9fd953408ee23afa289b62279d7cd73a1b0087c4a32",
+    "parts/keeper": "d43459b12d61acf3e3b1effda351450583bb53301d90a6858e9f8be84b36d7ff",
+    "parts/window": "753fc61d5ef4583e40d86d37256f9476f8ddabfae756b693cfab54663ad02056"
+  },
+  "build": 299,
+  "harbour": {
+    "job": "dc6ed667-17b7-45e3-8347-0fc39af9f175",
+    "dispatch_id": "ca87fa5e-bb3b-46a3-a020-1a9da588e177",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  }
+}

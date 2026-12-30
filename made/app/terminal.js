@@ -38,8 +38,9 @@ export function terminal({ json = false } = {}) {
   const { stdin, stdout, stderr } = process, person = Boolean(stdin.isTTY && (stdout.isTTY || stderr.isTTY)), show = json || !stdout.isTTY ? stderr : stdout
   const width = () => stdout.isTTY ? Math.max(40, Math.min(stdout.columns || 80, 100)) : Infinity
   /** Breaks a line at its spaces, and begins each further row below its words. */
-  function wrap(row, hang = null) {
-    const wide = width(), lead = /^\s*/.exec(row)[0]
+  function wrap(row, hang = null, otherwise = Infinity) {
+    const wide = Math.min(width(), otherwise), lead = /^\s*/.exec(row)[0]
+    if (row.includes('\n')) return row.split('\n').map(one => wrap(one, hang, otherwise)).join('\n')
     if (row.length <= wide) return row
     const under = ' '.repeat(hang ?? lead.length), out = []; let now = lead, bare = true
     for (const word of row.trim().split(/(?<=\S) /)) { if (!bare && now.length + word.length + 1 > wide) { out.push(now); now = under; bare = true } now += (bare ? '' : ' ') + word; bare = false }

@@ -31,6 +31,8 @@ export function review(d, s, about) {
   const refOf = (page, words) => { const line = s.allLines.find(one => one.page === page && one.text === words) ?? s.allLines.find(one => one.text === words); return line ? refs.get(`${line.part}\n${line.number}`) : null }
   const order = d.parts.map(part => part.name), sorted = list => [...list].sort((a, b) => order.indexOf(a.part) - order.indexOf(b.part) || a.number - b.number)
   const marked = new Set(s.allLines.filter(line => line.matters).map(line => refs.get(`${line.part}\n${line.number}`)))
+  // What matters most and isn't true, or that nobody has tried, is named before all others.
+  for (const one of ['fails', 'untried', 'stale', 'conflicting']) lists[one].sort((a, b) => marked.has(b.ref) - marked.has(a.ref))
   const gaps = []
   for (const group of [lists.fails.filter(one => marked.has(one.ref)), lists.fails.filter(one => one.firm), lists.fails, lists.conflicting, lists.unclear, lists.stale.filter(one => one.firm && one.answer !== 'yes'), lists.stale.filter(one => one.firm)]) for (const one of sorted(group)) if (!gaps.includes(one.ref) && gaps.length < 5) gaps.push(one.ref)
   const totals = Object.fromEntries(LISTS.map(one => [one, lists[one].length]))

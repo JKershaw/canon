@@ -16,7 +16,10 @@ let turn = 0
 export const here = () => now
 function read(way) {
   const [path, query = ''] = way.split(/\?(?=[^?]*$)/), [, name = '', rest = ''] = /^\/?([^/]*)\/?(.*)$/.exec(path)
-  return { way, name: views.has(name) ? name : 'log', rest, query: new URLSearchParams(query) }
+  const known = views.has(name) ? name : 'log'
+  // A copy knows of no other project, so it has no log, and no way to open or start one.
+  if (api.copy && ['log', 'open', 'start'].includes(known)) return { way: '/picture', name: 'picture', rest: '', query: new URLSearchParams() }
+  return { way, name: known, rest, query: new URLSearchParams(query) }
 }
 const addressOf = way => '#' + encodeURI(way).replace(/#/g, '%23')
 const wayHere = () => { try { return decodeURI(location.hash.slice(1)) } catch { return location.hash.slice(1) } }
@@ -40,18 +43,25 @@ export function rename(way, { push = false } = {}) {
   history[push ? 'pushState' : 'replaceState'](push ? {} : now.state, '', addressOf(way))
   now = { ...now, ...read(way), view: now.view, state: push ? {} : now.state }
 }
+// The views that show what a commit changes, of which no news tells.
+const COMMITTED = ['stands', 'changes']
+const again = () => { if (!document.hidden && COMMITTED.includes(now?.name)) api.retake() }
 async function arrive(way, state) {
   const next = { ...read(way), state: state ?? {} }
+  if (next.way !== way) history.replaceState(next.state, '', addressOf(next.way))
   next.view = views.get(next.name)
   if (now && now.view !== next.view) now.view.leave?.()
   const same = now?.view === next.view
   now = next
   await draw(!same || !next.view.keeps, true)
+  again()
 }
 let drawing = null
 /** Draws the view again with what is known now. What is the same stays. */
 let owed = null
 export async function draw(fresh = false, arrived = false) {
+  // News can come before somebody is anywhere. What it tells of is asked for when they arrive.
+  if (!now) return
   const mine = ++turn, at = now
   // Whoever is overtaken by a newer drawing leaves it what was owed to the arrival.
   if (arrived) owed = at; else if (owed === at) arrived = true
@@ -73,7 +83,7 @@ export async function draw(fresh = false, arrived = false) {
   if (arrived) { const s = main.querySelector('[data-scroll]'); if (s && at.state.scroll !== undefined) s.scrollTop = at.state.scroll; else if (s && !at.view.places?.(at)) s.scrollTop = 0; const t = main.querySelector('h1'); document.title = t && at.name !== 'log' ? `${t.textContent}, Canon` : 'Canon' }
   place()
 }
-const trouble = error => h('div.page', { 'data-name': 'trouble', 'data-scroll': true }, h('h1', 'That didn’t work'), h('p', error instanceof api.Refused ? stop(error.message) : 'Something in this window went wrong. What was saved is safe.'), h('p.quiet', error.next ?? 'Load this page again. If it stays, type `canon` in the project’s folder.'), h('button', { onclick: () => go('/') }, 'To the log'), void (error instanceof api.Refused || console.error(error)))
+const trouble = error => h('div.page', { 'data-name': 'trouble', 'data-scroll': true }, h('h1', 'That didn’t work'), h('p', error instanceof api.Refused ? stop(error.message) : 'Something in this window went wrong. What was saved is safe.'), h('p.quiet', error.next ?? 'Load this page again. If it stays, type `canon` in the project’s folder.'), h('button', { onclick: () => go('/') }, api.copy ? 'To the picture' : 'To the log'), void (error instanceof api.Refused || console.error(error)))
 function refused() {
   const p = api.problem
   $('bar').replaceChildren(h('span.brand', cannon(), h('span.mono', 'canon'))); $('foot').hidden = true
@@ -203,6 +213,7 @@ export async function run() {
     const wait = $('wait'); if (wait) wait.replaceChildren(...(api.away() ? [absent()] : ['One moment.']))
     clearTimeout(run.n); run.n = setTimeout(async () => { if (over?.redraw) over.redraw(names); await draw(); views.get('work').news?.(names) }, 40)
   })
+  setInterval(again, 5000)
   setInterval(() => { if (!document.hidden) document.querySelectorAll('[data-since]').forEach(e => { e.textContent = minutes(Math.max(0, (Date.now() - new Date(e.dataset.since)) / 6e4)) }) }, 15000)
   let first = way || start()
   if (!api.copy && !way) { const p = await api.get('project').catch(() => null); if (p && p.kind && p.kind !== 'described') first = '/start' }

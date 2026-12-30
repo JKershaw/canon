@@ -16,6 +16,9 @@ All of them are named by the pages: Static page, Ship's log and Plain words by `
 ## Decided, because the pages left it open
 
 - The website has a window of its own with a height that fits the screen. It moves to what changed, and so does the description. That is how both stay on screen together.
+- In a low window the two stand beside each other from 480 wide. Where one screen is too little for the example, as with very large letters, `example.js` gives it the class `tight`: it takes the height that it needs, and in one column the website comes above its own buttons.
+- A phone held sideways has height for one bar only (Phone: a fifth). There, where the reader is stands in the bottom bar beside the five parts, while the description is on the screen. `page.js` decides when, in one place, with the class `onebar`.
+- A link that climbs above the top folder is never taken for one of the pages. Its address is written as the page says, and the browser takes the steps up.
 - "+ more" beside a line adds the next line under it, for visitors who want to choose. "Add the next line" goes from top to bottom.
 - "Start again" goes back to the first line. The page doesn't name it, but without it there is no way back.
 - The curve of the shot shows how many of the 14 lines are there.
@@ -34,7 +37,8 @@ All of them are named by the pages: Static page, Ship's log and Plain words by `
 ## Not true, or not quite
 
 - On a phone the whole tree is about two and a half screens high at 390 by 844, and four at 320 by 568. Nothing in it is cut off or has a scroll of its own.
-- At 320 by 568 with letters twice as large, the new line and what changed aren't on screen together. At 390, 844 and 1280 wide they are, also with such letters.
+- With letters twice as large, the new line and what changed are together taller than the screen at 320 by 480 (3 lines) and 568 by 300 (9 lines). At least 79% of each shows.
+- With letters twice as large, the two bars on a phone take more than a fifth of its height when it is held sideways and narrower than about 800.
 
 ## Not tried
 

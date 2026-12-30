@@ -3,6 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { writeLines, wouldBe, linesOf } from './lines.js'
+import { hiderOf } from './private.js'
 import { run } from './proc.js'
 import { harbour } from './relay.js'
 import { Refusal, bad, capital, flat, hash, isObject, listed, many, now, readJson, readText, remove, row as inRow, short, words, writeWhole, json } from './util.js'
@@ -98,7 +99,7 @@ export function wants(ctx) {
 
   /** What came of remarks. Each thing gets a record of its own. Gives { proposals, decide, left }. */
   async function heard(job, numbers, result) {
-    const l = await looks.look(), things = (Array.isArray(result?.things) ? result.things : []).filter(isObject), used = new Set(), proposals = [], out = { proposals, answers: [], left: [] }
+    const l = await looks.look(), things = (Array.isArray(result?.things) ? result.things : []).filter(isObject), used = new Set(), proposals = [], out = { proposals, answers: [], left: [], used: 0 }
     for (const thing of things) {
       const from = numbers.includes(Number(thing.from)) ? Number(thing.from) : numbers[0], whole = saidNow().find(one => one.number === from)
       if (!whole) continue
@@ -107,7 +108,7 @@ export function wants(ctx) {
       if (used.has(from)) { [number] = await keep([{ text: words(thing.words) ?? whole.text, picture: whole.picture ?? null, when: whole.when, state: 'waiting' }]) } else if (things.filter(other => Number(other.from) === Number(thing.from)).length > 1 && words(thing.words)) await changeSaid(all => all.map(one => one.number === number ? { ...one, text: thing.words } : one))
       used.add(from)
       const about = (Array.isArray(thing.about) ? thing.about : []).filter(isObject).map(at => { const line = lineOf(l, at.page, at.line); return l.pages.has(pageId(at.page)) ? { page: pageId(at.page), line: line?.text ?? null } : null }).filter(Boolean)
-      const more = { about: about.length ? about : null }, private_ = text => { const own = flat(text), theirs = flat(whole.text); return !own || own === theirs || (theirs.length > 12 && own.includes(theirs)) ? 'Somebody who uses it says that this isn\'t so.' : own }
+      const more = { about: about.length ? about : null }, hide = await hiderOf(looks), private_ = text => { const own = flat(text); return !own || own === flat(whole.text) || (flat(whole.text).length > 12 && own.includes(flat(whole.text))) || hide(own) !== own ? 'Somebody who uses it says that this isn\'t so.' : own }
       let state = 'waiting'
       if (thing.is === 'wrong' && about.some(at => at.line)) {
         for (const at of about.filter(at => at.line)) { const line = lineOf(l, at.page, at.line); await k.do('answer', { part: partOf(l, at.page) ?? l.free[0].name, line: line.number, text: line.text, is: false, mend: true, saw: private_(thing.saw) }) }
@@ -124,6 +125,7 @@ export function wants(ctx) {
       else more.answer = 'Somebody read it, and couldn\'t say what it is about. Say it once more, in other words.'
       await changeSaid(all => all.map(one => one.number === number ? { ...one, state, ...Object.fromEntries(Object.entries(more).filter(([, value]) => value !== undefined)) } : one))
     }
+    out.used = used.size
     for (const rest of Array.isArray(result?.rest) ? result.rest : []) if (words(rest?.words)) out.left.push(...await keep([{ text: rest.words, state: 'waiting' }]))
     out.left.push(...numbers.filter(number => !used.has(number) && saidNow().find(one => one.number === number)?.state === 'waiting' && !(Array.isArray(result?.rest) ? result.rest : []).some(rest => Number(rest?.from) === number)))
     // What was cut in two keeps no record without words of its own.
@@ -232,12 +234,17 @@ export function wants(ctx) {
   }).catch(error => { if (process.env.CANON_DEBUG) console.error(error) })
   /** What somebody has to do by hand, for the sentences about what has happened. */
   const byHandSince = () => Object.values(mem.all.byHand ?? {}).filter(one => one?.says && (!mem.all.looked || one.at > mem.all.looked)).map(one => one.says)
-  /** What would be told after a yes, and whether that closes a ticket. */
-  function willTell(ids) {
-    const known = looks.known('tickets.json', []).filter(one => ids.some(id => String(id) === String(one.id)) && one.by && one.by !== 'file')
-    if (!known.length) return null
-    const own = tool(), name = known.some(one => one.by === 'list') ? own?.name ?? 'the list' : 'Harbour', close = looks.config().tickets?.close !== false
-    return `${capital(name)} is told about ${listed(known.map(one => String(one.id)))} when ${known.length === 1 ? 'it is' : 'they are'} being made, and when ${known.length === 1 ? 'it is' : 'they are'} done. ${close ? 'Done closes a ticket there.' : 'It only tells, and closes nothing.'}`
+  /** What would be told after a yes, of which tickets, and whether that closes one. Every ticket that would hear something is named. */
+  async function willTell(ids) {
+    const known = looks.known('tickets.json', []), by = row => known.find(one => one.id === row.id)?.by, own = tool()
+    const reached = (await k.ask('tickets')).filter(row => by(row) === 'list' ? own : isObject(by(row)) && by(row).harbour)
+    const mine = reached.filter(row => ids.some(id => String(id) === String(row.id))), others = reached.filter(row => !mine.includes(row) && row.state !== row.told)
+    // Nothing is passed on unless something is being made, is done, or waits to be passed on again.
+    if (!mine.length && !others.some(row => ['making', 'done'].includes(row.state) || ['making', 'done'].includes(row.told) || row.untold)) return null
+    const name = [...mine, ...others].some(row => by(row) === 'list') ? own.name : 'Harbour', close = looks.config().tickets?.close !== false, ids_ = list => listed(list.map(row => String(row.id)))
+    const says = { proposed: 'proposed', making: 'being made', done: 'done', back: 'back to you, with the question or what was seen' }
+    const rest = Object.keys(says).map(state => [state, others.filter(row => row.state === state)]).filter(one => one[1].length).map(([state, list]) => `${ids_(list)} that ${list.length === 1 ? 'it is' : 'they are'} ${says[state]}`)
+    return [mine.length ? `${capital(name)} is told about ${ids_(mine)} when ${mine.length === 1 ? 'it is' : 'they are'} being made, and when ${mine.length === 1 ? 'it is' : 'they are'} done.` : null, rest.length ? `${mine.length ? 'It is also' : `${capital(name)} is`} told ${listed(rest)}.` : null, close ? 'Done closes a ticket there.' : 'It only tells, and closes nothing.'].filter(Boolean).join(' ')
   }
 
   // ---- a yes, and taking it back

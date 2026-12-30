@@ -1,0 +1,96 @@
+{
+  "number": 370,
+  "kind": "build",
+  "part": "window",
+  "pages": [
+    "app/window.md",
+    "app/window/log.md",
+    "app/window/words.md",
+    "app/window/served.md",
+    "app/window/evidence.md",
+    "app/window/copy.md"
+  ],
+  "lines": 1,
+  "again": 1,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-30T08:31:31.042Z",
+  "ended": "2026-12-30T08:45:19.407Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.05,
+  "dollars": 20,
+  "minutes": 120,
+  "in_use": true,
+  "from": 363,
+  "changed": [
+    {
+      "page": "app/window/log.md",
+      "line": "There is one card for each thing that needs the person, at most three, and then \"5 more\", which opens the rest."
+    }
+  ],
+  "made_from": {
+    "app/window.md": "e9e88ba0c530e353fe78ca267b8ffa45924237edaec7aae3322ee9bdf9e59624",
+    "app/window/log.md": "aa09bf42f4a447a06f4b3a39ed146f3f039f275a2a0fff8e761e820a76e6934f",
+    "app/window/words.md": "b99db3853eb392a84948c55ac76ccad4d7990bf3b26d89a7482a4af6a5761e43",
+    "app/window/served.md": "9a6c0e1dbded693e96357001600da137e333d49168e40732b0c7aa13fdf838b5",
+    "app/window/evidence.md": "e0e84dc4c6ee3adde52b89867348a8cfae69f462a96629d110783e1ed49f34e9",
+    "app/window/copy.md": "31c5e3e88403834c08d8d5a49876bdc7d45615653c3c7c3f898e9b0fc8160124",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "4ab1766440d21047bfa670600e09d48e8981f4d5f33da9b6ccb90d98853c681f",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/picture": "f651deb8f5d7a82b9cc56cf63868354e38e1831313e9505593c6019fd90279f3",
+    "parts/workbench": "0042705f20aa4591c10e51529b915c67c51c49f00791fec245a90f33151a0b86",
+    "parts/keeper": "4a18658f4717522c958ab4ff79bb4f1e208a61e1e38ac13d91e7b1674b19ac76",
+    "parts/work": "ae7f91f8b998f30eb30cca451c478cbd53f8b881e1b4d0d9a3d36293c6c3b5ab",
+    "packs/static-page.md": "0d33d57a6b02d4a46145df6cf9c12e33a7d6462381316f286a696e945148a215"
+  },
+  "harbour": {
+    "job": "1374587a-be42-4aad-9a3d-ed82c492b3e1",
+    "dispatch_id": "a9abb654-e97e-4883-aafd-d4df10f9af97",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "8efb474d7a8ea5cb5eabd49a64518d6fb282bc5830f4575fd8bae97ae7e2bc12",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "static-page",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-30T08:45:19.617Z",
+      null
+    ]
+  ]
+}

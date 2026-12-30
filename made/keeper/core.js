@@ -4,14 +4,14 @@ import fs from 'node:fs'
 import path from 'node:path'
 import os from 'node:os'
 import { fileURLToPath } from 'node:url'
-import { Refusal, hash, now, day, isObject, byBytes, capital, inside, setIn } from './util.js'
-import { isFolder, isFile, readText, readJson, locked, finish, unfinished, Changes, writeWhole, stat, filesIn } from './store.js'
-import { gitIn, hasGit, addressOf, hidden, IN_QUERY } from './git.js'
+import { Refusal, hash, now, day, isObject, byBytes, capital, inside, setIn, hashOf, localNames, scrubbed } from './util.js'
+import { isFolder, isFile, readText, readJson, locked, finish, unfinished, Changes, writeWhole, stat, filesIn, madeFiles } from './store.js'
+import { gitIn, hasGit, addressOf, hidden, IN_QUERY, stampOf } from './git.js'
 import { diskReader, oldWords, filled, nothing } from './load.js'
-import { repository, CANON } from './remote.js'
+import { repository, CANON, NAME } from './remote.js'
 import { shelfOf } from './packs.js'
 import { describe } from './describe.js'
-import { softwareOf } from './own.js'
+import { softwareOf, printsOf } from './own.js'
 import { stateOf, wanted } from './state.js'
 import { saved, commitsOf, changesOf } from './history.js'
 import { person, homeOf } from './person.js'
@@ -63,7 +63,7 @@ export function placeOf(given) {
 export function versionOf(shelf) {
   const here = path.dirname(fileURLToPath(import.meta.url))
   for (const folder of [path.join(here, '..'), shelf && path.join(shelf, '..'), shelf && path.join(shelf, '..', 'app'), path.join(here, '..', 'app')].filter(Boolean)) {
-    try { const one = JSON.parse(fs.readFileSync(path.join(folder, 'package.json'), 'utf8')); if (one.name === 'canon-app' && one.version) return one.version } catch {}
+    try { const one = JSON.parse(fs.readFileSync(path.join(folder, 'package.json'), 'utf8')); if (one.name === NAME && one.version) return one.version } catch {}
     try { const found = /VERSION = '([^']+)'/.exec(fs.readFileSync(path.join(folder, 'pack.js'), 'utf8')); if (found) return found[1] } catch {}
   }
   return null
@@ -81,13 +81,19 @@ export async function openCore({ place: given, branch = null, home: homeGiven, s
 
   // ---- git
 
-  /** Where the folder is in git: { root, prefix, head } or null. It is asked each time, because it changes without a word. */
+  /** Where the folder is in git: { prefix, head } or null. It changes without a word, so git is asked again when it has something new. */
+  let gitLast = null
   async function inGit() {
     if (looking || !await hasGit()) return null
-    const said = await git.may(['rev-parse', '--show-prefix'])
-    if (said === null) return null
-    const head = (await git.may(['rev-parse', '--verify', '--quiet', 'HEAD^{commit}']))?.trim() || null
-    return { prefix: said.replace(/\n$/, ''), head }
+    const stamp = stampOf(place)
+    if (stamp === null) return null
+    if (gitLast?.stamp !== stamp) gitLast = { stamp, is: (async () => {
+      const said = await git.may(['rev-parse', '--show-prefix'])
+      if (said === null) return (gitLast = null)
+      const head = (await git.may(['rev-parse', '--verify', '--quiet', 'HEAD^{commit}']))?.trim() || null
+      return { prefix: said.replace(/\n$/, ''), head }
+    })() }
+    return gitLast.is
   }
   /** The files of the project that aren't as in the last commit, as paths in it. */
   async function uncommitted() {
@@ -99,7 +105,7 @@ export async function openCore({ place: given, branch = null, home: homeGiven, s
     const in_ = await inGit()
     return in_?.head ? { revision: in_.head, dirty: (await uncommitted()).length > 0 } : { revision: null, dirty: null }
   }
-  const words = looking ? repo.old : oldWords({ place, git, prefix: async () => (await inGit())?.prefix ?? '' })
+  const words = looking ? repo.old : oldWords({ place, git, prefix: async () => (await inGit())?.prefix ?? '', state: () => stampOf(place) })
   let mail = null
   const ownMail = () => (mail ??= gitIn(looking ? os.tmpdir() : place).may(['config', 'user.email']).then(said => said?.trim().toLowerCase() || null))
 
@@ -119,13 +125,25 @@ export async function openCore({ place: given, branch = null, home: homeGiven, s
     const d = describe(raw, { chosen, texts, place: looking ? null : place })
     // Only what lies in the folder now can be looked for: a commit doesn't say what git leaves out.
     raw.software = !looking && raw.kind === 'folder' ? software(d) : null
-    const old = new Map()
-    const want = wanted(d, own), gets = looking ? repo.old : words
-    if (want.length) gets.forget()
-    for (const { number, page, print } of want) old.set(`${number}\n${page}`, await gets.get(number, page, print, raw.folder))
-    return { raw, d, s: stateOf(d, { old, packs: own }), own }
+    const old = new Map(), want = wanted(d, own)
+    const was = await words.get(want, raw.folder, raw.data)
+    want.forEach(({ number, page }, i) => old.set(`${number}\n${page}`, was[i]))
+    raw.edited = !looking && raw.kind === 'folder' ? (part, build) => editedSince(d, part, build) : null
+    return { raw, d, s: stateOf(d, { old, packs: own }), own, lost: want.filter((one, i) => was[i] === null) }
   }
   let last = null
+  /** When the files of a part were last written, if they are other ones now than those of this build, and otherwise null. */
+  function editedSince(d, part, build) {
+    if (!build.files) return null
+    try {
+      const folder = at(build.own ?? d.folderOf(part)), mine = d.folderOf(part)
+      const inner = build.own || !d.cut ? [] : d.parts.map(one => one.name === '*' || one.name === part ? '' : path.posix.relative(mine, d.folderOf(one.name))).filter(way => way && !way.startsWith('..'))
+      const files = build.own ? printsOf(folder, d.raw.software?.[part]?.all ?? []) : madeFiles(folder, name => inner.includes(name))
+      if (!files.length || hashOf(files) === build.files) return null
+      // The folders too, because a file that was taken away leaves no time of its own.
+      return Math.max(...files.flatMap(({ name }) => [name, path.posix.dirname(name)]).map(name => stat(path.join(folder, name))?.mtimeMs ?? 0))
+    } catch { return null }
+  }
   /** Where software of one's own lies, for the parts that the app hasn't built. */
   const software = d => d.parts.every(part => part.name === '*' || d.raw.jobs.some(job => job.kind === 'build' && job.in_use && !job.own && (!d.cut || job.part === part.name))) ? {} : softwareOf(place, d)
   const aboutMe = () => me.project(place, branch)
@@ -133,7 +151,7 @@ export async function openCore({ place: given, branch = null, home: homeGiven, s
   async function current() {
     const raw = await read(), own = shelves.own(), chosen = aboutMe()?.first ?? null
     // What lies beside the description can change without a word in it.
-    if (last && last.raw === raw && last.own === own && last.chosen === chosen && (!raw.software || JSON.stringify(raw.software) === JSON.stringify(software(last.d)))) return last
+    if (last && last.raw === raw && last.own === own && last.chosen === chosen && (!raw.software || JSON.stringify(raw.software) === JSON.stringify(software(last.d))) && !(last.lost.length && words.again(last.lost))) return last
     const next = await work(raw, { chosen, own })
     next.chosen = chosen
     // While the old words were fetched, somebody may have changed something again.
@@ -253,13 +271,21 @@ export async function openCore({ place: given, branch = null, home: homeGiven, s
   function writable(what = 'changed') {
     if (looking) throw new Refusal('looking', `This project is only for looking, so nothing in it can be ${what}.`, 'Make a copy of your own, and work on that.')
   }
-  const GITIGNORE = '# Written by Canon, so that git gets what others need to see how the project stands, and nothing that is private.\n/*\n!/.gitignore\n!/answers.json\n!/matters.json\n!/stocks.json\n!/stocks/\n!/again/\n!/decide.json\n!/decided.json\n!/rounds.json\n!/light/\n!/builds/\n/builds/*/*\n!/builds/*/job.json\n!/builds/*/notes.md\n'
+  const GITIGNORE = '# Written by Canon, so that git gets what others need to see how the project stands, and nothing that is private.\n/*\n!/.gitignore\n!/answers.json\n!/matters.json\n!/stocks.json\n!/stocks/\n!/again/\n!/decide.json\n!/decided.json\n!/rounds.json\n!/light/\n!/words/\n!/builds/\n/builds/*/*\n!/builds/*/job.json\n!/builds/*/notes.md\n'
+  const real = one => { try { return fs.realpathSync(one) } catch { return one } }
+  const cleaned = localNames({ project: looking ? [] : [place, real(place)], others: [os.homedir(), real(os.homedir()), os.tmpdir(), real(os.tmpdir()), '/tmp', '/private/tmp', home, process.env.CANON_HARBOUR_SPOOL] })
+  /** What was written by somebody, in the files that git gets. */
+  const FREE = ['saw', 'why', 'said', 'reason', 'accepted', 'asked', 'decided', 'seen', 'continues', 'wrong', 'unknown', 'not_ok']
+  const IN_GIT = { answers: FREE, matters: FREE, stocks: [...FREE, 'text'], decide: [...FREE, 'text'], decided: FREE, rounds: FREE, light: [...FREE, 'text'], job: FREE }
+  const shared = (name, value) => IN_GIT[name] ? scrubbed(value, IN_GIT[name], cleaned) : value
   /** The only way in which anything is written into a project: with the lock, on what is there now, and all of it or nothing. */
   async function write(f, { quietly = false, history = true } = {}) {
     writable()
     try {
       const out = await locked(lock, async () => {
-        if (!fs.existsSync(path.join(root, '.gitignore'))) writeWhole(path.join(root, '.gitignore'), GITIGNORE)
+        // One that Canon wrote for an earlier version is brought up to date.
+        const ignores = readText(path.join(root, '.gitignore'))
+        if (ignores === null || ignores.startsWith('# Written by Canon') && !ignores.includes('!/words/')) writeWhole(path.join(root, '.gitignore'), ignores === null ? GITIGNORE : `${ignores.replace(/\n*$/, '\n')}!/words/\n`)
         finish(root)
         const v = await current(), changes = new Changes(root)
         if (history) { past.settle(); past.notice(v.d.pages) }
@@ -286,7 +312,7 @@ export async function openCore({ place: given, branch = null, home: homeGiven, s
             for (const [key, value] of w.configs) text = setIn(text, key, value)
             if (text !== before) changes.write(at('canon', 'canon.json'), text)
           }
-          for (const name of w.touched) if (JSON.stringify(known[name]) !== JSON.stringify(was[name] ?? nothing(name))) changes.json(path.join(root, name === 'light' ? 'light/light.json' : `${name}.json`), known[name])
+          for (const name of w.touched) if (JSON.stringify(known[name]) !== JSON.stringify(was[name] ?? nothing(name))) changes.json(path.join(root, name === 'light' ? 'light/light.json' : `${name}.json`), shared(name, known[name]))
           changes.commit()
           if (w.pages.size) past.keep(new Map([...w.pages].sort((a, b) => byBytes(a[0], b[0]))), 'app')
           for (const next of w.after) await next()
@@ -329,7 +355,7 @@ export async function openCore({ place: given, branch = null, home: homeGiven, s
 
   return {
     opening, takenOff, place, branch, looking, home, shelf, me, shelves, at, root, lock, git, repo, past, reader, version, listeners, current, read, work, told, fresh, seenNow, inGit, uncommitted, revision, ownMail, kindOf, budget, priceIn, lights, write, writable, remember, aboutMe,
-    get ended() { return ended }, close() { ended = true }, get poke() { return poke }, set poke(f) { poke = f },
+    get ended() { return ended }, close() { ended = true }, cleaned, shared, get poke() { return poke }, set poke(f) { poke = f },
     shelfPage: () => shelf ? readText(path.join(shelf, 'packs.md')) : null, words, capital, CANON,
   }
 }

@@ -97,6 +97,7 @@ export function folders({ place, reader }) {
       for (const [name, file] of Object.entries(known.pictures)) put(name, { from: file, other: true })
     }
     for (const folder of shown) { folder.notes = folder.files.filter(file => NOTES.test(file)); if (!folder.tests.length) folder.tests = folder.files.filter(file => TESTS.test(file)) }
+    put('.canon-worker', { data: 'This folder belongs to an AI that is at work. From here, Canon starts no other.\n', other: true })
     // What the pages lead to that isn't there.
     for (const page of d.pages.values()) {
       for (const link of page.is.links) {

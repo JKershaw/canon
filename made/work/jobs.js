@@ -9,7 +9,7 @@ import { KINDS, mayStart } from './workers.js'
 import { endAll } from './proc.js'
 import { costsApart, usedBy } from './money.js'
 import { picture } from './image.js'
-import { Refusal, cents, filesIn, hash, isFolder, isObject, many, money, now, readJson, readText, remove, rowsOf, short, sleep, stop as stop_, words } from './util.js'
+import { Refusal, cents, filesIn, hash, isFile, isFolder, isObject, many, money, now, readJson, readText, remove, rowsOf, short, sleep, stop as stop_, words } from './util.js'
 
 const OVER = ['done', 'failed', 'stopped', 'cut_off']
 /** The object that somebody was asked for: from the file that the message names, or from the answer. */
@@ -46,7 +46,7 @@ export function works(ctx) {
     if (!spec.saved) try { mayStart(place, worker, { worker: worker.command, from_worker: spec.asker }) } catch (error) { one.slotless = true; return { ok: false, answer: '', cost: 0, over: null, why: error.message, folder: null, never: true } }
     if (!spec.saved) { await Promise.race([slot(one), one.halt]) ; if (one.stopped) { const i = queue.findIndex(other => other.one === one); if (i >= 0) queue.splice(i, 1); else free(); one.slotless = true; return { ok: false, answer: '', cost: 0, over: 'stop', why: 'It was stopped before it began.', folder: null, never: true } } } else { busy++; one.holds = true }
     // What those before it have used beyond their share is known only now.
-    if (spec.allot && !spec.saved) { const got = spec.allot(); if (got === null) { free(); one.slotless = true; return { ok: false, answer: '', cost: 0, over: null, why: 'It wasn\'t started, because those before it have used up more than their share, and what is left isn\'t enough to begin with.', folder: null, never: true } } spec.dollars = got }
+    if (spec.allot && !spec.saved) { const got = spec.allot(); if (got === null) { free(); one.slotless = true; return { ok: false, answer: '', cost: 0, over: null, short: true, why: 'It wasn\'t started, because those before it have used up more than their share, and what is left isn\'t enough to begin with.', folder: null, never: true } } spec.dollars = got }
     const began = Date.now(), waitedAll = { ms: 0 }
     const session = spec.kind === 'build' ? crypto.randomUUID() : null
     if (!one.folder) {
@@ -184,10 +184,14 @@ export function works(ctx) {
     } else { state = end.over ? 'cut_off' : 'failed'; why = `${whyOf(end, spec)} What it had made so far is kept, and the next build goes on from there.` }
     const notes = has ? readText(path.join(folder, 'made', 'NOTES.md')) : null, decided = has ? rowsOf(readText(path.join(folder, 'made', 'decided.jsonl'))) : []
     if (state === 'stopped' || state === 'cut_off' || state === 'failed') mem.set('trials', `${spec.part}`, has ? { number } : null); else if (state === 'done') mem.set('trials', `${spec.part}`, null)
-    await ends(number, end, state, why, tests ? { tests } : {})
+    // What the builder couldn't try goes to whoever decides whether it is used.
+    const open = has ? [readJson(path.join(folder, 'lines.json'), [])].flat().filter(line => isObject(line) && words(line.open) && !words(line.seen)) : []
+    const cannot = open.length ? `${spec.call ?? spec.part}: the builder couldn't try ${many(open.length, 'line')}: ${open.slice(0, 5).map(line => `"${short(line.line, 100)}" (${short(line.open, 160).replace(/\.$/, '')})`).join('; ')}${open.length > 5 ? `, and ${open.length - 5} more` : ''}.` : null
+    if (cannot) mem.set('byHand', `open ${number}`, { at: now(), says: cannot })
+    await ends(number, end, state, [why, cannot].filter(Boolean).join(' ') || null, tests ? { tests } : {})
     if (tests) became(number, { tests: tests.passed })
     tidy(folder)
-    return { number, state, fine: state === 'done', why, cost: end.cost, used: usedBy({ cost: end.never ? 0 : end.cost, worker: 1, dollars: spec.dollars }), notes, decided, tests, passes: end.passes }
+    return { number, state, fine: state === 'done', why, cost: end.cost, used: usedBy({ cost: end.never ? 0 : end.cost, worker: 1, dollars: spec.dollars }), cannot, notes, decided, tests, passes: end.passes }
   }
 
   // ---- trying
@@ -236,7 +240,7 @@ export function works(ctx) {
     const found = spec.eyes === 'wish' && folder ? resultOf(folder, end.answer) ?? { said: end.answer } : null
     await ends(number, end, state, why)
     tidy(folder)
-    return { number, state, why, ...(end.never ? { never: true } : {}), ...result([...done.values(), ...rows.values()]), left, cost: end.cost, used: usedBy({ cost: end.never ? 0 : end.cost, worker: 1, dollars: given_.dollars }), found }
+    return { number, state, why, short: Boolean(end.short || ['time', 'money'].includes(end.over)), ...(end.never ? { never: true } : {}), ...result([...done.values(), ...rows.values()]), left, cost: end.cost, used: usedBy({ cost: end.never ? 0 : end.cost, worker: 1, dollars: given_.dollars }), found }
   }
 
   // ---- everything that only reads
@@ -260,6 +264,18 @@ export function works(ctx) {
     const one = live.get(Number(number)) ?? null, folder = one?.folder
     if (!folder || !isFolder(folder)) return null
     return ['made', 'tries'].flatMap(top => filesIn(path.join(folder, top), (name, info) => info.isDirectory() && /(^|\/)node_modules$/.test(name)).map(name => { const info = fs.statSync(path.join(folder, top, name), { throwIfNoEntry: false }); return info && { name: top === 'made' ? name : `${top}/${name}`, size: info.size, when: info.mtime.toISOString() } })).filter(Boolean)
+  }
+
+  /** Waits until those for Harbour lie in the spool, so that `relay` finds them as soon as the command is back. */
+  async function sent(numbers) {
+    const waits = (number, i) => {
+      const one = live.get(number), saved = mem.get('jobs', number)?.saved
+      if (saved) return !mem.get('jobs', number).over && !isFile(path.join(saved.spool, saved.job, 'manifest.json'))
+      if (one) return one.spec.worker?.kind === 'harbour' && Boolean(one.holds) && !one.stopped
+      // Not yet in anybody's hands.
+      return i < 40 && Boolean(mem.get('mine', number)) && readJson(looks.file('builds', String(number), 'job.json'))?.worker === 'harbour'
+    }
+    for (let i = 0; i < 200 && numbers.some(number => waits(Number(number), i)); i++) await sleep(50)
   }
 
   async function stop(numbers) {
@@ -335,5 +351,5 @@ export function works(ctx) {
     await ends(spec.number, { answer: '', cost: null }, 'failed', why).catch(() => {}); tidy(one?.folder)
     return { number: spec.number, state: 'failed', fine: false, why, cost: null, used: one ? spec.dollars : 0, answers: [], left: (spec.lines ?? []).map(line => line.number), result: null, decided: [], over: async () => {} }
   } }
-  return { hand, ends, build: safe(build), check: safe(check), plain: safe(plain), files, stop, confirm, sweep, became, ours, throwAway, alongside, live, going: () => live.size, leave() { for (const one of live.values()) if (one.handle?.leave) one.handle.leave() }, async endAll() { await Promise.all([...live.values()].map(one => one.handle?.leave ? one.handle.leave() : one.stop?.())) } }
+  return { hand, ends, build: safe(build), check: safe(check), plain: safe(plain), files, sent, stop, confirm, sweep, became, ours, throwAway, alongside, live, going: () => live.size, leave() { for (const one of live.values()) if (one.handle?.leave) one.handle.leave() }, async endAll() { await Promise.all([...live.values()].map(one => one.handle?.leave ? one.handle.leave() : one.stop?.())) } }
 }

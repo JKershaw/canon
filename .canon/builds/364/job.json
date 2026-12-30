@@ -1,0 +1,110 @@
+{
+  "number": 364,
+  "kind": "build",
+  "part": "command",
+  "pages": [
+    "app/command.md"
+  ],
+  "lines": 8,
+  "again": 8,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-30T00:12:34.023Z",
+  "ended": "2026-12-30T00:24:05.948Z",
+  "state": "done",
+  "why": null,
+  "cost": 3.87,
+  "dollars": 20,
+  "minutes": 120,
+  "in_use": true,
+  "from": 329,
+  "changed": [
+    {
+      "page": "app/command.md",
+      "line": "`canon build [PART...]`: Builds these parts, or without a name those that need it. It says beforehand for each whether it is [changed or made anew](keeper/due.md#changed-or-made-anew), and why. `--new` and `--change` choose the other. `--inputs` prints what goes out to each builder, file by file, and starts nothing"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon adopt [PART...]`: Says that what is there already, [wherever it lies](keeper/own.md), was built from the pages as they are now. That doesn't copy or move it. If the files are the same as those that were tried last, the answers of then still count. If the parts aren't known yet, it suggests them from the pages and folders, and asks"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon remove`: Takes the app off this computer. It ends it for every project, says what it has kept for itself, where, and how much room that takes, and deletes it once somebody has agreed. A `.canon/` in a project's folder is deleted only if somebody says so for that project. Descriptions and what was built stay. Last it prints the command that takes away the program itself. `--yes` agrees to deleting what the app has kept for itself, and never to a `.canon/`"
+    },
+    {
+      "page": "app/command.md",
+      "line": "A message about something that went wrong says what to do next."
+    },
+    {
+      "page": "app/command.md",
+      "line": "**What has work done** says beforehand what it will do, what that usually costs and the most it can cost, and asks. This is so for `round`, `make`, `read`, `build`, `check`, `say`, `take`, `light`, `explain`, `again`, `decide --again` and `proposed --contradictions`."
+    },
+    {
+      "page": "app/command.md",
+      "line": "At its top stand the project, the revision as 12 characters, with \"not committed changes\" if there are any, the first 12 characters of the snapshot's `id`, when it was taken and by which version of Canon. Then comes the same as in the terminal, in the same order."
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon/` holds Canon's own pages with the shelf of packs, and what is known about them, as far as a git repository gets it, in `canon/.canon/`. They are the pages of the nearest project above this part, where its [`canon.json`](keeper/files.md) says that they are, and nothing else that lies in its `canon/`. In the package they lie in `canon/` itself, beside a `canon.json` without `pages`, `made`, `workers`, `tests`, `start` and `data`."
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon review` prints on one screen the first sentences, how many lines work, fail, conflict, nobody could tell, weren't tried and are out of date, the gaps with the `ref` of each, the decisions, the work going on, what was spent, and what is unknown. It ends with 0."
+    }
+  ],
+  "made_from": {
+    "app/command.md": "7587e92d2121a7eda7a7823b692a43c451c22dccc193a2f3e39c0eab6edbca3e",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "4ab1766440d21047bfa670600e09d48e8981f4d5f33da9b6ccb90d98853c681f",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/picture": "f651deb8f5d7a82b9cc56cf63868354e38e1831313e9505593c6019fd90279f3",
+    "parts/workbench": "0042705f20aa4591c10e51529b915c67c51c49f00791fec245a90f33151a0b86",
+    "parts/keeper": "df2b9d5b93fb0c523316f5218b1bbcb6f6c4f56864fd896013c5342e9bf952ab",
+    "parts/work": "a099d1513b079a408a986a4454194b83d72c6b768ecfb20a39395306d489a16a",
+    "parts/window": "753fc61d5ef4583e40d86d37256f9476f8ddabfae756b693cfab54663ad02056"
+  },
+  "harbour": {
+    "job": "d2ab43a1-1868-45ba-9019-1560c55bd11e",
+    "dispatch_id": "366a6ec2-9a59-4727-bf3e-fc66602f150b",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "0fd3d36d3ba95aa7e7fae93582fb1cc99a44ba950de1c2f03d80a291a4a596e3",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-30T00:24:06.142Z",
+      null
+    ]
+  ]
+}

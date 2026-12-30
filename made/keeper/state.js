@@ -193,8 +193,11 @@ export function stateOf(d, { old = new Map(), packs = null } = {}) {
     const same = (a, b) => a === b && a != null ? true : a != null && b != null ? false : null
     // An answer that names no build, as the owner's may not, was given on the one that was in use at that time.
     const buildOf = entry => entry.build ?? jobOf.get(entry.check)?.build ?? builds.get(part)?.then(entry.when)?.number ?? null
-    const own = part === '*' ? true : buildOf(good) === buildOf(bad) && buildOf(good) != null ? true : same(jobOf.get(buildOf(good))?.files, jobOf.get(buildOf(bad))?.files)
+    let own = part === '*' ? true : buildOf(good) === buildOf(bad) && buildOf(good) != null ? true : same(jobOf.get(buildOf(good))?.files, jobOf.get(buildOf(bad))?.files)
     if (own === false) return 'software'
+    // The same build, but somebody may have written into its files since it was true.
+    const now = part === '*' ? null : builds.get(part)?.now, edited = own && now && buildOf(bad) === now.number ? d.raw.edited?.(part, now) : null
+    if (edited != null && edited > time(good.when)) { if (edited <= time(bad.when)) return 'software'; own = null }
     const names = Array.isArray(good.with) ? good.with : d.part(part).uses
     const filesAt = (name, entry) => {
       // What it was tried with is noted in the check, or for a builder's own try in its build.
@@ -287,7 +290,9 @@ export function stateOf(d, { old = new Map(), packs = null } = {}) {
       const second = []
       for (const line of before) if (!take(line, line.text)) second.push(line)
       for (const line of second) if (!take(line, means(line))) gone.push(line)
-      const come = after.filter(line => !stays.has(line))
+      // A line that was added or taken out to say what the software does already is no change either.
+      for (let i = gone.length - 1; i >= 0; i--) if (said.some(one => one.is === null && one.was === gone[i].text && one.page === gone[i].page)) gone.splice(i, 1)
+      const come = after.filter(line => !stays.has(line) && !said.some(one => one.was === null && one.is === line.text && one.page === line.page))
       const rows = []
       // An old line and a new one belong together if they stand in the same place of their page.
       const usedGone = new Set(), usedCome = new Set()
@@ -355,7 +360,8 @@ export function stateOf(d, { old = new Map(), packs = null } = {}) {
     if (!one || line.mend) return false
     // It comes back if something else is seen there, or if its part was made anew.
     if (line.kind === 'untried') { const now = builds.get(line.part)?.now; return !now || now.from != null || time(now.used?.[0]?.[0] ?? now.ended) <= time(last.when) }
-    return time(line.when) <= time(last.when) || (one.answer !== undefined ? one.answer === line.answer : false)
+    const then = line.list.findLast(other => time(other.entry.when) <= time(last.when))?.entry.answer
+    return time(line.when) <= time(last.when) || (then !== undefined && then === line.answer)
   }
   const trying = new Map()
   for (const job of raw.jobs) if (RUNNING.includes(job.state) && job.kind === 'check') for (const one of job.trying ?? []) trying.set(`${job.part}\n${one}`, job.number)
@@ -393,7 +399,7 @@ export function stateOf(d, { old = new Map(), packs = null } = {}) {
     out.own = ownOf(part.name, now)
     // It is tried and not built. Only what the owner or a sorter found wrong with it is to be built.
     const mended = out.mends.own.length || out.mends.whole.length
-    if (!now && out.own) out.state = 'not_checked'
+    if (!now && out.own) out.state = out.not_true ? 'not_true' : out.due.length || own.every(line => !line.list.length) ? 'not_checked' : out.cannot_tell ? 'to_look_at' : 'done'
     else if (!now) {
       if (ownThere(part.name)) out.state = 'unknown'; else out.state = raw.hasKnown || raw.kind === 'folder' && !raw.looking ? 'never_built' : 'unknown'
     }

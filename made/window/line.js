@@ -64,6 +64,20 @@ export async function make(p, more = {}) {
 export const makeButton = (p, main = true) => p.state === 'beside'
   ? h('button', { class: main ? 'main' : '', onclick: press(() => make(p, { then: 'take' })) }, 'Take it')
   : h('button', { class: main ? 'main' : '', onclick: press(() => make(p)) }, withPrice(p.from?.many ? 'Make them' : 'Make it', p))
+/** The button that makes what was changed by hand, with what that usually costs: the same in the picture and in the words. */
+export async function handButton(k, hand, { main = true } = {}) {
+  // The whole has no build of its own, so it is no part to ask for.
+  const parts = [...new Set(hand.map(c => c.own.part).filter(part => part && part !== '*'))], input = { kind: 'round', parts, change: true }
+  const cost = parts.length ? await maybe('offer', input, null) ?? await told(k, hand, parts) : null
+  return h('button', { key: 'make', class: main ? 'main' : '', onclick: async () => (await import('./work.js')).offer(input) }, cost ? withPrice('Make them', cost) : 'Make them')
+}
+/** Where no offer can be had, as in a worker's folder: what the next step about each changed page says its part costs, or
+ * else what building it cost the last time. */
+async function told(k, hand, parts) {
+  const usual = await Promise.all(parts.map(async part => { const page = hand.find(c => c.own.part === part).page, next = (await maybe('status', { page }, null))?.next, to = next?.to?.offer; if (['build', 'round'].includes(to?.kind) && to.parts?.length === 1 && to.parts[0] === part && typeof next.usual === 'number') return next.usual
+    return (k.costs?.jobs ?? []).find(j => j.kind === 'build' && j.state === 'done' && (k.parts.size === 1 || j.part === part) && typeof j.cost === 'number')?.cost ?? null }))
+  return usual.every(n => typeof n === 'number') ? { usual: usual.reduce((a, b) => a + b, 0) } : null
+}
 export function proposal(k, p, { main = false, full = false } = {}) {
   const parts = new Set(p.lines.map(l => l.page)), open = waiting(p) && !k.looking
   return h('section.card.proposal', { key: 'proposal' + p.number, class: waiting(p) && main ? 'waits' : '' }, h('h3', plain(p.name ?? `Proposal ${p.number}`)), p.about ? h('p', p.about) : null,

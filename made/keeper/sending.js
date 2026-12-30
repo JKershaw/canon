@@ -47,7 +47,6 @@ export async function bring(core) {
     for (const [name, data] of saved) { const file = path.join(root, name); if (data === null) fs.rmSync(file, { force: true }); else { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, data) } }
     throw error
   }
-  core.words.forget()
   const after = await core.current(), pages = [], lines = []
   for (const id of new Set([...before.d.pages.keys(), ...after.d.pages.keys()])) {
     const was = before.d.pages.get(id)?.text ?? null, is = after.d.pages.get(id)?.text ?? null

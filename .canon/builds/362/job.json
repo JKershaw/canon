@@ -1,0 +1,252 @@
+{
+  "number": 362,
+  "kind": "build",
+  "part": "work",
+  "pages": [
+    "app/work.md",
+    "app/work/say.md",
+    "app/work/tickets.md",
+    "app/work/proposals.md",
+    "app/work/making.md",
+    "app/work/decide.md",
+    "app/work/money.md",
+    "app/work/workers.md",
+    "app/work/harbour.md",
+    "app/work/running.md"
+  ],
+  "lines": 38,
+  "again": 30,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T23:27:05.420Z",
+  "ended": "2026-12-29T23:42:42.344Z",
+  "state": "failed",
+  "why": "36 lines have nothing beside them that says what was seen. It is kept and wasn't put in use. It can be all the same: `canon use work 362`.",
+  "cost": 3.93,
+  "dollars": 20,
+  "minutes": 120,
+  "in_use": false,
+  "from": 323,
+  "changed": [
+    {
+      "page": "app/work/making.md",
+      "line": "Parts are built at the same time, as many as [the limit](money.md#limits) lets. One that needs another waits for it only when that one isn't there yet. One that is only being changed is there and stays in use meanwhile, and what the pages say about how the two meet is enough. So ten parts that are all there and use each other are changed side by side."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "**What is left over at the end of a check goes to the lines that nobody could tell only because the money or the time had run out.** They are tried in another go, and in one more, until none is left or the amount is used up. The app says how many it still couldn't get to."
+    },
+    {
+      "page": "app/work/say.md",
+      "line": "Several things can be said at once, or a longer text pasted in, such as the remarks of ten people. Each becomes a thing of its own, and none is left out: what is too much for one go is done in the next, and until then the app says how many are left."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "A ticket that the pages say already, and the software doesn't do, needs no new line: its line is marked as not true, and is mended with the rest."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "**A ticket that says something isn't as a page says** is never true already because of an earlier answer. Its line is tried again with what the ticket says, as part of the same price, and until then the ticket is *proposed* or *being made*."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "It is done when every one of its lines has been tried on what was built and is true, or its owner has said that it is so."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "`canon tickets` lists them, with `--json` for a program: `[{ id, title, from, state, told, lines: [{ page, line, text, answer, saw }], question }]`. `state` is `proposed`, `making`, `done` or `back`, and `told` the last one that was passed on, or `null`. Firm."
+    },
+    {
+      "page": "app/work/tickets.md",
+      "line": "It says beforehand what it will tell, and whether that closes a ticket. With `\"close\": false` it only tells and closes nothing."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "It is a list of changes to the pages: lines that would be new, that would read differently, that would move, or that would go. Each says its page and place, the old words and the new ones, and who asked for it, in their own words."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "At the top stands what would be different for somebody who uses the software, in a few sentences. The lines come after that."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "It shows how many lines in how many parts, what it usually costs to make and the most it can cost, and what else it touches."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "**Look for contradictions** has two readers who know nothing else go through the pages as they would be. What they find is written beside the lines, with the change that would settle it. The app suggests this when more than twenty lines would change."
+    },
+    {
+      "page": "app/work/proposals.md",
+      "line": "A proposal that was made stays readable, with what was seen for each of its lines, so that one can ask weeks later why a line is there."
+    },
+    {
+      "page": "app/work/making.md",
+      "line": "**Whoever changes a part hears all that was seen.** Beside the old and the new words they get every line of the part that isn't true, with what was seen there and by whom. That includes a line whose words have changed since, with the words that it had then, and what a check found that nobody has answered yet. What was seen at one line is never told as if it had been seen at another."
+    },
+    {
+      "page": "app/work/making.md",
+      "line": "After a mend, also in a round that began with one, every line that the builder was given is tried, and with great care also those that matter most. The others are carried over."
+    },
+    {
+      "page": "app/work/making.md",
+      "line": "What came out wrong again after it was mended goes onto the owner's list, with what was seen both times and three answers: make the part anew, accept it, or change the line."
+    },
+    {
+      "page": "app/work/decide.md",
+      "line": "**It says what happens if nobody answers**: what goes on meanwhile, and whether Canon will take what it recommends, and when. It never does that with something that can't be undone, that costs money, or that would change a page."
+    },
+    {
+      "page": "app/work/decide.md",
+      "line": "It says of each thing which of the [five kinds](../keeper/standing.md#five-kinds-of-open-things) it is."
+    },
+    {
+      "page": "app/work/decide.md",
+      "line": "For everything that it doesn't put to the owner it says what it decided, and why."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "It says right there that this is what the worker reports, and that for somebody with a subscription it counts towards that and isn't charged."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "The only exception is a command given with `--worker` that is a file in that same folder, so that whoever builds or tries this app can use a pretend one."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "For each worker: the pages and packs, what lies in `made/`, each neighbour's copy with how many of its files are left out, how many lines, the message and the limits."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "What the pages lead to that isn't there is named: a page or a pack that is missing, or a neighbour that isn't built."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "File by file it names everything that the worker gets, also `canon/canon.json`, `lines.json`, `shelf/packs.md`, and the pictures, fonts and other files that come with the pages or a pack."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "When a worker can't be started, the app says what to do next in words for somebody who has never built anything."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "Whatever it started is ended too, also after it has finished well, such as a server that it forgot."
+    },
+    {
+      "page": "app/work/harbour.md",
+      "line": "It leaves out what isn't evidence: `node_modules/`, `tmp/`, caches, a browser's profile, which it knows by what a browser puts there, and any file of more than 5 MB, or `--file-mb`. What it left out is listed in `left-out.json`. All together is never more than the manifest allows."
+    },
+    {
+      "page": "app/work/running.md",
+      "line": "That is only for work that was started here. Work that goes on at another computer, and came here with git, is left as it is, also in the files, and shown as going on there, with when it began."
+    },
+    {
+      "page": "app/work/running.md",
+      "line": "It has the same address at every start. If something else is using it, it takes another one and says so."
+    },
+    {
+      "page": "app/work/running.md",
+      "line": "If the one that is running is another version, as after an update, it is ended and the new one takes its place. While it has work going on, it stays until that is finished, and whoever asks for something is told so and what to do."
+    },
+    {
+      "page": "app/work/running.md",
+      "line": "The word is made once for each project, so that a window that is still open goes on working when the app is started again. `canon stop --all` makes a new one."
+    },
+    {
+      "page": "app/service.md",
+      "line": "`projects`: For the [log](window/log.md): `[{ name, place, parts, looking, when, how, waits, more, working, proposed, came }]`. `how` is one sentence about how it stands, `waits` the first three things that need the person, each `{ text, from, usual, to, matters }`, `more` how many others there are, `working` its jobs that are going on, or that failed and nobody has seen yet, each with `usual_minutes`, `proposed` how many lines are proposed or not made yet, and `came` what came true in the last seven days, `[{ when, text }]`. Of a project that isn't open it is what was known when it last was, and `when` says that. It starts nothing and fetches nothing"
+    },
+    {
+      "page": "app/service.md",
+      "line": "`save`: `{ page, text, [was], [fits], [same] }`: Saves a page, also a new one. `was` is the SHA-256 of the text that somebody began with, and if the page has another one now, it is refused as `changed`. `fits` is true if the line was only changed to say [what the software does already](keeper/due.md#lines-that-only-follow-the-software). `same` is a list of `{ was, is }`, the old and the new words of lines that mean the same as before"
+    },
+    {
+      "page": "app/service.md",
+      "line": "`same`: `{ part, line, [fits] }`: Says of a line that was changed that it means the same as before, or with `fits` that it says now what the software does already"
+    },
+    {
+      "page": "app/service.md",
+      "line": "`copy`: `{ [name] }`: Makes a copy of one's own from a project that is for looking, in a new folder of this name, and answers `{ place }`"
+    },
+    {
+      "page": "app/service.md",
+      "line": "`goes` is there for a build or a check: what goes out to that worker, as `k.goes` gives it."
+    },
+    {
+      "page": "app/service.md",
+      "line": "How `dollars` is divided among the jobs is in [Money](work/money.md#sharing-it-out)."
+    },
+    {
+      "page": "app/work/decide.md",
+      "line": "**It always has a recommendation**, with the reason in a sentence."
+    }
+  ],
+  "made_from": {
+    "app/work.md": "b11052e1ebf7e6869f7526ccf059a4ab973b4a7f25ad70ef0b200748010de6ab",
+    "app/work/say.md": "fc32f8baeb88c1d06253e79e75619fe568f3de085bf2037bd5cb4c7f2b0d683d",
+    "app/work/tickets.md": "53639f2113d33f5583758132fa396112a1981acbd224b337ef447aa56ff0a02e",
+    "app/work/proposals.md": "e108a173adc803c8c35640e7b7006fac7e17f4c1322744c5700e6de639e57959",
+    "app/work/making.md": "e651fbb61ec79bd3fa04204fa228e836d79a0f3bb165bf94def50d4768a53baa",
+    "app/work/decide.md": "58b7b0abf7f3de04018821b1219f889755f582e63beea4229cdba92319f69fca",
+    "app/work/money.md": "f79a4a26252c0cb51848cb1fe55261d201664f0b70fda511597c577c237099bb",
+    "app/work/workers.md": "ee7ea91d2755fcc2aa0c401f21f76b280514f2d96884f81cf9dc9e33b90001ec",
+    "app/work/harbour.md": "11bf5e60aaa1d19aa2173a37f7a9afe32042d08104622ec7e2bc3802b0d08f4c",
+    "app/work/running.md": "40146c7f35096a07fda5460ea9024f10cf4aa10b3c8429910ba35cf18d97d649",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "4ab1766440d21047bfa670600e09d48e8981f4d5f33da9b6ccb90d98853c681f",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/keeper": "d43459b12d61acf3e3b1effda351450583bb53301d90a6858e9f8be84b36d7ff",
+    "parts/window": "753fc61d5ef4583e40d86d37256f9476f8ddabfae756b693cfab54663ad02056",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d"
+  },
+  "harbour": {
+    "job": "15759b2f-b8ca-4ad5-ba69-88c92bfb30d4",
+    "dispatch_id": "d4818b61-a09f-4b1b-aa6f-f5249155227f",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "a099d1513b079a408a986a4454194b83d72c6b768ecfb20a39395306d489a16a",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    }
+  ],
+  "used": [
+    [
+      "2026-12-29T23:48:35.542Z",
+      "2026-12-30T08:45:19.617Z"
+    ]
+  ],
+  "was_in_use": "2026-12-30T08:45:19.617Z"
+}

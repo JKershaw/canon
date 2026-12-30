@@ -6,13 +6,15 @@ import { isOwn } from './own.js'
 import { known, record, side, could, stateOf, wrong, byMatter, top } from './model.js'
 import { picture } from './picture/picture.js'
 import { bench } from './workbench/bench.js'
-import { row, openLine, openChange, proposal, makeButton, waiting, newRow } from './line.js'
+import { row, openLine, openChange, proposal, makeButton, handButton, waiting, newRow } from './line.js'
 import { step, offer, buildRow } from './work.js'
 
 const night = matchMedia('(prefers-color-scheme: dark)')
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 const pageOf = place => /^(.*?\.md)(?=$|[@:])/.exec(place ?? '')?.[1] ?? ''
 let box = null, p = null, shown = null, cur = { place: '', page: null, reading: false }, lit = null, light = false, small = false, table = null, tour = null
+// The page of the stop that the tour is at, and whether somebody has moved the picture by hand since it went there.
+let stopAt = null, handled = false
 
 const ink = () => ({ fill: css('--ink'), edge: css('--true'), waits: css('--waits'), ground: css('--proposed') })
 const place = at => at.rest
@@ -21,10 +23,12 @@ const pageHere = (k, at) => pageOf(at.rest) || k.first
 
 function build(k) {
   box = h('div.pic-box'); box._own = true
+  for (const kind of ['pointerdown', 'wheel', 'keydown']) box.addEventListener(kind, () => { handled = true }, { capture: true, passive: true })
   p = picture(box, k.project, {
     moved(to) {
       cur = to
       const at = here(); if (at?.name !== 'picture') return
+      if (tour !== null && handled && to.page !== stopAt) tour = null
       const was = pageHere(k, at), alone = shown.project.pages.length < 2
       // Whoever has flown so close that the words can be read is at the words.
       if (to.reading && !lit && !alone && !at.query.get('bench')) { const row = /@r(\d+)/.exec(to.place)?.[1], mine = place(at) === to.place || pageOf(at.rest) === to.page; return void go(wayTo('words', to.page), { replace: mine, state: row > 1 ? { row: Number(row) } : {} }) }
@@ -75,7 +79,7 @@ const sideWords = { now: 'Now', wrong: 'Wrong', could: 'Could be' }
 function switcher(k, at) {
   const sum = k.under.get(k.first) ?? {}, n = { now: 1, wrong: (sum.wrong ?? 0) + (sum.unclear ?? 0), could: sum.could ?? 0 }
   return h('div.switch', { role: 'group', 'aria-label': 'What the picture shows', key: 'switch' }, Object.entries(sideWords).map(([key, words]) => h('button', {
-    'aria-pressed': String(which(at) === key), disabled: !n[key], class: key, onclick: () => { show(null); go(wayTo('picture', place(here()), key === 'now' ? { side: 'now' } : { side: key }), { replace: true }) },
+    'aria-pressed': String(which(at) === key), disabled: !n[key], class: key, onclick: () => { tour = null; show(null); go(wayTo('picture', place(here()), key === 'now' ? { side: 'now' } : { side: key }), { replace: true }) },
   }, words, key === 'wrong' && !n.wrong ? h('small', sum.tried ? ' nothing' : ' Nobody has looked yet') : null)))
 }
 
@@ -92,14 +96,14 @@ async function around(k, at) {
   const [sentences, status] = await Promise.all([maybe('standing', part, null), part ? maybe('status', part, k.status) : k.status])
   let all = sentences ?? status.sentences ?? []
   const next = copy ? null : status.next, own = all.filter(s => s.kind !== 'help')
-  const toggle = i => () => { const on = open !== String(i); show(on ? own[i].lines ?? [] : null); rename(wayTo('picture', place(here()), { ...Object.fromEntries(here().query), open: on ? i : null })); draw() }
+  const toggle = i => () => { tour = null; const on = open !== String(i); show(on ? own[i].lines ?? [] : null); rename(wayTo('picture', place(here()), { ...Object.fromEntries(here().query), open: on ? i : null })); draw() }
   const listed = f => own.map((s, i) => f(s) ? sentence(k, s, i, open === String(i), toggle(i)) : null)
   const c = could(k, page)
   const head = []
   if (w === 'could' && c) {
     const mine = [...new Set(c.all.map(x => x.proposal).filter(Boolean))], hand = c.all.filter(x => x.own), first = c.all[0]
     head.push(h('p.say', { key: 'could' }, c.text),
-      h('div.row', { key: 'make' }, !copy && !k.looking && mine.length === 1 ? makeButton(mine[0]) : null, !copy && !k.looking && !mine.length && hand.length ? h('button.main', { onclick: () => offer({ kind: 'round', parts: [...new Set(hand.map(x => x.own.part))], change: true }) }, 'Make them') : null,
+      h('div.row', { key: 'make' }, !copy && !k.looking && mine.length === 1 ? makeButton(mine[0]) : null, !copy && !k.looking && !mine.length && hand.length ? await handButton(k, hand) : null,
         h('button', { onclick: () => first.proposal ? openChange(k, first.change) : openLine({ page: first.page, number: first.line }) }, 'Read the lines')),
       mine.length ? h('div', { key: 'proposals' }, mine.map((x, i) => mine.length > 1 ? proposal(k, x, { main: i === 0 }) : null), h('button.link', { onclick: () => go('/proposed') }, 'More about what is proposed')) : null)
   } else if (w === 'wrong') {
@@ -127,12 +131,15 @@ async function benchFor(k, at) {
   const there = one?.rounds?.length
   return h('section.bench', { key: 'bench', 'aria-label': `What others make of ${k.title(page)}` }, h('div.row.bench-top', h('button', { onclick: putOut }, 'Put the light out'), next && next.id !== page ? h('button', { onclick: () => { show(null); go(wayTo('picture', next.id, { bench: next.id }), { replace: true }) } }, `Next loose page: ${next.title}`) : null), k.copy && tour !== null ? h('div.pad.tour', { key: 'tour' }, tourBox(k)) : null,
     there ? h('div.bench-box', { key: 'bench ' + page, made: e => { e._own = true; laid(k, page, one, e, at) } })
-      : h('div.pad', h('h2', k.title(page)), h('p', 'Several AIs get only the words of this page, and each says what it would make of them. Where they differ, the words are loose.'), copy ? h('p.quiet', 'Nobody has held this page to the light.') : k.looking ? null : [h('p.quiet', { id: 'light-price' }, lightPrice(page)), h('button.main', { onclick: () => offer({ kind: 'light', pages: [page] }) }, 'Ask others about this page')]))
+      : h('div.pad', h('h2', k.title(page)), h('p', `Several AIs get only the words of this page and each says what it would make of them, so that where they differ the words turn out to be loose${copy || k.looking ? '' : await lightCost(k)}.`), copy ? h('p.quiet', 'Nobody has held this page to the light.') : k.looking ? null : h('button.main', { onclick: () => offer({ kind: 'light', pages: [page] }) }, 'Ask others about this page')))
 }
-let prices = new Map()
-function lightPrice(page) {
-  if (!prices.has(page)) { prices.set(page, ''); get('offer', { kind: 'light', pages: [page] }).then(o => { prices.set(page, typeof o.usual === 'number' ? `It usually costs ${price(o)}, and never more than ${money(o.dollars)}.` : `Nobody has done this yet. It can cost ${money(o.dollars)} at most.`); draw() }, () => {}) }
-  return prices.get(page)
+/** The end of that sentence: what it usually costs. Without an offer, as in a worker's folder, what it cost before. */
+async function lightCost(k) {
+  const o = await maybe('offer', { kind: 'light', pages: [pageHere(k, here())] }, null)
+  if (typeof o?.usual === 'number') return `, which usually costs ${price(o)}`
+  if (typeof o?.dollars === 'number') return `; nobody has done this yet, so it costs ${money(o.dollars)} at most`
+  const before = (k.costs?.jobs ?? []).filter(j => j.kind === 'light' && typeof j.cost === 'number')
+  return before.length ? `, which has cost about ${money(before.reduce((a, j) => a + j.cost, 0) / before.length)} before` : '; nobody can say here what it usually costs'
 }
 const viewOf = b => ({ ...b, rounds: b.rounds.map(r => ({ ...r, things: r.things.map(t => ({ ...t, now: t.now ? { ...t.now, ...(t.now.picture ? { picture: pictureAt(t.now.picture) } : {}) } : null, sheets: t.sheets.map(s => ({ ...s, ...(s.picture ? { picture: pictureAt(s.picture) } : {}) })) })) })) })
 function laid(k, page, data, e, at) {
@@ -163,7 +170,12 @@ function tourStops(k) {
 }
 function tourBox(k) {
   const stops = tourStops(k); if (!stops.length) return null
-  const to = n => { tour = n; const s = stops[n]; if (s.bench) { show(null); go(wayTo('picture', s.bench, { bench: s.bench })) } else if (here().query.get('bench')) go(wayTo('picture', '')).then(() => show([{ page: s.line?.page, line: s.line?.number }])); else if (s.line) { show([{ page: s.line.page, line: s.line.number }]); draw() } else { show(null); p.go(s.page) } }
+  // A page is shown as its sheet: any closer and its words can be read, which would leave the picture.
+  const to = async n => { tour = n; handled = false; const s = stops[n]; stopAt = s.bench ?? s.page ?? s.line.page
+    if (s.bench) { show(null); return go(wayTo('picture', s.bench, { bench: s.bench })) }
+    if (here().query.get('bench')) await go(wayTo('picture', ''))
+    if (s.line) show([{ page: s.line.page, line: s.line.number }]); else { show(null); p.go(s.page + '@sheet') }
+    await draw() }
   const end = () => { tour = null; show(null); kept.set('shown how', true); go(wayTo('picture', '')) }
   if (tour === null) return h('div.row', { key: 'tour' }, h('button', { class: kept.get('shown how') ? '' : 'main', onclick: () => to(0) }, 'Show me how it works'))
   return h('div.card.waits', { key: 'tour', role: 'status' }, h('p.quiet', `${tour + 1} of ${stops.length}`), h('p', stops[tour].text), h('div.row', tour < stops.length - 1 ? h('button.main', { onclick: () => to(tour + 1) }, 'Next') : null, h('button', { onclick: end }, tour < stops.length - 1 ? 'End' : 'Done')))
@@ -184,7 +196,7 @@ view('picture', {
     const inside = await around(k, at), out = page !== k.first || cur.place !== '' && here() === at
     const thin = !wide() && (small || reading)
     return h('div.far', { 'data-name': 'picture', class: b ? 'with-bench' : '' },
-      h('div.far-main', h('div.far-top', switcher(k, at), h('button.out', { onclick: () => { if (lit) { show(null); rename(wayTo('picture', place(here()), { side: which(here()) })); draw() } else p.back() }, class: out || lit ? '' : 'gone' }, lit ? 'Show all' : 'Back out'), h('button.closer', { onclick: () => p.closer(), 'aria-label': 'Closer' }, '+')), h('div.pic', { key: 'pic' }, light ? null : null)),
+      h('div.far-main', h('div.far-top', switcher(k, at), h('button.out', { onclick: () => { handled = true; if (lit) { show(null); rename(wayTo('picture', place(here()), { side: which(here()) })); draw() } else p.back() }, class: out || lit ? '' : 'gone' }, lit ? 'Show all' : 'Back out'), h('button.closer', { onclick: () => { handled = true; p.closer() }, 'aria-label': 'Closer' }, '+')), h('div.pic', { key: 'pic' }, light ? null : null)),
       b ? await benchFor(k, at) : h('aside.side', { key: 'side', class: thin ? 'thin' : '', 'aria-label': 'How it stands' }, wide() ? null : h('button.grip', { onclick: () => { small = !small; if (!small && lit) show(null); draw() }, 'aria-expanded': String(!thin), 'aria-label': thin ? 'Show how it stands' : 'Make this smaller' }, h('span')), h('div.side-in', { key: 'in' }, inside), h('div.side-says', { key: 'says', 'data-says': true, made: e => { e._own = true } })))
   },
   after(at, { arrived }) {

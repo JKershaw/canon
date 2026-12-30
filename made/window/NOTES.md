@@ -45,7 +45,7 @@ Named by the pages: Ship's log. Chosen, because they fit: Phone, Plain words and
 - Tried only in Chromium. Not in Safari or Firefox, not on a real phone, not with a real screen reader, not in Harbour OS itself.
 - A white square can be seen at the edge of the page about the whole while one is inside a part. It is probably drawn by `picture.js`, which was left as it is; I didn't look into it.
 
-The mending of 28 December for `own`, Seen and what came true was tried in Chromium with the Keeper and Work in `parts/`, with a script as the builder, and git with a second author. No AI was used. A check by a stand-in was not run, so answers were given as the owner's own. With software in more than one folder, Check is still offered and wasn't pressed. A teal square lies over the start of an opened line in a wide window, with and without this mending; it was left.
+The mending of 28 December for `own`, Seen and what came true was tried in Chromium with the Keeper and Work in `parts/`, with a script as the builder, and git with a second author. No AI was used. A check by a stand-in was not run, so answers were given as the owner's own. With software in more than one folder, Check is still offered and wasn't pressed.
 
 ## The address of Canon (29 December 2026)
 
@@ -64,3 +64,40 @@ In a later mending on 28 December 2026, `npx --offline -p playwright@1.66.1` put
 In the last mending of 28 December 2026, Playwright 1.63.0 wasn't looked for where it already lies: `npm install` fetched it from the npm registry into a temporary folder inside the work folder, as `service.md` says to where it isn't there, and that folder was removed. It started the browser from Playwright's usual place.
 
 In that mending, Playwright 1.63.0 was fetched again with `npm install` into a temporary folder inside the work folder, with npm's cache there too, and removed with it. The browser came from Playwright's usual place.
+
+## Mending of 30 December 2026: what others had seen
+
+Each was reproduced first, except where it says otherwise. The causes:
+
+- **The tour's third stop** flew so close that the words could be read, which leaves the picture. It shows the page as its sheet now (`@sheet`). The tour also ends now on a press of the switch or of a sentence, and when somebody goes to another page by hand.
+- **A copy** treated any address as the live window does. `#/log`, `#/open`, `#/start` and unknown ones show the picture; `#/stock/new` shows the list; a job that was going on when the copy was made says that it wasn't finished.
+- **The bench before anybody looked** had two sentences, and the price only if an offer could be had. It is one sentence with the price, or what it cost before, or that nobody can say here.
+- **"Make them"** stood twice, in the picture (never with a price) and in the words. It is `handButton` in `line.js` now. The whole (`*`) is not asked for as a part. Without an offer, as in a worker's folder, the price is that of the next step for the page, or what the last build of the part cost. If nothing ever told a cost there, the button has none.
+- **Another project's work in the log** comes from what was kept when `projects` was last asked in that project. A window now asks it whenever its own work changes (`passOn` in `work.js`). Without a window of that project, as with work started in a terminal, the other log still doesn't know.
+- **"I have seen it" for another project** called `seen`, which doesn't end a failure. Only `looked` does, and that can't be told of another project. The window keeps it in a cookie, so another browser still shows the card, and that project's own next step still names the failure. `seen` is still called, which also takes that project's marks of what is new away.
+- **Sums** left out how many told no cost: thrown away, the spend line, a part's cost, and what it cost since something was taken stock of.
+- **How it stands after a commit:** no news tells of a commit. While it or What has changed is shown, a snapshot is asked for every five seconds, and if it is another one, everything is asked anew.
+- **Lists under a sentence and in Compare** were closed again, and Compare forgot its two sides. Both are kept in the browser.
+- **A long web address** widened a narrow page, because paragraphs only broke long words where their box was already narrow.
+- **The teal square** was the focus ring of the line's sign, which lay over the first letters.
+
+Not mended, because the cause lies in another part:
+
+- A folder with only photos is called software by the Keeper (`parts/keeper/core.js`), so the window asks what the software is for.
+- `canon share` (`parts/work/share.js`) writes this person's home folder as `~` in the pages too, and says "read them" only after writing.
+- That one sentence stands beside software of one's own is still remembered by one browser only. The Keeper gives no `own` then, and no call takes such a mark.
+
+Tried in Chromium (Playwright 1.63.0, fetched with npm into a temporary folder inside the work folder and removed; the browser from its usual place), with the parts in `parts/`, a pretended home folder, and scripts as builders, at 1280, 390 and 320 pixels. Where an offer or a price was needed that a worker's folder can't give, what was asked or answered was changed on the way. Not tried: a real AI, Harbour, Safari, Firefox, a real phone, and a workbench with real sheets.
+
+
+## "2 more" and the start of a large project (30 December 2026)
+
+- **"2 more" didn't show the rest.** Cards were told apart by their words, so two with the same words (three questions asked alike) became one card. The rest was also cut to the number that `projects` gave, so anything counted wrongly pushed a real one out; and the lines that aren't true were picked by the window's own rule, which left out one that was changed since it was built and kept one that was set aside. Now they are those in the app's sentence about what is wrong, nothing is cut, and a card is told by where it leads and its words (`log.js`).
+- **Nothing said that it was on its way.** The button was only drawn anew after everything had been asked. Now it says so on the press, and the rest is fetched beside the drawing. If that is refused, the button comes back and a message says why.
+- **"Cannot read properties of null (reading 'fresh')"**: news came before the first view. `draw` waits for one now (`app.js`).
+
+Seen before and after in Chromium, at 1280 and 390 pixels, with small made-up projects, a pretended home folder, asks held back on the way, and no AI or Harbour. The swallowed cards and the error were seen with the window as it was; a plain case of six different things showed all of them there too, so it may not be every cause of what the owner saw. A line changed since a build, or set aside, wasn't tried. Not tried: a project that is really large, Safari, Firefox, a real phone.
+
+- Of another project the app gives only three, so its others are still opened in its own log.
+- Noticed and left: in a wide window the way back doesn't restore how far the middle column of the log was scrolled, and it didn't before this.
+- The rule of what waits for somebody stands twice, in the Keeper (`tell.js`) and here (`waiting` in `log.js`), because no call gives more than three.

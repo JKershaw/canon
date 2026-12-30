@@ -191,34 +191,70 @@ export async function fromTree({ names, read: get, rev, from = 'commit' }) {
 
 // ---- the words that a page had
 
-/** Finds the text of a page by the hash that a build noted: in the build's own folder, or in git's history. */
-export function oldWords({ place, git, prefix = () => '' }) {
-  const found = new Map(), walked = new Map()
-  async function history(file) {
-    if (!git) return new Map()
-    if (!walked.has(file)) walked.set(file, (async () => {
-      const own = new Map(), full = `${await prefix()}${file}`
-      const ids = new Set()
-      const said = await git.may(['log', '--all', '--format=', '--raw', '--no-abbrev', '--no-renames', '-z', '-m', '--', `:(top,literal)${full}`]) ?? ''
-      for (const row of said.split('\0')) { const at = /:\d+ \d+ ([0-9a-f]+) ([0-9a-f]+) /.exec(row); if (at) for (const id of [at[1], at[2]]) if (!/^0+$/.test(id)) ids.add(id) }
-      for (const [, data] of await blobs(git, [...ids].map(id => [id, id])).catch(() => new Map())) own.set(hash(data), data.toString('utf8'))
-      return own
-    })())
-    return walked.get(file)
+/**
+ * Finds the text that pages had, by the hashes that builds noted: in the build's own folder, in words/, or in git's
+ * history. All pages that are wanted are asked for together, so that git is started twice for them and not for each.
+ * What git didn't have is looked for again when `state` says that git has something new, and not before.
+ */
+export function oldWords({ place, git, prefix = () => '', state }) {
+  const found = new Map(), missed = new Map()
+  const keyOf = one => `${one.page}\n${one.print}`
+  const fits = (data, print) => data && hash(data) === print ? data.toString('utf8') : null
+  const own = one => place ? fits(read(path.join(place, '.canon', 'builds', String(one.number), 'pages', one.page)), one.print) : null
+  const worded = one => place ? fits(read(path.join(place, '.canon', 'words', one.print)), one.print) : null
+
+  /** From canon/, or the folder in it that holds the pages, now or then: in every branch and ref. */
+  async function search(wants, folder) {
+    const stamp = state()
+    // Without a repository there is nothing that git could have.
+    const todo = wants.filter(one => stamp === null || missed.get(keyOf(one)) !== stamp)
+    if (stamp === null) { for (const one of todo) missed.set(keyOf(one), stamp); return }
+    if (!todo.length) return
+    try {
+      const top = await prefix(), folders = [...new Set([folder, 'canon'])]
+      const paths = new Map(todo.flatMap(one => folders.map(its => [`${top}${its}/${one.page}`, new Set()])))
+      const said = await git.run(['log', '--all', '--full-history', '--format=', '--raw', '--no-abbrev', '--no-renames', '-z', '-m', '--', `:(top,literal)${top}canon`])
+      const cells = said.split('\0')
+      for (let i = 0; i + 1 < cells.length; i++) {
+        const at = /:\d+ \d+ ([0-9a-f]+) ([0-9a-f]+) /.exec(cells[i])
+        if (!at) continue
+        const ids = paths.get(cells[++i])
+        if (ids) for (const id of [at[1], at[2]]) if (!/^0+$/.test(id)) ids.add(id)
+      }
+      const texts = await blobs(git, [...new Set([...paths.values()].flatMap(ids => [...ids]))].map(id => [id, id]))
+      const prints = new Map([...texts].map(([id, data]) => [id, hash(data)]))
+      for (const one of todo) {
+        // Only what this page itself once said.
+        const id = folders.flatMap(its => [...paths.get(`${top}${its}/${one.page}`)]).find(id => prints.get(id) === one.print)
+        if (id) found.set(keyOf(one), texts.get(id).toString('utf8')); else missed.set(keyOf(one), stamp)
+      }
+    } catch {} // A git that couldn't answer hasn't said that it doesn't have it.
+  }
+
+  let going = Promise.resolve()
+  async function all(wants, folder, data) {
+    const rest = []
+    for (const one of wants) {
+      if (found.has(keyOf(one))) continue
+      // words/ has every page that a build in use was made from: in the folder, or in what was read.
+      const text = own(one) ?? worded(one)
+      if (text !== null) found.set(keyOf(one), text); else rest.push(one)
+    }
+    if (!place && data && rest.length) {
+      const names = [...new Set(rest.map(one => `.canon/words/${one.print}`))]
+      const read_ = data.many ? await data.many(names) : new Map(await Promise.all(names.map(async name => [name, await data(name)])))
+      for (const one of rest) { const text = fits(read_.get(`.canon/words/${one.print}`), one.print); if (text !== null) found.set(keyOf(one), text) }
+    }
+    if (git) await search(rest.filter(one => !found.has(keyOf(one))), folder)
+    return wants.map(one => found.get(keyOf(one)) ?? null)
   }
   return {
-    forget() { walked.clear() },
-    async get(number, page, print, folder) {
-      const key = `${page}\n${print}`
-      if (found.has(key)) return found.get(key)
-      let text = null
-      if (place) { const data = read(path.join(place, '.canon', 'builds', String(number), 'pages', page)); if (data && hash(data) === print) text = data.toString('utf8') }
-      if (text === null) {
-        // canon/ or the folder in it that holds the pages, now or then.
-        for (const one of new Set([folder, 'canon'])) text ??= (await history(`${one}/${page}`)).get(print) ?? null
-      }
-      if (text !== null) found.set(key, text)
-      return text
+    /** The texts of `wants`, each { number, page, print }, in their order, with null for what can't be found. */
+    get(wants, folder, data) { const out = going.then(() => all(wants, folder, data)); going = out.catch(() => {}); return out },
+    /** Whether it is worth looking again for some of these, which weren't found. */
+    again(lost) {
+      const stamp = git ? state() : null
+      return lost.some(one => own(one) !== null || worded(one) !== null || git && missed.get(keyOf(one)) !== stamp)
     },
   }
 }

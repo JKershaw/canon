@@ -3,7 +3,7 @@
 import { Wrong, misread, whole } from './args.js'
 import { KINDS, RUNNING, besideSays, called, jobName, linked, linesOf, nextCommand, partsOf, remember, row, theLine, thePart } from './stands.js'
 import { about, capital, flat, listed, many, money, short, stop as full, time, typed, when } from './terminal.js'
-import { find as findApp, readJson, running } from './reach.js'
+import { find as findApp, readJson, running, unbudgeted } from './reach.js'
 import path from 'node:path'
 
 const sleep = ms => new Promise(done => setTimeout(done, ms))
@@ -53,6 +53,45 @@ export async function doing(ctx, name, input, { go, extra } = {}) {
   }
 }
 
+// ---- too little money
+
+const amounts = n => n === 0 ? '$0' : money(n), isMissing = n => `${money(n)} ${[1, 100].includes(Math.round(n * 100)) ? 'is' : 'are'} missing`
+/**
+ * A refusal for too little money, with the amount that does do. Work names the least of one piece, which can be far less
+ * than what it has to be given. So offers are asked for, which start nothing, until the least that is taken is known.
+ */
+export async function enoughFor(ctx, input, error) {
+  if (error.code !== 'budget') return error
+  const { left = null } = await ctx.s.ask('status'), { max } = ctx.options, given = Math.min(max ?? Infinity, left ?? Infinity)
+  if (given === Infinity) return error
+  let free = null, least
+  try {
+    if (left !== null) free = await unbudgeted(ctx.s)
+    const ask = free?.ask ?? (input => ctx.s.ask('offer', input))
+    const takes = cents => ask({ ...input, ...limits(ctx.options), dollars: cents / 100 }).then(() => true, other => { if (other.code !== 'budget') throw other; return false })
+    let low = Math.round(given * 100), high = Math.max(100, low * 2)
+    while (!await takes(high)) { if (high > 100000) return error; low = high; high *= 2 }
+    while (high - low > 1) { const half = Math.floor((low + high) / 2); if (await takes(half)) high = half; else low = half }
+    least = high / 100
+  } catch { return error } finally { await free?.end() }
+  if (least <= given) return error
+  const budget = left !== null && left < least ? `\`${ctx.type('budget', least)}\` sets a budget that is large enough` : null, more = max !== undefined && max < least ? `give --max ${least}` : null
+  const next = budget ? `${budget}${more ? `, and then ${more}` : ''}. Or ask for less.` : `${capital(more ?? 'give more')}, or ask for less.`
+  return new Wrong('budget', `${amounts(given)} isn't enough for this: ${money(least)} would be, so ${isMissing(Math.round((least - given) * 100) / 100)}.`, next)
+}
+
+/**
+ * What the same check cost the last time. Work's figure can add up checks that were made one after another, so it is read
+ * from the jobs: for each that is offered, the last of its kind, which is the one that Work held it against.
+ */
+async function lastCheck(ctx, offer) {
+  if (!offer.last) return null
+  const done = (await ctx.s.ask('jobs')).filter(job => job.state === 'done').sort((a, b) => b.number - a.number)
+  const was = offer.jobs.map(one => done.find(job => job.kind === one.kind && (one.kind !== 'check' || (job.part === one.part && (job.eyes ?? 'lines') === (one.eyes ?? 'lines')))))
+  if (new Set(was).size !== was.length || was.some(job => typeof job?.cost !== 'number')) return null
+  return { cost: was.reduce((sum, job) => sum + job.cost, 0), minutes: was.reduce((sum, job) => sum + (Date.parse(job.ended) - Date.parse(job.started)) / 60000, 0) }
+}
+
 // ---- what is offered
 
 const WHAT = {
@@ -63,6 +102,8 @@ function show(ctx, offer) {
   const { t } = ctx, checks = offer.jobs.filter(job => job.kind === 'check')
   if (offer.kind === 'check') for (const job of checks) t.tell(job.eyes === 'wish' ? `Somebody who has seen no page tries ${called(ctx, job.part)} with a wish.` : `Somebody ${job.eyes === 'missed' ? 'looks for what was missed at' : 'tries'} ${many(job.lines ?? 0, 'line')} of ${called(ctx, job.part)}.`)
   else if (WHAT[offer.kind]) t.tell(WHAT[offer.kind](offer))
+  // Said before the yes (canon/app/keeper/projects.md, "Explain"): what is only looked at was written by somebody else.
+  if (offer.kind === 'explain' && ctx.project?.looking && offer.jobs.some(job => !['claude', 'harbour'].includes(job.worker))) t.tell('Somebody else\'s words go to your command, and they could ask it to do something.')
   const [first, later] = [[], []]; for (const one of offer.says ?? []) (/^(What it usually costs|That is what the worker|Nobody has done this yet)|of the budget/.test(one) ? later : first).push(one)
   for (const one of first) t.tell(one)
   t.tell(`\n${price(offer)}`)
@@ -88,7 +129,8 @@ async function beforeBuilding(ctx, offer) {
 /** Offers it, asks, starts it and follows it. `after` gets what came of it, and gives what else belongs to the answer. */
 export async function run(ctx, input, { pages } = {}) {
   const { s } = ctx; await s.app(); if (s.said) ctx.t.tell(s.said)
-  const offer = await s.ask('offer', { ...input, ...limits(ctx.options) }); if (pages) offer.pages = pages
+  const offer = await s.ask('offer', { ...input, ...limits(ctx.options) }).catch(async error => { throw await enoughFor(ctx, input, error) }); if (pages) offer.pages = pages
+  if (offer.kind === 'check') offer.last = await lastCheck(ctx, offer)
   show(ctx, offer)
   if (ctx.command === 'build') for (const one of await beforeBuilding(ctx, offer)) ctx.t.tell(one)
   const agreed = await agree(ctx, { ...offer, needs: offer.needs })
@@ -300,8 +342,16 @@ export async function check(ctx) {
 }
 /** What goes out to each worker, file by file. Nothing is started. */
 async function inputs(ctx, input) {
-  const { t, s } = ctx, offer = await s.ask('offer', { ...input, ...limits(ctx.options) })
+  const { t, s } = ctx; let short_ = null
+  const offer = await s.ask('offer', { ...input, ...limits(ctx.options) }).catch(async error => {
+    // Nothing is started, so what would go out is shown also when the money isn't enough to start it.
+    if (error.code !== 'budget') throw error
+    short_ = await enoughFor(ctx, input, error)
+    const free = await unbudgeted(s), { dollars, ...others } = limits(ctx.options)
+    try { return await free.ask({ ...input, ...others }) } finally { await free.end() }
+  })
   if (t.json) { t.value(offer); return 0 }
+  if (short_) t.say(`It couldn't be started like this: ${short_.message} ${short_.next}\n`)
   if (ctx.command === 'build') {
     for (const job of built(offer)) t.say(`${called(ctx, job.part)} is ${job.anew ? 'made anew' : 'changed'}${job.why ? `, because ${job.why.replace(/\.$/, '')}` : ''}.`)
     for (const one of await beforeBuilding(ctx, offer)) t.say(one)

@@ -39,6 +39,15 @@ export function leadTo(text, page, to, title) {
   return write(text, [{ was: null, text: line, after: points.at(-1)?.text ?? parse(text).lines.at(-1)?.text ?? null }]).text.replace(/\s*$/, end)
 }
 
+/** A name is words. One that was wrapped once more is taken out again. */
+const nameIn = value => typeof value === 'string' ? value : isObject(value) ? nameIn(value.name) : ''
+const KINDS = [['sort', /^the sorter/i], ['tickets', /ticket/i], ['read', /^(who|the one who|somebody who) read|^the reader/i], ['pages', /^(the )?(pages|branch|folder)/i]]
+/** Who a proposal came from, as { kind, when, name } with words in each, or null. */
+export function fromOf(one) {
+  if (isObject(one.from)) return { kind: words(one.from.kind) ?? 'pages', when: words(one.from.when) ?? one.when, name: nameIn(one.from.name) }
+  return typeof one.from === 'string' ? { kind: KINDS.find(([, test]) => test.test(one.from))?.[0] ?? 'said', when: one.when, name: one.from } : null
+}
+
 /** Reads what `propose` was given for one change, in either of its two forms, and says what is wrong with it. */
 function read(d, given, index, before) {
   const no = message => new Refusal('bad_input', `Line ${index} of the list ${message}`, 'Look at the page as it is now, and name the line again.', { number: index })
@@ -52,6 +61,7 @@ function read(d, given, index, before) {
   if (given.title !== undefined && !words(given.title)) throw no('has a title without words.')
   if (given.under !== undefined && !d.pages.has(given.under)) throw no(`names ${given.under} as the page that leads to it, and there is none.`)
   if (!there && !before.some(line => line.page === page) && given.was == null && given.line == null && !given.title && !words(given.text)) throw no('has no words.')
+  if (given.text != null && typeof given.text !== 'string') throw no('has no words.')
   const text = given.text === null ? null : given.text === undefined ? undefined : flat(given.text)
   if (text === '') throw no('has no words.')
   if (text && parse(text.replace(/^([-*+]|\d+[.)]|#+|>)\s+/, '')).lines.length > 1) throw no('is more than one line.')
@@ -209,18 +219,37 @@ export function around(d, s, list, one) {
   }
   for (const one of parts) for (const user of d.parts) if (user.name !== '*' && !parts.includes(user.name) && user.uses.includes(one)) add(user.page, null, `${user.name} uses ${one}, and is tried again if ${one} is made anew.`)
   // Two proposals about the same line that say something else.
+  const theirNumbers = new Map(), numbersOf = other => { if (!theirNumbers.has(other)) theirNumbers.set(other, numbered(d, other)); return theirNumbers.get(other) }
   lines.forEach(line => {
     for (const other of list) if (other.number !== one.number && OPEN.includes(other.state)) for (const [i, old] of other.lines.entries()) {
       if (!inIt(old) || old.page !== line.page) continue
       const clash = line.was != null && old.was === line.was ? old.text !== line.text : line.was == null && old.was == null && line.text !== old.text && alike(line.text, old.text) > 0.6
       const gone = line.was == null && old.text === null && old.was === line.after
       if (!clash || gone) continue
-      const number = numbers[one.lines.indexOf(line)], theirs = numbered(d, other)[i]
+      const number = numbers[one.lines.indexOf(line)], theirs = numbersOf(other)[i]
       if (!clashes.some(have => have.number === other.number && have.line === number && have.other === theirs)) clashes.push({ number: other.number, page: line.page, line: number, other: theirs })
       add(line.page, line.was ?? line.after ?? null, `Proposal ${other.number} would have this line ${old.text === null ? 'go' : `read "${short(old.text, 80)}"`}. Both can't be true.`)
     }
   })
-  return { touches, clashes }
+  return { touches: once(d, touches), clashes }
+}
+/** What would be said at many places in the same words is said once, with the number of them. */
+function once(d, touches) {
+  const many = {
+    'Its answer won\'t count any more, and it will be tried again.': n => `${n} lines have answers that won't count any more, and will be tried again`,
+    'It says much the same, and may have to change too.': n => `${n} other lines say much the same, and may have to change too`,
+    'It says much the same as a line that goes.': n => `${n} other lines say much the same as a line that goes`,
+  }
+  const out = [], done = new Set()
+  for (const one of touches) {
+    const same = many[one.why] ? touches.filter(other => other.why === one.why) : [one]
+    if (same.length <= 3) { out.push(one); continue }
+    if (done.has(one.why)) continue
+    done.add(one.why)
+    const pages = [...new Set(same.map(other => d.pages.get(other.page)?.title ?? other.page))]
+    out.push({ page: one.page, line: null, why: `${many[one.why](same.length)}, on ${pages.length === 1 ? 'this page' : pages.length > 4 ? `${pages.length} pages` : listed(pages)}.`, sure: true })
+  }
+  return out
 }
 
 /** The changes that lead from one set of pages to another, in the form of `propose`. */

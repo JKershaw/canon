@@ -1,0 +1,105 @@
+Start: CANON_HOME="${DATA_DIR:-.}/.canon-app" node app.js "${DATA_DIR:-.}"
+Packs: node, claude-code, storage, background-jobs
+
+This starts it with an empty project in `DATA_DIR`, and keeps there what else belongs to a person, so that a try leaves nothing in `~/.canon-app/`. For a project of one's own it is `node app.js PLACE`: `PLACE` is its folder, and a branch can stand after it. It needs the Keeper beside it, in `../keeper/`. It prints its address and goes on until nobody needs it. It finds its neighbours beside it: `../keeper/`, and `../window/`, `../picture/`, `../workbench/` and `../canon/` if they are there. From a program: `import { service, find } from './work.js'`. The owner's relay is `node relay.js ARGUMENTS`. There are no packages to install, and Node 22 or newer is enough by what it uses; it was only run with 25.9.
+
+The pages name Node and Claude Code. Storage and Background jobs I chose myself.
+
+## How it was tried
+
+- With a pretend worker, a pretend `claude` and a pretend Harbour on this computer. **No real AI has done any work through it, and no real Harbour has taken a job from it.** A worker may start no other AI, and has no credentials. So whatever depends on what a real AI answers is only tried as far as that the message asks for it and the answer in the right form is taken.
+- With the finished Keeper and window as they are. The picture and the workbench weren't here, so two small stand-ins stood in for them in the browser. A round, an answer to a question, a remark, "This isn't so" and a copy to show were done in Chromium with Playwright 1.63.0.
+- What `canon …` prints belongs to Command, which wasn't here. The calls behind it were tried.
+- The `Start:` line was run the way the app checks a build, beside the finished Keeper: it took `PORT`, served the window, answered with the word, and ended with 0. It needs a shell like `sh`, so it won't run so on Windows.
+- Only on a Mac. `notify-send` on Linux was not tried, and `osascript` only with a stand-in.
+- To run rounds from inside this worker's folder, the question whether this is a worker's folder was left out in a copy for tests. It was tried by itself in the real code.
+- One slip: a test took over `HARBOUR_LOCAL_SOCKET` from the environment it ran in, and so one `GET` for tickets went to the owner's real Harbour client. It answered 403, and nothing was read or sent. The tests clear these names since.
+
+## What the pages leave open, and what I decided
+
+The larger ones are in `decided.jsonl`. Besides:
+
+- What Work has to remember for itself (process IDs, folders of jobs, how far a round has come) lies in `work/` beside `places.json`, only for this person. It is no part of a project.
+- The yes to try a proposal first counts as the yes to start it, because its address opens by itself.
+- Tests can make the waiting times shorter with `CANON_IDLE_MINUTES`, `CANON_RETRY_MINUTES`, `CANON_PATIENCE_MINUTES` and `CANON_OFFER_MINUTES`. `CANON_DEBUG` prints errors.
+
+## What was missing or wrong in the pages
+
+- The Keeper has no call for writing `parts` into `canon.json`, so Work does that itself when a proposal that cuts a thing into parts is agreed to.
+- The Keeper has no call to throw a small program away, so Work removes the file from `.canon/again/` itself.
+- The Keeper refuses a second check of lines that are being tried. So several builds of one part are tried one after the other.
+- The Keeper gives a worker the pages as they are now. For a round, Work writes the pages as they were when it began into the worker's folder, and records answers under the words that were tried.
+- The Keeper gives more than its pages promise, and Work uses some of it: `k.place`, `k.since`, `k.file`, `k.data`, `k.agreed`, and `beside` for `k.sorted`. A new Keeper that is made from the pages alone may lack them.
+- The Keeper's notes for the sorter are only those of what is in use. In a round Work adds those of what was just built.
+- `share` can't refuse with "read it first", because there is no code for that. It says it in `says`.
+- Two answers from two tries of the same build that disagree are "conflicting" for the Keeper. So the sentences about what has happened don't say that such a line isn't true any more.
+
+## Lines that aren't true
+
+- "Work writes nothing into a project itself": except for `parts`, as above, and for throwing away a small program. The Keeper's `adopt` writes `parts` only for what is built already.
+
+## The lines that were mended afterwards
+
+An earlier job said here that `lines.json` told what was seen for each of them. The `lines.json` of the next job was empty, so go by the one of the build that it belongs to.
+
+## Mended on 28 December 2026
+
+All with a pretend worker and a pretend Harbour, through `service()`, `relay()`, and once through the `Start:` line.
+
+- A ticket that Harbour won't close: it was only kept as `untold` and sent as a message of the computer, which nobody gets while a window is open. It now stands among the sentences about what has happened, until somebody has looked.
+- Too little money: a part that waits is no longer listed with $0. Going on with a round no longer halves what is left, and refuses if it is enough for none. Trying again what tickets say isn't so no longer asks for the least of all parts together.
+- A check gave each go the whole amount as its limit. The goes of one part and one way of looking now share that part's limit (`group` and `cap` in `money.share` and `purse`).
+- A round was `done` although a checker answered no line, and said that the money was used up. It is now `failed`, as long as nobody else has answered those lines. What is built is put in use as before.
+- Harbour: two quiet minutes before a `DONE.json` counts, messages over 200,000 bytes, refusals that would come again, cost that comes later (`result/cost.json`, kept by the app for a week), one use counted once, the worker's own cost beside the receipt, and no path of the spool in the project.
+
+## The job after that, on 28 December 2026
+
+Seven things that others had seen, and two new lines. All with a pretend worker and a pretend Harbour. What was found at each:
+
+- Too little money for a proposal: the pages were written before anybody shared out the money. Now it is shared out before anything is asked or written, and if nothing can be begun after all (for one that waited, say), the pages are put back.
+- Take it, with a page that nothing leads to: a new page could take the place of the first page, so that no page or another one counted as the whole. The first page is now written into `canon.json` when that would happen. In a project with parts, such a page counts to the part of the first page.
+- A round that never ended after it was cut off: **this wasn't seen here**, in some fifty ends by force. Two faults on that way were found and mended: a part that had finished was given no share of the money again and could be left out, and a job that had ended at Harbour was taken for one that was still going.
+- A failed build was called "cut off", to the person and to the next builder.
+- A silent checker: those who try lines failed already. Only whoever comes with a wish could be silent and count as done.
+- A second build got the numbers of the first. Now only the same request does, and only while the builds aren't finished.
+- Stop before anything was sent stayed "asked" with `relay --no-send` or without a Harbour client. A Stop in the moment when the job's folder was put together was lost.
+- `X-Harbour-Intent: write` goes with each request that starts or stops a job.
+- What a builder has to say something about is noted before they begin, so a line that they take out is missed. In a part that was only changed, those are the new, changed and to mend.
+
+## What wasn't tried
+
+- Of the job after that: a real AI and a real Harbour, the window in a browser, Windows and Linux. A checker with a wish that gives back neither a result nor a word: the pretend one always says a word, so it was only read in the code.
+- Of the last mends: a real Harbour and a real AI; the window itself in a browser; the day after which the relay stops asking for a cost, and the week of the app; trying again what tickets say isn't so; a trial beside what is in use with a checker that answers nothing; the relay through a socket.
+- The six hours of trying again, the ten minutes until the app ends, and a night's round: only with shorter times or smaller work.
+- That a round ends when the next mend doesn't fit into the money, and that a line that somebody only looked harder at doesn't count as worse: only read in the code or tried with samples.
+- A proposal from a branch in git, and `CANON_SHELF`.
+- A price from Canon's own project.
+- Of the lines mended afterwards: going on after an answer with the pages as they are by then; the answers *Accept it* and *Change the line* to what was wrong twice (only *Make anew* was chosen); the same mend tried again outside of a round; a remark with a proposal; the relay through a socket (`HARBOUR_LOCAL_SOCKET`); the window with any of it.
+- `Start:` words for a person are told from a command by their shape ("visit …", "… in your browser"). Other ways of saying it may still be run.
+
+## Mended on 29 December 2026
+
+From the findings that others had after trying it:
+- `tickets` lines always have `answer`. A yes that costs nothing but tells somebody is asked for, and every ticket that will hear something is named beforehand.
+- The sentence about subscriptions stands beside every offer, whatever the worker.
+- A branch remembers its own port. While an older version is still at work, `offer` and doing are refused and `status` says why.
+- What was said goes on being read while each go deals with something. What is left is counted in `status`.
+- After a build that failed, trying again stays with the proposal. A proposal whose lines are all true by now is made.
+- `proposed` says who asked and in which words, what is new or different, how many lines and parts, the most it costs, and suggests looking for contradictions above 20 lines.
+- "The owner saw" only where the owner saw it. A round that mends tries every mended line, and a line mended twice gets the question with both.
+- Every question has a kind, a recommendation and says what happens without an answer.
+- `relay` sends nothing from a worker's folder. `check` offers name what goes along, also `.canon-worker`.
+- A worker that can't be started is said in plain words with what to do. A process that leaves its group is ended too.
+- Large `lines.json` from Harbour is left out. Small offers list nobody with less than the least. The lines and new messages of a check after a ticket carry what the ticket says.
+
+From the list "For work": mended are the second proposal from one place; "the same cost before"; the estimate for a small build (a guess from the number of lines, not tried against real costs); the builder's untried lines reaching the owner; `again` after a sort that goes wrong (the sort no longer takes the build with it); parts built side by side; the money left over at a check; the sentence for a ticket Harbour won't close (in `status` and `decide`); `build --no-wait` waits until the job lies in the spool (not tried, see below).
+
+Left, because they are not this part's: the sentence of `status` at another computer and `stop --all` without a running app (command); why-texts in `decide --all` as printed (command; the data has them); hand-added unbuilt lines in `projects`, `save`/`same` with software that fits, copying twice (keeper); old words remembered after a fetch (keeper keeps its state while no file changes); a `--worker` script inside the project counted as software (keeper decides that from the commands in the settings, and `--worker` isn't there).
+
+How it was tried: a pretend worker (a script) and temporary projects, through the service and through `node app.js` over its address, with a branch, two versions of the app, and a pretend Harbour on a socket for `relay`. Not tried: a real AI, a real Harbour or ticket list, the window in a browser, anything that needs the `harbour` kind of worker (refused from a worker's folder, so `--no-wait` and what `status` says after `relay` are untried), Windows and Linux, ten real parts side by side, the status after a relay.
+
+Tried afterwards as well: the sentence above 20 lines, a mended line tried again and the question after mending twice, `.canon-worker` and the sort's list in check offers (both were missing until then), a 6 MB `lines.json` from a pretend Harbour, the price before and the estimate for a small change, and "seen by a checker" (the function only). A nonsense answer from the sort did not make it fail, so the path for a sort that goes wrong was not reached.
+
+## Running in the background
+
+A command or `visit` starts the app without a terminal. Started by hand with `node app.js`, it stays in that terminal, where Ctrl+C ends it. Closing the terminal doesn't end it: it ignores the hang-up, and ends ten minutes after nobody needs it. `launch` names the project's folder, `CANON_SHELF` and `CANON_HARBOUR_SPOOL` in full, because the app starts in another folder than the command. Tried on a Mac only.

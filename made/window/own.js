@@ -23,8 +23,14 @@ export function there(name, value, parts) {
 
 /** A short mark for a folder. It goes into a cookie, which all projects on this computer share, so no path does. */
 const mark = place => { let n = 2166136261; for (const c of String(place)) n = Math.imul(n ^ c.codePointAt(0), 16777619); return (n >>> 0).toString(36) }
-const marks = () => { try { return /(?:^|; )canon_own=([\w.]*)/.exec(document.cookie)?.[1].split('.').filter(Boolean) ?? [] } catch { return [] } }
-function share(place) { try { const all = marks(); if (!all.includes(mark(place))) document.cookie = `canon_own=${[...all, mark(place)].slice(-100).join('.')}; Max-Age=31536000; Path=/; SameSite=Strict` } catch {} }
+const marks = (name = 'canon_own') => { try { return new RegExp(`(?:^|; )${name}=([\\w.]*)`).exec(document.cookie)?.[1].split('.').filter(Boolean) ?? [] } catch { return [] } }
+function share(what, name = 'canon_own') { try { const all = marks(name); if (!all.includes(mark(what))) document.cookie = `${name}=${[...all, mark(what)].slice(-100).join('.')}; Max-Age=31536000; Path=/; SameSite=Strict` } catch {} }
+
+// Failed work of another project that somebody has said they saw. The app can be told that only about the project whose
+// window this is, so for the others the window keeps it, where all windows of this browser find it.
+const piece = (place, job) => `${place} ${job.number} ${job.started}`
+export const sawWork = (place, job) => share(piece(place, job), 'canon_saw')
+export const hasSeen = (place, job) => marks('canon_saw').includes(mark(piece(place, job)))
 
 export function remember(place) { kept.set('own software ' + place, true); share(place) }
 export function isOwn(place) {

@@ -62,6 +62,55 @@
       "line": null,
       "asked": "What if somebody comes back to the tab?",
       "decided": "The lines, the style and the typed idea are kept until the tab is closed."
+    },
+    {
+      "number": 1340,
+      "page": "website/example.md",
+      "line": "Under the example are three websites that a real AI wrote from the bakery's description, each used exactly as it came. They are shown as pictures, side by side where there is room, and each opens the website itself.",
+      "asked": "Are the missing demo and three AI websites faults?",
+      "decided": "No; try them on the published site.",
+      "why": "The page says a builder doesn't make them and they are added when publishing.",
+      "by": "canon"
+    },
+    {
+      "number": 1343,
+      "page": "app.md",
+      "line": null,
+      "asked": "The newcomer found seven ways in; and 'Wrong: nothing' beside 1327 untried lines.",
+      "decided": "No change: only the installed `canon` is the way in, and untried is not wrong.",
+      "why": "The seven came from starting each part by itself.",
+      "by": "canon"
+    },
+    {
+      "number": 1344,
+      "page": "app.md",
+      "line": null,
+      "asked": "Builders' choices, such as the owner's yes going out of date when a neighbour is made anew, or paths of a worker's folder replaced in built files.",
+      "decided": "They stand.",
+      "why": "Each follows from the pages or protects privacy, and can be changed.",
+      "by": "canon"
+    },
+    {
+      "number": 1360,
+      "page": "website/explorer.md",
+      "line": "It starts at the top page, Canon. Following a link opens that page here. The visitor can always see where they are in the tree, go back up, and see the whole tree at a glance. No part of the tree is cut off or hidden behind a scroll of its own.",
+      "asked": "Where can one see where one is on a phone held sideways, which has height for one bar only?",
+      "decided": "In the bar at the bottom, to the left of the ways to the five parts, while the description is on the screen. A long way shows the page and the one above it. With very large letters that leave no room there, it stays at the top as a second bar.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 358
+    },
+    {
+      "number": 1361,
+      "page": "website/example.md",
+      "line": "Every line that is added changes something the visitor can see, and the change is picked out for a moment. The website is drawn as well as written: the buns, the dog, the puddles. The new line and the thing that changed are on screen together, every time, without the visitor scrolling. That holds from a small phone to a large monitor, and from the first line to the last.",
+      "asked": "How do the description and the website fit on a small phone held sideways, or with very large letters?",
+      "decided": "Beside each other from 480 wide when the window is low. Where one screen is too little for the example, as with very large letters, it takes the height that it needs, the page moves to the new line and what changed, and in one column the website comes above its own buttons.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 358
     }
   ],
   "keeper": [
@@ -242,6 +291,119 @@
       "undone": "easily",
       "by": "builder",
       "build": 327
+    },
+    {
+      "number": 1338,
+      "page": "app/keeper/files.md",
+      "line": "`stocks.json` is `{ can, care, stocks }`. `care` is `{ proposed, why, job }`, what Canon proposes. `can` is `{ text, when, job, lines }`, the first sentence of how it stands, where `lines` is `[{ page, line }]`, the lines that it rests on. `stocks` is a list of `{ number, name, when, revision, can, wrong, unknown, why, cost, open }`, where `open` is `[{ page, line, sort }]`.",
+      "asked": "Are the extra keys in stocks.json and rounds.json faults?",
+      "decided": "No, they are written onto the page.",
+      "why": "Readers can ignore them and nothing is lost.",
+      "by": "canon"
+    },
+    {
+      "number": 1339,
+      "page": "app/keeper/packs.md",
+      "line": "**The shelf** is every pack that this person has: Canon's own, which come with the app, those in the project's `canon/packs/`, and those taken from other places. Of two with the same name, the project's own counts.",
+      "asked": "Is it a fault that no packs of Canon's came with the app, and that Canon itself showed no pages offline?",
+      "decided": "Not judged: try again with the whole package.",
+      "why": "The Keeper seems to have been tried alone, without the shelf that the package brings.",
+      "by": "canon"
+    },
+    {
+      "number": 1341,
+      "page": "app/keeper/lines.md",
+      "line": "When an earlier build is put back, its answers count again.",
+      "asked": "What about the many lines that could not be tried for lack of money, AI, Harbour or a browser?",
+      "decided": "They are tried again, beginning with putting an earlier build back; no page changes.",
+      "why": "Not tried is not wrong.",
+      "by": "canon"
+    },
+    {
+      "number": 1342,
+      "page": "app/keeper/snapshot.md",
+      "line": "`answer`, `by`, `when`, `saw` and `revision` are those of the last observation that isn't superseded, also in `conflicting`. In `untried` they are `null`.",
+      "asked": "The owner said yes and a later check said no: which shows?",
+      "decided": "Left for a second try with both answers recorded; not mended yet.",
+      "why": "It may be the rule that the owner's word holds, and one run can't tell.",
+      "by": "canon"
+    },
+    {
+      "number": 1345,
+      "page": "app/keeper/files.md",
+      "line": "`worker` is the name of the worker and never its command, which can hold a key. Nothing in what goes into git names a folder of this computer or an address that only it knows.",
+      "asked": "What happens to a folder or a local address in what somebody wrote, in the files that git gets?",
+      "decided": "It is written from the project's or the worker's folder, or by the file's name, and a local address as this-computer. Lines and pages are never changed.",
+      "why": null,
+      "undone": "hardly",
+      "by": "builder",
+      "build": 361
+    },
+    {
+      "number": 1346,
+      "page": "app/keeper/files.md",
+      "line": "`worker` is the name of the worker and never its command, which can hold a key. Nothing in what goes into git names a folder of this computer or an address that only it knows.",
+      "asked": "Where is the address of a pack that came from a folder of this computer?",
+      "decided": "Only with the person (~/.canon-app/packs/from.json), not in canon.json.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 361
+    },
+    {
+      "number": 1347,
+      "page": "app/keeper/standing.md",
+      "line": "It never says that everything is true while a line isn't, or hasn't been tried.",
+      "asked": "What does a part say that has nothing to do but has lines not known to be true?",
+      "decided": "'Nothing here is waiting to be done, but N lines aren't known to be true.'",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 361
+    },
+    {
+      "number": 1348,
+      "page": "app/keeper.md",
+      "line": null,
+      "asked": "What does a second proposal from the same folder do while the first waits?",
+      "decided": "It takes its place and keeps its number.",
+      "why": null,
+      "undone": "hardly",
+      "by": "builder",
+      "build": 361
+    },
+    {
+      "number": 1349,
+      "page": "app/keeper.md",
+      "line": null,
+      "asked": "How is a list of what a proposal touches said when one sentence fits many lines?",
+      "decided": "More than three with the same sentence are said once, with their number and pages.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 361
+    },
+    {
+      "number": 1350,
+      "page": "app/service.md",
+      "line": "`copy`: `{ [name] }`: Makes a copy of one's own from a project that is for looking, in a new folder of this name, and answers `{ place }`",
+      "asked": "What if `copy` is called twice at once with one name?",
+      "decided": "Both get the one copy.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 361
+    },
+    {
+      "number": 1373,
+      "page": "app/keeper.md",
+      "line": null,
+      "asked": "What the log says about where a proposal came from when nobody gave it a name",
+      "decided": "It says it by its kind, such as \"It came from what somebody said\".",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 368
     }
   ],
   "command": [
@@ -391,6 +553,48 @@
       "undone": "easily",
       "by": "builder",
       "build": 329
+    },
+    {
+      "number": 1337,
+      "page": "app/command.md",
+      "line": "`canon review` prints on one screen the first sentences, how many lines work, fail, conflict, nobody could tell, weren't tried and are out of date, the gaps with the `ref` of each, the decisions, the work going on, what was spent, and what is unknown. It ends with 0.",
+      "asked": "Must review fit one screen when there is much to say?",
+      "decided": "Decisions shown in full may make it longer.",
+      "why": "The same page asks for all of each decision.",
+      "by": "canon"
+    },
+    {
+      "number": 1370,
+      "page": "app/command.md",
+      "line": "`canon review` prints on one screen the first sentences, how many lines work, fail, conflict, nobody could tell, weren't tried and are out of date, the gaps with the `ref` of each, the decisions, the work going on, what was spent, and what is unknown. It ends with 0.",
+      "asked": "What goes if it doesn't all fit on one screen?",
+      "decided": "It is drawn together as far as needed: decisions become one row each with the letters and the recommendation, and `canon decide`, `--json` and `--page` have the rest. A screen is the terminal's height, or 40 rows without a terminal.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 364
+    },
+    {
+      "number": 1371,
+      "page": "app/command.md",
+      "line": "`canon/` holds Canon's own pages with the shelf of packs, and what is known about them, as far as a git repository gets it, in `canon/.canon/`. They are the pages of the nearest project above this part, where its [`canon.json`](keeper/files.md) says that they are, and nothing else that lies in its `canon/`. In the package they lie in `canon/` itself, beside a `canon.json` without `pages`, `made`, `workers`, `tests`, `start` and `data`.",
+      "asked": "Which files besides the pages belong to them?",
+      "decided": "What a page links to or names, a folder of such files, and the finished code of a pack. So two pictures that no page shows (app/window/empty.jpg and light.jpg) stay behind.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 364
+    },
+    {
+      "number": 1372,
+      "page": "app/command.md",
+      "line": "A message about something that went wrong says what to do next.",
+      "asked": "Which amount is said when there is too little money?",
+      "decided": "The least with which the work would start, found by asking for offers. With a budget set, on a copy of the project, so nothing here changes.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 364
     }
   ],
   "work": [
@@ -596,6 +800,114 @@
       "undone": "easily",
       "by": "builder",
       "build": 323
+    },
+    {
+      "number": 1335,
+      "page": "app/work/decide.md",
+      "line": "**It always has a recommendation**, with the reason in a sentence.",
+      "asked": "Must the app's own questions recommend something when nobody sorted?",
+      "decided": "No: only the sorter's questions must; others say that nothing is recommended.",
+      "why": "Another page already allows for none, and an invented recommendation would mislead.",
+      "by": "canon"
+    },
+    {
+      "number": 1351,
+      "page": "app/work/workers.md",
+      "line": null,
+      "asked": "May `canon relay` send jobs from a worker's folder?",
+      "decided": "No. Only to a pretend Harbour reached through a socket that lies inside that folder.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 362
+    },
+    {
+      "number": 1352,
+      "page": "app/work/proposals.md",
+      "line": null,
+      "asked": "A second proposal arrives from the same branch or folder while the first waits: what happens to the first?",
+      "decided": "It is left, with a note that the newer one takes its place.",
+      "why": null,
+      "undone": "hardly",
+      "by": "builder",
+      "build": 362
+    },
+    {
+      "number": 1353,
+      "page": "app/work/decide.md",
+      "line": null,
+      "asked": "What if a question has no recommendation of its own?",
+      "decided": "Building is recommended where something isn't so, otherwise the answer that changes no page. Canon never takes such a recommendation by itself.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 362
+    },
+    {
+      "number": 1354,
+      "page": "app/work/running.md",
+      "line": null,
+      "asked": "Which address does a branch get?",
+      "decided": "Each branch remembers its own port.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 362
+    },
+    {
+      "number": 1355,
+      "page": "app/work/tickets.md",
+      "line": null,
+      "asked": "Is a yes asked when making costs nothing but a ticket list will be told?",
+      "decided": "Yes, the same agreement as for cost, with a sentence that names the tickets.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 362
+    },
+    {
+      "number": 1356,
+      "page": "app/work/money.md",
+      "line": null,
+      "asked": "How is the usual price of a small change estimated when only a bigger job is known?",
+      "decided": "A third of it, plus the rest in proportion to the lines.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 362
+    },
+    {
+      "number": 1374,
+      "page": "app/work/tickets.md",
+      "line": "A list can be private where the project isn't. So the titles and words of tickets stay on this computer: nothing that a git repository gets, and no copy to show, has more of a ticket than its `id` and what became of it.",
+      "asked": "When is something that was written afterwards a quote of a ticket or of a remark?",
+      "decided": "A title, a whole sentence of three words or more, or five words in a row (four of a title) are replaced by …. What stands on a page or in a proposed line stays. This goes for the copy, and for what a checker or a reader saw before git gets it.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 369
+    },
+    {
+      "number": 1375,
+      "page": "app/window/copy.md",
+      "line": null,
+      "asked": "What are a proposal from tickets or from a remark called in a copy, and what stands about it?",
+      "decided": "\"What SHOP-3 asks for\" or \"Something that somebody said\", then the lines that would be new or different, and who asked without their words. The name and description that a reader wrote are left out.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 369
+    },
+    {
+      "number": 1376,
+      "page": "app/work/money.md",
+      "line": "For a part that was only ever made anew and is to be changed now, it says what making it cost, and that changing it should cost less. The other way round it says that making it anew should cost more.",
+      "asked": "Is `what making it took` the build alone, or also trying and sorting it?",
+      "decided": "The build alone, the same amount that the sentence names.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 369
     }
   ],
   "window": [
@@ -679,6 +991,59 @@
       "undone": "easily",
       "by": "builder",
       "build": 324
+    },
+    {
+      "number": 1336,
+      "page": "app/window/copy.md",
+      "line": "Apart from that, those lines, the pages and the notes stay word for word, so the app says before it writes that one should have read them.",
+      "asked": "Are paths on your computer kept word for word in a shared copy?",
+      "decided": "No, they are shortened in pages too, and the warning to read comes before writing (still to mend).",
+      "why": "What is once shared can't be taken back.",
+      "by": "canon"
+    },
+    {
+      "number": 1357,
+      "page": "app/window/copy.md",
+      "line": null,
+      "asked": "What does the tour do if nothing has been held to the light and no page leaves anything open?",
+      "decided": "It has two stops: there is nothing to show at a third.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 363
+    },
+    {
+      "number": 1358,
+      "page": "app/window/log.md",
+      "line": "What failed stays here, with why and what to do, until somebody has seen it.",
+      "asked": "Where is it kept that somebody has seen failed work of another project?",
+      "decided": "In this browser. The app can only be told so about the project of the window.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 363
+    },
+    {
+      "number": 1359,
+      "page": "app/window/words.md",
+      "line": null,
+      "asked": "What does \"Make them\" say where no offer can be had?",
+      "decided": "What the next step says for that part, or what its last build cost, or no price if neither is known.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 363
+    },
+    {
+      "number": 1377,
+      "page": "app/window/log.md",
+      "line": "There is one card for each thing that needs the person, at most three, and then \"5 more\", which opens the rest.",
+      "asked": "What does \"2 more\" do when all of them lie in one other project, of which the log has only three?",
+      "decided": "It leads straight to that project's log with all of them open, and says \"On the way…\" meanwhile. Before, it first turned into \"2 more in Shop\".",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 370
     }
   ],
   "picture": [
@@ -687,6 +1052,70 @@
       "line": "`p.stand({ pages, pale })` shows one side of how things stand, without moving anything: no circle changes its place or its size. `pages` goes by `id`, and each is `{ ring, stale, edge, fill, mark }`, all of which can be left out: `ring`, from 0 to 1, is how far a ring around it is closed, `stale`, from 0 to 1, how much of the rest is a second ring, thin and pale, `edge` and `fill` are colours, and `mark` is a few signs under its name, such as `+3`. On a dark `fill` the name and the mark are light. With `pale`, all other pages are pale, and their names stay readable. `p.stand()` ends that.",
       "asked": "A mark stands under a name, and the sentence begins there. What makes room?",
       "decided": "The sentence of that page isn't shown while it has a mark. The name and the mark stand still, and the sentence comes back with p.stand()."
+    },
+    {
+      "number": 1334,
+      "page": "app/picture.md",
+      "line": "`moved({ place, page, reading })` is called whenever the picture has come to rest somewhere else. `page` is the `id` of the page that somebody is at, and `reading` is true when its words can be read. Going to that `place` later shows exactly the same.",
+      "asked": "Is moved called when p.show moves the picture?",
+      "decided": "No, and the page should say so.",
+      "why": "The builder found that calling it would end the window's highlighting at once.",
+      "by": "canon"
+    },
+    {
+      "number": 1362,
+      "page": "app/picture.md",
+      "line": "Each part has a soft, flat colour of its own. What lies deeper in it has a stronger tone of the same colour. Edges are plain, and nothing is dashed or dotted.",
+      "asked": "Which colour does the eighth part and each one after it have?",
+      "decided": "One made from the colour wheel, never orange or red, and none that another part has.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 359
+    },
+    {
+      "number": 1363,
+      "page": "app/picture.md",
+      "line": "Every page lies inside the page it belongs to, like circles in circles. A page's own words are in the middle, and the pages that belong to it stand around them, clockwise in the order in which it names them. One sees where to begin. A part with more to read is never smaller than one with less, and one with much more is much larger. On a phone it may be only a little larger, so that the others have room for their sentence.",
+      "asked": "How do more parts than fit one plain ring stand in their order?",
+      "decided": "Nearer and further out in turn, going round once.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 359
+    },
+    {
+      "number": 1364,
+      "page": "app/picture.md",
+      "line": "Like [the whole](picture/whole.jpg), [a part](picture/part.jpg) and [a page](picture/sheets.jpg), each wide and on a phone, from the one before this. It is what we want: the colours, the shapes, the calm, how much one understands at each distance, and how a page can be read. Where it differs from the words above, the words win.",
+      "asked": "What shape does the whole have?",
+      "decided": "A band stretched around the parts and the middle, filled with light sand.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 359
+    },
+    {
+      "number": 1365,
+      "page": "app/picture.md",
+      "line": "Nothing is drawn across words: no road, no ring, and no edge of a circle that lies deeper. What lies deeper in a part is only a breath of its colour until somebody goes there.",
+      "asked": "How long is a sheet that is seen among other circles?",
+      "decided": "As long as its circle holds. It grows only when it is close enough to read and nothing else is in sight.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 359
+    },
+    {
+      "number": 1366,
+      "page": "app/picture.md",
+      "line": "`opened(page)` is called when somebody presses a page with no others in it, or the sheet of a page that they are at already. If it gives back `true`, the picture stays where it is, and whoever uses it shows the words.",
+      "asked": "Does marking a word by clicking twice press the sheet?",
+      "decided": "The first of the two clicks does. Marking by dragging doesn't.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 359
     }
   ],
   "workbench": [
@@ -743,6 +1172,39 @@
       "line": "**The versions come into one's hand like cards**, with the original among them, each with the sentence that would lead to it. Choosing one, or saying something of one's own, puts the sentence on the page.",
       "asked": "Can something be decided while an earlier round is shown?",
       "decided": "No, only at today's round."
+    },
+    {
+      "number": 1367,
+      "page": "app/workbench.md",
+      "line": "It is made for a finger first. On a phone nothing has sides, so the sheets lie on the original like tracing paper. Words beside it are few, and there are no scores. For somebody who hasn't touched it yet, it once shows by itself how it comes to rest.",
+      "asked": "Where does the page go when somebody interrupts the opening show, also with a wheel or a key?",
+      "decided": "To today, at once or when the press is over. A tap then opens the thing as it is today.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 360
+    },
+    {
+      "number": 1368,
+      "page": "app/workbench.md",
+      "line": "It is made for a finger first. On a phone nothing has sides, so the sheets lie on the original like tracing paper. Words beside it are few, and there are no scores. For somebody who hasn't touched it yet, it once shows by itself how it comes to rest.",
+      "asked": "Has somebody seen the show if a program opens a line or brings new data before anything has moved?",
+      "decided": "No. It is shown the next time.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 360
+    },
+    {
+      "number": 1369,
+      "page": "app/workbench.md",
+      "line": "`b.update(view)` shows new information, and what somebody is looking at stays where it is.",
+      "asked": "What is somebody looking at when the list changes its order?",
+      "decided": "What is open or lit, and the card nearest the middle. With nothing open, the thing nearest the top that hasn't changed.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 360
     }
   ]
 }

@@ -2,10 +2,11 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { Refusal, flat, hash, hashOf, isObject, now, many, listed } from './util.js'
-import { isFile, isFolder, readJson, madeFiles, stat } from './store.js'
+import { isFile, isFolder, readJson, readText, madeFiles, stat } from './store.js'
 import { describe, parsed } from './describe.js'
 import { OPEN, wouldBe } from './proposals.js'
 import { folders as foldersOf } from './folders.js'
+import { beside } from './pages.js'
 
 const IMAGE = /\.(jpe?g|png|webp|gif|svg)$/i
 export const bare = name => typeof name === 'string' ? name.replace(/^(seen|light)\//, '') : name
@@ -43,9 +44,30 @@ export function changing(core) {
     w.jobs.set(one.number, one)
     return one
   }
-  const saveJobs = w => { for (const one of w.jobs?.values() ?? []) w.changes.json(path.join(root, 'builds', String(one.number), 'job.json'), one) }
+  const saveJobs = w => { for (const one of w.jobs?.values() ?? []) w.changes.json(path.join(root, 'builds', String(one.number), 'job.json'), core.shared('job', one)) }
   /** Writes with jobs. */
-  const write = (f, options) => core.write(async w => { const out = await f(w); saveJobs(w); return out }, options)
+  const write = (f, options) => core.write(async w => { const out = await f(w); keepWords(w); saveJobs(w); return out }, options)
+
+  /** words/ has every page that a build in use was made from, once, under the SHA-256 of its bytes, and no other. */
+  function keepWords(w) {
+    const folder = path.join(root, 'words'), jobs = [...new Map([...w.raw.jobs, ...(w.jobs?.values() ?? [])].map(job => [job.number, job])).values()].filter(job => job.kind === 'build' && isObject(job.made_from))
+    const madeAt = job => path.join(root, 'builds', String(job.number)), pages = job => Object.entries(job.made_from).filter(([id]) => id.endsWith('.md'))
+    // A fresh checkout has no made/, so what is kept goes by what was in use as well.
+    const kept = new Set(jobs.filter(job => job.in_use || isFolder(path.join(madeAt(job), 'made'))).map(job => job.number))
+    for (const part of new Set(jobs.map(job => job.part))) for (const job of jobs.filter(job => job.part === part && !job.in_use && job.was_in_use).sort((a, b) => Date.parse(b.was_in_use) - Date.parse(a.was_in_use)).slice(0, 5)) kept.add(job.number)
+    for (const stock of w.known.stocks.stocks) for (const of of w.s.builds.values()) { const one = of?.then(stock.when); if (one) kept.add(one.number) }
+    const wanted = new Set()
+    for (const job of jobs.filter(job => kept.has(job.number))) for (const [id, print] of pages(job)) {
+      wanted.add(print)
+      // Only one that was in use has its pages kept there, and one that waits for that doesn't yet.
+      if (!job.in_use && !job.was_in_use || isFile(path.join(folder, print))) continue
+      const text = [readText(path.join(madeAt(job), 'pages', id)), w.d.pages.get(id)?.text, id.startsWith('packs/') ? w.own.get(id.slice(6, -3))?.text : null].find(text => typeof text === 'string' && hash(text) === print)
+      if (text !== undefined) w.changes.write(path.join(folder, print), text)
+    }
+    let there = []
+    try { there = fs.readdirSync(folder) } catch {}
+    for (const name of there) if (/^[0-9a-f]{64}$/.test(name) && !wanted.has(name)) w.changes.remove(path.join(folder, name))
+  }
 
   /** The line that somebody means by its number, or that it is another one now. */
   function lineAt(w, part, number, text) {
@@ -85,9 +107,14 @@ export function changing(core) {
       const build = of?.now
       if (!isObject(build?.made_from) || !(id in build.made_from) && w.d.pages.get(id)?.part !== name) continue
       const since = w.s.part(name).since, other = [...since.rows, ...since.others].some(row => row.page === id) || since.lost.includes(id)
-      if (other || !(id in build.made_from)) { if (w.d.pages.get(id)?.part === name) rest.push(name); continue }
+      if (!(id in build.made_from)) { if (w.d.pages.get(id)?.part === name) rest.push(name); continue }
+      if (other && w.d.pages.get(id)?.part === name) rest.push(name)
       const one = job(w, build.number)
-      one.also_fits = { ...one.also_fits, [id]: hash(text) }
+      // The hash holds for this text alone, and only if nothing else differs. The words are noted in any case, for
+      // whatever else is on the page or is saved after it.
+      if (!other) one.also_fits = { ...one.also_fits, [id]: hash(text) }
+      const was = w.d.pages.get(id)?.is.lines.map(line => line.text) ?? [], is = describeOne(text)
+      one.same = [...one.same ?? [], ...beside(was, is).filter(row => !['unchanged', 'moved'].includes(row.change)).map(row => ({ page: id, was: row.was === null ? null : was[row.was], is: row.is === null ? null : is[row.is] }))]
     }
     return rest
   }

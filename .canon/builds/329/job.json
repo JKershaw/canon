@@ -16,7 +16,7 @@
   "cost": 0.63,
   "dollars": 4,
   "minutes": 45,
-  "in_use": true,
+  "in_use": false,
   "from": 325,
   "changed": [
     {
@@ -76,7 +76,9 @@
   "used": [
     [
       "2026-12-29T08:45:29.806Z",
-      null
+      "2026-12-30T00:24:06.142Z"
     ]
-  ]
+  ],
+  "extra": true,
+  "was_in_use": "2026-12-30T00:24:06.142Z"
 }

@@ -29,8 +29,6 @@ All three are named by the pages or fit them. I chose none beyond them.
 
 ## What was wrong, missing or impossible
 
-- `canon proposed` prints "It came from [object Object]": the page about the service says that `from` is `{ kind, when, name }`, and Command puts it into a sentence. I kept to the page. Command should print its `name`.
-- `canon projects` can print two full stops, because the sentence from the Keeper has one already, as in the page about the log.
 - With the pretend worker, `canon share` ended with "The window that belongs into the copy isn't there", because that part isn't here.
 
 ## Lines that aren't true
@@ -83,3 +81,31 @@ Not tried: real workers, Work's rounds and opening one's own software (from a wo
 - Old addresses that are already written down are not rewritten. A pack that canon.json says is from `.../canon-research` is now fetched from there, and no longer compared with the pack that came with the app.
 - Window and Command (parts/) still write the old address: the window's "Canon itself" button and "Read the whole page" open it, where the pages that came with the app are no longer shown, and `canon projects --forget` of the new address says it is off the list although it stays on it.
 - Tried with git pointed at a repository on this computer, and without git with a pretend GitHub. The real GitHub wasn't tried.
+
+## Faults seen by others, mended
+
+- words/ holds the pages that builds were made from; old words are looked for there, then in every ref, and a miss is never remembered.
+- What goes into git is cleared of this computer's folders and local addresses (`localNames` in util.js).
+- "The same" and `fits` note the pair of words with the build, so that they hold after the next save.
+- Software of one's own that was tried stands as done or not true. A part with untried lines no longer says that everything is as it should be.
+- Matters most and not true or untried comes first in `status` and `review`. What came true includes first tries.
+- Also: "1 cent", the package name, stocks.json and rounds.json as their page says, .canon-worker in `goes`, one copy when pressed twice,
+  a fetch by somebody else is seen by the running app, one proposal per folder, one sentence for many touches, why it turned after a hand edit.
+- Not the Keeper's: the sentences in `check` and `build` (H1, H12), `tests` before a check, what Window doesn't show (elsewhere, unreachable,
+  the copy's opening), the menu for explaining, `canon adopt` without a copy (command.md says it doesn't copy).
+- Left: snapshot.md's "last observation that isn't superseded" against "the owner's answer settles a line".
+- Tried with `canon` from parts/ for what needs no worker. Builds and checks went through the Keeper's calls, because .canon-worker
+  above this folder lets Canon start no worker here.
+
+## A large project, and two sentences
+
+Mended, of the faults seen in the app (those for Work and Window are theirs):
+
+- Slow large projects: each page's old words were looked for with their own four starts of git. Now all that are wanted go into one `log` and one `cat-file` (`oldWords` in `load.js`). What git didn't have is looked for again when a branch, ref or HEAD is another one or history was fetched, which `stampOf` in `git.js` sees from the files without starting git. Where the folder is in git is remembered the same way. A project that is only for looking reads its words/ in one go.
+- `proposed` printed `[object Object]` for a `from` whose name was wrapped twice, and a line given as something other than text became one. Who something came from is worked out in one place (`fromOf` in `proposals.js`), also for `projects`, which said "It came from ." without a name.
+- A sentence that ends with somebody's words gets no second mark (`ended` in `util.js`).
+- The app says `@jkershaw/canon` to GitHub.
+
+Tried with the whole app from parts/ on made-up projects, in a browser at 1400 and 390 pixels. The window needs the Picture part, which isn't here: a stand-in took its place, and no view but the log was seen. The pretended GitHub was a stand-in for `fetch`. Not tried: workers, the real GitHub, Linux and Windows.
+
+Still slow, and not the Keeper's: Work asks `status` and `project` once for every proposal (for `proposed`, in Work). With 186 proposals "192 more" in the log took 5.0 s and takes 3.9 s now, about 1 s of it the Keeper working out the proposals.

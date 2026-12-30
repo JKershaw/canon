@@ -1,0 +1,113 @@
+{
+  "number": 359,
+  "kind": "build",
+  "part": "picture",
+  "pages": [
+    "app/picture.md"
+  ],
+  "lines": 8,
+  "again": 8,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T21:56:47.959Z",
+  "ended": "2026-12-29T22:52:01.123Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.81,
+  "dollars": 19.55,
+  "minutes": 120,
+  "in_use": true,
+  "from": 308,
+  "changed": [
+    {
+      "page": "app/picture.md",
+      "line": "From far away it is one calm, colourful shape, and you understand at a glance what the project is, what it is made of, and how its ideas lean on each other. As you come closer there is always more to see, smoothly and without a break, until you are reading the very words. You never lose your way, and going back out shows you the whole again. What is settled looks settled, and what is still open makes you curious. Somebody who has never heard of the project gets it in ten seconds. Somebody who knows it by heart still finds something new. People open it just to look around."
+    },
+    {
+      "page": "app/picture.md",
+      "line": "Every page lies inside the page it belongs to, like circles in circles. A page's own words are in the middle, and the pages that belong to it stand around them, clockwise in the order in which it names them. One sees where to begin. A part with more to read is never smaller than one with less, and one with much more is much larger. On a phone it may be only a little larger, so that the others have room for their sentence."
+    },
+    {
+      "page": "app/picture.md",
+      "line": "**The first look is full.** The parts lie close around the middle and fill the picture, so that there is more colour than empty paper. Each has its name, and all but the smallest have their sentence, also on a phone from 390 by 780 that is held upright. On a smaller one, or one held sideways, as many have it as there is room for, and the others have it when somebody comes closer."
+    },
+    {
+      "page": "app/picture.md",
+      "line": "Like [the whole](picture/whole.jpg), [a part](picture/part.jpg) and [a page](picture/sheets.jpg), each wide and on a phone, from the one before this. It is what we want: the colours, the shapes, the calm, how much one understands at each distance, and how a page can be read. Where it differs from the words above, the words win."
+    },
+    {
+      "page": "app/picture.md",
+      "line": "Each part has a soft, flat colour of its own. What lies deeper in it has a stronger tone of the same colour. Edges are plain, and nothing is dashed or dotted."
+    },
+    {
+      "page": "app/picture.md",
+      "line": "Nothing is drawn across words: no road, no ring, and no edge of a circle that lies deeper. What lies deeper in a part is only a breath of its colour until somebody goes there."
+    },
+    {
+      "page": "app/picture.md",
+      "line": "`opened(page)` is called when somebody presses a page with no others in it, or the sheet of a page that they are at already. If it gives back `true`, the picture stays where it is, and whoever uses it shows the words."
+    },
+    {
+      "page": "app/picture.md",
+      "line": "`moved({ place, page, reading })` is called whenever the picture has come to rest somewhere else. `page` is the `id` of the page that somebody is at, and `reading` is true when its words can be read. Going to that `place` later shows exactly the same."
+    }
+  ],
+  "made_from": {
+    "app/picture.md": "c34fdba1436d0f4d9247430b3ee158f46bc30ab834d373299bfde5694f8b3399",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "4ab1766440d21047bfa670600e09d48e8981f4d5f33da9b6ccb90d98853c681f",
+    "packs/clear-picture.md": "904dd711fd7f213316c497266f4c61064f3d498ba52bd1a8e764ba75bf310ecc",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/workbench": "5d6a7c6017f283d3bbce810d73233ff3be23e139b9e95ecc95fe6b3b93fd3382",
+    "parts/keeper": "d43459b12d61acf3e3b1effda351450583bb53301d90a6858e9f8be84b36d7ff",
+    "parts/window": "753fc61d5ef4583e40d86d37256f9476f8ddabfae756b693cfab54663ad02056"
+  },
+  "harbour": {
+    "job": "3b52dac6-a04f-4795-a3b9-1a4d5f6d3830",
+    "dispatch_id": "02c574da-5a84-4f29-969c-7694dcb380a6",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "f651deb8f5d7a82b9cc56cf63868354e38e1831313e9505593c6019fd90279f3",
+  "packs": [
+    {
+      "name": "clear-picture",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-30T00:24:06.142Z",
+      null
+    ]
+  ]
+}

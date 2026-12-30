@@ -187,10 +187,11 @@ export function using(core, change) {
 
   /** The pages that a build was made from: { texts: Map, lost: [ids] }. */
   async function pagesOf(w, job) {
-    const texts = new Map(), lost = []
-    for (const [id, print] of Object.entries(isObject(job.made_from) ? job.made_from : {})) if (id.endsWith('.md') && !(isPack(id) && !w.d.pages.has(id))) { const text = await core.words.get(job.number, id, print, w.raw.folder); if (text === null) lost.push(id); else texts.set(id, text) }
+    const texts = new Map(), lost = [], wants = wantsOf(w, job), had = await core.words.get(wants, w.raw.folder, w.raw.data)
+    wants.forEach(({ page }, i) => { if (had[i] === null) lost.push(page); else texts.set(page, had[i]) })
     return { texts, lost }
   }
+  const wantsOf = (w, job) => Object.entries(isObject(job.made_from) ? job.made_from : {}).filter(([id]) => id.endsWith('.md') && !(isPack(id) && !w.d.pages.has(id))).map(([page, print]) => ({ number: job.number, page, print }))
 
   async function use(input) {
     const agreed = Array.isArray(input.agreed) ? input.agreed : []
@@ -241,6 +242,8 @@ export function using(core, change) {
       if (go.length) result = await put(w, go, agreed)
       if (pages) {
         const texts = input.stock != null ? await stockPages(w, raw.known.stocks.stocks.find(one => one.when === when)) : new Map(), lost = []
+        // All that is wanted at once, so that git is asked for it once and not for each build.
+        if (!texts.size) await core.words.get(list.filter(one => one.number !== null).flatMap(one => wantsOf(w, s.jobOf.get(one.number))), w.raw.folder, w.raw.data)
         if (!texts.size) for (const { part, number } of list) if (number !== null) {
           const job = s.jobOf.get(number), old = await pagesOf(w, job)
           for (const [id, text] of old.texts) texts.set(id, text)
@@ -332,7 +335,7 @@ export function using(core, change) {
       if (other.length) throw new Refusal('replace', `These files lie in ${goal}/ already: ${listed(other.slice(0, 8))}.`, 'Move them away first.', { files: other })
       for (const file of names) w.changes.write(at(goal, file), fs.readFileSync(path.join(folder, file)), stat(path.join(folder, file)).mode)
     }
-    if (notes !== null) w.changes.write(path.join(folderOf(number), 'notes.md'), notes)
+    if (notes !== null) w.changes.write(path.join(folderOf(number), 'notes.md'), core.cleaned(notes))
     const mine = d.part(name)
     for (const id of new Set([...mine.pages, d.first, d.meet])) if (id && d.pages.has(id)) w.changes.write(path.join(folderOf(number), 'pages', id), d.pages.get(id).text)
     change.putJob(w, { number, kind: 'build', part: name, pages: mine.pages, lines: mine.lines.length, again: 0, worker: null, started: when, ended: when, state: 'done', why: kept ? 'It is software that was there already, as it was when somebody checked it.' : 'It was there already, and somebody said that it was built from the pages as they were then.', cost: null, in_use: true, used: [[when, null]], opened: when, made_from: madeFrom(d, s, name, { own: w.own, packs }), files: prints, ...(kept ? { own: found.at } : {}), packs: [...new Set([...want.filter(id => onShelf(d, w.own).has(id)), ...packs])].map(id => ({ name: id, chosen: !want.includes(id) })) })

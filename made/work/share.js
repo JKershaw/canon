@@ -2,6 +2,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { hiderOf } from './private.js'
 import { Refusal, bad, copyTree, filesIn, hash, inside, isFile, isFolder, isObject, json, listed, now, readJson, words, writeWhole } from './util.js'
 
 const MARK = '.canon-copy.json'
@@ -11,7 +12,9 @@ export function sharing({ ask, place, looks, window: folders = [] }) {
   const spool = process.env.CANON_HARBOUR_SPOOL ? path.resolve(process.env.CANON_HARBOUR_SPOOL) : null, temps = [...new Set([os.tmpdir(), (() => { try { return fs.realpathSync(os.tmpdir()) } catch { return os.tmpdir() } })()])]
   const worker = new RegExp(`(?:${temps.map(quote).join('|')}|(?:/private)?/var/folders/[^\\s"'\`)]+?/T|(?:/private)?/tmp)/canon-[\\w-]+`, 'g')
   const clean = text => { let out = text.replace(worker, '…'); if (spool) out = out.replaceAll(new RegExp(`${quote(spool)}(?:/[\\w-]+)*`, 'g'), '…'); out = out.replaceAll(place, '…'); for (const one of [real, home]) if (one.length > 1) out = out.replaceAll(one, '~'); return out }
-  const walk = value => typeof value === 'string' ? clean(value) : Array.isArray(value) ? value.map(walk) : isObject(value) ? Object.fromEntries(Object.entries(value).map(([key, one]) => [key, walk(one)])) : value
+  // A single word is mostly one that the app reads, such as `done`. It is left alone unless somebody can have written under that name.
+  const WRITTEN = new Set(['name', 'title', 'about', 'why', 'text', 'saw', 'notes', 'what', 'answer', 'chosen', 'says'])
+  const walk = (value, hide, key) => typeof value === 'string' ? clean(/\s/.test(value) || WRITTEN.has(key) ? hide(value) : value) : Array.isArray(value) ? value.map(one => walk(one, hide, key)) : isObject(value) ? Object.fromEntries(Object.entries(value).map(([name, one]) => [name, walk(one, hide, name)])) : value
   const first = text => typeof text === 'string' ? text.split(/\r?\n/)[0] : text
   const plainJob = job => { const { harbour, said, message, tests, trying, ...rest } = job; return { ...rest, worker: job.worker == null ? null : ['claude', 'harbour'].includes(job.worker) ? job.worker : 'command', ...(tests ? { tests } : {}) } }
 
@@ -38,10 +41,10 @@ export function sharing({ ask, place, looks, window: folders = [] }) {
     const decide = await safe('decide'), own = one => one.kind === 'said' || one.said != null || one.tickets?.length
     all.decide = decide && { ...decide, happened: [], list: decide.list.filter(one => !own(one)), waits: Array.isArray(decide.waits) ? decide.waits.filter(one => !own(one)) : decide.waits }
     for (const one of [...all.decide?.list ?? [], ...Array.isArray(all.decide?.waits) ? all.decide.waits : []]) if (one.picture) keep.add(path.basename(one.picture))
-    all.proposed = (await safe('proposed'))?.map(one => ({ ...one, beside: null, name: one.from?.kind === 'said' ? 'Something that somebody said' : one.name, from: one.from && { kind: one.from.kind, when: one.from.when, name: null } }))
+    all.proposed = (await safe('proposed', { unquoted: true }))?.map(one => ({ ...one, beside: null, from: one.from && { kind: one.from.kind, when: one.from.when, name: null } }))
     // Of a ticket, nobody sees more than its ID and what became of it.
     all.tickets = (await safe('tickets'))?.map(({ id, state, lines }) => ({ id, state, lines })); all.ideas = (await safe('ideas'))?.filter(one => one.from !== 'person')
-    const value = walk({ day: now(), ask: Object.fromEntries(Object.entries(all).filter(([, one]) => one !== undefined && one !== null)) })
+    const value = walk({ day: now(), ask: Object.fromEntries(Object.entries(all).filter(([, one]) => one !== undefined && one !== null)) }, await hiderOf(looks))
 
     // Everything is put together first, and only then does it take the place of the last copy.
     const files = new Map(), add = (from, way) => { for (const name of filesIn(from)) files.set(path.posix.join(way, name), () => fs.readFileSync(path.join(from, name))) }

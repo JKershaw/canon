@@ -1,0 +1,111 @@
+{
+  "number": 369,
+  "kind": "build",
+  "part": "work",
+  "pages": [
+    "app/work.md",
+    "app/work/say.md",
+    "app/work/tickets.md",
+    "app/work/proposals.md",
+    "app/work/making.md",
+    "app/work/decide.md",
+    "app/work/money.md",
+    "app/work/workers.md",
+    "app/work/harbour.md",
+    "app/work/running.md"
+  ],
+  "lines": 2,
+  "again": 2,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-30T08:18:52.219Z",
+  "ended": "2026-12-30T08:31:30.872Z",
+  "state": "done",
+  "why": null,
+  "cost": 2.43,
+  "dollars": 20,
+  "minutes": 120,
+  "in_use": true,
+  "from": 362,
+  "changed": [
+    {
+      "page": "app/work/tickets.md",
+      "line": "A list can be private where the project isn't. So the titles and words of tickets stay on this computer: nothing that a git repository gets, and no copy to show, has more of a ticket than its `id` and what became of it."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "For a part that was only ever made anew and is to be changed now, it says what making it cost, and that changing it should cost less. The other way round it says that making it anew should cost more."
+    }
+  ],
+  "made_from": {
+    "app/work.md": "b11052e1ebf7e6869f7526ccf059a4ab973b4a7f25ad70ef0b200748010de6ab",
+    "app/work/say.md": "fc32f8baeb88c1d06253e79e75619fe568f3de085bf2037bd5cb4c7f2b0d683d",
+    "app/work/tickets.md": "53639f2113d33f5583758132fa396112a1981acbd224b337ef447aa56ff0a02e",
+    "app/work/proposals.md": "e108a173adc803c8c35640e7b7006fac7e17f4c1322744c5700e6de639e57959",
+    "app/work/making.md": "e651fbb61ec79bd3fa04204fa228e836d79a0f3bb165bf94def50d4768a53baa",
+    "app/work/decide.md": "58b7b0abf7f3de04018821b1219f889755f582e63beea4229cdba92319f69fca",
+    "app/work/money.md": "f79a4a26252c0cb51848cb1fe55261d201664f0b70fda511597c577c237099bb",
+    "app/work/workers.md": "ee7ea91d2755fcc2aa0c401f21f76b280514f2d96884f81cf9dc9e33b90001ec",
+    "app/work/harbour.md": "11bf5e60aaa1d19aa2173a37f7a9afe32042d08104622ec7e2bc3802b0d08f4c",
+    "app/work/running.md": "40146c7f35096a07fda5460ea9024f10cf4aa10b3c8429910ba35cf18d97d649",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "4ab1766440d21047bfa670600e09d48e8981f4d5f33da9b6ccb90d98853c681f",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/keeper": "4a18658f4717522c958ab4ff79bb4f1e208a61e1e38ac13d91e7b1674b19ac76",
+    "parts/window": "efc67bd88e36c20ee55f1c4b5e2c428679e961abfaaabf6f880d123e792d4bee",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d"
+  },
+  "harbour": {
+    "job": "43898f56-9ed4-4bbc-b7d6-720722d7bf46",
+    "dispatch_id": "870a83fc-72f4-494b-a56b-8e916ea623ab",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "ae7f91f8b998f30eb30cca451c478cbd53f8b881e1b4d0d9a3d36293c6c3b5ab",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-30T08:45:19.617Z",
+      null
+    ]
+  ]
+}

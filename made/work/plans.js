@@ -31,7 +31,8 @@ export function plans(ctx) {
 
   /** Every line of the part that isn't true, with what was seen there, also where its words have changed since. */
   function found(l, part, rows) {
-    const out = part.lines.filter(line => line.answer === false && !line.accepted).map(line => ({ page: line.page, number: line.number, text: line.text, saw: line.saw, by: line.by === 'person' ? 'the owner' : line.by, matters: line.matters, firm: line.firm }))
+    const out = part.lines.filter(line => line.answer === false && !line.accepted).map(line => ({ page: line.page, number: line.number, text: line.text, saw: line.saw, by: looks.sawBy(part.name, line), matters: line.matters, firm: line.firm }))
+    for (const row of rows) if (row.by === 'the owner') { const line = part.lines.find(line => line.text === row.is && line.page === row.page); if (line && looks.sawBy(part.name, line) === 'a checker') row.by = 'a checker' }
     for (const row of rows) if (row.was && row.is && row.was !== row.is && !out.some(one => one.text === row.is)) { const old = looks.answers(part.name).findLast(one => one.line === row.was && one.page === row.page); if (old?.answer === false && !old.accepted) out.push({ page: row.page, number: row.number, text: row.is, was: row.was, saw: old.saw, by: old.by === 'person' ? 'the owner' : old.by }) }
     for (const row of rows) if (row.whole && !out.some(one => one.whole && one.text === row.is)) out.push({ page: row.page, number: row.number, text: row.is, saw: row.saw, by: row.by, whole: true })
     // What matters most comes first, then what is firm.
@@ -107,7 +108,8 @@ export function plans(ctx) {
     if (eyes === 'wish') return more => say.wish({ name: l.name, about: opening(l), how, wishes: wishes(l), ...more })
     if (eyes === 'missed') { const known = part.lines.filter(line => line.answer === false || line.accepted || line.answer === null).map(line => ({ text: line.text, saw: line.saw || 'nobody could tell', accepted: line.accepted })); return more => say.missed({ name: called, how, lines, ...more, known: more.known ?? known }) }
     const conflicts = lines.filter(line => line.conflicting).map(line => ({ number: line.number, said: looks.answers(name).filter(one => one.line === line.text && one.page === line.page && one.answer !== undefined).slice(-2).map(one => `${one.answer === true ? 'It is so' : one.answer === false ? 'It isn\'t so' : 'Nobody can tell'}: ${flat(one.saw)}`) }))
-    return ({ lines: rest = lines, programs = [], ...more }) => say.check({ name: called, how, lines: rest, parts: l.free.filter(one => one.name !== name).map(one => one.name), conflicts: conflicts.filter(one => rest.some(line => line.number === one.number)), programs, ...more })
+    const tickets = lines.filter(line => line.ticket).map(line => ({ number: line.number, says: line.ticket }))
+    return ({ lines: rest = lines, programs = [], ...more }) => say.check({ tickets: tickets.filter(one => rest.some(line => line.number === one.number)), name: called, how, lines: rest, parts: l.free.filter(one => one.name !== name).map(one => one.name), conflicts: conflicts.filter(one => rest.some(line => line.number === one.number)), programs, ...more })
   }
   const opening = l => { const page = l.pages.get(l.first); return page?.text.split(/\r?\n\s*\r?\n/).map(one => one.trim()).find(one => one && !/^[#|>`-]|^\*\s/.test(one)) ?? l.name }
   /** Three to five wishes, from the first page. Getting it, coming back to it and getting rid of it are always among them. */

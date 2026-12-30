@@ -16,24 +16,42 @@ export async function review(ctx) {
   if (t.json) { t.value(value); return 0 }
   if (ctx.options.page) return 0
   const { snapshot, project, sentences, totals, gaps, decisions, working, spend, unknown } = value, lines = new Map(TOTALS.flatMap(([key, word]) => value[key].map(line => [line.ref, { ...line, word }])))
-  t.say(`${project.name}. Revision: ${revision(snapshot)}. Snapshot ${snapshot.id.slice(0, 12)}, taken ${when(snapshot.taken)} by Canon ${snapshot.app}.\n`)
-  for (const one of sentences) if (one.kind !== 'help') t.say(one.text)
-  t.say(`\nOf ${many(totals.lines, 'line')}, ${TOTALS.map(([key, word]) => `${totals[key]} ${word}`).join(', ')}. ${totals.carried} of the answers ${totals.carried === 1 ? 'was' : 'were'} carried over.`)
-  t.say(gaps.length ? '\nThe gaps that matter most:' : '\nThere are no gaps.')
-  for (const ref of gaps) { const line = lines.get(ref); t.say(`  ${ref}  ${short(line?.text, 110)} ${STATE[line && TOTALS.find(([key]) => value[key].some(one => one.ref === ref))[0]] ?? ''}`, 4) }
-  t.say(decisions.length ? `\nYours to decide:` : '\nNothing waits for the owner.')
-  for (const one of decisions) {
-    t.say(`  ${one.number}. ${flat(one.question)}`, 5)
-    if (!one.options?.length) t.say('     No answers are given, so it is answered in the owner\'s own words.', 5)
-    for (const { letter, text } of one.options ?? []) t.say(`     ${letter}: ${stop(flat(text))}`, 8)
-    t.say(`     ${one.recommended ? `Recommended: ${one.recommended}.` : 'Nothing is recommended.'}${one.reason ? ` The sorter's reason: ${stop(flat(one.reason))}` : ''}`, 5)
-    t.say(`     ${one.continues ? `Without an answer: ${stop(flat(one.continues))}` : 'What goes on without an answer isn\'t recorded.'}${one.by_itself ? ` Canon takes what it recommends on ${String(one.by_itself).slice(0, 10)}.` : ''}`, 5)
-    t.say(one.about?.length ? `     It is about: ${one.about.join(', ')}` : '     It names no line.', 5)
+  // One screen: what there is to say is put together in full, and drawn together further until it fits.
+  const head = `${project.name}. Revision: ${revision(snapshot)}. Snapshot ${snapshot.id.slice(0, 12)}, taken ${when(snapshot.taken)} by Canon ${snapshot.app}.`
+  const counts = `Of ${many(totals.lines, 'line')}, ${TOTALS.map(([key, word]) => `${totals[key]} ${word}`).join(', ')}. ${totals.carried} of the answers ${totals.carried === 1 ? 'was' : 'were'} carried over.`
+  const state = ref => STATE[TOTALS.find(([key]) => value[key].some(one => one.ref === ref))?.[0]] ?? ''
+  const laid = level => {
+    const rows = [], say = (text, hang) => rows.push([text, hang]), gap = text => level < 2 ? `\n${text}` : text, cut = (text, most) => level < 2 ? text : short(text, Math.max(20, most))
+    const wide = Math.min(t.width(), 80), some = (list, most, name) => { for (const one of list.slice(0, level < 3 ? list.length : most)) name(one); if (level >= 3 && list.length > most) say(`  and ${list.length - most} more. \`canon review --json\` has all of them.`) }
+    say(head); say(level < 2 ? '' : null)
+    for (const one of sentences) if (one.kind !== 'help') say(cut(one.text, level < 3 ? 2 * wide - 4 : wide - 4))
+    say(gap(counts))
+    say(gap(gaps.length ? 'The gaps that matter most:' : 'There are no gaps.'))
+    for (const ref of gaps) { const word = state(ref), text = lines.get(ref)?.text; say(`  ${ref}  ${level ? short(text, Math.max(20, wide - ref.length - word.length - 7)) : short(text, 110)} ${word}`, 4) }
+    say(gap(decisions.length ? level < 3 ? 'Yours to decide:' : 'Yours to decide, in full with `canon decide`:' : 'Nothing waits for the owner.'))
+    for (const one of decisions) {
+      const answers = one.options ?? [], recommended = one.recommended ? `Recommended: ${one.recommended}.` : 'Nothing is recommended.'
+      if (level >= 2) { const after = ` ${answers.length ? `${answers.map(one => one.letter).join(', ')}. ` : ''}${recommended}`; say(`  ${one.number}. ${short(one.question, Math.max(20, wide - after.length - 8))}${after}`, 5); continue }
+      say(`  ${one.number}. ${level ? short(one.question, wide - 8) : flat(one.question)}`, 5)
+      if (level) { say(`     ${short([...answers.map(one => `${one.letter}: ${stop(flat(one.text))}`), recommended].join(' '), 2 * (wide - 6))}`, 5); continue }
+      if (!answers.length) say('     No answers are given, so it is answered in the owner\'s own words.', 5)
+      for (const { letter, text } of answers) say(`     ${letter}: ${stop(flat(text))}`, 8)
+      say(`     ${recommended}${one.reason ? ` The sorter's reason: ${stop(flat(one.reason))}` : ''}`, 5)
+      say(`     ${one.continues ? `Without an answer: ${stop(flat(one.continues))}` : 'What goes on without an answer isn\'t recorded.'}${one.by_itself ? ` Canon takes what it recommends on ${String(one.by_itself).slice(0, 10)}.` : ''}`, 5)
+      say(one.about?.length ? `     It is about: ${one.about.join(', ')}` : '     It names no line.', 5)
+    }
+    if (level && level < 3 && decisions.length) say('  `canon decide` shows them in full.')
+    say(gap(working.length ? 'Under way:' : 'No work is going on.'))
+    some(working, 3, one => say(`  Job ${one.number}, ${KINDS[one.kind] ?? one.kind}${one.part ? ` of ${one.part === '*' ? project.name : one.part}` : ''}, since ${when(one.started)}${one.dispatch ? `, dispatch ${one.dispatch}` : ''}`, 4))
+    say(gap(`Spent: ${spent(spend)}`))
+    say(unknown.length ? 'Not known:' : 'Nothing is named as unknown.')
+    some(unknown, 2, one => say(`  ${cut(stop(flat(one)), wide - 4)}`, 4))
+    return rows.filter(([text]) => text !== null)
   }
-  t.say(working.length ? '\nUnder way:' : '\nNo work is going on.')
-  for (const one of working) t.say(`  Job ${one.number}, ${KINDS[one.kind] ?? one.kind}${one.part ? ` of ${one.part === '*' ? project.name : one.part}` : ''}, since ${when(one.started)}${one.dispatch ? `, dispatch ${one.dispatch}` : ''}`)
-  t.say(`\nSpent: ${spent(spend)}`)
-  t.say(unknown.length ? 'Not known:' : 'Nothing is named as unknown.'); for (const one of unknown) t.say(`  ${stop(flat(one))}`, 4)
+  // Without a terminal, a screen is taken to be 80 wide and 40 high.
+  const screen = (process.stdout.isTTY && process.stdout.rows) || 40, high = rows => rows.reduce((sum, [text, hang]) => sum + t.wrap(text, hang, 80).split('\n').length, 0)
+  let level = 0; while (level < 3 && high(laid(level)) > screen - 1) level++
+  for (const [text, hang] of laid(level)) t.say(text, hang)
   return 0
 }
 const spent = ({ reported, left, limit }) => `${reported === null ? 'no worker has told a cost' : reported === 0 ? 'nothing, as far as the workers reported it' : `${money(reported)}, as the workers reported it`}. ${limit === 'none' || limit === null ? 'No budget is set.' : `${money(left)} of ${money(limit)} may still be spent.`}`
@@ -49,7 +67,7 @@ export function side(given) {
 }
 export async function compare(ctx) {
   const { t, s, args } = ctx, [from, to] = args.map(side), value = await s.ask('compare', { ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}) })
-  if (ctx.options.page) await page(ctx, value, 'compare', { records: await records(ctx, value, [from, to]) })
+  if (ctx.options.page) await page(ctx, value, 'compare', await records(ctx, value, [from, to]))
   if (t.json) { t.value(value); return 0 }
   if (ctx.options.page) return 0
   const { counts } = value
@@ -70,9 +88,9 @@ const says = one => [{ committed: 'as it was last committed', now: 'as it is now
 /** What is known about each line on the newer side, as far as one of the snapshots at hand is that of a side. */
 async function records(ctx, value, given) {
   const { s } = ctx, all = [...given.filter(one => one?.snapshot), ...await s.ask('review').then(one => [one], () => []), ...given.filter(one => /^stock:\d+$/.test(one)).map(one => readJson(path.join(String(s.place), '.canon', 'stocks', `${one.slice(6)}.json`))).filter(Boolean)]
-  const out = {}
-  for (const name of ['from', 'to']) { const one = value[name].snapshot && all.find(one => one.snapshot.id === value[name].snapshot); if (one) for (const [key] of TOTALS) for (const line of one[key]) (out[name] ??= {})[line.ref] = { state: key, text: line.text, why: line.why, observations: line.observations } }
-  return out
+  const out = {}, taken = {}
+  for (const name of ['from', 'to']) { const one = value[name].snapshot && all.find(one => one.snapshot.id === value[name].snapshot); if (one) { taken[name] = one.snapshot.taken; for (const [key] of TOTALS) for (const line of one[key]) (out[name] ??= {})[line.ref] = { state: key, text: line.text, why: line.why, observations: line.observations } } }
+  return { records: out, when: taken }
 }
 
 // ---- the page of its own
@@ -89,7 +107,7 @@ async function page(ctx, value, kind, more = {}) {
     if (!fs.readFileSync(file, 'utf8').slice(0, 600).includes('<meta name="generator" content="Canon')) await agree(ctx, { needs: ['replace'], files: [options.page] })
   }
   const goal = here ? fs.realpathSync(file) : file, draft = `${goal}.${process.pid}.tmp`, template = fs.readFileSync(new URL('./page.html', import.meta.url), 'utf8'), json = one => JSON.stringify(one).replace(/</g, '\\u003c')
-  const about = { kind, file: kind === 'review' ? value.project.name : ctx.project?.name ?? '', app: (await import('./reach.js')).version(), ...more }
+  const about = { kind, file: kind === 'review' ? value.project.name : ctx.project?.name ?? '', app: (await import('./reach.js')).version(), taken: new Date().toISOString(), ...more }
   const fill = { TITLE: escape(`${about.file}: ${kind === 'review' ? 'how it stands' : 'two versions'}`), ID: `canon-${kind}`, OBJECT: json(value), ABOUT: json(about) }
   try { fs.writeFileSync(draft, template.replace(/%%([A-Z]+)%%/g, (_, name) => fill[name])); fs.renameSync(draft, goal) } catch (error) { fs.rmSync(draft, { force: true }); throw new Wrong('failed', `${options.page} couldn't be written: ${error.message}`, 'Name another place.') }
   if (!t.json) t.say(`It is written to ${goal}. Open it in a browser. It holds everything, and doesn't change by itself.`)

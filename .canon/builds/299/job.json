@@ -25,7 +25,7 @@
     "parts/window": "07196bcb42ecbcb4f5c0882eade15e8a7e8aac78eee56103d053135c97be9608",
     "parts/keeper": "50bdb72259205bb2aa7ca9fbd92be04a526abb4a832b7c8310ffeaa8160516c1"
   },
-  "in_use": true,
+  "in_use": false,
   "packs": [
     {
       "name": "clear-picture",
@@ -69,5 +69,13 @@
   "tests": {
     "passed": true,
     "not_ok": []
-  }
+  },
+  "extra": true,
+  "was_in_use": "2026-12-30T00:24:06.142Z",
+  "used": [
+    [
+      "2026-12-28T01:08:45.300Z",
+      "2026-12-30T00:24:06.142Z"
+    ]
+  ]
 }

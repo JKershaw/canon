@@ -6,7 +6,7 @@ import https from 'node:https'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { LONG } from './kinds/harbour.js'
-import { Refusal, copyTree, filesIn, hash, isFile, isFolder, isObject, json, many, money, now, plainError, readJson, readText, remove, short, sleep, words, writeWhole } from './util.js'
+import { Refusal, copyTree, filesIn, hash, isFile, isFolder, isObject, json, many, money, now, plainError, readJson, readText, remove, short, sleep, words, workerFolder, writeWhole, inside } from './util.js'
 
 /** The addresses at the owner's client, as the pages have them. */
 const API = '/api/proxy/', AT = { send: ['POST', 'dispatch'], receipt: id => ['GET', `receipts/${encodeURIComponent(id)}`], job: id => ['GET', `dispatch/${encodeURIComponent(id)}`], stop: ['POST', 'dispatch'] }
@@ -27,6 +27,8 @@ function call([method, way], body) {
   })
 }
 const said = one => short(words(one.body?.error?.message ?? one.body?.error ?? one.body?.message) ?? one.text ?? '', 300)
+/** Whether the client that is asked is a socket that lies in this folder. */
+const pretended = root => { const socket = process.env.HARBOUR_LOCAL_SOCKET; if (!socket) return false; try { return inside(fs.realpathSync(root), fs.realpathSync(socket)) } catch { return false } }
 const fine = one => one.status >= 200 && one.status < 300
 const stateOf = one => String(one?.status ?? 'unknown').toLowerCase()
 const ended = state => ['done', 'failed', 'aborted', 'cancelled', 'closed', 'expired'].includes(state)
@@ -173,6 +175,9 @@ export async function relay(args, { print = text => console.log(text), wait: lat
     return [`The message from Canon is too long to stand here. Before anything else, read the whole of ${at}, and do what it says.`]
   }
   async function send(one) {
+    // A worker can't start workers, by this way either. What lies in its own folder can be a pretend Harbour.
+    const root = given['no-send'] ? null : workerFolder(process.cwd()) ?? workerFolder(spool)
+    if (root && !pretended(root)) { fail(one, 'send', 'This is a worker\'s folder, so no job is sent from here to start another AI. Nothing is wrong. Whoever wants work done runs `canon relay` outside of it. A pretend Harbour, for trying this, is reached through a socket in this folder, named as HARBOUR_LOCAL_SOCKET.'); return }
     const { manifest } = one, clientId = clientOf(one), work = one.at('work'), stop = one.has('stop.requested')
     if (!given['no-send']) {
       const there = await receipt(one, clientId)
@@ -265,7 +270,10 @@ export async function relay(args, { print = text => console.log(text), wait: lat
     remove(draft); fs.mkdirSync(draft, { recursive: true })
     for (const top of wanted) {
       if (!['made', 'tries', 'lines.json'].includes(top)) { left.push({ path: top, why: 'it has no place in an answer' }); continue }
-      const from = path.join(work, top); if (isFile(from) && !fs.lstatSync(from).isSymbolicLink()) { fs.copyFileSync(from, path.join(draft, top)); list.push(top); continue }
+      const from = path.join(work, top); if (isFile(from) && !fs.lstatSync(from).isSymbolicLink()) {
+        const size = fs.statSync(from).size, why = size > per ? `larger than ${per / 1e6} MB` : all + size > most ? 'all together would be more than the job allows' : null
+        if (why) left.push({ path: top, why }); else { all += size; fs.copyFileSync(from, path.join(draft, top)); list.push(top) }
+        continue }
       if (!isFolder(from) || fs.lstatSync(from).isSymbolicLink()) continue
       const { out, skip } = leavesOut(from, per)
       for (const name of filesIn(from, skip)) { const size = fs.statSync(path.join(from, name)).size; if (all + size > most) { left.push({ path: `${top}/${name}`, why: 'all together would be more than the job allows' }); continue } all += size; const goal = path.join(draft, top, name); fs.mkdirSync(path.dirname(goal), { recursive: true }); fs.copyFileSync(path.join(from, name), goal); list.push(`${top}/${name}`) }

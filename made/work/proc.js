@@ -2,6 +2,8 @@
 // started ended with it. Only processes that were seen to come from it are ever ended, by their number and the moment
 // at which they began, because a number is used again.
 import { spawn, execFile } from 'node:child_process'
+import crypto from 'node:crypto'
+import fs from 'node:fs'
 import { sleep } from './util.js'
 
 const windows = process.platform === 'win32'
@@ -29,13 +31,28 @@ export async function endAll(list, { wait = 5000 } = {}) {
 }
 
 /**
+ * Those that carry this mark in their environment. Every process that a command starts inherits it, also one that has
+ * left the group and lost its parent, so it is certainly one of ours. Gives [{ pid, began }].
+ */
+async function marked(mark) {
+  if (windows) return []
+  const all = await table()
+  const has = await new Promise(done => {
+    if (process.platform === 'linux') return done([...all.keys()].filter(pid => { try { return fs.readFileSync(`/proc/${pid}/environ`, 'utf8').split('\0').includes(`${mark}=1`) } catch { return false } }))
+    execFile('ps', ['-axEww', '-o', 'pid=,command='], { maxBuffer: 1 << 26 }, (error, out) => done(String(out ?? '').split('\n').filter(row => row.includes(` ${mark}=1`)).map(row => Number(/^\s*(\d+)/.exec(row)?.[1]))))
+  })
+  return has.filter(pid => pid !== process.pid && all.has(pid)).map(pid => ({ pid, began: all.get(pid).began }))
+}
+
+/**
  * Starts a command: a text runs in a shell, a list as it is. Gives { pid, seen(), done, stop(), out() }.
  * `done` gives { code, signal, out, err, why } once it and everything that it started is over, with `why` as `time`,
  * `stop`, `enough` or null. `enough(out)` says that what was printed is all, for programs that never end.
  */
 export function run(command, { cwd, env = {}, input = null, ms = null, enough = null, heard = () => {}, noted = () => {}, keep = 1 << 24 } = {}) {
   const [file, args] = Array.isArray(command) ? [command[0], command.slice(1)] : windows ? [command, []] : ['/bin/sh', ['-c', command]]
-  const child = spawn(file, args, { cwd, env: { ...process.env, ...env }, stdio: ['pipe', 'pipe', 'pipe'], detached: !windows, shell: windows && !Array.isArray(command) })
+  const mark = `CANON_RUN_${crypto.randomBytes(8).toString('hex')}`
+  const child = spawn(file, args, { cwd, env: { ...process.env, ...env, [mark]: '1' }, stdio: ['pipe', 'pipe', 'pipe'], detached: !windows, shell: windows && !Array.isArray(command) })
   const known = new Map(); let out = '', err = '', why = null, over = false, waits = null, looking = null, ended = null, failed = null
   const look = () => looking ??= (async () => {
     const all = await table(), before = known.size
@@ -45,7 +62,7 @@ export function run(command, { cwd, env = {}, input = null, ms = null, enough = 
   })().finally(() => { looking = null })
   const self = {
     pid: child.pid ?? null, seen: () => [...known].map(([pid, began]) => ({ pid, began })), out: () => out, err: () => err, over: () => over,
-    async stop(reason = 'stop') { why ??= reason; await look(); await endAll(self.seen()); if (windows) child.kill(); return self.done },
+    async stop(reason = 'stop') { why ??= reason; await look(); await endAll([...self.seen(), ...await marked(mark)]); if (windows) child.kill(); return self.done },
   }
   if (child.pid) look()
   const watch = setInterval(look, 700); watch.unref()
@@ -60,7 +77,7 @@ export function run(command, { cwd, env = {}, input = null, ms = null, enough = 
       ended = [code, name]; clearTimeout(timer); clearTimeout(waits); clearInterval(watch)
       // Whatever it started goes with it, also when it has ended well.
       while (looking) await looking
-      await look(); await endAll(self.seen())
+      await look(); await endAll([...self.seen(), ...await marked(mark)])
       // What was printed last may still be on its way.
       await Promise.race([Promise.all([child.stdout, child.stderr].map(one => one.closed || one.destroyed ? null : new Promise(ok => one.once('close', ok)))), sleep(500)])
       over = true; done({ code, signal: name, out, err, why, failed })

@@ -1,0 +1,39 @@
+{
+  "number": 354,
+  "kind": "check",
+  "part": "*",
+  "pages": [
+    "canon.md",
+    "app/service.md"
+  ],
+  "eyes": "lines",
+  "lines": 60,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T14:53:20.926Z",
+  "ended": "2026-12-29T15:03:46.394Z",
+  "state": "done",
+  "why": "1 line of 60 came back without an answer, and counts as not tried.",
+  "cost": 1.45,
+  "dollars": 4.62,
+  "minutes": 549.77,
+  "made_from": {
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "4ab1766440d21047bfa670600e09d48e8981f4d5f33da9b6ccb90d98853c681f",
+    "parts/website": "66e04850fc39603e79a492069e36181212a54eab12700360e3836587143efcc8",
+    "parts/picture": "f7aecb06224ea8de8f3ce9fd953408ee23afa289b62279d7cd73a1b0087c4a32",
+    "parts/workbench": "5d6a7c6017f283d3bbce810d73233ff3be23e139b9e95ecc95fe6b3b93fd3382",
+    "parts/keeper": "d43459b12d61acf3e3b1effda351450583bb53301d90a6858e9f8be84b36d7ff",
+    "parts/work": "2c77555f9f77e069277a530afffbbf42deb33507260a6ac8b8089563a993ea62",
+    "parts/window": "753fc61d5ef4583e40d86d37256f9476f8ddabfae756b693cfab54663ad02056",
+    "parts/command": "8b86bfb3868d4ccb741c0480cca2e94051359dd553025517e4783c846a1d821f"
+  },
+  "harbour": {
+    "job": "ade50bab-3c03-4e92-9e4e-f36a5f6fad20",
+    "dispatch_id": "d0291b0d-ae5a-4f52-9ffd-37474106cb7b",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  }
+}

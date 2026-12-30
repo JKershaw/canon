@@ -1,0 +1,47 @@
+{
+  "number": 330,
+  "kind": "check",
+  "part": "website",
+  "pages": [
+    "website.md",
+    "website/example.md",
+    "examples/bakery.md",
+    "website/try-it.md",
+    "website/app.md",
+    "website/explorer.md"
+  ],
+  "eyes": "lines",
+  "lines": 60,
+  "again": 57,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T13:57:33.528Z",
+  "ended": "2026-12-29T14:22:16.750Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.24,
+  "dollars": 4.04,
+  "minutes": 549.9,
+  "made_from": {
+    "website.md": "f5e831ca625608a268253453445e7b2b07fdc23f1cde58f4a2de391bade44315",
+    "website/example.md": "396dee4c9d5e9625ca904d79a2b32e2223c45fa17eca5e3e4f4d7a30a9e1d1f9",
+    "examples/bakery.md": "e1a84dce5ad1827139b4eb68a38064d0f218a56689509f62c905ee195a578d8e",
+    "website/try-it.md": "71050159c8c9ef8e01338e6851f53ce7979d5f76fcc34d31d0485d5de40c233d",
+    "website/app.md": "ba61ac4a555c1b5aea9f113007737fd97491554529d16326372dcdd1a89ba6cb",
+    "website/explorer.md": "02a2c8795a7df1c95ac58888a59aa26c2d411d7f059d4e50ae72fb899603bc02",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "4ab1766440d21047bfa670600e09d48e8981f4d5f33da9b6ccb90d98853c681f",
+    "packs/static-page.md": "0d33d57a6b02d4a46145df6cf9c12e33a7d6462381316f286a696e945148a215",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "parts/window": "753fc61d5ef4583e40d86d37256f9476f8ddabfae756b693cfab54663ad02056"
+  },
+  "build": 326,
+  "harbour": {
+    "job": "4a9ec3bd-4e81-4b98-b3ba-ee203f8e48a6",
+    "dispatch_id": "b00aa94c-c54a-4fef-9a12-4dc95968d8ac",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  }
+}

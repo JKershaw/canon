@@ -34,12 +34,27 @@ const DARK = {
   road: '#68707f', pale: '#1d262f', paleInk: '#a3adb7', yes: '#5eead4', onYes: '#0e151c', red: '#ff7078', grey: '#b9b7c4', link: '#a9d0fb',
   parts: [['#264e7a', '#34679f', '#a9d0fb'], ['#5f5118', '#7d6b22', '#f0d877'], ['#17524d', '#227069', '#8fd6cc'], ['#87496f', '#a35a88', '#fbc4e1'], ['#483d80', '#6053a4', '#c6bcf5'], ['#4d632a', '#668238', '#d5f0a3'], ['#414c5b', '#586679', '#cbd6e4']],
 }
+/** A part's flat colour, stronger tone and road colour. After the seven chosen ones, more are made: each a little further
+ *  round the colour wheel, none of them orange or red, and none that another part has already. */
+const hsl = (h, s, l) => '#' + [0, 8, 4].map(n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0') }).join('')
+function tonesOf(C, i) {
+  const list = C.parts
+  for (let t = 0; list.length <= i; t++) {
+    const hue = 50 + (list.length * 137.508 + t * 7) % 290, night = C === DARK, step = list.length % 4
+    const light = night ? [.34, .25, .42, .3][step] : [.82, .72, .89, .77][step], soft = step % 2 ? .45 : .68
+    const flat = hsl(hue, night ? soft * .7 : soft, light)
+    if (t < 400 && list.some(x => x[0] === flat)) continue
+    list.push([flat, hsl(hue, night ? soft * .7 : soft, light + (night ? .08 : -.1)), hsl(hue, .5, night ? .8 : .3)])
+  }
+  return list[i]
+}
 const isDark = c => { const m = /^#([0-9a-f]{3})$/i.exec(c); const [r, g, b] = hex(m ? '#' + [...m[1]].map(x => x + x).join('') : /^#[0-9a-f]{6}/i.test(c) ? c : '#ffffff'); return r * .299 + g * .587 + b * .114 < 128 }
 
 // ---------------------------------------------------------------- signs and beads, in a field from -10 to 10
 
 const ROUND = 'M-8 0a8 8 0 1 0 16 0a8 8 0 1 0-16 0z', CORNERS = 'M0-10L10 0 0 10-10 0z'
 const beadState = l => l.stale && l.answer ? 'stale' : l.answer === 'true' ? 'yes' : l.answer === 'not_true' ? 'no' : l.answer === 'cannot_tell' ? 'unclear' : 'untried'
+const isOpen = q => q.decided === undefined || q.decided === null
 const MEANS = { yes: 'True', no: 'Not true', unclear: 'Nobody could tell', stale: 'Out of date', untried: 'Not tried' }
 const beadParts = (state, firm) => ({
   shape: firm ? CORNERS : ROUND,
@@ -52,7 +67,8 @@ const paths = new Map(), path = d => paths.get(d) ?? paths.set(d, new Path2D(d))
 // ---------------------------------------------------------------- Markdown
 
 const plain = s => s.replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\[([^\]]*)\]\((?:[^()]|\([^)]*\))*\)/g, '$1').replace(/`([^`]*)`/g, '$1').replace(/(\*\*|__)(.+?)\1/g, '$2').replace(/(^|[^\w*])[*_]([^*_\s][^*_]*)[*_](?!\w)/g, '$1$2').replace(/\\([\\`*_[\]()#|])/g, '$1').trim()
-const sentenceOf = text => {
+/** The sentence that a page begins with. */
+export const sentenceOf = text => {
   const rows = text.split('\n')
   let i = 0, out = ''
   while (i < rows.length && (!rows[i].trim() || /^\s*(#|\||```|---)/.test(rows[i]))) i++
@@ -142,12 +158,40 @@ function markdown(text, link) {
 
 // ---------------------------------------------------------------- where the circles lie
 
+/** The angle of each circle around the middle, counted clockwise from the first. It rises if they stand in their order. */
+function turns(xs, ys, cx, cy) {
+  const at = i => Math.atan2(ys[i] - cy, xs[i] - cx), first = at(0)
+  // What has slipped a little behind the first one counts as behind it, and not as a whole turn further on.
+  return xs.map((_, i) => { const a = ((at(i) - first) % TAU + TAU) % TAU; return i && a > TAU * .94 && i < xs.length / 2 ? a - TAU : a })
+}
+/** Turns neighbours that have passed each other back into their order. */
+function reorder(xs, ys, cx, cy) {
+  const n = xs.length, a = turns(xs, ys, cx, cy), least = .15 * TAU / n, was = [...a]
+  for (let pass = 0; pass < 4; pass++) {
+    for (let i = 1; i < n; i++) { const o = a[i - 1] + least - a[i]; if (o > 0) { if (i > 1) a[i - 1] -= o / 2; a[i] += i > 1 ? o / 2 : o } }
+    const o = a[n - 1] + least - TAU; if (o > 0) a[n - 1] -= o
+  }
+  for (let i = 1; i < n; i++) if (a[i] !== was[i]) {
+    const t = a[i] - was[i], dx = xs[i] - cx, dy = ys[i] - cy
+    xs[i] = cx + dx * Math.cos(t) - dy * Math.sin(t); ys[i] = cy + dx * Math.sin(t) + dy * Math.cos(t)
+  }
+}
+const inOrder = (r, n) => { const a = turns(r.xs, r.ys, r.cx, r.cy); return a.every((v, i) => !i || v > a[i - 1]) && a[n - 1] < TAU }
+
+/** The outline of one shape that holds all these circles, with a little room around each: what a band would take that
+ *  is stretched around them. */
+function around(circles, room) {
+  const points = circles.flatMap(c => Array.from({ length: 48 }, (_, i) => [c.x + Math.cos(i / 48 * TAU) * (c.r + room), c.y + Math.sin(i / 48 * TAU) * (c.r + room)])).sort((a, b) => a[0] - b[0] || a[1] - b[1])
+  const half = list => { const out = []; for (const p of list) { while (out.length > 1) { const [a, b] = out.slice(-2); if ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) > 0) break; out.pop() } out.push(p) } out.pop(); return out }
+  return [...half(points), ...half(points.toReversed())]
+}
+
 /** Lays circles around a middle one, clockwise in their order, as large as they fit. Gives the scale and the places. */
-function pack(radii, core, box, gap, cap) {
+function pack(radii, core, box, gap, cap, hard) {
   const n = radii.length, area = box.R ? Math.PI * box.R ** 2 : box.w * box.h
   const hw = box.R ?? box.w / 2, hh = box.R ?? box.h / 2, sum = radii.reduce((a, r) => a + r * r, 0), top = Math.max(...radii)
   const smax = cap / top, coreGap = gap + (n > 1 ? 9 : 2)
-  const relax = (xs, ys, cx, cy, rounds) => {
+  const relax = (xs, ys, cx, cy, rounds, ordered) => {
     let s = Math.min(smax, Math.sqrt(.3 * area / Math.PI / sum))
     const home = [cx, cy]
     for (let it = 0; it < rounds; it++) {
@@ -171,6 +215,7 @@ function pack(radii, core, box, gap, cap) {
           worst = Math.max(worst, Math.abs(x - xs[i]), Math.abs(y - ys[i])); xs[i] = x; ys[i] = y
         }
       }
+      if (ordered) reorder(xs, ys, cx, cy)
       cx = mix(cx, home[0], .04); cy = mix(cy, home[1], .04)
       if (worst < 1.5) s = Math.min(smax, s * 1.012); else if (worst > 4) s *= .992
     }
@@ -184,28 +229,31 @@ function pack(radii, core, box, gap, cap) {
   }
   let best = null
   const total = radii.reduce((a, r) => a + r, 0), rounds = n > 40 ? 150 : 260
-  if (n <= 9) for (const [ox, oy] of box.R ? [[0, 0]] : box.h > box.w ? [[0, 0], [.2, 0], [-.2, 0], [.27, .08], [-.27, .08]] : [[0, 0], [0, .15], [0, -.15]]) for (const turn of [0, .5, -.5, 1]) {
+  // A hard search, for a first look that came out poor, starts in more ways and takes the largest of them.
+  const offsets = box.R ? [[0, 0]] : box.h > box.w ? [[0, 0], [.2, 0], [-.2, 0], [.27, .08], [-.27, .08], ...(hard ? [[.1, 0], [-.1, 0], [.2, -.1], [-.2, -.1], [0, .12], [0, -.12]] : [])] : [[0, 0], [0, .15], [0, -.15], ...(hard ? [[.15, 0], [-.15, 0], [.25, .1], [-.25, .1], [.1, -.1]] : [])]
+  if (n <= 9) for (const [ox, oy] of offsets) for (const turn of hard ? [0, .25, -.25, .5, -.5, .75, -.75, 1] : [0, .5, -.5, 1]) {
     const xs = [], ys = []
     let a = UP + turn * Math.PI / Math.max(n, 2)
     for (let i = 0; i < n; i++) { if (i) a += (radii[i - 1] + radii[i]) / total * Math.PI; xs.push(Math.cos(a) * hw * .6); ys.push(Math.sin(a) * hh * .6) }
     const r = relax(xs, ys, ox * hw * 2, oy * hh * 2, rounds)
-    let round = 0
-    for (let i = 0; i < n; i++) { const at = j => Math.atan2(ys[j % n] - r.cy, xs[j % n] - r.cx); round += ((at(i + 1) - at(i)) % TAU + TAU) % TAU }
-    if (n > 2 && Math.abs(round - TAU) > .1) continue
-    if (!best || r.s > best.s * 1.12) best = r
+    if (n > 2 && !inOrder(r, n)) continue
+    if (!best || r.s > best.s * (hard ? 1.001 : 1.12)) best = r
   }
   if (n > 7) {
-    // Too many for one ring go round and round, further out each time.
-    const xs = [], ys = [], unit = Math.sqrt(.42 * area / Math.PI / sum), stretch = Math.sqrt(hw / hh)
-    let ring = core + coreGap + top * unit, a = 0
-    for (let i = 0; i < n; i++) {
-      const step = (2 * radii[i] * unit + gap) / ring
-      if (a + step * .6 > TAU) { a = 0; ring += 1.85 * top * unit + gap }
-      xs.push(Math.cos(UP + a + step / 2) * ring * stretch); ys.push(Math.sin(UP + a + step / 2) * ring / stretch); a += step
+    // Too many for one plain ring stand nearer and further out in turn. They still go round once, in their order.
+    for (let levels = 2; levels <= (n > 40 ? 6 : 4); levels++) {
+      const xs = [], ys = []
+      let a = 0
+      for (let i = 0; i < n; i++) {
+        a += radii[i] / total * Math.PI
+        const out = .45 + .5 * (i % levels) / (levels - 1)
+        xs.push(Math.cos(UP + a) * hw * out); ys.push(Math.sin(UP + a) * hh * out); a += radii[i] / total * Math.PI
+      }
+      const r = relax(xs, ys, 0, 0, rounds, true)
+      if (inOrder(r, n) && (!best || r.s > best.s * 1.05)) best = r
     }
-    const r = relax(xs, ys, 0, 0, rounds)
-    if (!best || r.s > best.s * 1.1) best = r
   }
+  // At the very least they stand in one ring, however small that makes them.
   return best ?? relax(radii.map((_, i) => Math.cos(UP + i / n * TAU) * hw * .6), radii.map((_, i) => Math.sin(UP + i / n * TAU) * hh * .6), 0, 0, 0)
 }
 
@@ -362,7 +410,7 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
     const visit = (n, level) => {
       n.level = level; let read = (n.page.text ?? '').length + 1, loose = n.page.light ? n.page.light.loose ?? 0 : null, red = n.page.light?.red ?? null, by = n.page.light?.by ?? 0
       const no = l => l.answer === 'not_true'
-      n.own = { no: n.page.lines?.some(no), matters: n.page.lines?.some(l => no(l) && l.matters), ask: n.page.questions?.some(q => q.decided === undefined || q.decided === null), fresh: !!n.page.new || n.page.lines?.some(l => l.new) }
+      n.own = { no: n.page.lines?.some(no), matters: n.page.lines?.some(l => no(l) && l.matters), ask: n.page.questions?.some(isOpen), fresh: !!n.page.new || n.page.lines?.some(l => l.new) }
       n.all = { ...n.own }
       for (const c of n.kids) {
         inside.add(c); visit(c, level + 1); read += c.read
@@ -373,13 +421,13 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
       Object.assign(n, { read, loose, red, by })
     }
     visit(top, 0)
-    top.kids.forEach((c, i, all) => { const tint = x => { x.tint = i % 7 === 0 && i && i === all.length - 1 ? 3 : i % 7; x.kids.forEach(tint) }; tint(c) })
+    top.kids.forEach((c, i) => { const tint = x => { x.tint = i; x.kids.forEach(tint) }; tint(c) })
     // What is new nearly everywhere isn't marked from afar.
     const fresh = [...nodes.values()].filter(n => n.own.fresh).length
     top.allNew = nodes.size > 4 && fresh > nodes.size * .8
     roads()
   }
-  const tones = n => n === top ? C.sand : C.parts[n.tint ?? 0]
+  const tones = n => n === top ? C.sand : tonesOf(C, n.tint ?? 0)
   const flat = n => n === top ? C.sand[0] : blend(tones(n)[0], tones(n)[1], [0, 0, .45, .8, 1][Math.min(4, n.level)])
   const coreTone = n => n === top ? C.sand[0] : n.kids.length ? blend(tones(n)[0], tones(n)[1], [0, .45, .8, 1, 1][Math.min(4, n.level)]) : flat(n)
   const within = (n, up) => { for (let p = n; p; p = p.parent) if (p === up) return true; return false }
@@ -395,7 +443,7 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
   /** Lays out what is inside a page. `box` is in points, and so is what comes back. */
   function arrange(n, box, cap) {
     const kids = n.kids, many = kids.length > 40, most = Math.max(...kids.map(c => c.read)), order = kids.map((_, i) => i).sort((a, b) => kids[a].read - kids[b].read)
-    const names = kids.map(c => least(c.title, '')), full = kids.map(c => c.about ? least(c.title, c.about) : names[kids.indexOf(c)])
+    const names = kids.map(c => least(c.title, '')), full = kids.map((c, i) => c.about ? least(c.title, c.about) + 1 : names[i])
     // Nothing with more to read is smaller than something with less.
     const rising = (values, skip) => { const out = []; let m = 0; order.forEach((i, j) => { m = Math.max(m, j === 0 && skip ? names[i] : values[i]); out[i] = m }); return out }
     const low = rising(names), high = rising(full, !box.R && kids.length > 2)
@@ -404,26 +452,36 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
     const small = Math.max(ownName + 2, many ? room * .14 : Math.min(room * .22, 70 * F)), cores = ownFull < room * (box.R ? .34 : .45) ? [ownFull + 3, small] : [small]
     const area = box.R ? Math.PI * box.R ** 2 : box.w * box.h, ratio = kids.map(c => Math.max(.02, (c.read + 150) / (most + 150)))
     /** The fullest of the ways in which each circle is at least as large as its words need. */
-    const seek = (floors, core) => {
+    const seek = (floors, core, hard) => {
       let best = null
       for (const p of many ? [.25] : [.42, .3, .2, .1, 0]) {
-        const dense = Math.sqrt(.74 * area / Math.PI / ratio.reduce((s, v) => s + v ** (2 * p), 0))
-        for (let i = 0, M = Math.min(cap, dense); i < (many ? 3 : 5); i++, M *= .88) {
+        const dense = Math.sqrt((hard ? .8 : .74) * area / Math.PI / ratio.reduce((s, v) => s + v ** (2 * p), 0))
+        for (let i = 0, M = Math.min(cap, dense); i < (many ? 3 : 5); i++, M *= hard ? .94 : .88) {
           if (!p && i) break
           const r = ratio.map((v, j) => Math.max(floors[j], p && M * v ** p)), top = Math.max(...r)
           if (r.reduce((s, v) => s + v * v, 0) * Math.PI > area * .86) continue
-          const o = pack(r, core, box, many || !p ? 5 : Math.min(box.R ? 10 : 12, 4 + room / 40), Math.max(cap, top))
+          const o = pack(r, core, box, many || !p ? 5 : Math.min(box.R ? 10 : 12, 4 + room / 40), Math.max(cap, top), hard)
           if (r.some((v, j) => v * o.s < floors[j] - .5)) continue
           o.r = r.map(v => v * o.s); o.core = core; o.full = o.r.reduce((s, v) => s + v * v, 0) * (1 + p * .6) * (floors === high ? 1 : 1 + 5 * o.r.filter((v, j) => v >= full[j] - .5).length)
-          if (!best || o.full > best.full * 1.12) best = o
-          if (o.s > .99) break
+          if (!best || o.full > best.full * (hard ? 1.001 : 1.12)) best = o
+          if (o.s > .99 && !hard) break
         }
       }
       return best
     }
-    let best = null
-    for (const c of cores) if ((best = seek(high, c))) break
-    if (!best) for (const c of cores.toReversed()) if ((best = seek(low, c))) break
+    const search = hard => {
+      for (const c of cores) { const o = seek(high, c, hard); if (o) return { ...o, all: true } }
+      for (const c of cores.toReversed()) { const o = seek(low, c, hard); if (o) return o }
+      return null
+    }
+    let best = search(false)
+    // The first look is full: all but the smallest have their sentence where there is room, and there is more colour
+    // than paper. Where the quick search didn't get there, a longer one looks again.
+    const covers = o => Math.PI * (o.core ** 2 + o.r.reduce((s, v) => s + v * v, 0)) / (w * h)
+    if (!box.R && !many && kids.length > 1 && !(best?.all && covers(best) >= .54)) {
+      const again = search(true)
+      if (again && (!best || (again.all && !best.all) || (!!again.all === !!best.all && covers(again) > covers(best)))) best = again
+    }
     let named
     if (!best) {
       // Too crowded for that: a name may be wider than its circle here, and shows itself when none lies on another.
@@ -452,7 +510,7 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
       let R = n.r
       if (!whole) { n.first = n.r * k; R = Math.max(60, fitting(n)) }
       const least = Math.min(...n.kids.map(c => c.kids.length ? fitting(c) : Infinity), Math.min(w, h) * .47)
-      const got = arrange(n, whole ? { w: w - 12, h: h - 28 } : { R: R - 9 }, Math.max(30, least / 1.32))
+      const got = arrange(n, whole ? { w: w - 24, h: h - 32 } : { R: R - 9 }, Math.max(30, least / 1.32))
       const u = whole ? 1 : n.r / R
       // From where on its inside is open: closer than it was seen from outside, and with room for each name.
       if (!whole) { n.names = Math.max(n.first * 1.13, R * got.named); n.wide = n.names * 1.12; n.view = Math.max(R, n.wide) }
@@ -469,9 +527,11 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
       n.sheets = Math.max(from, Math.min(Math.max(from, (n.told ?? 0) * 1.08), readR() * .5 / largest))
     }
     place(top, 1)
+    reshape()
     if (!top.kids.length) { top.rc = top.r; top.sheets = 0; top.cx = top.cy = 0 }
     lanes()
   }
+  const reshape = () => { if (top) top.shape = top.kids.length ? around([...top.kids, { x: top.cx, y: top.cy, r: top.rc }], 9) : null }
   const readR = () => W / 1.05
   const closed = n => !n.kids.length || opening(n) < .5
   const opening = n => n === top ? 1 : n.kids.length ? smooth(n.r * cam.k, n.names, n.wide) : 0
@@ -573,7 +633,7 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
     const put = e => { after.after(e); after = e }
     const words = buttons?.(n.id) ?? []
     if (words.length) { const acts = make('div', 'cp-acts'); for (const word of words) act(word, n, undefined, acts); put(acts) }
-    const open = (n.page.questions ?? []).filter(q => q.decided === undefined || q.decided === null), done = (n.page.questions ?? []).filter(q => !open.includes(q))
+    const open = (n.page.questions ?? []).filter(isOpen), done = (n.page.questions ?? []).filter(q => !open.includes(q))
     for (const q of open) { const d = make('div', 'cp-q'); make('b', '', d).textContent = '?'; para(d, 'The page leaves this open: ' + q.text); put(d) }
     if (done.length) {
       make('h2', '', article).textContent = 'What a builder had to decide'
@@ -792,7 +852,7 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
   function go(place, where, now) {
     const a = where ?? parse(place)
     if (!a || !w) { if (a) at = a; return !!a }
-    if (lit && !lit.moving) lit.back = null
+    if (lit) lit.back = null
     if (reading) leave()
     hideCards()
     clearTimeout(settle)
@@ -826,7 +886,6 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
     showCards(); rest()
   }
   function rest() {
-    if (lit?.moving) { lit.moving = false; return }
     told.seen = true
     const place = at.text ?? write(at), now = !!reading
     if (place === told.place && now === told.reading) return
@@ -846,6 +905,11 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
     if (focus) reader.focus({ preventScroll: true })
     space.inert = true
   }
+  // A press on the sheet of the page that somebody is at. Links, buttons and words that somebody marks are their own.
+  reader.addEventListener('click', e => {
+    if (!reading || e.detail > 1 || !e.target.closest('article') || e.target.closest('a,button') || !getSelection().isCollapsed) return
+    opened?.(reading.n.id)
+  })
   /** Where somebody has scrolled to, so that the way back leads to the very same words. */
   function note() {
     if (!reading) return
@@ -1039,6 +1103,8 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
     if (lit) c = lit.on.has(n.id) ? c : blend(c, C.paper, .6 * lit.t)
     return c
   }
+  /** What lies under the roads: the sand of the whole, lighter than its middle. */
+  const ground = () => paint(top, blend(C.paper, C.sand[0], .55))
   const inkOn = n => { const own = stood(n), fill = own && tried(own, 'color', own.fill); if (fill) return /^#/.test(fill) ? isDark(fill) ? '#ffffff' : '#1d1b2b' : C.ink; return standing?.pale && !own ? C.paleInk : C.ink }
   const seen = (x, y, r) => x + r > 0 && x - r < w && y + r > 0 && y - r < h
 
@@ -1046,7 +1112,7 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
     if (!top || !w) return
     size(back); size(front); g.clearRect(0, 0, w, h); f.clearRect(0, 0, w, h)
     const shut = [], shown = new Set(), sheets = new Set(), labels = []
-    const read = reading?.n ?? nearest(), s0 = reading ? 1 : scaleOf(read), cover = reading ? 1 : Math.hypot(read.cx - cam.x, sheetTop(read) + W / 2 / cam.k - cam.y) < read.rc * 6 ? smooth(s0, .6, .95) : 0
+    const read = reading?.n ?? nearest(), s0 = reading ? 1 : scaleOf(read), cover = reading ? 1 : Math.hypot(read.cx - cam.x, sheetTop(read) + W / 2 / cam.k - cam.y) < read.rc * 6 ? smooth(s0, .6, .78) : 0
     if (cover < 1) {
       // First the names, so that nothing is drawn across them.
       const walk = (n, a) => {
@@ -1062,6 +1128,10 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
       const circles = (n, a) => {
         const { x, y, R, o } = n.now ?? {}
         if (R === undefined || !shown.has(n)) return
+        if (n === top && n.shape) {
+          g.beginPath(); for (const [i, p] of n.shape.entries()) g[i ? 'lineTo' : 'moveTo'](...screen(...p)); g.closePath()
+          g.fillStyle = ground(); g.fill(); g.strokeStyle = blend(C.sand[1], C.sand[2], .2); g.lineWidth = 1; g.stroke()
+        }
         if (n !== top) {
           g.globalAlpha = a; g.fillStyle = paint(n, flat(n)); circle(g, x, y, R); g.fill()
           const own = stood(n)
@@ -1084,7 +1154,7 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
             const ways = new Map()
             for (const road of n.roads) if (!on(road)) { const wd = Math.round(road.wide * 2) / 2; if (!ways.has(wd)) ways.set(wd, new Path2D()); trace(road, ways.get(wd)) }
             for (const [wd, way] of ways) stroke(way, C.road, wd, a * o * .75 * faint)
-            for (const road of n.roads) if (on(road)) { const p = road.pairs.find(p => p.includes(mine)), other = p[0] === mine ? p[1] : p[0]; const way = new Path2D(); trace(road, way); stroke(way, C.paper, road.wide + 4, a * o); stroke(way, tones(other)[2], road.wide + 1, a * o) }
+            for (const road of n.roads) if (on(road)) { const p = road.pairs.find(p => p.includes(mine)), other = p[0] === mine ? p[1] : p[0]; const way = new Path2D(); trace(road, way); stroke(way, top.shape ? ground() : C.paper, road.wide + 4, a * o); stroke(way, tones(other)[2], road.wide + 1, a * o) }
             g.restore()
             const [cx, cy] = screen(n.cx, n.cy), rc = n.rc * cam.k
             g.globalAlpha = a * o; g.fillStyle = paint(n === top ? { ...top, loose: top.page.light ? 0 : null } : n, coreTone(n)); circle(g, cx, cy, rc); g.fill()
@@ -1109,7 +1179,7 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
     if (cover > 0) { g.globalAlpha = cover; g.fillStyle = coreTone(read) === C.sand[0] ? C.sand[0] : coreTone(read); g.fillRect(0, 0, w, h); g.globalAlpha = 1 }
     for (const n of shown) { const a = sheeting(n) * n.now.a * (n.kids.length ? n.now.o : 1); if (a > .01 && (n === read || cover < 1)) sheets.add([n, a * (n === read ? 1 : 1 - cover)]) }
     if (cover >= 1 && !reading) sheets.add([read, 1])
-    drawSheets(sheets, read)
+    drawSheets(sheets, read, cover)
     if (cover < 1) for (const n of shown) {
       const { x, y, R, o, a } = n.now
       if (n !== top) signs(n, n.all, x, y, R, a * (1 - cover))
@@ -1247,7 +1317,7 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
     beadPaint(state, beadParts(state, l.firm), (d, fill, stroke, width) => { if (fill !== 'none') { c.fillStyle = fill; c.fill(path(d)) } if (stroke !== 'none') { c.strokeStyle = stroke; c.lineWidth = Math.max(width, 1 / size); c.stroke(path(d)) } })
     c.restore()
   }
-  function drawSheets(set, read) {
+  function drawSheets(set, read, cover) {
     const start = performance.now(), used = new Set(), busy = !!flight || down.size || coast
     const near = [...set].sort((a, b) => Math.hypot(a[0].cx - cam.x, a[0].cy - cam.y) - Math.hypot(b[0].cx - cam.x, b[0].cy - cam.y))
     for (const [n, a] of near) {
@@ -1258,16 +1328,17 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
       if (!n.sheet && performance.now() - start > 3) { dirty = true; continue }
       if (!n.sheet) dirty = true   // its title has a place only now, and the name's button goes on it
       const sh = sheet(n); used.add(n)
-      const high = mix(1.35 * W, sh.high, smooth(s, .55, .95)), st = sh.box.style
+      const high = mix(1.35 * W, sh.high, n === read && cover >= 1 ? smooth(s, .78, .95) : 0), st = sh.box.style
       st.display = ''; st.transform = `translate(${(x - .525 * rc).toFixed(2)}px,${(y - .71 * rc).toFixed(2)}px) scale(${s})`; st.height = high.toFixed(1) + 'px'; st.opacity = a.toFixed(3); st.willChange = busy ? 'transform' : 'auto'
       sh.title.classList.toggle('cp-blank', s * sh.titleSize < T.name.size)
       const list = sh.beads, t = smooth(s, .56, .86), r0 = Math.min(6.5, Math.max(2.2, Math.PI * rc / Math.max(1, list.length) * .42)); n.beads = []
       list.forEach((b, i) => {
-        const turn = UP + (i + .5) / list.length * TAU, bx = mix(x + Math.cos(turn) * rc, x - .525 * rc + b.x * s, t), by = mix(y + Math.sin(turn) * rc, y - .71 * rc + b.y * s, t)
+        // A line that the miniature has no room for keeps its bead on the rim.
+        const turn = UP + (i + .5) / list.length * TAU, to = t * smooth(high - b.y, 0, 60), bx = mix(x + Math.cos(turn) * rc, x - .525 * rc + b.x * s, to), by = mix(y + Math.sin(turn) * rc, y - .71 * rc + b.y * s, to)
         if (!seen(bx, by, 20)) return
-        // On its way it passes under the sheet, and not across the words.
-        if (t > 0 && t < 1 && bx > x - .525 * rc + 36 * s && bx < x + .525 * rc + 6 && by > y - .71 * rc - 6 && by < y - .71 * rc + high * s + 6) return
-        n.beads.push({ x: bx, y: by, line: b.l.number }); bead(f, b.l, bx, by, mix(r0, 10 * s, t), a)
+        // Until it stands at its line, it passes under the sheet, and not across the words.
+        if (to < 1 && bx > x - .525 * rc + 36 * s && bx < x + .525 * rc + 6 && by > y - .71 * rc - 6 && by < y - .71 * rc + high * s + 6) return
+        n.beads.push({ x: bx, y: by, line: b.l.number }); bead(f, b.l, bx, by, mix(r0, 10 * s, to), a)
       })
     }
     for (const n of nodes.values()) if (n.sheet && !used.has(n) && reading?.n !== n) { n.beads = null; if (n.sheet.box.style.display !== 'none') n.sheet.box.style.display = 'none' }
@@ -1302,7 +1373,7 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
         } else { const dx = clamp(c.x - cx, -R * .9, R * .9), yy = cy + (c.down ? -1 : 1) * Math.sqrt(Math.max(0, R * R - dx * dx)); if (c.down ? yy > c.y : yy < c.y) { g.moveTo(c.x, c.y); g.lineTo(cx + dx, yy) } }
         g.stroke()
       }
-      stroke(6, C.paper); stroke(2.5, colour)
+      stroke(6, top.shape ? ground() : C.paper); stroke(2.5, colour)
     }
   }
 
@@ -1319,6 +1390,7 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
     if (morph) {
       const t = less.matches ? 1 : smooth(performance.now() - morph.start, 0, 420)
       for (const [n, a, b] of morph.list) for (const key in b) n[key] = mix(a[key], b[key], t)
+      reshape()
       if (!flight && !reading) { const c = camera(at); cam = { x: c.x, y: c.y, k: c.k } }
       if (t >= 1) { morph = null; showCards() } else more = true
     }
@@ -1355,6 +1427,7 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
   function renew(smoothly) {
     if (!w || !h) return
     if (reading) note()
+    const back = lit?.back   // showing the same again, at a new size or with new pages, is no going somewhere else
     const were = reading && document.activeElement?.closest?.('article,.cp-cards') ? { line: document.activeElement.dataset.line } : null
     const keep = { ...at }, mode = at.mode, open = reading?.n.sheet?.beads.filter(b => b.said).map(b => b.l.number) ?? []
     if (reading) leave()
@@ -1372,7 +1445,7 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
     if (lost || parse(a.text)?.mode !== a.mode && a.text !== undefined) a.text = undefined
     const seenAt = told.seen; go(null, { ...a, node: undefined }, true); at.text = a.text; told.seen = seenAt
     if (open.length && at.mode === 'words') { const s = sheet(at.node); for (const b of s.beads) if (open.includes(b.l.number)) toggle(at.node, b, true) }
-    if (lit) aim(lit.asked, true)
+    if (lit) { aim(lit.asked, true); if (lit) lit.back = back }
     if (smoothly && !less.matches && !flying && at.mode !== 'words') {
       const list = []
       for (const [id, n] of nodes) { const g0 = ghosts.get(id) ?? { x: n.x, y: n.y, r: n.r * .02, rc: n.rc * .02, cx: n.cx, cy: n.cy }, b = { x: n.x, y: n.y, r: n.r, rc: n.rc, cx: n.cx, cy: n.cy }; if (Object.keys(b).some(k => Math.abs(b[k] - g0[k]) > .01)) list.push([n, g0, b]) }
@@ -1382,12 +1455,14 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
     wake()
   }
 
+  const unlight = () => { for (const n of nodes.values()) n.sheet?.article.querySelectorAll('.cp-lit').forEach(e => e.classList.remove('cp-lit')) }
+
   /** Which lines are lit, and from where all of them can be seen. */
   function aim(asked, again) {
     const list = []
     for (const { page, line } of asked) { const n = nodes.get(page), l = n?.page.lines?.find(l => l.number === Number(line)); if (l) list.push({ n, l }) }
     const base = lit?.back ?? null, t = lit?.t ?? 0
-    for (const n of nodes.values()) n.sheet?.article.querySelectorAll('.cp-lit').forEach(e => e.classList.remove('cp-lit'))
+    unlight()
     if (!list.length) { lit = null; wake(); return }
     const on = new Set([top.id]); for (const { n } of list) for (let p = n; p; p = p.parent) on.add(p.id)
     lit = { asked, list, on, t, back: base, shown: [] }
@@ -1408,7 +1483,7 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
       let p = pages[0]; while (!pages.every(q => { for (let x = q; x; x = x.parent) if (x === p) return true; return false })) p = p.parent
       return at.id === p.id && at.mode === 'circle' ? null : { id: p.id, mode: 'circle' }
     })()
-    if (wanted) { const back = lit.back ?? { ...at, node: undefined }; lit.moving = true; go(null, wanted); lit.back = back }
+    if (wanted) { const back = lit.back ?? { ...at, node: undefined }; go(null, wanted); lit.back = back }
     wake()
   }
 
@@ -1418,13 +1493,13 @@ export function picture(element, project, { buttons, press, moved, opened } = {}
     go(place) { steps = []; const a = parse(place); if (a) go(place); else console.warn(`The picture has no place “${place}”.`) },
     closer, back: out,
     update(project) { given = project; renew(true) },
-    colour(page) { const n = nodes.get(page); return n && n !== top ? C.parts[n.tint][0] : C.sand[0] },
+    colour(page) { const n = nodes.get(page); return n && n !== top ? tones(n)[0] : C.sand[0] },
     show(lines) {
       const asked = Array.isArray(lines) ? lines : []
       if (!asked.length) {
         if (!lit) return
         const back = lit.back; lit = null
-        for (const n of nodes.values()) n.sheet?.article.querySelectorAll('.cp-lit').forEach(e => e.classList.remove('cp-lit'))
+        unlight()
         reader.querySelector('.cp-hold')?.classList.remove('cp-dim')
         if (back && nodes.has(back.id)) { const text = back.text; go(null, back); at.text = text }
         return wake()

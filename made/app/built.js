@@ -1,4 +1,6 @@
 // What was built: opening it, earlier builds, versions of pages, and one's own answers.
+import fs from 'node:fs'
+import path from 'node:path'
 import { Wrong, misread, whole } from './args.js'
 import { STATE, called, partsOf, row, theLine, thePart } from './stands.js'
 import { doing } from './work.js'
@@ -8,13 +10,21 @@ import { flat, listed, many, stop, typed, when } from './terminal.js'
 export async function open(ctx) {
   const { t, s, args } = ctx, part = args[0] === undefined ? null : (await thePart(ctx, args[0])).name
   await s.app(); if (s.said) t.tell(s.said)
-  const out = await doing(ctx, 'open', part === null ? {} : { part })
+  const out = await doing(ctx, 'open', part === null ? {} : { part }).catch(async error => { throw await theirs(ctx, part, error) })
   if (t.json) { t.value(out); return 0 }
   const name = part === null ? 'It' : called(ctx, part)
   if (out.address) t.say(`${name} is open here:\n\n  ${out.address}\n`)
   else t.say(`${name} was started. It has no address of its own.`)
   if (out.printed) t.say(String(out.printed).trimEnd())
   t.say(`To end it: ${ctx.type('close', ...(args[0] === undefined ? [] : [typed(args[0])]))}`); return 0
+}
+/** Work starts only what lies in the folder for what was built, and calls anything else unbuilt. */
+async function theirs(ctx, name, error) {
+  if (error.code !== 'not_found') return error
+  const parts = await partsOf(ctx), part = name === null ? parts.length === 1 && parts[0] : parts.find(one => one.name === name), own = part?.own
+  if (!own?.at || !/isn't built yet\.$/.test(error.message)) return error
+  const page = own.files.includes('index.html') ? path.join(String(ctx.s.place), own.at, 'index.html') : null
+  return new Wrong('failed', `${called(ctx, part.name)} is software of your own, in ${own.at === '.' ? 'the folder of the project' : `${own.at}/`}. It is there, but Canon can only start what lies in made/.`, page ? `Open this page in a browser: ${page}` : 'Start it as you always do.')
 }
 export async function close(ctx) {
   const { t, s, args } = ctx, part = args[0] === undefined ? null : (await thePart(ctx, args[0])).name
@@ -128,7 +138,11 @@ export async function adopt(ctx) {
     names = could.map(one => one.name)
   }
   // What the Keeper didn't suggest itself it can't find by name, so it gets the whole row.
-  const out = await s.do('adopt', { parts: cut && !args.length ? [] : rows ? names.map(name => rows.find(one => one.name === name)) : names })
+  const out = await s.do('adopt', { parts: cut && !args.length ? [] : rows ? names.map(name => rows.find(one => one.name === name)) : names }).catch(error => {
+    // While there is one line, the Keeper looks for software only in the folder for what was built.
+    if (error.code !== 'not_found' || all.reduce((sum, one) => sum + one.lines.length, 0) > 1) throw error
+    throw new Wrong('not_found', 'The description has only one line so far. With so little, only what lies in made/ can be taken as built from it, and nothing lies there.', `Write a second thing that is to be true, as a line of its own in canon/${ctx.project.first}. Then ${ctx.type('adopt')} finds software wherever it lies.`)
+  })
   if (t.json) { t.value(out); return 0 }
   ctx.parts = null; const parts = await partsOf(ctx)
   for (const name of out.parts) { const one = parts.find(one => one.name === name) ?? parts[0], n = one.true + one.not_true + one.cannot_tell + one.accepted; t.say(`${called(ctx, one.name)} counts as built from the pages as they are now.${n ? ` ${many(n, 'earlier answer')} still ${n === 1 ? 'counts' : 'count'}.` : ' No answer is known for it, so all its lines have to be tried.'}`) }

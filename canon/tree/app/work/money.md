@@ -32,6 +32,7 @@ When one amount has to do for several pieces of work:
 - Each gets twice what the same work cost last time. One that was never done gets a share by the number of its lines, and never less than the least. If there is more, all of them get more, up to their limits.
 - Before a build, enough is set aside to try and sort what it makes: what that cost last time and a quarter more. If there was no last time, it is five cents for each line and fifty cents for sorting, and never more than a third of the limit.
 - What one doesn't use goes to those that come after it.
+- **What is left over at the end of a check goes to the lines that nobody could tell only because the money or the time had run out.** They are tried in another go, and in one more, until none is left or the amount is used up. The app says how many it still couldn't get to.
 - **What one uses beyond its share is taken from those that come after it**, before they start. So the whole never goes over the amount that was agreed to by more than the last worker's last step.
 - A piece that would get less than its least is left out and named, with what would be enough.
 - Whoever [looks in another way](../../process/checking.md) does a check of their own with a limit of its own, and what is offered adds them up.

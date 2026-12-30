@@ -25,20 +25,19 @@
 <main id="picture"></main>
 <footer><button type="button" id="back" hidden>Back<span class="to"></span></button><p aria-live="polite"><b id="where"></b><span id="about">The picture is on its way.</span></p></footer>
 <script type="module">
-import { picture } from './picture.js'
+import { picture, sentenceOf } from './picture.js'
 const $ = id => document.getElementById(id)
 const wanted = () => { try { return decodeURIComponent(location.hash.slice(1)) } catch { return location.hash.slice(1) } }
 const answer = await fetch('picture.json').catch(() => null)
 if (!answer?.ok) $('about').textContent = 'The example could not be loaded. Load this page again.'
 else {
   const project = await answer.json(), pages = new Map(project.pages.map(p => [p.id, p]))
-  const first = text => { const p = text.split('\n').find(r => r.trim() && !/^\s*[#|]/.test(r)) ?? ''; const s = p.replace(/^\s*[-*]\s+/, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*`]/g, ''); return /^.*?[.!?](?=\s|$)/.exec(s)?.[0] ?? s }
   let page = project.first
   const say = (id, place) => {
     page = id
     const p = pages.get(id), whole = !place
     const up = whole ? null : id === project.first || place !== id && project.pages.some(q => q.parent === id) ? p : pages.get(p.parent)
-    $('where').textContent = p.title; $('about').textContent = first(p.text)
+    $('where').textContent = p.title; $('about').textContent = sentenceOf(p.text)
     $('back').hidden = whole
     $('back').querySelector('.to').textContent = !up || up.id === project.first ? ' to the whole' : ` to ${up.title}`
     document.title = whole ? 'The picture of Canon' : `${p.title}, in the picture of Canon`

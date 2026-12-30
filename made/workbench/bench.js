@@ -258,7 +258,9 @@ export function bench(element, view, { touched, chosen } = {}) {
   element.replaceChildren(host)
 
   let rounds = [], pos = 0, open = null, line = null, off = new Set(), piles = new Map(), boost = 1, playing = 0, dragging = false
-  let shownRound = -1, seenAs = '', handAs = ''
+  let shownRound = -1, seenAs = '', handAs = '', handOf = null, given = '', calm = false
+  // The show that nobody asked for, and where a slide that somebody asked for is going.
+  let showing = false, started = false, heading = null
   const drafts = new Map(), sent = new Map()
   const last = () => rounds.length - 1
   const at = () => clamp(Math.round(pos), 0, Math.max(0, last()))
@@ -281,6 +283,34 @@ export function bench(element, view, { touched, chosen } = {}) {
   const foot = h('div', { class: 'foot-bar' }, wave, next, lift)
   const bar = h('div', { class: 'bar', hidden: true, role: 'status' }), hand = h('div', { class: 'hand', hidden: true, role: 'dialog' })
   box.append(h('div', { class: 'stage' }, scroll, side), bar, foot, hand)
+
+  /* ----- Where something is ----- */
+
+  // Where it is laid out, and not where a movement is just showing it.
+  const placeIn = el => { let y = 0; for (; el && el !== scroll; el = el.offsetParent) y += el.offsetTop; return y }
+  const span = el => { const top = scroll.getBoundingClientRect().top + placeIn(el) - scroll.scrollTop; return { top, bottom: top + el.offsetHeight, height: el.offsetHeight } }
+  /** The part of the page that nothing lies over. */
+  function free() {
+    const s = scroll.getBoundingClientRect()
+    // The hand may still be sliding in, so its height counts and not where it is.
+    const under = !hand.hidden && hand.offsetWidth > box.clientWidth * .8
+    return { top: s.top, end: under ? Math.min(s.bottom, box.getBoundingClientRect().bottom - hand.offsetHeight) : s.bottom }
+  }
+  const inView = el => { const r = span(el), f = free(); return r.bottom > f.top + 4 && r.top < f.end - 4 }
+  const shownThings = () => [...box.querySelectorAll('.thing')].filter(el => !el.hidden)
+
+  /** Before something is made anew: how to give the keyboard back to what had it. */
+  function holdFocus() {
+    const el = root.activeElement
+    const home = el && [pull, words, paper, pins, side, hand, bar].find(c => c.contains(el))
+    if (!home) return () => {}
+    const key = x => x.dataset.k ?? x.dataset.id ?? x.dataset.line ?? x.getAttribute('aria-label') ?? x.textContent
+    const tag = el.tagName, k = key(el)
+    return () => {
+      if (el.isConnected && !el.closest('[hidden]')) { if (root.activeElement !== el) el.focus({ preventScroll: true }); return }
+      [...home.querySelectorAll('button, textarea, [tabindex]')].find(x => x.tagName === tag && key(x) === k)?.focus({ preventScroll: true })
+    }
+  }
 
   /* ----- Things that one sees, where they are on the page ----- */
 
@@ -465,7 +495,7 @@ export function bench(element, view, { touched, chosen } = {}) {
 
   function sayWords() {
     const list = loosest(things().filter(t => !placed(t)))
-    const before = new Map([...words.children].map(el => [el.dataset.id, el.getBoundingClientRect().top]))
+    const before = wordTops()
     words.replaceChildren(...list.map(t => {
       const s = state(t), rest = s.clear || (s.still && !t.now && s.n > 0)
       return h('div', { class: `thing${rest ? ' rest' : ''}`, role: 'button', tabindex: 0, 'data-id': t.id, 'aria-label': about(t), onclick: () => touch(t.id), onkeydown: press },
@@ -475,7 +505,11 @@ export function bench(element, view, { touched, chosen } = {}) {
         !t.lines.length || (s.asks && !bare()) ? h('div', { class: 'foot' }, s.asks && !bare() ? h('span', { class: 'chip' }, 'Who is right?') : null, t.lines.length ? null : noLine()) : null)
     }))
     words.hidden = !list.length
-    // What was there moves to its new place, so that the eye can follow it.
+    if (!calm) slideWords(before)
+  }
+  const wordTops = () => new Map([...words.children].map(el => [el.dataset.id, el.getBoundingClientRect().top]))
+  /** What was there moves to its new place, so that the eye can follow it. */
+  function slideWords(before) {
     if (!less.matches && before.size) for (const el of words.children) {
       const was = before.get(el.dataset.id), dy = was == null ? 0 : was - el.getBoundingClientRect().top
       if (dy) el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 260, easing: 'ease-out' })
@@ -505,7 +539,8 @@ export function bench(element, view, { touched, chosen } = {}) {
     const lines = t ? t.lines : line != null ? [line] : []
     for (const el of box.querySelectorAll('[data-line]')) el.setAttribute('aria-pressed', String(lines.includes(+el.dataset.line)))
     bar.hidden = line == null || !!open
-    if (!bar.hidden) bar.replaceChildren(h('i', { class: 'pin' }), h('p', null, plain(view.lines.find(l => l.number === line)?.text), ids.length ? null : h('b', null, ' None of these things hangs on this line.')), h('button', { onclick: () => letGo() }, 'Let go'))
+    const said = bar.hidden ? '' : plain(view.lines.find(l => l.number === line)?.text), as = JSON.stringify([line, said, !ids.length])
+    if (!bar.hidden && bar.dataset.as !== as) { bar.dataset.as = as; bar.replaceChildren(h('i', { class: 'pin' }), h('p', null, said, ids.length ? null : h('b', null, ' None of these things hangs on this line.')), h('button', { onclick: () => letGo() }, 'Let go')) }
     return ids
   }
 
@@ -515,11 +550,13 @@ export function bench(element, view, { touched, chosen } = {}) {
   function touch(id, look) {
     if (moved) return
     stopShow()
+    if (!thing(id)) return
     if (open === id) return letGo()
-    focusBack = root.activeElement
+    const byKey = root.activeElement?.matches?.(':focus-visible')
+    focusBack = holdFocus()
     line = null; open = id
     refresh(true)
-    if (hand.contains(root.activeElement) || focusBack?.matches?.(':focus-visible')) hand.querySelector('.close')?.focus({ preventScroll: true })
+    if (hand.contains(root.activeElement) || byKey) hand.querySelector('.close')?.focus({ preventScroll: true })
     bring(id, look)
     touched?.({ thing: id, lines: [...(thing(id)?.lines ?? [])] })
   }
@@ -537,21 +574,20 @@ export function bench(element, view, { touched, chosen } = {}) {
     open = null; line = null
     refresh()
     if (silent) return
-    focusBack?.isConnected && focusBack.focus({ preventScroll: true }); focusBack = null
+    focusBack?.(); focusBack = null
     if (was) touched?.({ thing: null, lines: [] })
   }
   /** Moves so that the thing is in the part that the hand leaves free. */
   function bring(id) {
     const el = [...box.querySelectorAll('.thing')].find(el => el.dataset.id === id && !el.hidden)
     if (!el) return
-    const r = el.getBoundingClientRect(), s = scroll.getBoundingClientRect(), from = box.getBoundingClientRect().bottom - hand.offsetHeight
-    // The hand is still sliding in, so its height counts and not where it is.
-    const end = !hand.hidden && hand.offsetWidth > box.clientWidth * .8 ? Math.min(s.bottom, from) : s.bottom, room = end - s.top
-    const to = r.height > room - 24 ? r.top - s.top - 12 : (r.top + r.bottom) / 2 - (s.top + end) / 2
-    if (r.top < s.top + 8 || r.bottom > end - 8) scroll.scrollBy({ top: to, behavior: less.matches ? 'auto' : 'smooth' })
+    const r = span(el), f = free(), room = f.end - f.top
+    const to = r.height > room - 24 ? r.top - f.top - 12 : (r.top + r.bottom) / 2 - (f.top + f.end) / 2
+    if (r.top < f.top + 8 || r.bottom > f.end - 8) scroll.scrollBy({ top: to, behavior: less.matches ? 'auto' : 'smooth' })
   }
   const worth = () => loosest(things()).filter(t => { const s = state(t); return s.loose || s.asks })
   function step() {
+    stopShow()
     const list = worth(), i = list.findIndex(t => t.id === open)
     if (!list.length) return
     const id = list[(i + 1) % list.length].id
@@ -560,17 +596,39 @@ export function bench(element, view, { touched, chosen } = {}) {
 
   /* ----- The versions, in one's hand ----- */
 
+  /** The card that somebody is looking at: how to put it back where it was once the cards are made anew. */
+  function holdCard() {
+    const strip = () => hand.querySelector('.cards'), now = strip()
+    if (!now) return () => {}
+    const at = c => ({ x: c.offsetLeft - strip().offsetLeft - strip().scrollLeft, y: c.offsetTop - hand.scrollTop })
+    const all = [...now.children], under = hand.querySelector('.top').offsetHeight
+    const seen = all.filter(c => at(c).y + c.offsetHeight > under && at(c).y < hand.clientHeight)
+    // In a row it is the one nearest the middle, and in a column the first that can be seen.
+    const off = c => Math.abs(at(c).x + c.offsetWidth / 2 - now.clientWidth / 2)
+    const card = (seen.length ? seen : all).reduce((a, b) => off(b) < off(a) - 1 ? b : a)
+    const was = at(card), { said, group } = card.dataset, moved = hand.scrollTop > 0 && seen.length
+    return () => {
+      const cards = [...strip().children]
+      // By what it says, because the numbers of the groups can change from one round to the next.
+      const c = cards.find(c => c.dataset.said === said) ?? cards.find(c => c.dataset.group === group)
+      if (!c) return
+      strip().scrollLeft += at(c).x - was.x
+      if (moved) hand.scrollTop += at(c).y - was.y
+    }
+  }
+
   function deal(fresh) {
     const t = open && thing(open)
     hand.hidden = !t
-    if (!t) { handAs = ''; scroll.style.paddingBottom = ''; return }
+    if (!t) { handAs = ''; handOf = null; scroll.style.paddingBottom = ''; return }
     const now = JSON.stringify([t, at(), at() === last(), builders(), view.lines, sent.get(t.id)])
     if (now === handAs) return
-    const typing = root.activeElement?.matches?.('textarea') ? [root.activeElement.selectionStart, root.activeElement.selectionEnd] : null, top = hand.scrollTop, same = handAs && !fresh
-    handAs = now
+    const typing = root.activeElement?.matches?.('textarea') ? [root.activeElement.selectionStart, root.activeElement.selectionEnd] : null, top = hand.scrollTop, same = handAs && !fresh && handOf === t.id
+    const card = same ? holdCard() : null
+    handAs = now; handOf = t.id
     const s = state(t), can = chosen && at() === last(), list = versions(t), done = sent.get(t.id)
-    const tell = (key, what) => { sent.set(t.id, key); chosen({ thing: t.id, ...what }); deal() }
-    const put = (group, sentence, label) => { const key = 'g' + group; return h('button', { onclick: () => tell(key, { group, sentence }) }, done === key ? 'It goes on the page' : label) }
+    const tell = (key, what) => { sent.set(t.id, key); chosen({ thing: t.id, ...what }); const back = holdFocus(); deal(); back() }
+    const put = (group, sentence, label) => { const key = 'g' + group; return h('button', { 'data-k': key, onclick: () => tell(key, { group, sentence }) }, done === key ? 'It goes on the page' : label) }
     const zero = list.find(v => v.now)
     const turn = s.clear ? (s.n ? `${many(s.n, s.n)} would make it as it is.` : '') : s.asks
       ? (t.sheets.every(x => x.text == null) ? 'Nobody else has it. Who is right?' : 'All of them agree, and it isn’t what is there. Who is right?')
@@ -578,7 +636,7 @@ export function bench(element, view, { touched, chosen } = {}) {
     const cards = list.map((v, i) => {
       const pics = [...(v.now && t.now.picture ? [t.now.picture] : []), ...v.sheets.map(x => x.picture).filter(Boolean)]
       const ownIdea = v.sheets.length && v.sheets.every(x => x.own)
-      return h('div', { class: `card ${v.now ? 't-now' : t.now ? 't-red' : 't-grey'}`, style: { '--turn': [-.8, .7, -.5, .9][i % 4] + 'deg' }, onclick: e => e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center', behavior: less.matches ? 'auto' : 'smooth' }) },
+      return h('div', { class: `card ${v.now ? 't-now' : t.now ? 't-red' : 't-grey'}`, 'data-said': `${v.now} ${v.text}`, 'data-group': `${v.now} ${v.group}`, style: { '--turn': [-.8, .7, -.5, .9][i % 4] + 'deg' }, onclick: e => e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center', behavior: less.matches ? 'auto' : 'smooth' }) },
         h('h4', null, v.now ? 'How it is' : many(v.sheets.length, s.n)),
         pics.length ? h('div', { class: 'pics' }, [...new Set(pics)].map(src => h('img', { src, alt: '' }))) : null,
         h('p', { class: 'said' }, v.text ?? 'Nothing of the kind'),
@@ -591,18 +649,19 @@ export function bench(element, view, { touched, chosen } = {}) {
     const list2 = worth(), more = list2.some(x => x.id !== t.id)
     hand.setAttribute('aria-label', t.name)
     hand.replaceChildren(...[
-      h('div', { class: 'top' }, h('h3', null, t.name), more ? h('button', { onclick: () => step() }, 'Next') : null, h('button', { class: 'close', onclick: () => letGo() }, 'Close')),
+      h('div', { class: 'top' }, h('h3', null, t.name), more ? h('button', { 'data-k': 'next', onclick: () => step() }, 'Next') : null, h('button', { class: 'close', 'data-k': 'close', onclick: () => letGo() }, 'Close')),
       h('p', { class: 'soft' }, t.ask),
       turn ? h('p', { class: 'turn' }, turn) : null,
       s.asks && can ? h('div', { class: 'acts' },
-        zero.sentence ? h('button', { class: 'full', onclick: () => tell('right', { group: 0, sentence: zero.sentence }) }, done === 'right' ? 'It goes on the page' : 'The words need to say it') : null,
-        h('button', { class: 'full', onclick: () => tell('mend', { mend: true }) }, done === 'mend' ? 'It is to be built again' : 'The software needs to be built again')) : null,
-      h('div', { class: 'cards', tabindex: 0, role: 'group', 'aria-label': 'The versions' }, cards),
-      can ? h('form', { onsubmit: e => { e.preventDefault(); const text = field.value.trim(); if (!text) return field.focus(); drafts.delete(t.id); keep(t.id, ''); tell('own', { group: null, sentence: text }) } }, h('h4', null, 'Or say it yourself'), field, h('button', null, done === 'own' ? 'It goes on the page' : 'Put my sentence on the page')) : null,
+        zero.sentence ? h('button', { class: 'full', 'data-k': 'right', onclick: () => tell('right', { group: 0, sentence: zero.sentence }) }, done === 'right' ? 'It goes on the page' : 'The words need to say it') : null,
+        h('button', { class: 'full', 'data-k': 'mend', onclick: () => tell('mend', { mend: true }) }, done === 'mend' ? 'It is to be built again' : 'The software needs to be built again')) : null,
+      h('div', { class: 'cards', 'data-k': 'cards', tabindex: 0, role: 'group', 'aria-label': 'The versions' }, cards),
+      can ? h('form', { onsubmit: e => { e.preventDefault(); const text = field.value.trim(); if (!text) return field.focus(); drafts.delete(t.id); keep(t.id, ''); tell('own', { group: null, sentence: text }) } }, h('h4', null, 'Or say it yourself'), field, h('button', { 'data-k': 'own' }, done === 'own' ? 'It goes on the page' : 'Put my sentence on the page')) : null,
       h('div', { class: 'pins turn' }, t.lines.length
         ? [h('h3', null, t.lines.length > 1 ? 'The lines that hold it' : 'The line that holds it'), t.lines.map(n => h('button', { 'data-line': n, 'aria-pressed': 'true', onclick: () => touchLine(n) }, h('i', { class: 'pin' }), h('span', null, plain(view.lines.find(l => l.number === n)?.text))))]
         : h('p', null, h('span', { class: 'none' }, h('i', { class: 'pin no' }), h('b', null, 'No line says this.')), s.still && s.n ? ' They all did the same with it, but nobody has written it down.' : ''))].filter(Boolean))
     hand.scrollTop = same ? top : 0
+    card?.()
     if (typing && same) { const f = hand.querySelector('textarea'); f?.focus({ preventScroll: true }); f?.setSelectionRange(...typing) }
     scroll.style.paddingBottom = hand.offsetWidth > box.clientWidth * .8 ? hand.offsetHeight + 'px' : ''
   }
@@ -694,13 +753,15 @@ export function bench(element, view, { touched, chosen } = {}) {
   let sliding = 0
   function slide(to, ms = 260) {
     cancelAnimationFrame(sliding)
+    heading = null
     if (less.matches || ms <= 0) return goTo(to)
+    heading = to
     const from = pos, start = performance.now()
-    const go = now => { const f = clamp((now - start) / ms, 0, 1); goTo(lerp(from, to, f < .5 ? 2 * f * f : 1 - 2 * (1 - f) ** 2)); if (f < 1) sliding = requestAnimationFrame(go) }
+    const go = now => { const f = clamp((now - start) / ms, 0, 1); goTo(lerp(from, to, f < .5 ? 2 * f * f : 1 - 2 * (1 - f) ** 2)); if (f < 1) sliding = requestAnimationFrame(go); else heading = null }
     sliding = requestAnimationFrame(go)
   }
   const waveTo = e => { const r = wave.getBoundingClientRect(); goTo((e.clientX - r.left - 12) / (r.width - 24) * last()) }
-  wave.addEventListener('pointerdown', e => { if (rounds.length < 2 || e.button) return; stopShow(); cancelAnimationFrame(sliding); dragging = true; try { wave.setPointerCapture(e.pointerId) } catch {}; waveTo(e) })
+  wave.addEventListener('pointerdown', e => { if (rounds.length < 2 || e.button) return; stopShow(); dragging = true; try { wave.setPointerCapture(e.pointerId) } catch {}; waveTo(e) })
   wave.addEventListener('pointermove', e => { if (dragging) waveTo(e) })
   const waveEnd = () => { if (dragging) { dragging = false; slide(at(), 180) } }
   wave.addEventListener('pointerup', waveEnd); wave.addEventListener('pointercancel', waveEnd)
@@ -717,17 +778,41 @@ export function bench(element, view, { touched, chosen } = {}) {
     try { if (localStorage.getItem('canon-bench-seen')) return; localStorage.setItem('canon-bench-seen', '1') } catch { return }
     const mine = ++playing
     const wait = ms => new Promise(r => setTimeout(r, ms))
-    const run = (ms, each) => new Promise(done => { const start = performance.now(); const go = now => { if (mine !== playing) return done(); const f = clamp((now - start) / ms, 0, 1); each(f); f < 1 ? requestAnimationFrame(go) : done() }; requestAnimationFrame(go) })
+    const run = (ms, each) => new Promise(done => { const start = performance.now(); const go = now => { if (mine !== playing) return done(); started = true; const f = clamp((now - start) / ms, 0, 1); each(f); f < 1 ? requestAnimationFrame(go) : done() }; requestAnimationFrame(go) })
+    const ended = () => { if (mine === playing) stopShow() }
+    showing = true
     if (rounds.length > 1) {
       goTo(0)
       Promise.race([Promise.all(pictures(0).concat(pictures(1)).map(u => image(u).catch(() => {}))), wait(4000)]).then(() => wait(1800)).then(async () => {
         for (let r = 0; r < last() && mine === playing; r++) { await run(900, f => goTo(r + f)); if (mine === playing) await wait(300) }
-        if (mine === playing) { playing++; says.dataset.as = ''; refresh() }
+        ended()
       })
-    } else run(2600, f => { boost = 1 + 2 * (1 - f) ** 2; paint() }).then(() => { boost = 1; paint() })
+    } else run(2600, f => { boost = 1 + 2 * (1 - f) ** 2; paint() }).then(ended)
   }
-  function stopShow() { playing++; cancelAnimationFrame(sliding); if (boost !== 1) { boost = 1; paint() } if (!dragging && pos !== at()) goTo(at()) }
-  scroll.addEventListener('pointerdown', () => stopShow(), true)
+  /** Ends what moves by itself: the show at today, and a slide where it was going. */
+  function stopShow() {
+    const shown = showing, to = shown ? last() : heading ?? at()
+    playing++; showing = false; heading = null; cancelAnimationFrame(sliding)
+    if (boost !== 1) { boost = 1; paint() }
+    if (!dragging && pos !== to) goTo(to)
+    if (shown) { says.dataset.as = ''; const back = holdFocus(); refresh(); back() }
+  }
+  /** The program took the show away before anything had moved: nobody has seen it, so it is still to come. */
+  function unseen() { if (showing && !started) try { localStorage.removeItem('canon-bench-seen') } catch {} }
+  // A finger or a key holds the show still at once. It goes to today only when the press is over,
+  // because what lies under the finger must not be made anew before the press has arrived.
+  const settle = (ms = 0) => setTimeout(() => { if (showing) stopShow() }, ms)
+  box.addEventListener('pointerdown', () => {
+    if (!showing) return
+    playing++
+    const over = e => { removeEventListener('pointerup', over, true); removeEventListener('pointercancel', over, true); settle(e.type === 'pointerup' ? 400 : 0) }
+    addEventListener('pointerup', over, true); addEventListener('pointercancel', over, true)
+  }, true)
+  box.addEventListener('keydown', () => { if (showing) playing++ }, true)
+  box.addEventListener('keyup', () => { if (showing) settle(400) }, true)
+  box.addEventListener('wheel', () => { if (showing) settle() }, { capture: true, passive: true })
+  // Tab can bring the keyboard here from outside, and then the key went down elsewhere.
+  box.addEventListener('focusin', e => { if (showing && e.target.matches(':focus-visible')) { playing++; settle(400) } })
   const pictures = r => things(r).flatMap(t => [t.now?.picture, ...t.sheets.map(s => s.picture)]).filter(Boolean)
 
   /* ----- All of it ----- */
@@ -749,13 +834,14 @@ export function bench(element, view, { touched, chosen } = {}) {
     shownRound = at()
     title.textContent = view.name ?? ''
     const c = caption(), as = c.map(x => x.textContent ?? x).join('')
-    if (says.dataset.as !== as) { says.replaceChildren(...c.filter(Boolean)); says.dataset.as = as; says.setAttribute('aria-live', playing % 2 ? 'off' : 'polite') }
+    if (says.dataset.as !== as) { says.replaceChildren(...c.filter(Boolean)); says.dataset.as = as; says.setAttribute('aria-live', showing ? 'off' : 'polite') }
     const now = JSON.stringify([shownRound, [...off]])
     if (now !== seenAs) { seenAs = now; sheetsRow(); sayWords(); sayLines() }
     paint(); drawWave(); deal(fresh); light()
   }
 
   function take(v) {
+    given = JSON.stringify(v ?? null)
     view = { name: v?.name ?? '', lines: v?.lines ?? [], rounds: v?.rounds ?? [] }
     rounds = view.rounds.map(r => ({ ...r, things: (r.things ?? []).map(t => ({ ...t, lines: t.lines ?? [], sheets: t.sheets ?? [] })) }))
     seenAs = ''; shownRound = -1
@@ -772,25 +858,42 @@ export function bench(element, view, { touched, chosen } = {}) {
   // The pictures of the other rounds come afterwards, so that the finger finds them there.
   ;(async () => { for (let r = last(); r >= 0 && host.isConnected; r--) await Promise.all(pictures(r).map(u => image(u).catch(() => {}))) })()
 
+  /** What somebody is looking at: how to put it back where it was once the page is made anew. */
+  function holdView() {
+    const top = scroll.scrollTop, edge = free().top, tops = wordTops(), focus = holdFocus()
+    const what = id => JSON.stringify(thing(id))
+    const chosenOne = el => el.dataset.id === open || el.classList.contains('lit')
+    // What is open or lit first, and then what stands nearest the upper edge.
+    const seen = shownThings().filter(inView).sort((a, b) => chosenOne(b) - chosenOne(a) || Math.abs(span(a).top - edge) - Math.abs(span(b).top - edge))
+      .map(el => ({ id: el.dataset.id, y: placeIn(el), held: chosenOne(el), was: what(el.dataset.id) }))
+    const openSeen = seen.some(x => x.id === open)
+    return () => {
+      scroll.scrollTop = top
+      const els = shownThings(), find = id => els.find(el => el.dataset.id === id)
+      // One that has changed may have moved to another end of the list, and isn't followed unless it is held.
+      const anchor = seen.find(x => find(x.id) && (x.held || (top > 0 && x.was === what(x.id))))
+      if (anchor) scroll.scrollTop = top + placeIn(find(anchor.id)) - anchor.y
+      if (openSeen && open && find(open) && !inView(find(open))) bring(open)
+      slideWords(tops)
+      focus()
+    }
+  }
+
   return {
     update(v) {
-      const before = { last: at() === last(), number: rounds[at()]?.number, top: scroll.scrollTop }
-      const edge = scroll.getBoundingClientRect().top
-      const anchor = [...box.querySelectorAll('.thing')].filter(el => !el.hidden && el.getBoundingClientRect().bottom > edge + 4).sort((a, b) => Math.abs(a.getBoundingClientRect().top - edge) - Math.abs(b.getBoundingClientRect().top - edge))[0]
-      const was = anchor && { id: anchor.dataset.id, top: anchor.getBoundingClientRect().top }, focus = root.activeElement?.dataset?.id
-      stopShow(); take(v)
+      if (JSON.stringify(v ?? null) === given) return
+      unseen(); stopShow()
+      const before = { last: at() === last(), number: rounds[at()]?.number }, back = holdView()
+      take(v)
       const same = rounds.findIndex(r => r.number === before.number)
       pos = before.last || same < 0 ? Math.max(0, last()) : same
       if (open && !thing(open)) open = null
       if (line != null && !view.lines.some(l => l.number === line)) line = null
-      layOut(); refresh(); placeAll()
-      scroll.scrollTop = before.top
-      const now = was && before.top > 0 && [...box.querySelectorAll('.thing')].find(el => el.dataset.id === was.id)
-      if (now) scroll.scrollTop += now.getBoundingClientRect().top - was.top
-      if (focus) [...box.querySelectorAll('.thing')].find(el => el.dataset.id === focus)?.focus({ preventScroll: true })
+      calm = true; layOut(); refresh(); placeAll(); calm = false
+      back()
     },
     show({ thing: id, line: n } = {}) {
-      stopShow()
+      unseen(); stopShow()
       if (id == null && n == null) return letGo(true)
       if (id != null) {
         // A thing that only an earlier round had is shown in that round.

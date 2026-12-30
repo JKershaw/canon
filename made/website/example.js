@@ -61,6 +61,14 @@
     $('count').textContent = `${now.on.length} of ${n} lines`
   }
 
+  // Boxes that would be squeezed to nothing, or words that would run over what follows, mean that one screen is too little.
+  function fit() {
+    stage.classList.remove('tight')
+    if (frame.clientHeight < 96 || [...stage.children].some(c => c.scrollHeight > c.clientHeight + 1)) stage.classList.add('tight')
+  }
+  addEventListener('resize', fit)
+  if (document.fonts) document.fonts.ready.then(fit)
+
   function show(fresh) {
     paper.textContent = ''
     const top = B.LINES[0]
@@ -76,6 +84,7 @@
     drawArc()
     const m = B.missing(has)
     $('note').textContent = "The description doesn't mention " + m.slice(0, -1).join(', ') + ' or ' + m[m.length - 1] + ', so the AI would have to make that up.'
+    fit()
     keep()
   }
 
@@ -90,13 +99,21 @@
   let gone
   function pick(id) {
     const row = paper.querySelector('.new')
-    let thing = site.querySelector(`[data-k="${B.SHOWS[id] || id}"]`)
+    const thing = site.querySelector(`[data-k="${B.SHOWS[id] || id}"]`)
     if (!row || !thing) return
-    // Where there is little room, the drawing counts more than the heading above it.
-    if (thing.offsetHeight > frame.clientHeight - 8) thing = thing.querySelector('.oven, .path') || thing
-    within(paper, row)
-    within(frame, thing)
-    const s = site.getBoundingClientRect(), r = thing.getBoundingClientRect(), ring = document.createElement('div')
+    let part
+    // From the top of the one to the bottom of the other, as far as their boxes show them.
+    const span = () => {
+      // Where there is little room, the drawing counts more than the heading above it.
+      part = thing.offsetHeight > frame.clientHeight - 8 && thing.querySelector('.oven, .path') || thing
+      within(paper, row); within(frame, part)
+      const a = shows(row, paper), t = shows(part, frame)
+      return { top: Math.min(a.top, t.top), bottom: Math.max(a.bottom, t.bottom) }
+    }
+    const view = room(), high = view.bottom - view.top
+    let both = span()
+    if (both.bottom - both.top > high) { stage.classList.add('tight'); both = span() }
+    const s = site.getBoundingClientRect(), r = part.getBoundingClientRect(), ring = document.createElement('div')
     ring.className = 'ring'
     // What is taller than the box is picked out as far as one can see it.
     const x = s.left + site.clientLeft, y = s.top + site.clientTop, end = Math.min(r.bottom + 5, r.height > frame.clientHeight - 8 ? frame.getBoundingClientRect().bottom - 2 : Infinity)
@@ -105,10 +122,19 @@
     site.append(ring)
     clearTimeout(gone)
     gone = setTimeout(() => { ring.remove(); row.classList.remove('new') }, 3000)
-    // Both have to be on the screen, clear of the bars that stay in place.
-    const view = room(), a = row.getBoundingClientRect(), f = frame.getBoundingClientRect(), t = thing.getBoundingClientRect()
-    const low = Math.max(a.bottom, Math.min(t.bottom, f.bottom)), high = Math.min(a.top, Math.max(t.top, f.top))
-    if (high < view.top || low > view.bottom) scrollBy({ top: stage.getBoundingClientRect().top - view.top - 8, behavior: calm() ? 'auto' : 'smooth' })
+    // Both have to be on the screen, clear of the bars that stay in place. The page moves no more than that needs,
+    // and to the top of the example if they are both on the screen from there.
+    both = span()
+    if (both.top >= view.top - 1 && both.bottom <= view.bottom + 1) return
+    const example = stage.getBoundingClientRect().top - view.top - 8
+    const by = both.top - example >= view.top && both.bottom - example <= view.bottom ? example
+      : both.top - view.top - Math.max(0, (high - (both.bottom - both.top)) / 2)
+    scrollBy({ top: by, behavior: calm() ? 'auto' : 'smooth' })
+  }
+  // The part of `e` that its box lets through.
+  function shows(e, box) {
+    const b = box.getBoundingClientRect(), r = e.getBoundingClientRect()
+    return { top: Math.max(r.top, b.top), bottom: Math.min(r.bottom, b.bottom) }
   }
   function room() {
     let top = 0, bottom = document.documentElement.clientHeight

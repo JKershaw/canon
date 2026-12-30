@@ -12,7 +12,8 @@
 
 .items { display: grid; gap: 12px; }
 .item { display: grid; grid-template-columns: 84px 1fr; gap: 12px; align-items: center; }
-.what { display: flex; justify-content: space-between; gap: 8px; }
+.item > div { min-width: 0; }
+.what { flex-wrap: wrap; display: flex; justify-content: space-between; gap: 8px; }
 .knobs { display: flex; gap: 8px; margin-bottom: 8px; }
 .knobs i { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
 @container (min-width: 26rem) {

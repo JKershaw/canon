@@ -39,5 +39,7 @@ export function looks({ k, place }) {
   const program = name => file('again', path.basename(name))
   /** The small program that tries a line, if there is one: the last that was left for these words. */
   const programOf = (part, line) => { const one = answers(part).findLast(one => one.again && one.line === line.text && one.page === line.page); return one && isFile(program(one.again)) ? { name: path.basename(one.again), at: program(one.again) } : null }
-  return { look, config, known, answers, due, way, programOf, file }
+  /** Who saw it. What the owner only agreed should be mended was seen by whoever tried it. */
+  const sawBy = (part, line) => line.by !== 'person' ? line.by : answers(part).some(one => one.check != null && one.line === line.text && one.page === line.page && one.saw === line.saw) ? 'a checker' : 'the owner'
+  return { look, config, known, answers, due, way, programOf, sawBy, file }
 }

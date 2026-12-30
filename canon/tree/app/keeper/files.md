@@ -74,6 +74,7 @@ It lies in `~/.canon-app/`, or where `CANON_HOME` says, and only that person can
 | [`answers.json`](#answers) | Every answer to a line | yes |
 | [`matters.json`](#what-matters-stocks-and-ideas) | What matters most | yes |
 | [`stocks.json`](#what-matters-stocks-and-ideas) | Every time that somebody took stock, and the first sentence of how it stands. `stocks/NUMBER.json` beside it holds the [snapshot](snapshot.md) of that moment | yes |
+| `words/` | Every page that a build in use was made from, once, under the SHA-256 of its bytes. One that no kept build was made from is deleted | yes |
 | [`again/`](#answers) | The small programs that try a line | yes |
 | [`decide.json`, `decided.json`](#decisions) | What the owner has to decide, and what was decided for them | yes |
 | [`rounds.json`](#proposals-tickets-and-rounds) | The rounds | yes |
@@ -91,12 +92,13 @@ So somebody who only looks at a project sees how it stands and what it cost, and
 - In the folder are `job.json`, `message.md`, `answer.md`, `pages/` as they were, `notes.md`, `lines.json`, and `made/`, which holds what was made.
 - The one in use keeps its `made/`, and so do the last five of each part that were in use before it, and any in which there is something that the app didn't put there. So does every build that was in use when somebody took stock. One that was finished and not taken keeps it until the part is built again.
 - If `made/` is gone, the app offers the pages of that day alone, and says why.
-- If `pages/` is gone, as in a fresh checkout, the app looks in the project's git history: the words of a page there whose SHA-256 is the one in `made_from` are the old words.
+- If `pages/` is gone, as in a fresh checkout, the old words are the page in `words/` whose name is the SHA-256 in `made_from`. If it isn't there either, as in a project from an earlier version, the app looks for it in everything that git has here: every branch and every ref, and not only the history of the one that is checked out. What it didn't find it looks for again as soon as git has something new, also while the app goes on running, and not before.
+- All pages are asked for together, and not one by one. So a project with 100 pages whose old words only git has opens as quickly as one that has them in `words/`, in about a second on an ordinary computer.
 
 `job.json` holds `{ number, kind, part, pages, eyes, lines, again, worker, model, effort, started, ended, state, why, cost, dollars, minutes, in_use, was_in_use, opened, from, made_from, also_fits, files, packs, tests, changed, round, proposal, harbour }`:
 
 - `kind` is `read`, `build`, `check`, `sort`, `say`, `take`, `light`, `explain` or `contradictions`. `lines` is how many lines it was given, and `again` how many of them had an answer before. A check also has `eyes`, which is `lines`, `wish` or `missed`. For `light`, `part` is `null`, `pages` is the list of pages, and `cost` is that of everybody together.
-- `worker` is the name of the worker and never its command, which can hold a key.
+- `worker` is the name of the worker and never its command, which can hold a key. Nothing in what goes into git names a folder of this computer or an address that only it knows.
 - `state` is `waiting`, `running`, `done`, `failed`, `stopped` or `cut_off`, and `why` says more in one sentence.
 - `cost` is `null` if it isn't known, and `dollars` and `minutes` are the limits.
 - `in_use` is true for the build that is in use, `was_in_use` is when it last was, and `opened` when somebody first opened it.

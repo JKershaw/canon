@@ -77,6 +77,39 @@ Seven things that others had seen, and two new lines. All with a pretend worker 
 - Of the lines mended afterwards: going on after an answer with the pages as they are by then; the answers *Accept it* and *Change the line* to what was wrong twice (only *Make anew* was chosen); the same mend tried again outside of a round; a remark with a proposal; the relay through a socket (`HARBOUR_LOCAL_SOCKET`); the window with any of it.
 - `Start:` words for a person are told from a command by their shape ("visit …", "… in your browser"). Other ways of saying it may still be run.
 
+## Mended on 29 December 2026
+
+From the findings that others had after trying it:
+- `tickets` lines always have `answer`. A yes that costs nothing but tells somebody is asked for, and every ticket that will hear something is named beforehand.
+- The sentence about subscriptions stands beside every offer, whatever the worker.
+- A branch remembers its own port. While an older version is still at work, `offer` and doing are refused and `status` says why.
+- What was said goes on being read while each go deals with something. What is left is counted in `status`.
+- After a build that failed, trying again stays with the proposal. A proposal whose lines are all true by now is made.
+- `proposed` says who asked and in which words, what is new or different, how many lines and parts, the most it costs, and suggests looking for contradictions above 20 lines.
+- "The owner saw" only where the owner saw it. A round that mends tries every mended line, and a line mended twice gets the question with both.
+- Every question has a kind, a recommendation and says what happens without an answer.
+- `relay` sends nothing from a worker's folder. `check` offers name what goes along, also `.canon-worker`.
+- A worker that can't be started is said in plain words with what to do. A process that leaves its group is ended too.
+- Large `lines.json` from Harbour is left out. Small offers list nobody with less than the least. The lines and new messages of a check after a ticket carry what the ticket says.
+
+From the list "For work": mended are the second proposal from one place; "the same cost before"; the estimate for a small build (a guess from the number of lines, not tried against real costs); the builder's untried lines reaching the owner; `again` after a sort that goes wrong (the sort no longer takes the build with it); parts built side by side; the money left over at a check; the sentence for a ticket Harbour won't close (in `status` and `decide`); `build --no-wait` waits until the job lies in the spool (not tried, see below).
+
+Left, because they are not this part's: the sentence of `status` at another computer and `stop --all` without a running app (command); why-texts in `decide --all` as printed (command; the data has them); hand-added unbuilt lines in `projects`, `save`/`same` with software that fits, copying twice (keeper); old words remembered after a fetch (keeper keeps its state while no file changes); a `--worker` script inside the project counted as software (keeper decides that from the commands in the settings, and `--worker` isn't there).
+
+How it was tried: a pretend worker (a script) and temporary projects, through the service and through `node app.js` over its address, with a branch, two versions of the app, and a pretend Harbour on a socket for `relay`. Not tried: a real AI, a real Harbour or ticket list, the window in a browser, anything that needs the `harbour` kind of worker (refused from a worker's folder, so `--no-wait` and what `status` says after `relay` are untried), Windows and Linux, ten real parts side by side, the status after a relay.
+
+Tried afterwards as well: the sentence above 20 lines, a mended line tried again and the question after mending twice, `.canon-worker` and the sort's list in check offers (both were missing until then), a 6 MB `lines.json` from a pretend Harbour, the price before and the estimate for a small change, and "seen by a checker" (the function only). A nonsense answer from the sort did not make it fail, so the path for a sort that goes wrong was not reached.
+
 ## Running in the background
 
 A command or `visit` starts the app without a terminal. Started by hand with `node app.js`, it stays in that terminal, where Ctrl+C ends it. Closing the terminal doesn't end it: it ignores the hang-up, and ends ten minutes after nobody needs it. `launch` names the project's folder, `CANON_SHELF` and `CANON_HARBOUR_SPOOL` in full, because the app starts in another folder than the command. Tried on a Mac only.
+
+## Mended on 30 December 2026
+
+The two faults named for work. Seen with a pretend worker, the finished Keeper and window, stand-ins for the picture and the workbench, through `app.js` over its address and in Chromium, wide and as wide as a phone. No real AI, Harbour or ticket list.
+
+- **A copy made with share held the words of a ticket.** The words travel inside other text (`Asked for by …`, each line's `asked`, a reader's name and about, notes, what a checker saw), and only the lists of tickets and of what was said were cut down. Now a proposal in a copy is asked for without them, and everything that was written goes through `private.js`, which writes `…` for a quote. The same file does that for what a checker or a reader saw before git gets it, in `answers.json`, where the same words were found.
+- **What `private.js` takes for a quote:** a title; a whole sentence of three words or more; five words in a row, four of a title. What stands on a page or in a proposed line stays. Shorter pieces and words that say the same in another way aren't found.
+- **Changing a part that was only made anew had `last: null`.** `last` was only filled where the work was the same. It now holds what building it the other way took, for both directions. The sentence about it was only in the offer of a round, and is now in every offer and in what `make` says before its yes.
+
+Not mended: what a builder writes into `NOTES.md` isn't gone through. Builders aren't given the words of tickets. A pretend one that wrote a title all the same got it into `made/NOTES.md` and `notes.md`, which git gets; the copy left it out. What was written into `answers.json` earlier stays as it is.

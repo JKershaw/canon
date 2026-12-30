@@ -2,16 +2,16 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import os from 'node:os'
-import { Refusal, now, isObject, capital, many, listed, short, flat, words, plain, bareWords } from './util.js'
+import { Refusal, now, isObject, capital, many, listed, short, flat, words, plain, bareWords, ended } from './util.js'
 import { isFolder, isFile, readText, readJson, filesIn, stat, parseJson } from './store.js'
 import { commitReader, diskReader } from './load.js'
-import { gitIn, addressOf } from './git.js'
+import { gitIn, addressOf, blobs } from './git.js'
 import { commitsOf, changesOf, versionsOf, differences } from './history.js'
 import { RUNNING, inARow } from './state.js'
 import { onShelf, leadsTo, findPack } from './packs.js'
 import { review as reviewOf, compare as compareOf, builtFrom, idOf, LISTS } from './snapshot.js'
 import { minutesOf, cents, together } from './price.js'
-import { OPEN, wouldBe, numbered, partsOf, around } from './proposals.js'
+import { OPEN, wouldBe, numbered, partsOf, around, fromOf } from './proposals.js'
 import { foundClaude } from './person.js'
 import { packId, parsed, describe } from './describe.js'
 import { CANON, repository } from './remote.js'
@@ -48,15 +48,18 @@ export function asks(core) {
   function why(part, d, s) {
     const since = part.since, n = since?.rows.length ?? 0, mends = (part.mends?.own.length ?? 0) + (part.mends?.whole.length ?? 0)
     if (part.own?.choose) return 'There is software in more than one folder, and it isn\'t known which is meant.'
-    if (part.own && !part.build) return 'It is there already, and nobody has tried it yet.'
+    if (part.own && !part.build && part.lines.every(line => !line.list.length)) return 'It is there already, and nobody has tried it yet.'
     if (part.state === 'never_built') return part.name === '*' ? 'Nothing of it is built yet.' : 'It was never built.'
     if (part.state === 'unknown') return 'It isn\'t known what was built.'
     if (part.state === 'changed') return `${capital(listed([n && !part.own && `${many(n, 'line')} changed on its pages since it was built`, !n && since.own?.length && `a page of it changed since it was built, and its old words aren't there any more`, since.packs.length && `the pack ${listed(since.packs.map(one => one.name))} ${since.packs.some(one => one.how === 'new') ? 'came to its pages' : since.packs.some(one => one.how === 'gone') ? 'isn\'t wanted any more' : 'has changed'}`, mends && `${many(mends, 'line')} ${mends === 1 ? 'is' : 'are'} to be mended`].filter(Boolean)))}.`
-    if (part.state === 'not_true') return part.not_true ? `${capital(many(part.not_true, 'line'))} ${part.not_true === 1 ? 'isn\'t' : 'aren\'t'} true.` : `The project's own tests found something: ${short(part.tests.not_ok[0], 120)}.`
+    if (part.state === 'not_true') return part.not_true ? `${capital(many(part.not_true, 'line'))} ${part.not_true === 1 ? 'isn\'t' : 'aren\'t'} true.` : ended(`The project's own tests found something: ${short(part.tests.not_ok[0], 120)}`)
     if (part.state === 'not_checked') { const stale = part.due.filter(line => line.kind === 'stale').length, against = part.due.filter(line => line.kind === 'conflicting').length; return `${capital(many(part.due.length, 'line'))} ${part.due.length === 1 ? 'has' : 'have'} to be tried${stale ? `, ${stale} of them because a part beside it was made anew` : ''}${against ? `, ${against} of them because two answers disagree` : ''}.` }
     if (part.state === 'to_look_at') return `Nobody could tell about ${many(part.cannot_tell, 'line')}.`
     if (part.state === 'perhaps_changed') return `${capital(listed([since.others.length && `${listed([...new Set(since.others.map(row => d.pages.get(row.page)?.title ?? row.page))])} changed since it was built`, since.parts.length && `${listed(since.parts)} ${since.parts.length === 1 ? 'is another one' : 'are other ones'} than when it was built or last checked`, since.unknown && 'it wasn\'t written down from which pages it was made'].filter(Boolean)))}. Whether it has to be built or tried again is yours to say.`
-    return since?.shelf?.length ? `Everything is as it should be. The pack ${listed(since.shelf)}, which its builder took from the shelf, has another version now.` : 'Everything is as it should be.'
+    // Never that all is right while a line isn't true or hasn't been tried.
+    const open = part.lines.filter(line => !['true', 'accepted'].includes(line.kind)).length
+    const fine = open ? `Nothing here is waiting to be done, but ${many(open, 'line')} ${open === 1 ? 'isn\'t' : 'aren\'t'} known to be true.` : 'Everything is as it should be.'
+    return since?.shelf?.length ? `${fine} The pack ${listed(since.shelf)}, which its builder took from the shelf, has another version now.` : fine
   }
 
   /** What is of little use for as long as something that matters most isn't true: a sentence for each part, and the lines that it is about. */
@@ -70,6 +73,10 @@ export function asks(core) {
     return { of: part => [...parts.get(part) ?? []].map(([line, n]) => say(line, n)).join(' '), at: line => lines.has(line) ? say(lines.get(line), 1) : null }
   }
 
+  /** "Named before all others, wherever lines are listed": a line that matters most and isn't true, or that nobody has tried. */
+  const urgent = line => line.matters && ['not_true', 'untried', 'stale', 'conflicting'].includes(line.kind) ? 0 : 1
+  const first = lines => [...lines].sort((a, b) => urgent(a) - urgent(b))
+
   async function status({ page } = {}) {
     const { v, d, s, raw, tell, c } = await core.told()
     const at_ = page == null || page === '' ? null : pageIn(d, page).id
@@ -78,8 +85,8 @@ export function asks(core) {
       const own = raw.jobs.filter(job => job.part === part.name || (!d.cut && job.kind !== 'light' && job.part != null && job.part !== '*')), told = own.filter(job => typeof job.cost === 'number')
       const before = part.name === '*' ? null : s.builds.get(part.name).all.filter(job => !job.in_use && job.was_in_use && kept(job)).sort((a, b) => Date.parse(a.was_in_use) - Date.parse(b.was_in_use)).at(-1)
       const out = {
-        name: part.name, page: part.page, state: part.state, why: [why(part, d, s), rests.of(part.name)].filter(Boolean).join(' '), lines: part.lines.map(line => { const waits = rests.at(line); return { ...lineRow(line), ...(waits ? { waits } : {}) } }), true: part.true, not_true: part.not_true, cannot_tell: part.cannot_tell, accepted: part.accepted, conflicting: part.conflicting, stale: part.stale, carried: part.carried,
-        cost: told.length ? cents(told.reduce((sum, job) => sum + job.cost, 0)) : null, built: part.build?.ended ?? null, back: before ? before.ended ?? before.was_in_use : null, gone: part.gone ?? [], due: part.due.map(line => line.number), uses: part.uses,
+        name: part.name, page: part.page, state: part.state, why: [why(part, d, s), rests.of(part.name)].filter(Boolean).join(' '), lines: first(part.lines).map(line => { const waits = rests.at(line); return { ...lineRow(line), ...(waits ? { waits } : {}) } }), true: part.true, not_true: part.not_true, cannot_tell: part.cannot_tell, accepted: part.accepted, conflicting: part.conflicting, stale: part.stale, carried: part.carried,
+        cost: told.length ? cents(told.reduce((sum, job) => sum + job.cost, 0)) : null, built: part.build?.ended ?? null, back: before ? before.ended ?? before.was_in_use : null, gone: part.gone ?? [], due: first(part.due).map(line => line.number), uses: part.uses,
       }
       if (part.name !== '*') Object.assign(out, { again: inARow(s, part.build), replaced: part.replaced, number: part.build?.number ?? null })
       if (part.tests) out.tests = part.tests
@@ -174,7 +181,8 @@ export function asks(core) {
         const names = await core.uncommitted(), pages = names.filter(name => name.startsWith(folder + '/') && name.endsWith('.md')).sort(), built = names.some(name => name.startsWith(made + '/'))
         if (pages.length || built) {
           const list = [], times = [0]
-          for (const name of pages) { const was = (await git.may(['cat-file', 'blob', `${in_.head}:${in_.prefix}${name}`])) ?? null, is = readText(at(name)); times.push(stat(at(name))?.mtimeMs ?? 0); list.push({ page: name.slice(folder.length + 1), lines: differences(was, is) }) }
+          const had = await blobs(git, pages.map(name => [name, `${in_.head}:${in_.prefix}${name}`]))
+          for (const name of pages) { const was = had.get(name)?.toString('utf8') ?? null, is = readText(at(name)); times.push(stat(at(name))?.mtimeMs ?? 0); list.push({ page: name.slice(folder.length + 1), lines: differences(was, is) }) }
           out.push({ id: null, when: new Date(Math.max(...times) || Date.now()).toISOString(), what: 'Not in git yet', made: built, pages: list })
         }
         out.push(...await changesOf(git, await commitsOf(git, { prefix: in_.prefix, folders: [folder, made], most: 300 }), { folder, made }))
@@ -322,7 +330,6 @@ export function asks(core) {
     const price = core.priceIn(v), mine = partsOf(v.d, v.s, one)
     return together(mine.flatMap(({ part, lines, anew, all }) => [...(part === '*' || v.s.part(part)?.own ? [] : [price({ kind: 'build', part, lines: anew ? all : lines, anew })]), price({ kind: 'check', part, lines: anew ? all : lines })]))
   }
-  const fromOf = one => isObject(one.from) ? { kind: one.from.kind ?? 'pages', when: one.from.when ?? one.when, name: one.from.name ?? '' } : typeof one.from === 'string' ? { kind: /^the sorter/i.test(one.from) ? 'sort' : /ticket/i.test(one.from) ? 'tickets' : /^(who|the one who|somebody who) read|^the reader/i.test(one.from) ? 'read' : /^(the )?(pages|branch|folder)/i.test(one.from) ? 'pages' : 'said', when: one.when, name: one.from } : null
   async function proposed({ number } = {}) {
     const v = await core.current(), { d, s, raw } = v, list = raw.known.proposals
     if (number != null && !list.some(one => one.number === Number(number))) throw new Refusal('not_found', `There is no proposal ${number}.`, `These are there: ${list.map(one => one.number).join(', ') || 'none'}.`)

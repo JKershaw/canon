@@ -19,10 +19,11 @@
   // ---- What the pages say about themselves
   const has = p => Object.prototype.hasOwnProperty.call(texts, p)
   const folder = p => p.slice(0, p.lastIndexOf('/') + 1)
+  // The path among the pages that a link leads to, or null if it climbs above their top folder.
   function resolve(from, way) {
     const steps = folder(from).split('/').filter(Boolean)
     for (const s of way.split('/')) {
-      if (s === '..') steps.pop()
+      if (s === '..') { if (!steps.length) return null; steps.pop() }
       else if (s && s !== '.') steps.push(s)
     }
     return steps.join('/') + (/\/$/.test(way) ? '/' : '')
@@ -33,8 +34,9 @@
     if (/^([a-z][a-z\d+.-]*:|\/\/)/i.test(href)) return { out: href }
     const [way, spot] = href.split('#')
     const page = way ? decode(resolve(from, way)) : from
-    if (has(page)) return { page, spot: spot || '' }
-    return { out: OUT + resolve(from, way) + (spot ? '#' + spot : '') }
+    if (page !== null && has(page)) return { page, spot: spot || '' }
+    // As it is written: the browser takes the steps up, and they can lead out of canon/tree/.
+    return { out: OUT + folder(from) + href }
   }
   const pages = {}
   for (const p of paths) {

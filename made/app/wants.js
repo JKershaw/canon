@@ -4,7 +4,7 @@ import path from 'node:path'
 import { Wrong, misread, whole } from './args.js'
 import { isFolder, readJson } from './reach.js'
 import { STATE, called, partsOf } from './stands.js'
-import { TICKET, doing, follow, limits, marks, price, run, unlike } from './work.js'
+import { TICKET, doing, enoughFor, follow, limits, marks, price, run, unlike } from './work.js'
 import { capital, flat, left as isLeft, listed, many, short, stop, typed, when } from './terminal.js'
 
 export async function fresh(ctx) {
@@ -206,7 +206,7 @@ async function enough(ctx, one, given) {
   if (!list.length) return null
   try { return { list, offer: await ctx.s.ask('offer', { kind: 'round', parts: list.map(one => one.part.name), ...given }) } } catch (error) {
     // Whatever else stands in the way is for `make` to say.
-    if (error.code === 'budget') throw new Wrong('budget', `${error.message} Nothing was changed.`, error.next)
+    if (error.code === 'budget') { const truly = await enoughFor(ctx, { kind: 'round', parts: list.map(one => one.part.name) }, error); throw new Wrong('budget', `${truly.message} Nothing was changed.`, truly.next) }
     return null
   }
 }

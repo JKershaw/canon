@@ -4,7 +4,7 @@ import { view, go, rename, wayTo, wide, draw, say, unsay, press, doing, failed, 
 import { act, get, maybe, copy, pictureAt, forget } from './api.js'
 import { known, record, standing, stateOf, wrong } from './model.js'
 import { blocks, linesOf, inline, plain, leads, linksOf, changed, withLine, withNew, sha, show } from './text.js'
-import { seen, recordOf, makeButton, newRow } from './line.js'
+import { seen, recordOf, makeButton, handButton, newRow } from './line.js'
 import { step, offer, buildRow, follow } from './work.js'
 import { toBench } from './far.js'
 
@@ -280,13 +280,13 @@ async function throwAway(page) {
 
 // ---- from one change to the next
 
-function nextChange(k, at, usual) {
+async function nextChange(k, at) {
   if (!k.changes.length) return null
   const { page, line } = parse(at.rest), i = at.state.change ?? (line ? k.changes.findIndex(c => c.page === page && c.line === line) : -1)
   const to = i < 0 ? Math.max(0, k.changes.findIndex(c => c.page === page)) : (i + 1) % k.changes.length, c = k.changes[i < 0 ? to : i], p = c.proposal ?? (c.own ? null : k.open[0])
-  const hand = k.changes.filter(x => x.own), make = { kind: 'round', parts: [...new Set(hand.map(x => x.own.part).filter(Boolean))] }
+  const hand = k.changes.filter(x => x.own)
   return [h('button', { key: 'next', onclick: () => { const n = k.changes[to]; if (n.proposal) open.add(nameOf(n)); go(wayTo('words', `${n.page}${n.line ? ':' + n.line : ''}`), { state: { change: to } }) } }, `Next change${i >= 0 ? `, ${i + 1} of ${k.changes.length}` : ''}`),
-    k.looking ? null : c.proposal || !hand.length ? p ? makeButton(p) : null : h('button.main', { key: 'make', onclick: () => offer(make) }, usual ? withPrice('Make them', usual) : 'Make them')]
+    k.looking ? null : c.proposal || !hand.length ? p ? makeButton(p) : null : await handButton(k, hand)]
 }
 
 view('words', {
@@ -322,7 +322,7 @@ view('words', {
     const canEdit = p && !k.looking, edits = canEdit ? h('button', { key: 'edit', onclick: () => editPage(k, page) }, 'Edit') : null
     const find = () => h('button', { key: 'find', onclick: () => import('./more.js').then(m => m.find()) }, 'Find')
     const clear = () => h('button', { key: 'clear', onclick: () => toBench(page) }, 'Is it clear?'), sayIt = k.looking ? null : h('button', { key: 'sayit', onclick: () => import('./say.js').then(s => s.open({ page, line })) }, 'Say it')
-    const hands = [...new Set(k.changes.filter(c => c.own).map(c => c.own.part).filter(Boolean))], changes = nextChange(k, at, hands.length && !k.looking ? await maybe('offer', { kind: 'round', parts: hands }, null) : null), kids = k.inside.get(page) ?? [], from = [...k.pages.values()].filter(q => q.id !== page && q.parent !== page && q.id !== p?.parent && (q.links?.includes(page) || linksOf(q.id, q.text).some(l => l.page === page)))
+    const changes = await nextChange(k, at), kids = k.inside.get(page) ?? [], from = [...k.pages.values()].filter(q => q.id !== page && q.parent !== page && q.id !== p?.parent && (q.links?.includes(page) || linksOf(q.id, q.text).some(l => l.page === page)))
     const ups = k.up(page)
     const text = h('div.text', { key: 'text', 'data-scroll': true, class: plainly ? 'plainly' : '' }, h('article.column', { key: page },
       p && ups.length ? h('nav.where', { key: 'where', 'aria-label': 'Where this page is' }, ups.map((id, i) => [i ? h('span.faint', ' › ') : null, h('button.link', { onclick: () => go(wayTo('words', id)) }, k.title(id))])) : null,

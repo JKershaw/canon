@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const VERSION = '2.1.2'
+export const VERSION = '2.2.0'
 export const NAME = '@jkershaw/canon'
 export const NEWEST = `npm install -g ${NAME}`
 export const PARTS = ['keeper', 'work', 'window', 'picture', 'workbench']
@@ -44,6 +44,24 @@ function inGit(folder, name) {
 }
 /** What of `.canon/` a git repository gets, where git itself can't be asked (canon/app/keeper/files.md). */
 const KNOWN = /^(answers|matters|stocks|decide|decided|rounds)\.json$|^(stocks|again|light)\/|^builds\/[^/]+\/(job\.json|notes\.md)$/
+
+/**
+ * Which of these files are the pages: every page, what a page leads to or names, also a whole folder, and the finished
+ * code that comes with a pack. Whatever else lies there stays behind.
+ */
+function pagesAmong(folder, names) {
+  const there = names.filter(name => !/^\.canon\//.test(name) && name !== 'canon.json' && !name.split('/').some(part => LITTER.has(part))), pages = there.filter(name => name.endsWith('.md'))
+  const named = new Set(), folders = new Set(pages.filter(name => /^packs\/[^/]+\.md$/.test(name)).map(name => `${name.slice(0, -3)}/`))
+  for (const page of pages) for (const [, link, code] of fs.readFileSync(path.join(folder, page), 'utf8').matchAll(/\]\(([^)\s]+)\)|`([\w.-]+(?:\/[\w.-]+)*\/?)`/g)) {
+    let to = (link ?? code).split('#')[0].split('?')[0]; try { to = decodeURIComponent(to) } catch {}
+    if (!to || /^[a-z][a-z0-9+.-]*:|^\//i.test(to)) continue
+    const at = path.posix.join(path.posix.dirname(page), to).replace(/\/$/, '')
+    named.add(at)
+    // A folder that holds pages of its own is no more than the place where they lie.
+    if (at !== '.' && !pages.some(name => name.startsWith(`${at}/`))) folders.add(`${at}/`)
+  }
+  return there.filter(name => name.endsWith('.md') || named.has(name) || [...folders].some(one => name.startsWith(one)))
+}
 
 /** The nearest project above this part, or null. */
 function projectAbove() {
@@ -85,7 +103,7 @@ export function pack(folder, example) {
     copy(here, 'app', files(here).filter(name => !/^(NOTES\.md|decided\.jsonl|ideas\.jsonl)$/.test(name)))
     // Only the pages, which in the package lie in canon/ itself.
     const from = path.join(top, own.pages)
-    copy(from, 'canon', (inGit(top, own.pages)?.map(name => name.slice(own.pages.length + 1)) ?? files(from)).filter(name => !/^\.canon\//.test(name) && name !== 'canon.json'))
+    copy(from, 'canon', pagesAmong(from, inGit(top, own.pages)?.map(name => name.slice(own.pages.length + 1)) ?? files(from)))
     fs.mkdirSync(path.join(draft, 'canon'), { recursive: true }); fs.writeFileSync(path.join(draft, 'canon', 'canon.json'), JSON.stringify(own.config, null, 2) + '\n')
     const known = path.join(top, '.canon')
     if (isFolder(known)) copy(known, 'canon/.canon', (inGit(top, '.canon')?.map(name => name.slice('.canon/'.length)) ?? files(known)).filter(name => KNOWN.test(name)))

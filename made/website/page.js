@@ -30,12 +30,38 @@
   }
   window.Place = { jump }
 
+  // ---- A phone held sideways, where one bar holds both the ways to the parts and where the reader is
+  const root = document.documentElement, parts = document.querySelector('.jump'), book = document.getElementById('book')
+  const sideways = matchMedia('(max-height: 33.99rem) and (min-width: 30rem) and (max-width: 59.99rem)')
+  function reading() {
+    const r = book.getBoundingClientRect()
+    root.classList.toggle('reading', r.top < innerHeight - 100 && r.bottom > 100)
+  }
+  function fit() {
+    if (!X.crumbs) return
+    root.classList.toggle('onebar', sideways.matches)
+    const way = X.crumbs.querySelector('ol')
+    if (way) way.classList.remove('short')
+    if (!sideways.matches) return
+    // The ways stand at the right end. From where the first begins, and 8 to spare, is theirs.
+    const wide = innerWidth - parts.firstElementChild.getBoundingClientRect().left + 8
+    // With letters so large that hardly anything is left beside the ways, there are two bars.
+    if (innerWidth - wide < 11 * parseFloat(getComputedStyle(root).fontSize)) { root.classList.remove('onebar'); return }
+    root.style.setProperty('--parts', Math.ceil(wide) + 'px')
+    if (way && way.scrollWidth > way.clientWidth) way.classList.add('short')
+    reading()
+  }
+  addEventListener('resize', fit)
+  addEventListener('scroll', reading, { passive: true })
+  if (document.fonts) document.fonts.ready.then(fit)
+
   function arrive(state) {
     const m = /^#\/([^#]*)(?:#(.*))?$/.exec(location.hash)
     let path = null
     if (m) { try { path = decodeURIComponent(m[1]) } catch (e) { path = m[1] } }
     if (m) X.show(path || X.top)
     else X.show((state && state.page) || (X.shown && X.shown()) || X.top)
+    fit()
     document.title = m && X.title ? X.title(path || X.top) + ' · Canon' : 'Canon'
     if (state && typeof state.y === 'number') scrollTo(0, typeof state.from === 'number' ? start() + state.from : state.y)
     else if (m && X.sheet) {

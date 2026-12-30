@@ -46,7 +46,7 @@ function source(written) {
 /** Everything on the shelf of one project. Of two with the same name, the project's own counts. */
 export function onShelf(d, own) {
   const out = new Map(own)
-  for (const page of d.pages.values()) if (isPack(page.id) && page.id.split('/').length === 2) { const id = page.id.slice(6, -3); out.set(id, pack(id, page.text, { kind: 'project', from: source(d.raw.config.packs?.[id]), page: page.id, code: own.get(id)?.code ?? null })) }
+  for (const page of d.pages.values()) if (isPack(page.id) && page.id.split('/').length === 2) { const id = page.id.slice(6, -3); out.set(id, pack(id, page.text, { kind: 'project', from: source(d.raw.config.packs?.[id]) ?? (path.isAbsolute(own.get(id)?.from ?? '') ? own.get(id).from : null), page: page.id, code: own.get(id)?.code ?? null })) }
   return out
 }
 /** The packs that one leads to, by their names. */

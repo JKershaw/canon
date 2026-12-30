@@ -1,0 +1,52 @@
+{
+  "number": 351,
+  "kind": "check",
+  "part": "window",
+  "pages": [
+    "app/window.md",
+    "app/window/log.md",
+    "app/window/words.md",
+    "app/window/served.md",
+    "app/window/evidence.md",
+    "app/window/copy.md"
+  ],
+  "eyes": "lines",
+  "lines": 11,
+  "again": 2,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-29T14:41:18.917Z",
+  "ended": "2026-12-29T14:53:52.346Z",
+  "state": "done",
+  "why": "1 line of 11 came back without an answer, and counts as not tried.",
+  "cost": 1.56,
+  "dollars": 2,
+  "minutes": 549.78,
+  "made_from": {
+    "app/window.md": "e9e88ba0c530e353fe78ca267b8ffa45924237edaec7aae3322ee9bdf9e59624",
+    "app/window/log.md": "aa09bf42f4a447a06f4b3a39ed146f3f039f275a2a0fff8e761e820a76e6934f",
+    "app/window/words.md": "b99db3853eb392a84948c55ac76ccad4d7990bf3b26d89a7482a4af6a5761e43",
+    "app/window/served.md": "9a6c0e1dbded693e96357001600da137e333d49168e40732b0c7aa13fdf838b5",
+    "app/window/evidence.md": "e0e84dc4c6ee3adde52b89867348a8cfae69f462a96629d110783e1ed49f34e9",
+    "app/window/copy.md": "31c5e3e88403834c08d8d5a49876bdc7d45615653c3c7c3f898e9b0fc8160124",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "4ab1766440d21047bfa670600e09d48e8981f4d5f33da9b6ccb90d98853c681f",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/picture": "f7aecb06224ea8de8f3ce9fd953408ee23afa289b62279d7cd73a1b0087c4a32",
+    "parts/workbench": "5d6a7c6017f283d3bbce810d73233ff3be23e139b9e95ecc95fe6b3b93fd3382",
+    "parts/keeper": "d43459b12d61acf3e3b1effda351450583bb53301d90a6858e9f8be84b36d7ff",
+    "parts/work": "2c77555f9f77e069277a530afffbbf42deb33507260a6ac8b8089563a993ea62"
+  },
+  "build": 328,
+  "harbour": {
+    "job": "ee278196-2b16-4796-afea-805e642fd568",
+    "dispatch_id": "27a41615-6b4e-4aac-81f5-8339e4ec9b5f",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  }
+}

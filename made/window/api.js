@@ -78,6 +78,13 @@ export async function act(name, input) {
   forget(null)
   return value
 }
+/** A commit changes no file that the app tells about. So whoever shows how it stands asks for a snapshot, and if that is
+ * another one than the one they have, everything is asked anew. */
+export async function retake() {
+  if (copy || !answers.has('review {}')) return
+  const old = await answers.get('review {}').catch(() => null), fresh = await ask('review').catch(() => null)
+  if (old?.snapshot && fresh?.snapshot && old.snapshot.id !== fresh.snapshot.id) { answers.clear(); tell(['all']) }
+}
 /** Something was done here, so what was known before may not hold. */
 export function forget(names) {
   if (!names) answers.clear()

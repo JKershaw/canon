@@ -174,7 +174,7 @@ function tellSettings(ctx, { workers, messages, found }) {
 
 // ---- taking it away
 
-const OWN = ['projects.json', 'settings.json', 'agreed.json', 'places.json', 'running', 'repositories', 'packs', 'work', 'printed', 'last-pages', 'lock']
+const OWN = ['projects.json', 'settings.json', 'agreed.json', 'places.json', 'running', 'repositories', 'packs', 'work', 'printed', 'last-pages', 'found-pages', 'lock']
 /** Also what a write or a lock that was broken off left beside one of them. */
 const DRAFT = /^\.?(projects|settings|agreed|places)\.json\.\d+|^lock\.(\d+\.|break$)/
 function size(at) { const one = fs.lstatSync(at, { throwIfNoEntry: false }); return !one ? 0 : one.isDirectory() ? fs.readdirSync(at).reduce((sum, name) => sum + size(path.join(at, name)), 0) : one.size }
@@ -189,7 +189,7 @@ export async function remove(ctx) {
   const names = ours(); out.bytes = names.reduce((sum, name) => sum + size(path.join(home, name)), 0)
   let deleted = !names.length
   if (names.length) {
-    t.tell(`What Canon has kept for itself is in ${home}, and takes ${room(out.bytes)}: the list of projects, your settings, budgets, what you agreed to, and what it has fetched.`)
+    t.tell(`What Canon has kept for itself is in ${home}, and takes ${room(out.bytes)}: the list of projects, your settings, budgets, what you agreed to, earlier versions of pages, and what it has fetched.`)
     if (!options.yes && !t.person) throw new Wrong('bad_input', `Nothing was deleted, because nobody has agreed to that yet.${out.ended.length ? ' The app has ended for every project.' : ''}`, `If it is all right: ${ctx.again('--yes')}`, { missing: ['yes'], ...out })
     if (options.yes || await t.yes('Delete it?')) { for (const name of names) { fs.rmSync(path.join(home, name), { recursive: true, force: true }); out.deleted.push(path.join(home, name)) } try { fs.rmdirSync(home) } catch {} deleted = true; t.say('It is deleted.'); if (fs.existsSync(home)) t.say(`${home} holds something that isn't Canon's, and that stays.`) } else t.say('It stays where it is.')
   } else t.say(`Canon has kept nothing for itself in ${home}.`)

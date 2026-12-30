@@ -1,9 +1,9 @@
 // What somebody hears: the first sentences, the next step, what waits for the owner, what came true, and taking stock
 // (canon/app/keeper/standing.md, canon/app/work/decide.md, canon/app/window.md). All of it is worked out without an AI.
-import { many, listed, plain, short, about, day, Count, capital, money, words, bareWords } from './util.js'
+import { many, listed, plain, short, about, day, Count, capital, money, words, bareWords, ended } from './util.js'
 import { RUNNING, isOwner } from './state.js'
 import { together, cents, minutesOf } from './price.js'
-import { OPEN } from './proposals.js'
+import { OPEN, fromOf } from './proposals.js'
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 const sinceWhen = iso => { const ago = Date.now() - Date.parse(iso); return ago < 6 * 86400000 ? DAYS[new Date(iso).getDay()] : day(iso, ago > 300 * 86400000) }
@@ -27,7 +27,8 @@ export function telling(c) {
   const weight = line => (line.matters ? 0 : line.firm ? 1 : 2)
   const wrongLines = see => s.allLines.filter(line => line.kind === 'not_true' && see(line) && !s.setAside(line)).sort((a, b) => weight(a) - weight(b))
   const openLines = see => s.parts.flatMap(part => part.state === 'never_built' || part.state === 'unknown' ? [] : part.due.filter(see))
-  const isBuilt = s.parts.some(part => part.build)
+  // Software of one's own that somebody has answered about is as good as built.
+  const isBuilt = s.parts.some(part => part.build || part.own && part.lines.some(line => line.list.length))
 
   // ---- decide
 
@@ -161,14 +162,14 @@ export function telling(c) {
     const failed = raw.jobs.findLast(job => ['failed', 'cut_off'].includes(job.state) && ['build', 'check', 'sort', 'read'].includes(job.kind) && c.here(job.number) && (!page || page === d.first || s.part(job.part)?.lines.some(see)))
     if (failed && !busy.has(failed.part) && !raw.jobs.some(job => job.number > failed.number && job.kind === failed.kind && job.part === failed.part) && !(c.about.looked && Date.parse(c.about.looked) > Date.parse(failed.ended ?? failed.started))) {
       const { usual } = c.price({ kind: failed.kind, part: failed.part, lines: failed.lines, anew: failed.from == null })
-      return step(`${{ build: 'Building', check: 'Trying', sort: 'Going through what came of', read: 'Reading' }[failed.kind]} ${failed.part ? nameOf(failed.part) : 'the pages'} ${failed.state === 'cut_off' ? 'was cut off' : 'failed'}${failed.why ? `: ${short(failed.why, 160)}` : ''}. Try again what is left of it.${costSays(usual)}`, 'Try again', { offer: { kind: failed.kind, failed: failed.number } }, usual)
+      return step(`${ended(`${{ build: 'Building', check: 'Trying', sort: 'Going through what came of', read: 'Reading' }[failed.kind]} ${failed.part ? nameOf(failed.part) : 'the pages'} ${failed.state === 'cut_off' ? 'was cut off' : 'failed'}${failed.why ? `: ${short(failed.why, 160)}` : ''}`)} Try again what is left of it.${costSays(usual)}`, 'Try again', { offer: { kind: failed.kind, failed: failed.number } }, usual)
     }
     const unopened = s.parts.filter(part => part.build && part.build.worker != null && !part.build.opened && part.state !== 'changed' && partIn(part) && !busy.has(part.name))
     if (unopened.length) return step(`${capital(begin(unopened.map(part => part.name)))} ${unopened.length === 1 ? 'is' : 'are'} built. Open ${unopened.length === 1 ? 'it' : 'the first one'}.`, 'Open it', { open: unopened[0].name })
     const asks = waiting().filter(one => !page || page === d.first || one.about.some(place => place.text ? see(place) : see({ page: place.page })))
-    if (asks.length) return step(`${asks.length === 1 ? `This is yours to decide: ${short(asks[0].text, 140)}` : `${capital(short(asks[0].text, 120))}: that and ${many(asks.length - 1, 'other thing')} ${asks.length === 2 ? 'are' : 'are'} yours to decide`}. Look at ${asks.length === 1 ? 'it' : 'them'}.`.replace('?.', '?'), 'Look at it', { show: 'decide' })
+    if (asks.length) return step(`${ended(asks.length === 1 ? `This is yours to decide: ${short(asks[0].text, 140)}` : `${capital(short(asks[0].text, 120))}: that and ${many(asks.length - 1, 'other thing')} are yours to decide`)} Look at ${asks.length === 1 ? 'it' : 'them'}.`, 'Look at it', { show: 'decide' })
     const could = raw.known.proposals.filter(one => OPEN.includes(one.state) && one.lines.some(line => line.out == null && see(line)))
-    if (could.length) { const n = could.reduce((sum, one) => sum + one.lines.filter(line => line.out == null).length, 0); return step(`${n === 1 ? 'A changed line is' : 'Changed lines are'} proposed: ${short(could[0].name, 100)}${could.length > 1 ? `, and ${many(could.length - 1, 'other proposal')}` : ''}. Read ${n === 1 ? 'it' : 'them'}.`, 'Read the lines', { show: 'proposed' }) }
+    if (could.length) { const n = could.reduce((sum, one) => sum + one.lines.filter(line => line.out == null).length, 0); return step(`${n === 1 ? 'A changed line is' : 'Changed lines are'} proposed: ${ended(`${short(could[0].name, 100)}${could.length > 1 ? `, and ${many(could.length - 1, 'other proposal')}` : ''}`)} Read ${n === 1 ? 'it' : 'them'}.`, 'Read the lines', { show: 'proposed' }) }
     if (c.fresh.pages.length || c.fresh.lines.some(see)) return step(`Since you last looked, ${what(c.fresh)}. See what is different.`, 'Show what is new', { show: 'changes' })
     const work = s.parts.filter(part => part.name !== '*' && !busy.has(part.name) && (part.state === 'changed' || part.state === 'never_built') && partIn(part))
     if (work.length && ownParts(work)) { const ways = twoWays(work); return step(`Something in ${some(work.map(part => part.name))} isn't as the pages say. ${ways.text}`, 'Go on from yours', { offer: { kind: 'round', parts: work.map(part => part.name), change: true } }, ways.usual) }
@@ -279,12 +280,18 @@ export function telling(c) {
 
   // ---- this project in the log
 
+  const KIND = { said: 'what somebody said', tickets: 'tickets', sort: 'what a check found', read: 'somebody who read the pages', pages: 'other pages' }
+  function cameFrom(one) {
+    const from = fromOf(one)
+    return from ? `It came from ${lower(short(from.name, 90) || (KIND[from.kind] ?? 'somebody'))}` : 'Somebody proposed it'
+  }
+
   function row() {
     const wrong = wrongLines(() => true), waits = []
     if (c.kind === 'described' && !c.looking) {
-      for (const line of wrong.filter(line => line.matters)) waits.push({ text: short(bareWords(line.text), 200), from: `It isn't true, and it matters most: ${short(line.matters, 90)}.`, usual: line.mend ? c.price({ kind: 'build', part: line.part, lines: 1, anew: false }).usual : null, to: goTo(line), matters: true })
+      for (const line of wrong.filter(line => line.matters)) waits.push({ text: short(bareWords(line.text), 200), from: ended(`It isn't true, and it matters most: ${short(line.matters, 90)}`), usual: line.mend ? c.price({ kind: 'build', part: line.part, lines: 1, anew: false }).usual : null, to: goTo(line), matters: true })
       for (const one of waiting()) if (!one.about.some(place => waits.some(other => other.to?.go === `${place.page}:${place.number}`))) waits.push({ text: short(one.text, 200), from: { not_true: 'Somebody tried it, and it isn\'t so', cannot_tell: 'Nobody but you can tell', said: 'It comes from what somebody said', round: 'It came of the last work' }[one.kind] ?? 'It is yours to decide', usual: null, to: { show: 'decide' }, matters: false })
-      for (const one of raw.known.proposals.filter(one => OPEN.includes(one.state))) waits.push({ text: short(one.about ?? one.name, 200), from: one.from ? `It came from ${lower(short(typeof one.from === 'string' ? one.from : one.from.name ?? 'somebody', 90))}` : 'Somebody proposed it', usual: null, to: { show: 'proposed' }, matters: false })
+      for (const one of raw.known.proposals.filter(one => OPEN.includes(one.state))) waits.push({ text: short(one.about ?? one.name, 200), from: cameFrom(one), usual: null, to: { show: 'proposed' }, matters: false })
     }
     const proposed = raw.known.proposals.filter(one => [...OPEN, 'making'].includes(one.state)).reduce((sum, one) => sum + one.lines.filter(line => line.out == null).length, 0)
     const work = s.parts.filter(part => part.state === 'changed'), never = c.kind !== 'described' || s.parts.every(part => ['never_built'].includes(part.state))
@@ -295,9 +302,11 @@ export function telling(c) {
     const working = [...running, ...failed].map(job => ({ number: job.number, kind: job.kind, part: job.part ?? null, state: job.state, started: job.started ?? null, why: job.why ?? null, round: job.round ?? null, usual_minutes: c.price({ kind: job.kind, part: job.part, lines: job.lines, anew: job.from == null, eyes: job.eyes ?? 'lines' }).usual_minutes }))
     const week = Date.now() - 7 * 86400000, came = []
     for (const line of s.allLines) if (line.kind === 'true' && Date.parse(line.when) > week) {
-      const was = line.list.slice(0, line.list.indexOf(line.shown)).findLast(one => one.entry !== line.shown.entry)
-      const wished = raw.known.proposals.some(one => one.state === 'made' && one.lines.some(other => other.page === line.page && other.text === line.text))
-      if ((was && was.entry.answer !== true) || wished) came.push({ when: line.when, text: plain(bareWords(line.text)) })
+      // Since when it has been true without a break: one that is only tried again didn't come true again.
+      let i = line.list.indexOf(line.shown)
+      while (i > 0 && line.list[i - 1].entry.answer === true && !line.list[i - 1].entry.accepted) i--
+      const since = line.list[i]?.entry.when ?? line.when
+      if (Date.parse(since) > week) came.push({ when: since, text: plain(bareWords(line.text)) })
     }
     came.sort((a, b) => Date.parse(b.when) - Date.parse(a.when))
     const times = [...raw.jobs.map(job => job.ended ?? job.started), c.about.changed].filter(Boolean).map(iso => Date.parse(iso)).filter(n => !isNaN(n))

@@ -22,7 +22,7 @@ export const cents = n => Math.round(n * 100) / 100
 export const down = n => Math.floor(n * 100 + 1e-6) / 100
 export const listed = list => list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`
 export const many = (n, one, more = one + 's') => `${n} ${n === 1 ? one : more}`
-export const money = n => n == null ? 'an amount that isn\'t known' : n > 0 && n < 0.01 ? 'less than a cent' : n < 1 && n > 0 ? `${Math.round(n * 100)} cents` : Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`
+export const money = n => n == null ? 'an amount that isn\'t known' : n > 0 && n < 0.01 ? 'less than a cent' : n < 1 && n > 0 ? many(Math.round(n * 100), 'cent') : Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`
 export const capital = text => text ? text[0].toUpperCase() + text.slice(1) : text
 export const short = (text, most = 160) => { const said = flat(text); return said.length <= most ? said : said.slice(0, most).replace(/\s+\S*$/, '') + '…' }
 export const stop = text => /[.!?…]$/.test(text.trim()) ? text.trim() : text.trim() + '.'

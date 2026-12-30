@@ -3,11 +3,13 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { Refusal, hash, now, day } from './util.js'
-import { gitIn, hasGit, addressOf, hidden } from './git.js'
+import { gitIn, hasGit, addressOf, hidden, stampOf, blobs } from './git.js'
 import { commitReader, fromTree, oldWords } from './load.js'
 import { writeWhole, readText, isFolder, locked, filesIn, read, readJson } from './store.js'
 
 export const CANON = 'https://github.com/JKershaw/canon'
+/** What the package is called, and so how the app says who it is when it asks GitHub. */
+export const NAME = '@jkershaw/canon'
 const HOUR = 3600000
 
 /** One repository. `source()` gives what `load` reads, or refuses with why it can't be had. */
@@ -17,8 +19,8 @@ export function repository({ home, address, branch = null, shelf = null }) {
   const about = () => { try { return JSON.parse(readText(note, '{}')) } catch { return {} } }
   const keep = changes => { try { writeWhole(note, JSON.stringify({ ...about(), address, ...changes }, null, 2) + '\n', 0o600, 0o700) } catch (error) { if (!['EROFS', 'EACCES', 'EPERM'].includes(error.code)) throw error } }
   const isGitHub = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)$/.exec(address)
-  const old = oldWords({ git })
-  let last = null, checked = false, hub = null
+  const old = oldWords({ git, state: () => stampOf(folder, { bare: true }) })
+  let last = null, checked = false, hub = null, seen = null
 
   async function fetchGit() {
     fs.mkdirSync(folder, { recursive: true, mode: 0o700 })
@@ -27,7 +29,6 @@ export function repository({ home, address, branch = null, shelf = null }) {
     const usual = /^ref: refs\/heads\/(\S+)\tHEAD/m.exec(said)?.[1] ?? null
     // Only what git keeps is fetched: no files are put anywhere, and no other repository inside it is looked at.
     await git.run(['fetch', '--quiet', '--prune', '--no-tags', '--no-recurse-submodules', '--no-write-fetch-head', address, '+refs/heads/*:refs/heads/*'], { minutes: 20 })
-    old.forget()
     return { usual }
   }
   /** Gets the newest. `pressed` is true if somebody asked for it, and otherwise a failure less than an hour old still holds. */
@@ -60,14 +61,17 @@ export function repository({ home, address, branch = null, shelf = null }) {
   }
   async function source() {
     if (!checked) { checked = true; const known = about(); if (!(known.fetched && process.env.CANON_NO_FETCH)) await fetchNow() }
-    if (last) return last
     const known = about()
+    // Somebody else may have fetched meanwhile, such as a command that opened it beside the app.
+    if (known.fetched !== seen) { seen = known.fetched; last = null }
+    if (last) return last
     if (await hasGit() && fs.existsSync(path.join(folder, 'HEAD'))) {
       const at = await head()
       if (at) {
         last = await commitReader(git, at.rev, '')
         const files = last
         last.data = async one => { const data = await git.may(['cat-file', 'blob', `${at.rev}:${one}`], { raw: true }); return files.names.includes(one) ? data : null }
+        last.data.many = async list => blobs(git, list.filter(one => files.names.includes(one)).map(one => [one, `${at.rev}:${one}`]))
         last.branch = at.branch; last.when = (await git.may(['log', '-1', '--format=%cI', at.rev]))?.trim() ?? null
       }
     } else if (isGitHub && !await hasGit()) last = await github().source().catch(error => { keep({ failed: now(), said: hidden(error.message), next: error.next }); return null })
@@ -92,7 +96,7 @@ export function fromGitHub({ owner, repo, folder, branch, about, keep }) {
     const until = about().until
     if (until && Date.parse(until) > Date.now()) throw enough(until)
     let answer
-    try { answer = await fetch(url, { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'canon-app' }, signal: AbortSignal.timeout(30000) }) } catch (error) { throw new Refusal('failed', `GitHub couldn't be reached: ${error.cause?.message ?? error.message}`, 'Look whether this computer is online, and get the newest again.') }
+    try { answer = await fetch(url, { headers: { Accept: 'application/vnd.github+json', 'User-Agent': NAME }, signal: AbortSignal.timeout(30000) }) } catch (error) { throw new Refusal('failed', `GitHub couldn't be reached: ${error.cause?.message ?? error.message}`, 'Look whether this computer is online, and get the newest again.') }
     if ((answer.status === 403 || answer.status === 429) && answer.headers.get('x-ratelimit-remaining') === '0') { const at = new Date(Number(answer.headers.get('x-ratelimit-reset')) * 1000).toISOString(); keep({ until: at }); throw enough(at) }
     if (answer.status === 404) throw new Refusal('not_found', `GitHub knows no project ${owner}/${repo}, or it is private.`, 'Look whether the name is right. A private one can be had with `git`, which is signed in as you are.')
     if (!answer.ok) throw new Refusal('failed', `GitHub answered with ${answer.status}.`, 'Try it again in a while.')
@@ -105,7 +109,7 @@ export function fromGitHub({ owner, repo, folder, branch, about, keep }) {
     const key = `raw ${rev} ${name}`, file = path.join(folder, 'github', hash(key))
     const known = read(file)
     if (known) return known
-    const answer = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${rev}/${name.split('/').map(encodeURIComponent).join('/')}`, { headers: { 'User-Agent': 'canon-app' }, signal: AbortSignal.timeout(30000) })
+    const answer = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${rev}/${name.split('/').map(encodeURIComponent).join('/')}`, { headers: { 'User-Agent': NAME }, signal: AbortSignal.timeout(30000) })
     if (answer.status === 404) return null
     if (!answer.ok) throw new Refusal('failed', `GitHub answered with ${answer.status} for ${name}.`, 'Try it again in a while.')
     const data = Buffer.from(await answer.arrayBuffer())

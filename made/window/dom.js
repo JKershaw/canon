@@ -105,6 +105,10 @@ export const list = a => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', '
 export const stop = s => { s = String(s ?? '').trim(); return !s || /[.!?…]["”’)]*$/.test(s) ? s : s + '.' }
 export const cut = (s, n = 90) => s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') + '…'
 export const money = n => typeof n !== 'number' ? 'not known' : n && n < 1 ? `${Math.max(1, Math.round(n * 100))} ${Math.round(n * 100) <= 1 ? 'cent' : 'cents'}` : `$${n.toFixed(n % 1 >= .005 && n < 20 ? 2 : 0)}`
+/** After a sum in which something isn't known: how many (canon/app/work/money.md). */
+export const without = n => n ? `, without ${few(n)} that nobody knows` : ''
+/** How many of these pieces of work told no cost. */
+export const untold = jobs => jobs.filter(j => typeof j.cost !== 'number').length
 /** What it usually costs first, and the most it can cost. */
 export const price = o => typeof o?.usual === 'number' ? `about ${money(o.usual)}` : typeof o?.dollars === 'number' ? `at most ${money(o.dollars)}` : ''
 export const withPrice = (words, o) => { const p = price(o); return p ? `${words}, ${p}` : words }

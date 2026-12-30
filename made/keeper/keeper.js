@@ -27,6 +27,8 @@ export async function keeper(options = {}) {
   const change = changing(core), use = using(core, change), asks = asksOf(core), dos = dosOf(core, change, use, asks), calls = callsOf(core, change, use, asks)
   // What was cut off in the middle is cleared up before anything is read.
   if (!core.looking) await core.read()
+  // The newest is fetched when it is opened. If it can't be had, whoever asks for something hears why.
+  else await core.read().catch(() => {})
   // Nothing is new when a project is opened for the first time.
   if (!isObject(core.aboutMe()?.seen?.pages)) await perhaps(async () => { const v = await core.current().catch(() => null); if (v?.d.first) { const seen = await core.seenNow(v); await core.me.noteProject(core.place, core.branch, old => isObject(old.seen?.pages) ? null : { seen }) } })
 
@@ -46,6 +48,7 @@ export async function keeper(options = {}) {
     })
   }
   await findChanged()
+  if (!core.looking && core.aboutMe() && !core.aboutMe().known) await perhaps(async () => { const told = await core.told().catch(() => null); if (told) await core.remember({ ...told.tell.row(), place: core.place, looking: false }) })
 
   // ---- news
 

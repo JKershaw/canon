@@ -2,7 +2,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import os from 'node:os'
-import { Refusal, hash, now, isObject, flat, words, listed, money, capital, inside } from './util.js'
+import crypto from 'node:crypto'
+import { Refusal, hash, now, isObject, flat, words, listed, money, capital, inside, scrubbed } from './util.js'
 import { isFolder, readText, writeWhole, filesIn } from './store.js'
 import { relink, unlink, namePack, target, lineWith, beside, write as writeLines } from './pages.js'
 import { describe, parsed, packId, isPack } from './describe.js'
@@ -175,7 +176,7 @@ export function dos(core, change, use, asks) {
       const row = parts.flatMap(part => [...part.since.rows, ...part.since.others]).find(row => row.page === one.page && row.is === one.text)
       if (!row) throw bad(`Line ${line} reads as it did when it was built, as far as is known.`, 'Only a line that was changed can mean the same as before.')
       if (row.was === null) throw bad(`Line ${line} is new, so there is nothing that it could mean the same as.`, 'If the software does it already, have it checked.')
-      if (fits) { const rest = (() => { let rest = false; for (const part of parts) { const all = [...part.since.rows, ...part.since.others].filter(other => other.page === one.page), build = part.build; if (!build || !isObject(build.made_from) || !(one.page in build.made_from)) continue; if (all.some(other => other !== row && !(other.is === row.is && other.was === row.was)) || part.since.lost.includes(one.page)) { if (all.length) rest = true; continue } const job = change.job(w, build.number); job.also_fits = { ...job.also_fits, [one.page]: w.d.pages.get(one.page).hash } } return rest })(); return { fits: true, needs: rest ? 'build' : 'check', besides: rest } }
+      if (fits) { const rest = (() => { let rest = false; for (const part of parts) { const all = [...part.since.rows, ...part.since.others].filter(other => other.page === one.page), build = part.build; if (!build || !isObject(build.made_from) || !(one.page in build.made_from)) continue; const other = all.some(other => other !== row && !(other.is === row.is && other.was === row.was)) || part.since.lost.includes(one.page); if (other && all.length) rest = true; const job = change.job(w, build.number); if (!other) job.also_fits = { ...job.also_fits, [one.page]: w.d.pages.get(one.page).hash }; job.same = [...job.same ?? [], { page: one.page, was: row.was, is: one.text }] } return rest })(); return { fits: true, needs: rest ? 'build' : 'check', besides: rest } }
       change.same(w, [{ page: one.page, was: row.was, is: one.text }])
       return { same: true, was: row.was }
     })
@@ -214,7 +215,7 @@ export function dos(core, change, use, asks) {
         texts.set(`packs/${id}.md`, pack.text)
         if (pack.code && isFolder(pack.code)) for (const file of filesIn(pack.code)) w.changes.write(at(w.raw.folder, 'packs', id, file), fs.readFileSync(path.join(pack.code, file)))
         w.changes.write(path.join(root, 'packs', `${id}.md`), pack.text)
-        config[id] = pack.from ?? CANON
+        if (path.isAbsolute(pack.from ?? '')) delete config[id]; else config[id] = pack.from ?? CANON
       }
       for (const part of goals) {
         const page = part.page, there = d.pages.has(link) || texts.has(link), way = path.posix.relative(path.posix.dirname(page), link)
@@ -451,8 +452,8 @@ export function dos(core, change, use, asks) {
     const snapshot = await asks.snapshotOf(v)
     return write(async w => {
       const number = change.next(w, 'stock'), when = now()
-      w.save('stocks', { ...w.known.stocks, stocks: [...w.known.stocks.stocks, { number, name: words(input.name) ?? String(number), when, revision: snapshot.snapshot.revision, can: input.can ?? usual.can, wrong: input.wrong ?? usual.wrong, unknown: input.unknown ?? usual.unknown, why: input.why ?? usual.why, cost: usual.cost, open: usual.open.map(({ page, text, sort, answer }) => ({ page, line: text, sort, ...(answer !== undefined ? { answer } : {}) })) }] })
-      w.changes.json(path.join(root, 'stocks', `${number}.json`), snapshot)
+      w.save('stocks', { ...w.known.stocks, stocks: [...w.known.stocks.stocks, { number, name: words(input.name) ?? String(number), when, revision: snapshot.snapshot.revision, can: input.can ?? usual.can, wrong: input.wrong ?? usual.wrong, unknown: input.unknown ?? usual.unknown, why: input.why ?? usual.why, cost: usual.cost, open: usual.open.map(({ page, text, sort }) => ({ page, line: text, sort })) }] })
+      w.changes.json(path.join(root, 'stocks', `${number}.json`), scrubbed(snapshot, ['saw', 'why', 'basis', 'text_of_decision'], core.cleaned))
       return { number }
     })
   }
@@ -494,6 +495,13 @@ export function dos(core, change, use, asks) {
       input = { name: `The pages in ${path.basename(input.pages)}`, ...input }
     }
     return write(async w => {
+      // Other pages from the same place take the place of what was proposed from there and still waits.
+      const old = input.number == null && input.pages !== undefined ? w.known.proposals.findLast(one => one.state === 'waits' && one.from?.kind === 'pages' && one.from.name === from.name) : null
+      if (old) {
+        const done = propose(w.d, [], { ...input, lines, from })
+        w.save('proposals', w.known.proposals.map(one => one === old ? { ...done.list[0], number: old.number } : one))
+        return { number: old.number }
+      }
       const done = propose(w.d, w.known.proposals, { ...input, lines, from })
       if (input.number == null) { const n = change.next(w, 'proposal'); if (n !== done.number) { done.list.at(-1).number = n; done.number = n } }
       w.save('proposals', done.list)
@@ -536,13 +544,20 @@ export function dos(core, change, use, asks) {
     await core.poke(['folders'])
     return { place: fs.realpathSync(goal) }
   }
-  async function copy({ name } = {}) {
+  /** Pressed twice, or called twice at once, it is one copy. */
+  const copying = new Map()
+  function copy(input = {}) {
+    const key = words(input.name) ?? ''
+    if (!copying.has(key)) copying.set(key, copyNow(input).finally(() => copying.delete(key)))
+    return copying.get(key)
+  }
+  async function copyNow({ name } = {}) {
     if (!looking) throw bad('This project is yours already, so it needs no copy.', 'Work on it where it is.')
     const raw = await core.repo.source(), own = words(name) ?? slug(place.split(/[/:]/).at(-1).replace(/\.git$/, ''))
     if (/[\\/\0]/.test(own) || ['.', '..'].includes(own)) throw bad('A folder needs a name without a slash.', 'Give another one.')
     let goal = path.join(os.homedir(), own)
     if (fs.existsSync(goal)) { if (name) throw bad(`There is something called ${own} in the home folder already.`, 'Choose another name.'); let n = 2; while (fs.existsSync(`${goal}-${n}`)) n++; goal = `${goal}-${n}` }
-    const draft = `${goal}.${process.pid}.tmp`
+    const draft = `${goal}.${process.pid}-${crypto.randomUUID().slice(0, 8)}.tmp`
     let says
     try {
       if (raw.kind === 'commit' && raw.rev !== 'shelf' && await hasGit() && fs.existsSync(path.join(core.repo.folder, 'HEAD'))) {
@@ -556,7 +571,7 @@ export function dos(core, change, use, asks) {
         says = 'The copy holds everything as it is now, without the history.'
       }
       fs.renameSync(draft, goal)
-    } catch (error) { fs.rmSync(draft, { recursive: true, force: true }); throw error }
+    } catch (error) { fs.rmSync(draft, { recursive: true, force: true }); if (['ENOTEMPTY', 'EEXIST'].includes(error.code)) throw bad(`There is something called ${path.basename(goal)} in the home folder already.`, 'Choose another name.'); throw error }
     goal = fs.realpathSync(goal)
     await perhaps(async () => { await me.notePlace(goal, { forgotten: null }); await me.noteProject(goal, null, { name: path.basename(goal), opened: now() }, { add: true }) })
     await core.poke(['projects'])

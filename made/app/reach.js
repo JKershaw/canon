@@ -1,6 +1,6 @@
 // How a command gets at Asking and doing: from the app if it is running for this project, and otherwise from the Keeper,
 // or by starting the app if there is work to be done (canon/app/command.md, "For every command").
-import { spawn } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import os from 'node:os'
@@ -47,6 +47,8 @@ const WORK = { ask: ['offer'], do: ['start', 'say', 'take', 'make', 'stop', 'ref
 export function reach({ place, branch = null, apart = false }) {
   const given = isAddress(place) ? place : path.resolve(place.replace(/^~(?=$|[\\/])/, os.homedir()))
   let there = null, looked = false, k = null, temp = null, at = given
+  // To have it explained changes nothing, so it is also had where all else is refused (canon/app/keeper/projects.md).
+  const explaining = new Set(), explains = (name, input) => name === 'offer' ? input.kind === 'explain' : name === 'start' && explaining.has(input.offer)
   const self = {
     branch, home: homeOf(), get place() { return k?.place ?? at }, get running() { return there }, get looking() { return k?.looking ?? isAddress(at) },
     async keeper() {
@@ -77,8 +79,8 @@ export function reach({ place, branch = null, apart = false }) {
       there = await start(at, branch, self)
       return there
     },
-    async ask(name, input = {}) { if (HANDS.includes(name)) await hands(); const s = WORK.ask.includes(name) ? await self.app() : await self.find() ?? await self.keeper(); return s.ask(name, input) },
-    async do(name, input = {}) { if (HANDS.includes(name)) await hands(); const s = WORK.do.includes(name) ? await self.app() : await self.find() ?? await self.keeper(), out = await s.do(name, input); if (apart && name === 'first' && s === k && k.looking) keepFirst(temp, k.place, branch); return out },
+    async ask(name, input = {}) { if (HANDS.includes(name) && !explains(name, input)) await hands(); const s = WORK.ask.includes(name) ? await self.app() : await self.find() ?? await self.keeper(), out = await s.ask(name, input); if (name === 'offer' && input.kind === 'explain') explaining.add(out.offer); return out },
+    async do(name, input = {}) { if (HANDS.includes(name) && !explains(name, input)) await hands(); const s = WORK.do.includes(name) ? await self.app() : await self.find() ?? await self.keeper(), out = await s.do(name, input); if (apart && name === 'first' && s === k && k.looking) keepFirst(temp, k.place, branch); return out },
     said: null,
     /** Forgets what was found, so that it is looked for again. */
     again() { there = null; looked = false; k = null },
@@ -91,6 +93,32 @@ export function reach({ place, branch = null, apart = false }) {
   }
   const hands = async () => { await self.keeper(); if (self.looking) throw new Wrong('looking', 'This project is only for looking, so nothing can be built, tried or started in it.', 'Make a copy of your own, and work on that: canon copy --in ' + JSON.stringify(at).slice(1, -1)) }
   return self
+}
+
+/**
+ * Work's offers as they would be without the budget, for what has to be shown or found out although the money isn't
+ * enough. An offer starts nothing. But Work sets things in order when it begins, so it gets a copy of the project and of
+ * what is known about this person, and neither the list of tickets nor the rounds, on which it would act.
+ */
+export async function unbudgeted(s) {
+  const place = String(s.place), folder = fs.mkdtempSync(path.join(os.tmpdir(), 'canon-offer-')), home = path.join(folder, 'home')
+  let k = null, work = null
+  const end = async () => { await work?.end().catch(() => {}); await k?.end().catch(() => {}); fs.rmSync(folder, { recursive: true, force: true }) }
+  try {
+    let top = place; try { top = fs.realpathSync(execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: place, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()) } catch {}
+    // The folder keeps its name, because a project can be called after it.
+    const whole = path.join(folder, path.basename(top) || 'project'), copy = path.join(whole, path.relative(top, place))
+    const left = new Set(['node_modules', 'lock', 'tickets.json', 'rounds.json']), filter = from => !left.has(path.basename(from)) && !fs.lstatSync(from).isSymbolicLink()
+    fs.cpSync(place, copy, { recursive: true, filter })
+    if (top !== place && isFolder(path.join(top, '.git'))) fs.cpSync(path.join(top, '.git'), path.join(whole, '.git'), { recursive: true, filter })
+    fs.mkdirSync(home, { recursive: true })
+    for (const name of ['projects.json', 'settings.json', 'agreed.json', 'packs']) if (fs.existsSync(path.join(s.home, name))) fs.cpSync(path.join(s.home, name), path.join(home, name), { recursive: true })
+    const { budget, ...mine } = readJson(path.join(s.home, 'places.json'), {})?.[place] ?? {}
+    fs.writeFileSync(path.join(home, 'places.json'), JSON.stringify({ [fs.realpathSync(copy)]: mine }))
+    k = await (await part('keeper')).keeper({ place: copy, home, shelf: shelf() })
+    work = await (await part('work')).service({ keeper: k, place: copy, home, shelf: shelf(), window: [] })
+    return { ask: input => work.ask('offer', input), end }
+  } catch (error) { await end(); throw error }
 }
 
 /** Starts the app for one project in the background, where it goes on when this command has ended. */

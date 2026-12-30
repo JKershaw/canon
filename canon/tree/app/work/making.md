@@ -44,7 +44,7 @@ Somebody only reads all the pages. It costs little and finds most of the gaps.
 ## Building
 
 - Whether a part is [changed or made anew](../keeper/due.md#changed-or-made-anew) is said before, and why.
-- Parts that don't need each other are built at the same time. One that needs another waits for it.
+- Parts are built at the same time, as many as [the limit](money.md#limits) lets. One that needs another waits for it only when that one isn't there yet. One that is only being changed is there and stays in use meanwhile, and what the pages say about how the two meet is enough. So ten parts that are all there and use each other are changed side by side.
 - A part can be built by several builders at once. Then each is tried, and the best one is taken.
 - **Whoever changes a part hears all that was seen.** Beside the old and the new words they get every line of the part that isn't true, with what was seen there and by whom. That includes a line whose words have changed since, with the words that it had then, and what a check found that nobody has answered yet. What was seen at one line is never told as if it had been seen at another.
 - If something that was seen is left out all the same, the app says before it asks which line that is and why. A line that the owner has accepted is left out without a word.

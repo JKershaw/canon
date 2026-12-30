@@ -36,7 +36,7 @@
     "parts/keeper": "e3991427c8849d14d51fa8b311584e4be48f83dc525be7a9057bc19b71b0f0ba",
     "parts/workbench": "c0ed10b1e1dc286ffc8f1f48034f20e1a90c6be2a0306c3a2fbca7ca050997c0"
   },
-  "in_use": true,
+  "in_use": false,
   "packs": [
     {
       "name": "clear-picture",
@@ -84,5 +84,13 @@
   "tests": {
     "passed": true,
     "not_ok": []
-  }
+  },
+  "extra": true,
+  "was_in_use": "2026-12-30T00:24:06.142Z",
+  "used": [
+    [
+      "2026-12-28T07:30:02.102Z",
+      "2026-12-30T00:24:06.142Z"
+    ]
+  ]
 }

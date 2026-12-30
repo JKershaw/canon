@@ -137,7 +137,7 @@ export function calls(core, change, use, asks) {
       one.files = hashOf(madeFiles(spare))
       w.changes.swap(spare, jobAt(number, 'made'))
       const notes = readText(path.join(made, 'NOTES.md'))
-      if (notes !== null) w.changes.write(jobAt(number, 'notes.md'), notes)
+      if (notes !== null) w.changes.write(jobAt(number, 'notes.md'), core.cleaned(notes))
       const lines = readText(path.join(String(folder), 'lines.json'))
       if (lines !== null) { try { JSON.parse(lines); w.changes.write(jobAt(number, 'lines.json'), lines) } catch {} }
       // The packs that it used, and which of them it chose by itself.
@@ -349,7 +349,8 @@ export function calls(core, change, use, asks) {
   async function round(given) {
     core.writable()
     return write(async w => {
-      const number = given.round ?? change.next(w, 'round'), old = w.known.rounds.find(one => one.round === number), next = { ...(old ?? { round: number, parts: [], dollars: null, spent: 0, builders: 1, started: now(), ended: null, state: 'running', why: null }), ...given, round: number }
+      const number = given.round ?? change.next(w, 'round'), old = w.known.rounds.find(one => one.round === number), all = { ...(old ?? { round: number, parts: [], dollars: null, spent: 0, builders: 1, started: now(), ended: null, state: 'running', why: null }), ...given, round: number }
+      const next = Object.fromEntries(['round', 'parts', 'dollars', 'spent', 'builders', 'started', 'ended', 'state', 'why'].map(key => [key, all[key]]))
       w.save('rounds', old ? w.known.rounds.map(one => one === old ? next : one) : [...w.known.rounds, next])
       return { round: number }
     }, { history: false })
@@ -389,7 +390,7 @@ export function calls(core, change, use, asks) {
       const missing = plan.folders.filter(one => one.at.startsWith('parts/')).map(one => one.at.slice(6, -1))
       if (job.kind === 'build') for (const key of Object.keys(one.made_from)) if (key.startsWith('parts/') && !missing.includes(key.slice(6))) delete one.made_from[key]
     }, { history: false, quietly: true })
-    const goal = built.carry([...plan.files, { to: '.canon-worker', data: 'This folder belongs to an AI that is at work. From here, Canon starts no other.\n' }], 'work', job.kind === 'build' ? ['made', 'canon'] : ['canon', 'tries'])
+    const goal = built.carry(plan.files, 'work', job.kind === 'build' ? ['made', 'canon'] : ['canon', 'tries'])
     return goal
   }
   /** What somebody gets who reads, sorts, explains or takes in: the answers, what was decided and said, the notes and the pictures. */

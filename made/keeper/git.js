@@ -1,5 +1,6 @@
 // The `git` of this computer, used so that nothing in a repository can start a program, and so that it never asks anybody.
 import { spawn } from 'node:child_process'
+import fs from 'node:fs'
 import path from 'node:path'
 import os from 'node:os'
 import { Refusal } from './util.js'
@@ -116,5 +117,27 @@ export function addressOf(given) {
     try { const url = new URL(said); url.username = ''; url.password = ''; url.hash = ''; url.search = ''; return url.href.replace(/\/+$/, '').replace(/\.git$/, '') } catch { return null }
   }
   return null
+}
+/**
+ * What git has, as a text that is another one as soon as a branch, a ref or a HEAD is, or history was fetched. No git is
+ * started for it. Null if there is no repository.
+ */
+export function stampOf(cwd, { bare = false } = {}) {
+  const stat = file => { try { return fs.statSync(file) } catch { return null } }
+  const text = file => { try { return fs.readFileSync(file, 'utf8').trim() } catch { return null } }
+  const names = (folder, recursive = false) => { try { return fs.readdirSync(folder, { recursive }).sort() } catch { return [] } }
+  let dir = bare ? cwd : null
+  for (let at = path.resolve(cwd); !dir; at = path.dirname(at)) {
+    const one = path.join(at, '.git'), is = stat(one)
+    if (is?.isDirectory()) dir = one
+    else if (is) { const to = /^gitdir: (.+)$/.exec(text(one) ?? '')?.[1]; dir = to ? path.resolve(at, to) : one }
+    else if (at === path.dirname(at)) return null
+  }
+  if (!stat(path.join(dir, 'HEAD'))) return null
+  const common = path.resolve(dir, text(path.join(dir, 'commondir')) ?? '.')
+  const files = [path.join(dir, 'HEAD'), ...['HEAD', 'packed-refs', 'shallow', 'objects/pack'].map(name => path.join(common, name))]
+  for (const folder of ['refs', 'reftable']) for (const name of names(path.join(common, folder), true)) files.push(path.join(common, folder, name))
+  for (const name of names(path.join(common, 'worktrees'))) files.push(path.join(common, 'worktrees', name, 'HEAD'))
+  return files.map(file => { const is = stat(file); return is ? `${file} ${is.ino} ${is.size} ${is.mtimeMs}` : '' }).filter(Boolean).join('\n')
 }
 export const temporary = () => path.join(os.tmpdir())

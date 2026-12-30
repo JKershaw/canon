@@ -16,7 +16,7 @@ const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eig
 export const Count = n => COUNT[n] ?? String(n)
 export const listed = list => list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} and ${list.at(-1)}`
 export const capital = text => text ? text[0].toUpperCase() + text.slice(1) : text
-export const money = n => n == null ? 'an amount that isn\'t known' : n > 0 && n < 0.01 ? 'less than a cent' : n < 1 ? `${Math.round(n * 100)} cents` : Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`
+export const money = n => n == null ? 'an amount that isn\'t known' : n > 0 && n < 0.01 ? 'less than a cent' : Math.round(n * 100) < 100 ? `${Math.round(n * 100)} ${Math.round(n * 100) === 1 ? 'cent' : 'cents'}` : Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`
 /** What something usually costs, said roughly, because it is only like that. */
 export const about = n => n < 0.95 ? `about ${Math.max(5, Math.round(n * 20) * 5)} cents` : `about $${n < 10 ? String(Math.round(n * 2) / 2).replace(/\.5$/, '.50') : Math.round(n)}`
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -53,7 +53,10 @@ export function alike(a, b) {
 /** A line without its Markdown, for a sentence. */
 export const plain = text => String(text ?? '').replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\*\*(.+?)\*\*/g, '$1').replace(/`([^`]*)`/g, '$1').replace(/\s*\n\s*/g, ' ').trim()
 /** A line in a sentence: without its Markdown, not longer than a row or two, and without its full stop. */
-export const short = (text, most = 110) => { const said = plain(text).replace(/[.:]$/, ''); if (said.length <= most) return said; const cut = said.slice(0, most); return cut.slice(0, Math.max(cut.lastIndexOf(' '), most - 20)).replace(/[\s,;:.]+$/, '') + '…' }
+export const short = (text, most = 110) => { const said = plain(text).replace(/[.:\s]+$/, ''); if (said.length <= most) return said; const cut = said.slice(0, most); return cut.slice(0, Math.max(cut.lastIndexOf(' '), most - 20)).replace(/[\s,;:.]+$/, '') + '…' }
+
+/** Ends a sentence, with no second mark after one that somebody's own words brought along. */
+export const ended = text => /[.!?…]["')\]]*$/.test(text) ? text : `${text}.`
 
 /** Sets one name of a JSON object, or takes it away with undefined. All else in the text stays as somebody wrote it. */
 export function setIn(source, key, value) {
@@ -106,3 +109,26 @@ function changed(text, key, value, step, end, indent) {
 }
 /** The words of a line without what only says how firm it is. */
 export const bareWords = text => text.replace(/([.!?])\s+(\*\*|_)?(This is firm|Firm)\.?(\*\*|_)?\s*$/i, '$1')
+
+/**
+ * A function that takes out of what somebody wrote the folders of this computer and the addresses that only it knows.
+ * A file in the project or in a worker's folder is named from there, and any other by its own name.
+ */
+export function localNames({ project, others }) {
+  const escaped = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const longest = list => [...new Set(list.filter(one => one && one.length > 1))].sort((a, b) => b.length - a.length)
+  const tail = '[^\\s\'"`()<>,;]*'
+  return text => {
+    let out = text
+    for (const one of longest(project)) out = out.replace(new RegExp(`${escaped(one)}(?![\\w-])(/)?`, 'g'), (_, slash) => slash ? '' : 'the project\'s folder')
+    for (const one of longest(others)) out = out.replace(new RegExp(`(?<![\\w.~-])${escaped(one)}(?![\\w-])${tail}`, 'g'), found => {
+      const end = /[.:!?]*$/.exec(found)[0], way = found.slice(one.length, found.length - end.length), inWork = /\/canon-(?:work|whole|look)-[^/]+\/(.+)$/.exec(way)
+      return `${inWork ? inWork[1] : way.replace(/\/+$/, '') ? way.replace(/\/+$/, '').split('/').at(-1) : 'a folder of this computer'}${end}`
+    })
+    return out.replace(/(?:\b(?:https?|wss?):\/\/(?:localhost|127(?:\.\d+){3}|0\.0\.0\.0|\[::1?\]|10(?:\.\d+){3}|192\.168(?:\.\d+){2}|172\.(?:1[6-9]|2\d|3[01])(?:\.\d+){2}|[\w-]+\.local)(?::\d+)?|\b(?:localhost|127\.0\.0\.1):\d+)(?![\w.-]*[\w-])/gi, 'this-computer')
+  }
+}
+/** The same for every text under one of these names, however deep. Lines and pages are never changed. */
+export const scrubbed = (value, keys, clean, under = false) => typeof value === 'string' ? under ? clean(value) : value
+  : Array.isArray(value) ? value.map(one => scrubbed(one, keys, clean, under))
+  : isObject(value) ? Object.fromEntries(Object.entries(value).map(([key, one]) => [key, scrubbed(one, keys, clean, keys.includes(key))])) : value

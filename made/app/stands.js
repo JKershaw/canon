@@ -123,7 +123,9 @@ export async function status(ctx) {
   if (near) t.say(`\n${near.says}\n  ${near.command}`)
   t.head('The parts')
   for (const part of parts) {
-    t.say(`${called(ctx, part.name)}${part.name === '*' ? ', the whole' : ''}: ${STATES[part.state] ?? part.state}. ${stop(part.why ?? '')}`, 2)
+    // While a part is being built, how it stood before would read as if nothing went on.
+    const at = value.working.find(job => job.kind === 'build' && job.part === part.name), state = at ? `${at.state === 'waiting' ? 'Waits to be built' : 'Being built'}${part.built ? ' again' : ''}, by job ${at.number}.` : `${STATES[part.state] ?? part.state}. ${stop(part.why ?? '')}`
+    t.say(`${called(ctx, part.name)}${part.name === '*' ? ', the whole' : ''}: ${state}`, 2)
     t.say(`  ${counts(part)}`)
   }
   const rows = parts.flatMap(part => part.lines.map(line => ({ ...line, part: part.name }))), list = (title, keep, more) => { const mine = rows.filter(keep); if (!mine.length) return; t.head(title); for (const line of mine) { t.say(row(ctx, line.part, line.number, line.text), 4); const saw = more?.(line); if (saw) t.say(`    ${saw}`) } }

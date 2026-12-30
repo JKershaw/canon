@@ -10,6 +10,7 @@ import { purse } from './rounds.js'
 import { picture } from './image.js'
 import { Refusal, bad, cents, flat, hash, isObject, listed, many, money, now, random, readJson, remove, rowsOf, readText, short, words } from './util.js'
 
+const REPORTED = 'That is what the worker reports. With a subscription it counts towards that, and isn\'t charged.'
 const FROM = { part: 'what the same work cost here last time', project: 'what it cost for as many lines in this project', canon: 'what it cost in Canon\'s own project' }
 export function offers(ctx) {
   const { k, place, mem, looks, plans, works, rounds, wants, made } = ctx, open = new Map(), checking = { count: 0, rows: [] }
@@ -37,12 +38,18 @@ export function offers(ctx) {
   async function row(out, one, about = {}) {
     const { worker, lines, ...rest } = one, price = await k.price({ kind: one.kind, part: one.part ?? null, lines: Array.isArray(lines) ? lines.length : lines ?? null, ...(one.kind === 'build' ? { anew: one.anew } : {}), ...(one.eyes ? { eyes: one.eyes } : {}), ...about })
     const is = { kind: one.kind, part: one.part ?? null, ...(one.eyes ? { eyes: one.eyes } : {}), worker: worker.kind === 'command' ? worker.command : worker.kind, model: worker.model ?? null, ...(worker.effort != null ? { effort: worker.effort } : {}), ...('anew' in rest ? { anew: rest.anew, why: rest.why } : {}), usual: price.usual, usual_minutes: price.usual_minutes, dollars: price.dollars, minutes: price.minutes, ...(rest.count ? { lines: rest.count } : {}) }
+    // A change of a few lines isn't the same work as one of many, or as making it anew.
+    if (one.kind === 'build' && !one.anew && price.from === 'part' && is.usual !== null && rest.count) {
+      const was = out.l.jobs.filter(job => job.kind === 'build' && job.state === 'done' && job.part === one.part && (price.other || job.from != null)).sort((a, b) => a.number - b.number).at(-1)
+      if (was?.lines > rest.count) is.usual = cents(is.usual * (0.3 + 0.7 * rest.count / was.lines))
+    }
     Object.defineProperty(is, 'price', { value: price }); Object.defineProperty(is, 'who', { value: worker })
     if (rest.goes) is.goes = rest.goes
     out.jobs.push(is); return is
   }
   // The packs of the shelf are files in the worker's folder, like all the others.
-  const goes = async about => { try { const got = await k.goes(about); return about.kind === 'build' ? { ...got, also: [...new Set([...got.also ?? [], ...(got.packs ?? []).map(id => `shelf/${id}.md`)])].sort() } : got } catch { return undefined } }
+  // `.canon-worker` lies in every worker's folder, so it is named with what goes along.
+  const goes = async about => { try { const got = await k.goes(about); return { ...got, also: [...new Set([...got.also ?? [], '.canon-worker', ...about.kind === 'build' ? (got.packs ?? []).map(id => `shelf/${id}.md`) : []])].sort() } } catch { return undefined } }
 
   // ---- building, alone or in a round
 
@@ -108,7 +115,6 @@ export function offers(ctx) {
       for (let i = 0; i < builders; i++) { const is = await row(out, { kind: 'build', part: name, worker, anew: one.anew, why: one.why, lines: all, count: all, goes: await goes({ kind: 'build', part: name, from: one.goesOn ?? one.from, ...(input.proposal != null ? { proposal: input.proposal } : {}) }) }); limits[name] = is.dollars; if (given.minutes) is.minutes = Math.min(is.minutes, given.minutes); is.message = message({ dollars: is.dollars, minutes: is.minutes }); rows.push({ name, is, one, lines: all }) }
       const { price } = rows.at(-1).is
       out.says.push(anewSays(l, name, one))
-      if (price.other) out.says.push(one.anew ? `${l.call(name)} was only ever changed until now. Changing it cost ${money(price.last.cost)}, and making it anew should cost more.` : `${l.call(name)} was only ever made anew until now. That cost ${money(price.last.cost)}, and changing it should cost less.`)
       if (price.over) out.says.push(`${l.call(name)}: the same work took ${money(price.last.cost)} the last time, and the limit in canon.json is ${money(price.dollars)}.`)
       if (one.goesOn != null) out.says.push(`${l.call(name)} goes on from build ${one.goesOn}, which ${say.stood(one.stood)}. Choose to make it anew to begin again.`)
       if (part.again >= 5 && !one.anew) { const anew = await k.price({ kind: 'build', part: name, anew: true, lines: part.lines.length }); out.says.push(`${l.call(name)} was changed ${part.again} times in a row. Making it anew would show whether its pages still say everything${anew.usual !== null ? `, and usually costs ${money(anew.usual)}` : ''}.`) }
@@ -118,11 +124,11 @@ export function offers(ctx) {
     if (!alone) {
       const anew = rows.some(one => one.one.anew)
       for (const name of names) { const lines = l.part(name).lines, one = rows.find(row => row.name === name), n = one.one.anew ? one.lines : one.one.lines, tried = care === 'little' ? lines.filter(line => line.matters).length || n : n; for (const chunk of chunks(Array.from({ length: Math.max(1, tried) }))) { const is = await row(out, { kind: 'check', part: name, eyes: 'lines', worker: checker, lines: chunk.length, count: chunk.length, goes: await goes({ kind: 'check', part: name }) }); is.message = await preview(l, name, 'lines', lines.slice(0, chunk.length), is) } }
-      if (l.cut && anew && l.part('*')?.lines.length) for (const chunk of chunks(l.part('*').lines)) { const is = await row(out, { kind: 'check', part: '*', eyes: 'lines', worker: checker, lines: chunk.length, count: chunk.length }); is.message = await preview(l, '*', 'lines', chunk, is) }
+      if (l.cut && anew && l.part('*')?.lines.length) for (const chunk of chunks(l.part('*').lines)) { const is = await row(out, { kind: 'check', part: '*', eyes: 'lines', worker: checker, lines: chunk.length, count: chunk.length, goes: await goes({ kind: 'check', part: '*', lines: chunk.length }) }); is.message = await preview(l, '*', 'lines', chunk, is) }
       const matter = names.flatMap(name => l.part(name).lines.filter(line => line.matters))
-      if (eyes ? eyes.includes('missed') : care !== 'little' && matter.length) if (matter.length) { const is = await row(out, { kind: 'check', part: names.length === 1 ? names[0] : l.cut ? '*' : names[0], eyes: 'missed', worker: checker, lines: matter.length, count: matter.length }); is.message = await preview(l, names[0], 'missed', matter, is) }
-      if ((eyes ? eyes.includes('wish') : true) && rows.some(one => one.one.anew || one.one.lines > 10)) { const is = await row(out, { kind: 'check', part: l.cut ? '*' : names[0], eyes: 'wish', worker: checker }); is.message = await preview(l, names[0], 'wish', [], is); out.says.push(`Somebody who has seen no page tries it with these wishes: ${plans.wishes(l).map((one, i) => `${i + 1}. ${one}`).join(' ')}`) }
-      const sort = await row(out, { kind: 'sort', worker: checker }); sort.message = say.sort({ name: l.name, findings: '(what comes of it)', matters: [], proposal: null, dollars: sort.dollars, minutes: sort.minutes })
+      if (eyes ? eyes.includes('missed') : care !== 'little' && matter.length) if (matter.length) { const is = await row(out, { kind: 'check', part: names.length === 1 ? names[0] : l.cut ? '*' : names[0], eyes: 'missed', worker: checker, lines: matter.length, count: matter.length, goes: await goes({ kind: 'check', part: names.length === 1 ? names[0] : l.cut ? '*' : names[0], lines: matter.length }) }); is.message = await preview(l, names[0], 'missed', matter, is) }
+      if ((eyes ? eyes.includes('wish') : true) && rows.some(one => one.one.anew || one.one.lines > 10)) { const is = await row(out, { kind: 'check', part: l.cut ? '*' : names[0], eyes: 'wish', worker: checker, goes: await goes({ kind: 'check', part: l.cut ? '*' : names[0] }) }); is.message = await preview(l, names[0], 'wish', [], is); out.says.push(`Somebody who has seen no page tries it with these wishes: ${plans.wishes(l).map((one, i) => `${i + 1}. ${one}`).join(' ')}`) }
+      const sort = await row(out, { kind: 'sort', worker: checker, goes: await goes({ kind: 'sort' }) }); sort.message = say.sort({ name: l.name, findings: '(what comes of it)', matters: [], proposal: null, dollars: sort.dollars, minutes: sort.minutes })
       out.says.unshift(`It ${out.jobs.some(one => one.kind === 'read') ? 'reads the pages first, then ' : ''}builds ${listed(names.map(l.call))}, has somebody else try ${names.length === 1 ? 'it' : 'them'}, and mends what the pages say clearly.`)
     }
     if (names.length === 1 && !alone && builders > 1) out.says.push(`${builders} build it at once, each is tried, and the best one is taken.`)
@@ -135,14 +141,33 @@ export function offers(ctx) {
     // What each step gets, so that all of them together are never more than the whole.
     const pieces = rows.map(({ name, lines }) => pieceFor(l, name, lines, limits[name], alone))
     const { shares, off, says } = whoStarts(l, names, pieces, dollars); out.says.push(...says)
-    // The builds show what is left when the others have what they usually need.
-    const rest = out.jobs.filter(one => one.kind !== 'build'), going = shares.dollars.filter(got => got !== null), all_ = going.reduce((sum, got) => sum + got, 0)
-    const wish = rest.map(one => Math.min(one.dollars, Math.max(one.kind === 'check' ? leastOf(l.jobs, { kind: 'check', part: one.part, eyes: one.eyes, lines: one.lines ?? 0 }) : 0.4, one.usual ? one.usual * 1.25 : 0))), sum = wish.reduce((all, n) => all + n, 0), scale = sum > all_ / 2 ? all_ / 2 / sum : 1
-    rest.forEach((one, i) => { one.dollars = off.includes(one.part) ? 0 : down_(wish[i] * scale) })
-    rows.forEach((one, i) => { const got = shares.dollars[i]; one.is.dollars = got === null ? 0 : down_(got * (1 - (alone ? 0 : sum * scale / all_))) })
+    // Nobody is listed with too little to begin. The builds, each with trying and sorting it, come first. Who reads before,
+    // and who looks in another way, comes along as far as something is left for them.
+    const leastFor = one => floorOf(l, one.kind === 'check' ? leastOf(l.jobs, { kind: 'check', part: one.part, eyes: one.eyes, lines: one.lines ?? 0 }) : leastOf(l.jobs, { kind: one.kind }))
+    const extra = one => one.kind === 'read' || (one.kind === 'check' && (one.eyes !== 'lines' || one.part === '*'))
+    let free = dollars - pieces.reduce((sum, one, i) => sum + (shares.dollars[i] === null ? 0 : one.least), 0)
+    const rest = [], without = []
+    for (const one of out.jobs.filter(one => one.kind !== 'build')) {
+      if (off.includes(one.part)) without.push(one)
+      else if (!extra(one)) rest.push(one)
+      else if (leastFor(one) <= free + 1e-6) { rest.push(one); free -= leastFor(one) }
+      else {
+        without.push(one)
+        if (one.kind === 'read') out.says = out.says.map(said => said.replace('It reads the pages first, then builds', 'It builds'))
+        if (one.eyes === 'wish') out.says = out.says.filter(said => !said.startsWith('Somebody who has seen no page tries it'))
+        out.says.push(`${one.kind === 'read' ? 'Nobody is counted on to read the pages first' : one.eyes === 'wish' ? 'Nobody is counted on to try it with wishes' : one.eyes === 'missed' ? 'Nobody is counted on to look for what was missed' : 'The whole isn\'t counted on to be tried'}, because the amount isn't sure to be enough for that as well. It happens only if the others need less than they may. ${money(cents(dollars + leastFor(one) - Math.max(0, free)))} would make sure of it.`)
+      }
+    }
+    const started = rows.map((one, i) => ({ one, share: shares.dollars[i], least: floorOf(l, leastOf(l.jobs, { kind: 'build', part: one.name, lines: one.lines })) })).filter(row => row.share !== null)
+    const lows = rest.map(leastFor), wish = rest.map((one, i) => Math.max(lows[i], Math.min(one.dollars, one.usual ? one.usual * 1.25 : 0)))
+    const builds = started.reduce((sum, row) => sum + row.least, 0), low = lows.reduce((sum, n) => sum + n, 0), want = wish.reduce((sum, n, i) => sum + n - lows[i], 0), spare = Math.max(0, dollars - builds - low)
+    const more = want > 0 ? Math.min(1, spare / 2 / want) : 0
+    rest.forEach((one, i) => { one.dollars = down_(lows[i] + (wish[i] - lows[i]) * more) })
+    const left_ = dollars - rest.reduce((sum, one) => sum + one.dollars, 0) - builds, all_ = started.reduce((sum, row) => sum + row.share, 0)
+    for (const row of started) row.one.is.dollars = down_(Math.max(0.01, row.least + left_ * row.share / Math.max(0.01, all_)))
     // Whoever isn't started isn't listed among those who work.
     for (const [i, one] of rows.entries()) if (shares.dollars[i] === null) out.jobs.splice(out.jobs.indexOf(one.is), 1)
-    for (const one of rest) if (off.includes(one.part)) out.jobs.splice(out.jobs.indexOf(one), 1)
+    for (const one of without) out.jobs.splice(out.jobs.indexOf(one), 1)
     out.fixed = { dollars, minutes: whole(minutes) }
     await trust(out, worker, checker)
     const begin = async agreed => {
@@ -219,7 +244,7 @@ export function offers(ctx) {
     for (const one of list) for (const lines of one.eyes === 'wish' ? [[]] : chunks(one.lines)) { const is = await row(out, { kind: 'check', part: one.part, eyes: one.eyes, worker: checker, lines: lines.length || null, count: lines.length, goes: await goes({ kind: 'check', part: one.part, lines: lines.length }) }); if (given.minutes) is.minutes = Math.min(is.minutes, given.minutes); is.message = await preview(l, one.part, one.eyes, lines, is); is.lines_ = lines; Object.defineProperty(is, 'lines_', { enumerable: false }) }
     if (busy) out.says.push(`${many(busy, 'line')} ${busy === 1 ? 'is' : 'are'} left out, because another job tries ${busy === 1 ? 'it' : 'them'} at this moment.`)
     if (list.some(one => one.eyes === 'wish')) out.says.push(`The wishes: ${plans.wishes(l).map((one, i) => `${i + 1}. ${one}`).join(' ')}`)
-    const sort = await row(out, { kind: 'sort', worker: checker }); sort.message = say.sort({ name: l.name, findings: '(what comes of it)', matters: [], proposal: null, dollars: sort.dollars, minutes: sort.minutes })
+    const sort = await row(out, { kind: 'sort', worker: checker, goes: await goes({ kind: 'sort' }) }); sort.message = say.sort({ name: l.name, findings: '(what comes of it)', matters: [], proposal: null, dollars: sort.dollars, minutes: sort.minutes })
     if (matter.length && !input.matters) { const price = await k.price({ kind: 'check', part: names.length === 1 ? names[0] : null, lines: matter.length }); out.matters = { lines: matter.length, usual: price.usual, dollars: Math.min(price.dollars, l.left ?? Infinity) } }
     // The limit is for each part and each way of looking.
     const pieces = out.jobs.filter(one => one.kind === 'check'), groups = new Map(); for (const one of pieces) groups.set(`${one.part} ${one.eyes}`, Math.max(groups.get(`${one.part} ${one.eyes}`) ?? 0, one.dollars))
@@ -251,7 +276,14 @@ export function offers(ctx) {
       const first = await go.over, rows = [...first.list]
       // Whoever looks for what was missed gets the lines that were called true just now.
       const next = late.map(one => { const got = rows.filter(row => row.part === one.part && row.eyes === 'lines').flatMap(row => row.answers), is = line => got.find(row => row.line === line.number)?.answer; return { ...one, lines: one.lines.filter(line => is(line) === true), known: got.filter(row => row.answer !== true).map(row => ({ text: row.text, saw: row.saw || 'nobody could tell' })) } }).filter(one => one.lines.length)
-      if (next.length && !first.gone && !first.list.some(row => row.state === 'stopped')) rows.push(...(await (await rounds.trying(l, next, { bag, limit, minutes: left, worker: checker })).over).list)
+      const never = [...go.leftOut], halted = () => rows.some(row => row.state === 'stopped')
+      if (next.length && !first.gone && !halted()) { const after = await rounds.trying(l, next, { bag, limit, minutes: left, worker: checker }); never.push(...after.leftOut); rows.push(...(await after.over).list) }
+      if (!first.gone) {
+        const rest = await rounds.leftovers(l, rows, never, { bag, limit, minutes: left, worker: checker }, { stopped: halted })
+        rows.push(...rest.rows)
+        if (rest.still && !halted()) { const says = `${many(rest.still, 'line')} couldn't be got to, because the money or the time for the check was used up.`; mem.set('byHand', 'untried', { at: now(), says }); ctx.message(`${l.name}: ${says}`) }
+        else if (!halted()) mem.set('byHand', 'untried', null)
+      }
       checking.count--; checking.rows.push(...rows)
       if (first.gone) return
       // When several checks go on at the same time, one sort after the last of them goes through what came of all.
@@ -315,14 +347,16 @@ export function offers(ctx) {
       const first = await begin(mine); ctx.tell(['said', 'jobs', 'status'])
       ctx.background((async () => {
         let list = mine, number = first, tries = 0
+        const leftNow = numbers => wants.changeSaid(all => all.map(one => numbers.includes(one.number) && one.state === 'waiting' ? { ...one, left: true } : one.left && one.state !== 'waiting' ? { ...one, left: false } : one))
         for (;;) {
           const things = wants.saidNow().filter(one => list.includes(one.number)), end = await works.plain({ kind: 'say', number, worker, dollars: down_(Math.max(0.01, bag.left())), minutes: Math.max(0.01, (until - Date.now()) / 60000), message: message(things) })
           if (end.left) return
-          bag.done(number, end.used); if (!end.result || end.state === 'stopped') break
+          bag.done(number, end.used); if (!end.result || end.state === 'stopped') { await leftNow(list); break }
           const got = await wants.heard(number, list, end.result); ctx.tell(['said', 'proposed', 'decide', 'status', 'ideas'])
           // What was too much for one go is done in the next.
-          const same = new Set(things.map(one => flat(one.text)))
-          if (!got.left.length || wants.saidNow().filter(one => got.left.includes(one.number)).every(one => same.has(flat(one.text))) || bag.left() < leastOf(l.jobs, { kind: 'say' }) || Date.now() > until - 60000 || ++tries > 8) break
+          await leftNow(got.left); ctx.tell(['said', 'status', 'decide'])
+          // A go that dealt with nothing wouldn't deal with more the next time.
+          if (!got.left.length || !got.used || bag.left() < leastOf(l.jobs, { kind: 'say' }) || Date.now() > until - 60000 || ++tries > 50) break
           list = got.left; number = await begin(list)
         }
         await ctx.after()
@@ -395,13 +429,13 @@ export function offers(ctx) {
     if (!fresh.length) return { jobs: [], says: notes[0] ?? 'There are no tickets to take.' }
     const price = await k.price({ kind: 'take', tickets: fresh.length }); let dollars = Math.min(price.dollars, l.left ?? Infinity); const asked = amount(input.dollars, 'dollars'); if (asked) dollars = Math.min(asked, l.left ?? Infinity)
     enough(l, 'take', dollars)
-    const minutes = amount(input.minutes, 'minutes') ?? price.minutes, message = more => say.take({ name: l.name, tickets: fresh, ...more }), out = { needs: new Set(), commands: [], files: [], says: [] }; await trust(out, null, worker)
-    if (l.left === null && !agreed.includes('cost')) throw new Refusal('cost', `Reading ${many(fresh.length, 'ticket')} costs ${price.usual === null ? `at most ${money(dollars)}. Nobody has done this yet.` : `about ${money(price.usual)}, and never more than ${money(dollars)}.`}`, 'Agree to `cost` to have it done.', { usual: price.usual, dollars, minutes, says: [...notes, ...out.says], tickets: fresh.length })
+    const minutes = amount(input.minutes, 'minutes') ?? price.minutes, message = more => say.take({ name: l.name, tickets: fresh, ...more }), aside = l.free.some(part => l.inUse(part.name)) && dollars >= 1 ? floorOf(l, leastOf(l.jobs, { kind: 'check', lines: 1 })) : 0, reading = down_(dollars - aside), out = { needs: new Set(), commands: [], files: [], says: [] }; await trust(out, null, worker)
+    if (l.left === null && !agreed.includes('cost')) throw new Refusal('cost', `Reading ${many(fresh.length, 'ticket')} costs ${price.usual === null ? `at most ${money(dollars)}. Nobody has done this yet.` : `about ${money(price.usual)}, and never more than ${money(dollars)}.`}`, 'Agree to `cost` to have it done.', { usual: price.usual, dollars, minutes, says: [...notes, ...out.says, REPORTED], tickets: fresh.length })
     await agree(out, agreed)
     await k.tickets(fresh.map(one => ({ ...one, by: one.by ?? by, waits: true, lines: [], question: null })))
     const { number } = await k.begin({ kind: 'take', worker: worker.kind, model: worker.model, effort: worker.effort, dollars, minutes, state: 'waiting' }); ctx.tell(['jobs', 'tickets', 'status'])
     ctx.background((async () => {
-      let kept = []; const end = await works.plain({ kind: 'take', number, worker, dollars, minutes, message, open: true, partly: folder => { kept = rowsOf(readText(path.join(folder, 'tries', 'tickets.jsonl'))); return kept.length } })
+      let kept = []; const end = await works.plain({ kind: 'take', number, worker, dollars: reading, minutes, message, open: true, partly: folder => { kept = rowsOf(readText(path.join(folder, 'tries', 'tickets.jsonl'))); return kept.length } })
       if (end.left) return
       if (end.folder && !kept.length) kept = rowsOf(readText(path.join(end.folder, 'tries', 'tickets.jsonl')))
       if (!kept.length && Array.isArray(end.result?.tickets)) kept = end.result.tickets
@@ -410,7 +444,7 @@ export function offers(ctx) {
         const got = await wants.taken(number, fresh, kept, end.result)
         if (got.left.length) await k.job(number, { why: `${many(got.done.length, 'ticket')} of ${fresh.length} ${got.done.length === 1 ? 'is' : 'are'} read. Take the list again for the other ${got.left.length}.` })
         // What a ticket says isn't so is tried again, as part of the same price.
-        if (got.again.length && got.proposal === null) await againNow(got.again, cents(dollars - usedBy({ cost: end.cost, worker: 1, dollars })), worker, minutes)
+        if (got.again.length && got.proposal === null) await againNow(got.again, cents(dollars - usedBy({ cost: end.cost, worker: 1, dollars: reading })), worker, minutes)
       }
       ctx.tell(['proposed', 'tickets', 'decide', 'status']); await ctx.after()
     })())
@@ -419,13 +453,30 @@ export function offers(ctx) {
   /** Lines of which a ticket says that they aren't so are tried once more. */
   async function againNow(rows, dollars, worker, minutes = 10) {
     const l = await looks.look(), list = []
-    for (const part of l.parts) { const lines = part.lines.filter(line => rows.some(row => row.page === line.page && row.text === line.text)); if (lines.length && (part.name === '*' || l.inUse(part.name))) list.push({ part: part.name, eyes: 'lines', lines }) }
+    for (const part of l.parts) { const lines = part.lines.flatMap(line => { const said = rows.filter(row => row.page === line.page && row.text === line.text); return said.length ? [{ ...line, ticket: said.map(row => row.says).filter(Boolean).join(' ') || 'that it isn\'t so' }] : [] }); if (lines.length && (part.name === '*' || l.inUse(part.name))) list.push({ part: part.name, eyes: 'lines', lines }) }
     // Each part has its own least: those for whom it is enough are tried, in their order.
     if (!list.length) return
-    const bag = purse(dollars), go = await rounds.trying(l, list, { bag, limit: () => dollars, minutes: () => Math.min(10, minutes), worker }); await go.over
+    const bag = purse(dollars), options = { bag, limit: () => dollars, minutes: () => Math.min(10, minutes), worker }, go = await rounds.trying(l, list, options), got = await go.over
+    const rest = got.gone ? { still: 0 } : await rounds.leftovers(l, got.list, go.leftOut, options)
+    if (rest.still) mem.set('byHand', 'again', { at: now(), says: `${many(rest.still, 'line')} of which a ticket says that ${rest.still === 1 ? 'it isn\'t' : 'they aren\'t'} so couldn't be tried again with what was left of the price. Have ${rest.still === 1 ? 'it' : 'them'} tried.` })
   }
 
   // ---- proposals
+
+  /** Which parts the lines of a proposal touch: `names` is null for one that cuts the thing into parts. */
+  function scope(l, number, live = wants.rawOf(number).lines.filter(line => line.out == null)) {
+    const cut = mem.get('rounds', `cut ${number}`), real = live.filter(line => line.was !== line.text && !line.same), mine = new Set(real.map(line => wants.partOf(l, line.page) ?? (l.pages.has(line.page) ? null : partOfNew(l, line))))
+    return { cut, real, names: cut ? null : !l.cut ? real.length ? [l.free[0].name] : [] : l.free.filter(part => mine.has(part.name)).map(part => part.name) }
+  }
+  /** The most that making these can cost: the limit of each part, for everything that is done to it together. */
+  async function mostFor(l, names) {
+    const limits = await Promise.all((names ?? l.free.map(part => part.name)).map(part => k.price({ kind: 'build', part })))
+    return { limits, dollars: cents(limits.reduce((sum, one) => sum + one.dollars, 0)) }
+  }
+  async function outlook(number) {
+    const l = await looks.look(), { cut, names } = scope(l, number), most = (await mostFor(l, names)).dollars
+    return { parts: cut ? cut.parts.map(part => part.name) : names, dollars: l.left !== null ? Math.min(most, l.left) : most }
+  }
 
   async function makeNow(input = {}) {
     const agreed = Array.isArray(input.agreed) ? input.agreed : [], number = Number(input.number), l = await looks.look()
@@ -441,13 +492,13 @@ export function offers(ctx) {
     if (input.beside && one.state === 'beside' && mem.get('trials', `proposal ${number}`)?.builds && mem.get('trials', `proposal ${number}`).lines === linesNow(number)) { const address = await ctx.trialReady(number, mem.get('trials', `proposal ${number}`).builds); return { jobs: [], round: null, address } }
     if (input.beside) return trial(number, one, live, agreed, input, l)
     // Lines that only move, or that mean the same, need no building.
-    const cut = mem.get('rounds', `cut ${number}`), real = live.filter(line => line.was !== line.text && !line.same), mine = new Set(real.map(line => wants.partOf(l, line.page) ?? (l.pages.has(line.page) ? null : partOfNew(l, line))))
-    const names = cut ? null : !l.cut ? real.length ? [l.free[0].name] : [] : l.free.filter(part => mine.has(part.name)).map(part => part.name), again = mem.get('rounds', `again ${number}`)?.lines ?? []
-    const limits = await Promise.all((names ?? l.free.map(part => part.name)).map(part => k.price({ kind: 'build', part }))), price = { usual: one.usual, dollars: amount(input.dollars, 'dollars') ?? cents(limits.reduce((sum, one) => sum + one.dollars, 0)), minutes: Math.max(10, ...limits.map(one => one.minutes)) }; if (l.left !== null) price.dollars = Math.min(price.dollars, l.left)
-    const ids = [...new Set(live.flatMap(line => [line.for ?? []].flat()))], tells = wants.willTell(ids), says = [`${many(live.length, 'line')} go${live.length === 1 ? 'es' : ''} into the pages as one change.`, names?.length ? `Then ${listed(names)} ${names.length === 1 ? 'is' : 'are'} made and tried.` : names ? 'Nothing has to be built for it.' : null, tells].filter(Boolean)
+    const { cut, real, names } = scope(l, number, live), again = mem.get('rounds', `again ${number}`)?.lines ?? []
+    const { limits, dollars: most } = await mostFor(l, names), price = { usual: one.usual, dollars: amount(input.dollars, 'dollars') ?? most, minutes: Math.max(10, ...limits.map(one => one.minutes)) }; if (l.left !== null) price.dollars = Math.min(price.dollars, l.left)
+    const ids = [...new Set(live.flatMap(line => [line.for ?? []].flat()))], tells = await wants.willTell(ids), says = [`${many(live.length, 'line')} go${live.length === 1 ? 'es' : ''} into the pages as one change.`, names?.length ? `Then ${listed(names)} ${names.length === 1 ? 'is' : 'are'} made and tried.` : names ? 'Nothing has to be built for it.' : null, tells].filter(Boolean)
     // Whether each part is changed or made anew is said before.
     const ways = new Map(); for (const name of names ?? []) ways.set(name, await rounds.firstPlan(l, { proposal: number, beside: true, news: {} }, name))
     for (const [name, way] of ways) says.splice(-1 - (tells ? 1 : 0) + 1, 0, anewSays(l, name, way))
+    for (const [name, way] of ways) { const other = otherWay(l, name, way.anew, await k.price({ kind: 'build', part: name, anew: way.anew, lines: way.lines })); if (other) says.push(other) }
     // Whether the amount is enough for anybody is found out before anything is asked, and before a page is changed.
     let waits = []
     if (!names || names.length) {
@@ -457,7 +508,9 @@ export function offers(ctx) {
     }
     const out = { needs: new Set(), commands: [], files: [], says }; if (!names || names.length) { const worker = plans.who(l, 'build', input), checker = plans.who(l, 'check', input); await trust(out, worker, checker) }
     for (const name of names ?? []) out.files.push(...made.foreign(l, name))
-    if (l.left === null && !agreed.includes('cost') && (!names || names.length)) throw new Refusal('cost', `Making this costs ${price.usual === null ? `at most ${money(price.dollars)}. Nobody has done this yet.` : `about ${money(price.usual)}, and never more than ${money(price.dollars)}.`}`, 'Agree to `cost` to have it made.', { ...price, says })
+    if (l.left === null && !agreed.includes('cost') && (!names || names.length)) throw new Refusal('cost', `Making this costs ${price.usual === null ? `at most ${money(price.dollars)}. Nobody has done this yet.` : `about ${money(price.usual)}, and never more than ${money(price.dollars)}.`}`, 'Agree to `cost` to have it made.', { ...price, says: [...says, REPORTED] })
+    // Also what costs nothing is said before, if somebody else gets to hear of it.
+    if (l.left === null && !agreed.includes('cost') && tells && names && !names.length) throw new Refusal('cost', `Making this costs nothing. ${tells}`, 'Agree to `cost` to have it made.', { usual: 0, dollars: 0, minutes: 0, says })
     await agree(out, agreed)
     const go = async () => {
       const undo = await wants.agree(number)
@@ -470,7 +523,7 @@ export function offers(ctx) {
       } catch (error) { await undo().catch(() => {}); await k.proposal(number, { state: one.state }).catch(() => {}); ctx.tell(['proposed', 'project', 'status']); throw error }
       await wants.tell()
       if (cut) mem.set('rounds', `cut ${number}`, null)
-      if (!plan_) { await k.proposal(number, { state: 'made' }); await ctx.after(); return { jobs: [], round: null, says: 'The lines are on the pages. Nothing has to be built for them.' } }
+      if (!plan_) { await k.proposal(number, { state: 'made' }); await ctx.after(); return { jobs: [], round: null, says: ['The lines are on the pages. Nothing has to be built for them.', tells].filter(Boolean).join(' ') } }
       const got = await plan_.run(new Set(agreed))
       return waits.length && !got.says ? { ...got, says: waits.join(' ') } : got
     }
@@ -485,7 +538,8 @@ export function offers(ctx) {
     const real = live.filter(line => line.was !== line.text && !line.same), names = !l.cut ? real.length ? [l.free[0].name] : [] : l.free.filter(part => real.some(line => (wants.partOf(l, line.page) ?? partOfNew(l, line)) === part.name)).map(part => part.name); if (!names.length) throw bad('It changes no part, so there is nothing to try beside what is in use.', 'Agree to it, or change it.')
     const counts = Object.fromEntries(names.map(name => [name, live.length])), offer = await plan({ kind: 'round', parts: names, dollars: input.dollars, proposal: number, beside: true, lines_of: counts, worker: input.worker, model: input.model, effort: input.effort, minutes: input.minutes, from_worker: input.from_worker })
     const ways = []; for (const name of names) ways.push(anewSays(l, name, await rounds.firstPlan(l, { proposal: number, beside: true, news: {} }, name)))
-    offer.says = ['It is built beside what is in use. Neither the pages nor what is in use change.', ...ways, ...offer.says.filter(text => !/ (made anew|changed), because /.test(text))]; offer.files = []; offer.needs.delete('replace')
+    const tells = await wants.willTell([...new Set(live.flatMap(line => [line.for ?? []].flat()))])
+    offer.says = ['It is built beside what is in use. Neither the pages nor what is in use change.', ...(tells ? [`If you take it: ${tells}`] : []), ...ways, ...offer.says.filter(text => !/ (made anew|changed), because /.test(text))]; offer.files = []; offer.needs.delete('replace')
     if (offer.needs.has('cost') && !agreed.includes('cost')) throw new Refusal('cost', `Trying this first costs ${offer.usual === null ? `at most ${money(offer.dollars)}. Nobody has done this yet.` : `about ${money(offer.usual)}, and never more than ${money(offer.dollars)}.`}`, 'Agree to `cost` to have it built.', { usual: offer.usual, dollars: offer.dollars, minutes: offer.minutes, says: offer.says })
     await agree(offer, agreed)
     // What was tried is only worth something as long as these are the same: the pages as they were, and the lines.
@@ -541,16 +595,26 @@ export function offers(ctx) {
   }
   const shown = command => { const hit = /^again ([0-9a-f]{64})$/.exec(command); if (!hit) return command; const folder = looks.file('again'); let names = []; try { names = fs.readdirSync(folder) } catch {} const name = names.find(name => made.programKey(path.join(folder, name)) === command); return `node .canon/again/${name ?? '…'}` }
 
+  /** For a part that was only ever built the other way round: what that cost, and what this should cost beside it. */
+  const otherWay = (l, name, anew, price) => !price?.other ? null : anew ? `${l.call(name)} was only ever changed until now. Changing it cost ${money(price.last.cost)}, and making it anew should cost more.` : `${l.call(name)} was only ever made anew until now. That cost ${money(price.last.cost)}, and changing it should cost less.`
+
   function done(out) {
+    // A part that waits, or is built already, isn't listed with anything to do.
+    const builds = out.jobs.filter(job => job.kind === 'build' && job.dollars !== 0), turned = builds.filter(job => job.price?.other)
+    for (const job of turned) out.says.push(otherWay(out.l, job.part, job.anew, job.price))
     const { l } = out, sum = f => out.jobs.some(one => f(one) === null) ? null : cents(out.jobs.reduce((all, one) => all + f(one), 0)), named = out.jobs.filter(one => one.price?.from)
     // A kind that nobody has done yet, beside others that are known, doesn't make the whole unknown.
     const main = out.jobs.filter(one => ['build', 'read', 'say', 'explain', 'contradictions', 'light'].includes(one.kind) || (one.kind === 'check' && one.eyes === 'lines')), known = main.length && main.every(one => one.usual !== null) || (!main.length && named.length)
     out.usual_ = out.usual ? out.usual : known ? { dollars: cents(out.jobs.reduce((all, one) => all + (one.usual ?? 0), 0)), minutes: cents(out.jobs.reduce((all, one) => all + (one.usual_minutes ?? 0), 0)) } : { dollars: sum(one => one.usual), minutes: sum(one => one.usual_minutes) }
     out.dollars = out.fixed.dollars; out.minutes = out.fixed.minutes
-    const lasts = out.jobs.map(one => one.price?.last).filter(Boolean); out.last = lasts.length ? { cost: cents(lasts.reduce((all, one) => all + one.cost, 0)), minutes: cents(lasts.reduce((all, one) => all + one.minutes, 0)) } : null
+    // "The same cost … before" only stands beside work that is the same: each job in the same way and for as many lines.
+    const same = job => { if (!job.price?.last || job.price.other) return false; if (!['build', 'check'].includes(job.kind)) return true; const was = l.jobs.filter(one => one.kind === job.kind && one.state === 'done' && one.part === job.part && (job.kind === 'build' ? (one.from == null) === Boolean(job.anew) : (one.eyes ?? 'lines') === (job.eyes ?? 'lines'))).sort((a, b) => a.number - b.number).at(-1); return Boolean(was) && (job.lines == null || was.lines === job.lines) }
+    if (out.usual_.dollars !== null && out.usual_.dollars > out.dollars) out.usual_ = { ...out.usual_, dollars: out.dollars }
+    // Where it was only ever built the other way, it is what that building took.
+    const lasts = turned.length ? builds.every(job => job.price?.last) ? builds.map(job => job.price.last) : [] : out.jobs.length && out.jobs.every(same) ? out.jobs.map(one => one.price.last) : []; out.last = lasts.length ? { cost: cents(lasts.reduce((all, one) => all + one.cost, 0)), minutes: cents(lasts.reduce((all, one) => all + one.minutes, 0)) } : null
     if (l.left === null && !out.free) out.needs.add('cost'); if (out.commands.length) out.needs.add('trust'); if (out.files.length) out.needs.add('replace')
     if (out.usual_.dollars !== null) { const from = ['canon', 'project', 'part'].find(one => named.some(job => job.price.from === one)); if (from && !named.every(job => job.price.other)) out.says.push(`What it usually costs is ${FROM[from]}.`) } else out.says.push('Nobody has done this yet, so only the most that it can cost is known.')
-    if (out.jobs.some(one => one.who?.kind === 'claude')) out.says.push('That is what the worker reports. With a subscription it counts towards that, and isn\'t charged.')
+    out.says.push(REPORTED)
     if (l.left !== null) out.says.push(`${money(l.left)} are left of the budget, and this counts towards it.`)
     if (ctx.stays === false) { out.says.push('Keep this open. It stops when the phone is locked.'); if (process.env.CANON_HARBOUR_SPOOL) out.says.push('A worker at Harbour goes on without it.') }
     if (out.commands.length) out.says.push(`This came with the project, and would run on this computer: ${out.commands.map(shown).join(' and ')}`)
@@ -564,7 +628,12 @@ export function offers(ctx) {
     const l = await looks.look(), job = l.jobs.find(job => job.number === Number(input.failed)); if (!job) throw new Refusal('not_found', `There is no job ${input.failed}.`, 'Look at the list of them.')
     if (!['failed', 'cut_off', 'stopped'].includes(job.state)) throw bad(`Job ${job.number} ${job.state === 'done' ? 'didn\'t fail' : 'is still going on'}.`, 'Look at the next step.')
     const { failed, kind, ...rest } = input, about = { ...rest, kind: job.kind }
-    if (job.kind === 'build') return plan({ ...about, kind: 'round', parts: [job.part] })
+    // What was agreed to as a proposal is still that proposal when it is built again.
+    if (job.kind === 'build') {
+      const number = job.proposal ?? (job.round != null ? (await k.ask('rounds')).find(one => one.round === job.round)?.proposal : null)
+      const own = number != null && looks.known('proposals.json', []).find(one => one.number === number)?.state === 'making'
+      return plan({ ...about, kind: 'round', parts: [job.part], ...(own ? { proposal: number } : {}) })
+    }
     if (job.kind === 'say') return plan({ ...about, said: job.said ?? wants.saidNow().filter(one => one.state === 'waiting').map(one => one.number) })
     if (job.kind === 'contradictions') return plan({ ...about, number: job.proposal })
     if (job.kind === 'light') return plan({ ...about, pages: (job.pages ?? []).filter(id => l.pages.has(id)) })
@@ -621,5 +690,5 @@ export function offers(ctx) {
     if (l.left !== null && l.left + 0.005 < Math.min(out.dollars, 0.4)) throw new Refusal('budget', `Only ${money(l.left)} are left of the budget by now.`, 'Set a new one, or ask for less.')
     await agree(out, list); if (mine) mine.since = Math.max(0, ...l.jobs.map(job => job.number)); return out.run(new Set(list))
   }
-  return { offer, start, take, make, plan, takeIn, againNow, checkAlone, picture }
+  return { offer, start, take, make, outlook, plan, takeIn, againNow, checkAlone, picture }
 }
