@@ -40,8 +40,8 @@ export const find = async (place, branch = null) => (await part('work')).find({ 
 
 // What only Work has. All else is the Keeper's.
 // What nobody can do in a project that is only for looking, so no app has to be started to hear that.
-const HANDS = ['offer', 'start', 'say', 'take', 'make', 'open']
-const WORK = { ask: ['offer'], do: ['start', 'say', 'take', 'make', 'stop', 'refuse', 'open', 'close', 'share', 'visit', 'choose'] }
+const HANDS = ['offer', 'start', 'say', 'take', 'make', 'open', 'verify']
+const WORK = { ask: ['offer'], do: ['start', 'say', 'take', 'make', 'verify', 'stop', 'refuse', 'open', 'close', 'share', 'visit', 'choose'] }
 
 /** `place` is a folder or an address. `apart` keeps everything that the Keeper remembers out of this person's folder. */
 export function reach({ place, branch = null, apart = false }) {
@@ -80,7 +80,7 @@ export function reach({ place, branch = null, apart = false }) {
       return there
     },
     async ask(name, input = {}) { if (HANDS.includes(name) && !explains(name, input)) await hands(); const s = WORK.ask.includes(name) ? await self.app() : await self.find() ?? await self.keeper(), out = await s.ask(name, input); if (name === 'offer' && input.kind === 'explain') explaining.add(out.offer); return out },
-    async do(name, input = {}) { if (HANDS.includes(name) && !explains(name, input)) await hands(); const s = WORK.do.includes(name) ? await self.app() : await self.find() ?? await self.keeper(), out = await s.do(name, input); if (apart && name === 'first' && s === k && k.looking) keepFirst(temp, k.place, branch); return out },
+    async do(name, input = {}) { if (HANDS.includes(name) && !explains(name, input) && !input.list) await hands(); const s = WORK.do.includes(name) ? await self.app() : await self.find() ?? await self.keeper(), out = await s.do(name, input); if (apart && name === 'first' && s === k && k.looking) keepFirst(temp, k.place, branch); return out },
     said: null,
     /** Forgets what was found, so that it is looked for again. */
     again() { there = null; looked = false; k = null },

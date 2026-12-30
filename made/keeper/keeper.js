@@ -11,6 +11,7 @@ import { using } from './use.js'
 import { asks as asksOf } from './asks.js'
 import { dos as dosOf } from './dos.js'
 import { calls as callsOf } from './calls.js'
+import { testsOf } from './verified.js'
 
 const ALWAYS = ['standing', 'status', 'review', 'compare', 'projects']
 /** Whose answers a changed file can change. */
@@ -19,12 +20,14 @@ const TELLS = [
   [/^\.canon\/answers\.json/, ['project', 'matters', 'decide', 'tickets', 'stocks', 'proposed']], [/^\.canon\/matters\.json/, ['matters', 'project']], [/^\.canon\/stocks\.json/, ['stocks', 'matters']],
   [/^\.canon\/decide\.json/, ['decide', 'project']], [/^\.canon\/decided\.json/, ['decide', 'project']], [/^\.canon\/rounds\.json/, ['rounds']], [/^\.canon\/light\//, ['bench', 'project']],
   [/^\.canon\/proposals\.json/, ['proposed', 'tickets']], [/^\.canon\/tickets\.json/, ['tickets', 'decide']], [/^\.canon\/said\.json/, ['said', 'decide']], [/^\.canon\/ideas\.json/, ['ideas']],
+  [/^\.canon\/verify\//, ['verified', 'status', 'project', 'matters', 'decide']],
   [/^\.canon\/builds\//, ['jobs', 'job', 'costs', 'project', 'packs', 'proposed', 'decide', 'explained', 'changes']],
 ]
 
 export async function keeper(options = {}) {
   const core = await openCore(isObject(options) ? options : { place: options })
-  const change = changing(core), use = using(core, change), asks = asksOf(core), dos = dosOf(core, change, use, asks), calls = callsOf(core, change, use, asks)
+  const change = changing(core), use = using(core, change), asks = asksOf(core), dos = dosOf(core, change, use, asks), tests = testsOf(core, change), calls = callsOf(core, change, use, asks, tests)
+  asks.table.verified = tests.answer
   // What was cut off in the middle is cleared up before anything is read.
   if (!core.looking) await core.read()
   // The newest is fetched when it is opened. If it can't be had, whoever asks for something hears why.
@@ -60,7 +63,7 @@ export async function keeper(options = {}) {
     const raw = await core.read(), out = new Map()
     if (raw.stamps) for (const row of raw.stamps) { const i = row.search(/ \d/); out.set(row.slice(0, i), row.slice(i)) } else out.set('canon/', raw.rev)
     out.set('~projects', `${homePrint('projects.json')} ${homePrint('running')}`); out.set('~settings', homePrint('settings.json')); out.set('~places', homePrint('places.json')); out.set('~packs', homePrint('packs/from.json') + homePrint('packs'))
-    out.set('~drafts', core.looking ? '' : small('drafts')); out.set('~print', raw.print)
+    out.set('~trying', core.looking ? '' : tests.printNow()); out.set('~drafts', core.looking ? '' : small('drafts')); out.set('~print', raw.print)
     return { raw, out }
   }
   function news(names) {
@@ -81,6 +84,7 @@ export async function keeper(options = {}) {
         else if (key === '~places') ['status', 'projects', 'review'].forEach(one => names.add(one))
         else if (key === '~packs') names.add('packs')
         else if (key === '~drafts') names.add('project')
+        else if (key === '~trying') names.add('verified')
         else if (core.looking) { for (const [, list] of TELLS) list.forEach(one => names.add(one)); ALWAYS.forEach(one => names.add(one)) }
         else { ALWAYS.forEach(one => names.add(one)); for (const [test, list] of TELLS) if (test.test(key)) list.forEach(one => names.add(one)); if (key === '~print') names.add('project') }
       }

@@ -3,13 +3,15 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import * as say from './messages.js'
-import { asideOf, floorOf, lastCost, leastOf, share, waitSays } from './money.js'
+import { asideOf, floorOf, lastCost, leastOf, needOf, share, sparedForTurning, waitSays } from './money.js'
 import { wouldBe } from './lines.js'
 import { chunks } from './plans.js'
 import { Refusal, cents, down, filesIn, flat, isFolder, listed, many, money, now, readJson, short, words } from './util.js'
 
 const key = line => `${line.page}\n${line.text}`
 const EPS = 1e-6
+/** The pieces without the lines that are in `gone` already, each with the same part and way of looking. */
+const without = (list, gone) => list.map(one => { const not = new Set(gone.filter(other => other.part === one.part && other.eyes === one.eyes).flatMap(other => other.lines.map(key))); return { ...one, lines: one.lines.filter(line => !not.has(key(line))) } }).filter(one => one.lines.length)
 /** One amount for several pieces of work, some of which go on at the same time. */
 export function purse(total, spent = 0) {
   const run = new Map(), wait = new Map(), booked = new Set(), sum = map => [...map.values()].reduce((all, n) => all + n, 0)
@@ -37,7 +39,15 @@ export function rounds(ctx) {
    */
   async function trying(l, list, { bag, limit, minutes, round = null, worker, proposal, id = '', state = null, matters = false }) {
     const pieces = []
-    for (const one of list) for (const [i, lines] of (one.eyes === 'wish' ? [[]] : chunks(one.lines)).entries()) pieces.push({ ...one, lines, id: `${id}${one.part}:${one.eyes}:${(one.builds ?? []).join('+')}:${i}` })
+    for (const one of list) for (const [i, lines] of (one.number !== undefined ? [one.lines] : one.eyes === 'wish' ? [[]] : chunks(one.lines)).entries()) pieces.push({ ...one, lines, id: `${id}${one.part}:${one.eyes}:${(one.builds ?? []).join('+')}:${one.number ?? i}` })
+    // One that was begun already, and of which the tests have told everything, ends here. One that was stopped is over.
+    const going_ = pieces.some(one => one.number !== undefined) ? new Map((await k.ask('jobs')).map(job => [job.number, job.state])) : null
+    for (const one of [...pieces]) if (one.number !== undefined) {
+      const over = !['waiting', 'running'].includes(going_.get(one.number)), told = one.eyes !== 'wish' && !one.lines.length
+      if (!over && !told) continue
+      pieces.splice(pieces.indexOf(one), 1)
+      if (!over) { await k.job(one.number, { state: 'done', why: 'The tests from the pages tried all of its lines, so nobody had to.', worker: null, lines: 0, ended: now(), cost: 0 }); mem.set('mine', one.number, null) }
+    }
     // What was tried already takes nothing from what is left.
     const open = pieces.filter(one => !state?.done[one.id])
     const wanted = open.map(one => ({ least: floorOf(l, leastOf(l.jobs, { kind: 'check', part: one.part, lines: one.lines.length, eyes: one.eyes })), last: lastCost(l.jobs, { kind: 'check', part: one.part, eyes: one.eyes }), lines: Math.max(one.lines.length, one.eyes === 'wish' ? 10 : 1), limit: limit(one.part, one.eyes), group: `${one.part} ${one.eyes}`, cap: limit(one.part, one.eyes) }))
@@ -47,21 +57,39 @@ export function rounds(ctx) {
       const i = open.indexOf(one)
       const old = state?.begun[one.id], saved = old != null ? mem.get('jobs', old)?.saved : null
       if (saved) { begun.push({ one, number: old, saved, folder: mem.get('jobs', old).folder, record: l.jobs.find(job => job.number === old)?.harbour, dollars: l.jobs.find(job => job.number === old)?.dollars ?? wanted[i].least, least: wanted[i].least, limit: wanted[i].limit }); continue }
-      if (shares.dollars[i] === null) { leftOut.push({ ...one, enough: wanted[i].least }); continue }
+      if (shares.dollars[i] === null) {
+        leftOut.push({ ...one, number: undefined, enough: wanted[i].least })
+        if (one.number !== undefined) { await k.job(one.number, { state: 'failed', why: 'It wasn\'t started, because what is left isn\'t enough to begin with.', ended: now(), cost: null }); mem.set('mine', one.number, null) }
+        continue
+      }
+      if (one.number !== undefined) { bag.set(one.id, shares.dollars[i], wanted[i].group); await k.job(one.number, { lines: one.lines.length, dollars: shares.dollars[i] }); begun.push({ one, number: one.number, held: true, dollars: shares.dollars[i], least: wanted[i].least, limit: wanted[i].limit }); continue }
       let first; try { first = await k.begin({ kind: 'check', part: one.part, eyes: one.eyes, ...(one.eyes === 'wish' ? {} : { lines: one.lines.map(line => line.number) }), worker: worker.kind, model: worker.model, effort: worker.effort, dollars: shares.dollars[i], minutes: minutes(), round: round ?? undefined, state: 'waiting', ...(proposal != null ? { proposal } : {}) }) } catch (error) { if (error.code !== 'nothing') throw error; continue }
       bag.set(one.id, shares.dollars[i], wanted[i].group); if (state) { state.begun[one.id] = first.number; mem.save() }
       begun.push({ one: { ...one, lines: one.lines.filter(line => !first.left?.some(other => other.line === line.number)) }, number: first.number, dollars: shares.dollars[i], least: wanted[i].least, limit: wanted[i].limit })
     }
     ctx.tell(['jobs', 'status'])
-    const over = Promise.all(begun.map(async ({ one, number, saved, folder, record, dollars, least, limit: most }) => {
+    const over = Promise.all(begun.map(async ({ one, number, held, saved, folder, record, dollars, least, limit: most }) => {
       const message = await plans.checkMessage(l, one.part, one.eyes, one.eyes === 'missed' ? one.lines.filter(line => line.answer !== false) : one.lines, one.builds ?? [])
-      const end = await works.check({ kind: 'check', number, part: one.part, eyes: one.eyes, lines: one.lines, worker, dollars, minutes: minutes(), builds: one.builds ?? [], proposal, round, saved, folder, record, allot: () => bag.allot(one.id, least, most, `${one.part} ${one.eyes}`, most), book: used => bag.book(one.id, used), then: state?.then, asker: state?.asker, message: more => message({ ...more, known: one.known }) })
+      const end = await works.check({ kind: 'check', number, held, part: one.part, eyes: one.eyes, lines: one.lines, worker, dollars, minutes: minutes(), builds: one.builds ?? [], proposal, round, saved, folder, record, allot: () => bag.allot(one.id, least, most, `${one.part} ${one.eyes}`, most), book: used => bag.book(one.id, used), then: state?.then, asker: state?.asker, message: more => message({ ...more, known: one.known }) })
       if (end.left_) return null
       bag.done(one.id, end.used); const result = { number, answers: end.answers, left: end.left, state: end.state, why: end.why, short: end.short, found: end.found ?? null, ...(end.never ? { never: true } : {}) }
       if (state && ['done', 'cut_off'].includes(end.state)) { state.done[one.id] = result; state.spent = bag.spent(); mem.save() }
       return { ...one, ...result }
     }))
     return { numbers: begun.map(one => one.number), leftOut, enough: shares.enough, matters, over: over.then(list => ({ list: [...out, ...list.filter(Boolean)], gone: list.some(one => one === null) })) }
+  }
+
+  /**
+   * Begins the jobs of a check that wait for the tests, so that whoever asked for the check has them from the start. Gives
+   * them as `trying` takes them up again.
+   */
+  async function hold(l, list, { dollars, minutes, worker }) {
+    const out = []
+    for (const [n, one] of list.entries()) for (const lines of one.eyes === 'wish' ? [[]] : chunks(one.lines)) {
+      let first; try { first = await k.begin({ kind: 'check', part: one.part, eyes: one.eyes, ...(one.eyes === 'wish' ? {} : { lines: lines.map(line => line.number) }), worker: worker.kind, model: worker.model, effort: worker.effort, dollars: down(dollars[n] / Math.max(1, chunks(one.lines).length)), minutes: minutes(), state: 'waiting', why: 'The tests from the pages are tried first.' }) } catch (error) { if (error.code !== 'nothing') throw error; continue }
+      out.push({ ...one, number: first.number, lines: lines.filter(line => !first.left?.some(other => other.line === line.number)) })
+    }
+    return out
   }
 
   /**
@@ -107,7 +135,7 @@ export function rounds(ctx) {
     return [rows.length ? `### Lines\n\n${rows.join('\n')}` : null, ...wishes, own.length ? `### What the builders decided\n\n${own.map(one => `- ${one.part ? `${l.call(one.part)}, ` : ''}${one.page ?? 'no page'}${one.line ? `, "${flat(one.line)}"` : ''}: ${flat(one.asked)} ${flat(one.decided)}${one.undone ? ` (can be undone ${one.undone})` : ''}`).join('\n')}` : null, said.length ? `### What the owner has said and nobody has read\n\n${said.map(one => `- ${flat(one.text)}`).join('\n')}` : null].filter(Boolean).join('\n\n')
   }
   /** Somebody goes through it. Gives { mend, decide, number } or null. */
-  async function sorting(l, text, { bag, minutes, round = null, worker, proposal = null, builds = [], id = 'sort', state = null, begun = () => {} }) {
+  async function sorting(l, text, { bag, minutes, round = null, worker, proposal = null, builds = [], id = 'sort', state = null, begun = () => {}, tested = [] }) {
     const asked = new Set((state?.asked ?? []).map(one => one.slice(one.indexOf('\n') + 1)))
     if (state?.done[id]) return state.done[id]
     const old = state?.begun[id], saved = old != null ? mem.get('jobs', old)?.saved : null, least = leastOf(l.jobs, { kind: 'sort' }), most = (await k.price({ kind: 'sort' })).dollars, job = saved && l.jobs.find(job => job.number === old)
@@ -122,16 +150,102 @@ export function rounds(ctx) {
     const notes = {}
     for (const n of builds) { const one = await k.ask('job', { number: n }).catch(() => null); if (one?.job?.part && words(one.notes)) notes[one.job.part.replace(/[\\/]/g, '-')] = one.notes }
     const before = folder => { for (const [name, text] of Object.entries(notes)) { fs.mkdirSync(path.join(folder, 'notes'), { recursive: true }); fs.writeFileSync(path.join(folder, 'notes', `${name}.md`), text) } }
-    const end = await works.plain({ kind: 'sort', before, then: state?.then, book: used => bag.book(id, used), number, worker, dollars, minutes: minutes(), round, builds, proposal: proposal ?? undefined, saved, folder: saved ? mem.get('jobs', number).folder : undefined, record: job?.harbour, message: more => say.sort({ name: l.name, findings: text, matters: l.parts.flatMap(part => part.lines).filter(line => line.matters), proposal, ...more }) })
+    const end = await works.plain({ kind: 'sort', before, then: state?.then, book: used => bag.book(id, used), number, worker, dollars, minutes: minutes(), round, builds, proposal: proposal ?? undefined, saved, folder: saved ? mem.get('jobs', number).folder : undefined, record: job?.harbour, message: more => say.sort({ name: l.name, findings: text, tests: tested.length > 0, matters: l.parts.flatMap(part => part.lines).filter(line => line.matters), proposal, ...more }) })
     if (end.left) return { gone: true }
     bag.done(id, end.used)
     // A sort that goes wrong takes nothing away from what was built.
     let out = null
     if (end.result && end.state !== 'stopped') try { out = { number, ...await wants.sorted(number, end.result, { proposal, builds, mended: state?.mended ? new Set(Object.keys(state.mended)) : null, asked }) } } catch (error) { await k.job(number, { state: 'failed', why: `What it gave back couldn't be taken in: ${error.message}` }); end.why = error.message; end.state = 'failed' }
     out ??= { number, mend: [], decide: [], failed: end.why, state: end.state }
+    if (!out.failed && tested.length) out.tests = await ctx.tests.sorted(l, tested, end.result)
     if (state) { state.spent = bag.spent(); if (!out.failed) state.done[id] = out; mem.save() }
     return out
   }
+
+  // ---- tests from the pages
+
+  /** Tries the tests of these parts, one after the other. `tried` gets for each what came of it. */
+  async function tryTests(names, options) {
+    const tried = {}
+    for (const name of names) {
+      const got = await ctx.tests.tryPart(name, options)
+      if (got) tried[name] = got
+    }
+    return tried
+  }
+  /**
+   * What the tests can tell by themselves: a "no" for a line, and a "yes" for one that doesn't matter most.
+   * `lines.json` says "yes" only where a sentence has noticed a planted fault and says all of the line.
+   */
+  function told(l, tried) {
+    const out = new Map()
+    for (const [part, got] of Object.entries(tried)) for (const row of got.lines ?? []) {
+      const line = l.part(part)?.lines.find(one => one.page === row.page && one.text === row.text); if (!line) continue
+      if (row.answer === 'yes' && got.complete && !line.matters) out.set(`${part}\n${key(line)}`, { answer: true, saw: `Tried by ${many(row.yes, 'test')}.` })
+      else if (row.answer === 'no') out.set(`${part}\n${key(line)}`, { answer: false, saw: got.noes.filter(no => no.page === row.page && no.line === row.text).map(ctx.tests.plain).join(' ') })
+    }
+    return out
+  }
+  const rest_ = (list, verdicts) => list.map(one => one.eyes !== 'lines' ? one : { ...one, lines: one.lines.filter(line => !verdicts.has(`${one.part}\n${key(line)}`)) }).filter(one => one.eyes !== 'lines' || one.lines.length)
+  /** The lines that somebody has turned and found to be nothing for a program: nobody has to wait for these. */
+  async function untestable(list) {
+    const out = []
+    for (const one of list.filter(one => one.eyes === 'lines')) {
+      const info = await ctx.tests.about(one.part)
+      const none = new Set((info?.packs.length ? info.turned?.lines ?? [] : []).filter(row => !row.sentences?.length && row.why).map(row => `${row.page}\n${row.line}`))
+      const lines = one.lines.filter(line => none.has(key(line))); if (lines.length) out.push({ ...one, lines })
+    }
+    return out
+  }
+  /** Sets aside for turning lines into tests only what trying doesn't need. Gives a row for each part that gets something. */
+  async function planTurns(l, S, names, bag, spare, again = '') {
+    const rows = [], sent = []
+    for (const name of names) {
+      const lines = await ctx.tests.todo(l, name), id = `turn:${S.turn}:${name}${again}`
+      // One that was sent to Harbour before the app was ended is waited for, and not sent once more.
+      const old = S.begun[id], saved = old != null && !S.done[id] ? mem.get('jobs', old)?.saved : null, job = saved && l.jobs.find(job => job.number === old)
+      if (saved) { const dollars = job?.dollars ?? (await k.price({ kind: 'sentences', part: name })).dollars; bag.set(id, dollars); sent.push({ name, id, lines, price: { minutes: job?.minutes ?? 10 }, dollars, number: old, saved, folder: mem.get('jobs', old).folder, record: job?.harbour }) }
+      else if (lines.length && !S.done[id]) rows.push({ name, id, lines, price: await k.price({ kind: 'sentences', part: name }) })
+    }
+    const got = sparedForTurning(spare, rows.map(row => row.price.dollars), floorOf(l, leastOf(l.jobs, { kind: 'sentences' })))
+    rows.forEach((row, i) => { row.dollars = got[i]; if (got[i] !== null) bag.set(row.id, got[i]) })
+    const out = rows.filter((row, i) => got[i] !== null)
+    if (out.length < rows.length) (S.cannot ??= {}).turning = `Turning the lines of ${listed(rows.filter(row => row.dollars === null).map(row => l.call(row.name)))} into tests was left out, because what is left of the money is needed to try what was built.`
+    else if (rows.length) delete S.cannot?.turning
+    return [...sent, ...out]
+  }
+  /** Turns the lines that are new or have changed, out of the round's money. */
+  async function turnFor(one, l, S, rows, { bag, builds, minutesLeft, byProposal }) {
+    await Promise.all(rows.map(async ({ name, id, lines, price, dollars: kept, number: old, saved, folder, record }) => {
+      const dollars = saved ? kept : bag.allot(id, floorOf(l, leastOf(l.jobs, { kind: 'sentences' })), kept); if (dollars === null) return
+      const minutes = Math.max(0.01, Math.min(price.minutes, minutesLeft()))
+      const number = saved ? old : (await k.begin({ kind: 'sentences', part: name, lines: lines.map(line => line.number), worker: S.checker.kind, model: S.checker.model, effort: S.checker.effort, dollars, minutes, round: S.round, state: 'waiting', ...(byProposal != null ? { proposal: byProposal } : {}) })).number
+      S.begun[id] = number; mem.save(); one.first([number])
+      const end = await ctx.tests.turn(number, name, { worker: S.checker, dollars, minutes, round: S.round, then: S.then, asker: S.asker, builds: builds(), proposal: byProposal, saved, folder, record, book: used => bag.book(id, used) })
+      if (end.left) return
+      bag.done(id, end.used ?? 0); S.done[id] = true
+    }))
+  }
+  const testParts = (l, S) => [...Object.keys(S.place), ...(l.cut && l.part('*')?.lines.length ? ['*'] : [])]
+  /** Runs them for this round, and takes in what they can tell. */
+  async function testRound(one, l, S, { byProposal, builds, suite, faults }) {
+    // Whoever stopped them doesn't want to wait, so this round doesn't begin them again.
+    if (S.noTests) return new Map()
+    // How long they take is no reason to leave anything out, so it doesn't count against the round's time.
+    const from = Date.now(), tried = await tryTests(testParts(l, S), { builds: builds(), proposal: byProposal, round: S.round, suite, faults, record: !S.beside, begun: n => one.first([n]), stopped: () => one.stopped || one.leaving })
+    one.testMs = (one.testMs ?? 0) + Date.now() - from
+    if (Object.values(tried).some(got => got.halted) && !one.stopped && !one.leaving) S.noTests = true
+    S.byTests ??= {}
+    for (const [part, got] of Object.entries(tried)) {
+      if (got.needs) { (S.cannot ??= {})[`tests ${part}`] = got.needs; continue }
+      delete S.cannot?.[`tests ${part}`]
+      S.byTests[part] = { noes: got.noes, turn: S.turn, whole: Boolean(got.whole) }
+    }
+    const verdicts = told(l, tried)
+    for (const [id, is] of verdicts) S.answers[id] = { ...is, turn: S.turn, tests: true }
+    return verdicts
+  }
+  const noesOf = S => Object.entries(S.byTests ?? {}).map(([part, one]) => ({ part, noes: one.noes }))
 
   // ---- a round
 
@@ -190,9 +304,9 @@ export function rounds(ctx) {
   }
 
   async function drive(one) {
-    const { S } = one, bag = purse(S.dollars, S.spent), began = Date.now(), usedBefore = S.used, waited = () => 0
+    const { S } = one, bag = purse(S.dollars, S.spent), began = Date.now(), usedBefore = S.used, waited = () => one.testMs ?? 0
     const minutesLeft = () => S.minutes - usedBefore - (Date.now() - began - waited()) / 60000
-    const note = () => { S.used = usedBefore + (Date.now() - began) / 60000; S.spent = bag.spent(); mem.save() }
+    const note = () => { S.used = usedBefore + (Date.now() - began - waited()) / 60000; S.spent = bag.spent(); mem.save() }
     const over = async () => { note(); if (one.leaving) return true; if (one.stopped) { await stopped(one); return true } if (minutesLeft() <= 0.05) { await finish(one, 'cut_off', 'The time for it was used up. What is finished is kept.'); return true } return false }
     let l = asThen(await looks.look(), S)
     const partMinutes = name => async () => Math.max(0.01, Math.min((await k.price({ kind: 'build', part: name })).minutes, minutesLeft()))
@@ -311,6 +425,29 @@ export function rounds(ctx) {
         const newcomer = !S.turn && (S.eyes ? S.eyes.includes('wish') : true) && Object.values(S.fresh ?? {}).some(one => one.anew || (one.given?.length ?? 0) > 10)
         if (newcomer) { const own = leastOf(l.jobs, { kind: 'check', part: l.cut ? '*' : l.free[0].name, eyes: 'wish' }); if (bag.left() - own >= list.reduce((sum, one) => sum + leastOf(l.jobs, { kind: 'check', part: one.part, lines: one.lines.length }), 0) + sort) bag.set('wish', own) }
         const rows = [], never = []
+        // Lines that are nothing for a program are tried while the others still wait for the tests.
+        const early = await untestable(waves[0] ?? []), leastFor = list => list.reduce((sum, one) => sum + leastOf(l.jobs, { kind: 'check', part: one.part, lines: one.lines.length }), 0)
+        const needed = waves.flat().reduce((sum, one) => sum + needOf(l, { part: one.part, eyes: one.eyes, lines: one.lines.length, limit: limits[one.part] ?? S.dollars }), sort)
+        const turns = await planTurns(l, S, testParts(l, S), bag, bag.left() - needed), turning = { bag, builds, minutesLeft, byProposal }
+        const testing = turnFor(one, l, S, turns, turning).then(async () => {
+          const first = await testRound(one, l, S, { byProposal, builds, suite: 'quick' })
+          // A story that couldn't find something by its name goes out once more, with the names that there are.
+          const names = testParts(l, S).filter(name => ctx.tests.dueAgain(name).length)
+          const more = names.length && !one.stopped && !one.leaving ? await planTurns(await looks.look(), S, names, bag, bag.left() - needed, ':again') : []
+          if (!more.length) return first
+          await turnFor(one, l, S, more, turning)
+          return new Map([...first, ...await testRound(one, l, S, { byProposal, builds, suite: 'quick' })])
+        })
+        const atOnce = !early.length ? null : (async () => {
+          bag.set('later', Math.min(Math.max(0, bag.left()), leastFor(without(waves.flat(), early))))
+          const go = await trying(l, early, { bag, limit: name => limits[name] ?? S.dollars, minutes: () => Math.max(0.01, Math.min(minutesOf, minutesLeft())), round: S.round, worker: S.checker, proposal: byProposal, state: S, id: `check:${S.turn}:early:` })
+          bag.done('later', 0); one.first(go.numbers); return { got: await go.over, leftOut: go.leftOut }
+        })()
+        const [verdicts, first] = await Promise.all([testing, atOnce])
+        if (one.leaving || first?.got.gone) return
+        if (first) { for (const row of first.got.list) { learn(S, row); if (!S.checks.some(other => other.number === row.number)) S.checks.push(slim(row)) } rows.push(...first.got.list); never.push(...first.leftOut) }
+        if (await over()) return
+        for (let w = 0; w < waves.length; w++) waves[w] = rest_(without(waves[w], early), verdicts)
         for (const [w, wave] of waves.entries()) {
           if (!wave.length) continue
           bag.set('sort', Math.min(sort, Math.max(0, bag.left())))
@@ -339,20 +476,30 @@ export function rounds(ctx) {
 
       // 4. Sort
       if (S.stage === 'sort') {
-        const mine = S.checks.filter(row => !row.sorted), text = await findings(l, mine, { decided: S.turn ? [] : S.decided, proposal: S.proposal })
+        const tested = ctx.tests.findings(l, noesOf(S))
+        const mine = S.checks.filter(row => !row.sorted), text = [await findings(l, mine, { decided: S.turn ? [] : S.decided, proposal: S.proposal }), tested.text].filter(Boolean).join('\n\n')
         let got = null
-        if (text) { got = await sorting(l, text, { bag, minutes: () => Math.max(0.01, Math.min(10, minutesLeft())), round: S.round, worker: S.checker, proposal: byProposal ?? null, builds: builds(), id: `sort:${S.turn}`, state: S, begun: n => one.first([n]) }); if (got?.gone || one.leaving) return }
+        if (text) { got = await sorting(l, text, { bag, minutes: () => Math.max(0.01, Math.min(10, minutesLeft())), round: S.round, worker: S.checker, proposal: byProposal ?? null, builds: builds(), id: `sort:${S.turn}`, state: S, tested: tested.items, begun: n => one.first([n]) }); if (got?.gone || one.leaving) return }
         if (await over()) return
         for (const row of mine) row.sorted = true
         // Without a sorter only what the owner has marked already is clear.
         const mend = {}, twice = []
-        for (const row of got?.mend ?? []) {
+        // A "no" of a line of the pages that was said to be the software's fault earlier still is.
+        const again_ = noesOf(S).flatMap(({ part, noes }) => noes.filter(no => no.is === 'mend').map(no => ({ part, no })))
+        const wrong = new Set(got?.tests?.wrong ?? [])
+        for (const id of wrong) if (S.answers[id]) S.answers[id].wrong = true
+        const marked = [...got?.tests?.mend ?? [], ...again_.filter(({ no }) => no.from === 'page').map(({ part, no }) => ({ part, page: no.page, text: no.line, saw: ctx.tests.plain(no) }))]
+        for (const row of [...got?.mend ?? [], ...marked.filter(row => !row.pack)].filter((row, i, all) => all.findIndex(other => `${other.part}\n${key(other)}` === `${row.part}\n${key(row)}`) === i && !wrong.has(`${row.part}\n${key(row)}`))) {
           const now_ = S.answers[`${row.part}\n${key(row)}`]
           if (now_?.answer !== false) continue
           const goals = row.part === '*' ? row.in : [row.part]
           if (S.mended[`${row.part}\n${key(row)}`] !== undefined) { twice.push(row); continue }
           for (const name of goals) if (l.part(name) && (S.place[name] != null || l.inUse(name))) (mend[name] ??= []).push({ page: row.page, text: row.text, number: row.number, part: row.part, saw: now_.saw })
         }
+        // What a pack asks for has no line on the pages, and is mended all the same, once in a round.
+        const asked_ = [...marked.filter(row => row.pack), ...(await Promise.all(Object.keys(S.byTests ?? {}).map(part => ctx.tests.packMends(part)))).flat().filter(row => S.byTests[row.part]?.turn === S.turn && S.byTests[row.part].noes.some(no => no.is === 'mend' && no.from !== 'page'))]
+        await ctx.tests.stands(asked_.filter((row, i) => asked_.findIndex(other => key(other) === key(row) && other.part === row.part) === i))
+        for (const row of asked_) { const id = `${row.part}\n${key(row)}`; if (S.mended[id] === undefined && (S.place[row.part] != null || l.inUse(row.part)) && !(mend[row.part] ?? []).some(one => key(one) === key(row))) (mend[row.part] ??= []).push(row) }
         await askAgain(l, S, twice)
         if (S.once === 'check' || !Object.keys(mend).length) { S.stage = 'final'; note(); continue }
         S.toMend = mend; S.turn++; S.stage = 'build'; note(); continue
@@ -376,6 +523,15 @@ export function rounds(ctx) {
             else S.note ??= 'The money wasn\'t enough to look at everything once more.'
           }
           S.final = true; note()
+        }
+        if (!one.stopped) {
+          // All of them, once: what was just tried as a whole only has its faults still to be planted.
+          const proof = !S.turn && Object.values(S.byTests ?? {}).every(one => one.whole)
+          const verdicts = await testRound(one, l, S, { byProposal, builds, suite: proof ? 'proof' : 'whole', faults: true })
+          if (one.leaving) return
+          if (await over()) return
+          const tested = ctx.tests.findings(l, noesOf(S))
+          if (tested.items.length && verdicts && bag.left() > 0.01) { const got = await sorting(l, tested.text, { bag, minutes: () => Math.max(0.01, Math.min(10, minutesLeft())), round: S.round, worker: S.checker, proposal: byProposal ?? null, builds: builds(), id: 'sort:end', state: S, tested: tested.items, begun: n => one.first([n]) }); if (got?.gone || one.leaving) return; for (const id of got?.tests?.wrong ?? []) if (S.answers[id]) S.answers[id].wrong = true }
         }
         S.stage = 'end'; note()
       }
@@ -420,9 +576,9 @@ export function rounds(ctx) {
   }
   /** What a builder gets who mends: what this round has built, and every line that isn't true in it. */
   function mendPlan(l, S, name, lines) {
-    const rows = S.toMend[name].map(row => ({ page: row.page, number: row.number, was: null, is: row.text, wrong: true, saw: row.saw, ...(row.part === '*' ? { whole: true } : {}) })), own = S.place[name] ?? l.inUse(name)?.number, worst = one => { const line = l.part(one.whole ? '*' : name)?.lines.find(line => key(line) === key({ page: one.page, text: one.text ?? one.is })); return (line?.matters ? 0 : 2) + (line?.firm ? 0 : 1) }
-    const seen = [...lines.filter(line => S.answers[`${name}\n${key(line)}`]?.answer === false && !l.part(name)?.lines.find(one => key(one) === key(line))?.accepted).map(line => ({ page: line.page, number: line.number, text: line.text, saw: S.answers[`${name}\n${key(line)}`].saw, by: 'a checker', matters: line.matters, firm: line.firm })), ...rows.filter(row => row.whole).map(row => ({ page: row.page, number: row.number, text: row.is, saw: row.saw, by: 'a checker', whole: true }))].sort((a, b) => worst(a) - worst(b))
-    const count = rows.filter(row => !row.whole).length, change = count <= lines.length / 3
+    const rows = S.toMend[name].map(row => ({ page: row.page, number: row.number, was: null, is: row.text, wrong: true, saw: row.saw, ...(row.part === '*' ? { whole: true } : {}), ...(row.pack ? { pack: true } : {}) })), own = S.place[name] ?? l.inUse(name)?.number, worst = one => { const line = l.part(one.whole ? '*' : name)?.lines.find(line => key(line) === key({ page: one.page, text: one.text ?? one.is })); return (line?.matters ? 0 : 2) + (line?.firm ? 0 : 1) }
+    const seen = [...lines.filter(line => S.answers[`${name}\n${key(line)}`]?.answer === false && !l.part(name)?.lines.find(one => key(one) === key(line))?.accepted).map(line => ({ page: line.page, number: line.number, text: line.text, saw: S.answers[`${name}\n${key(line)}`].saw, by: 'a checker', matters: line.matters, firm: line.firm })), ...rows.filter(row => row.whole).map(row => ({ page: row.page, number: row.number, text: row.is, saw: row.saw, by: 'a checker', whole: true })), ...rows.filter(row => row.pack).map(row => ({ page: row.page, text: row.is, saw: row.saw, by: 'a checker', pack: true }))].sort((a, b) => worst(a) - worst(b))
+    const count = rows.filter(row => !row.whole && !row.pack).length, change = count <= lines.length / 3
     return { part: name, anew: !change, why: change ? `only ${many(count, 'line')} of ${lines.length} ${count === 1 ? 'is' : 'are'} to mend` : `${many(count, 'line')} of ${lines.length} are to mend, and that is more than a third`, from: change ? own : null, rows: [], found: seen, given: change ? rows.map(row => ({ page: row.page, line: row.is })) : null, lines: change ? rows.length : lines.length, all: lines.length, goesOn: null }
   }
   const missing = line => !('answer' in line) || line.stale || line.conflicting
@@ -517,6 +673,7 @@ export function rounds(ctx) {
     const lost = [], gained = [], bad = []
     const untouched = Object.entries(S.place).every(([name, n]) => { const old = l.inUse(name); return old && sameFiles(old.number, n) })
     for (const [id, now_] of Object.entries(S.answers)) {
+      if (now_.wrong) continue
       const old = S.before[id], [part, page, text] = id.split('\n'), line = l.part(part)?.lines.find(one => key(one) === `${page}\n${text}`)
       // One that turned only because somebody looked harder doesn't count.
       if (old?.answer === true && now_.answer !== true && !untouched) { if (now_.answer === false) { lost.push(text); if (line?.matters || line?.firm) bad.push(text) } }
@@ -564,7 +721,7 @@ export function rounds(ctx) {
     if (!S || !last) throw new Refusal('not_found', `Nothing is known any more about how round ${number} would go on.`, 'Have it made anew. What is finished is kept.')
     if (!['cut_off', 'waiting', 'stopped', 'failed'].includes(last.state)) throw new Refusal('bad_input', last.state === 'asking' ? 'It waits for your answers.' : `Round ${number} is ${last.state === 'running' ? 'going on already' : 'over'}.`, 'Look at what is with `canon status`.')
     if (S.stage === 'done') S.stage = 'build'
-    S.failed = {}; S.left = []; S.broke = null
+    S.failed = {}; S.left = []; S.broke = null; delete S.stopped
     // A piece that broke off is done again, and one that is somewhere else is waited for.
     for (const id of Object.keys(S.begun)) { const job = mem.get('jobs', S.begun[id]); if (!S.done[id] && (!job?.saved || job.over)) delete S.begun[id] }
     if (S.used > S.minutes - 5) S.minutes = S.used + 30
@@ -578,22 +735,25 @@ export function rounds(ctx) {
     const open = new Set(looks.known('decide.json', []).filter(one => ['open', 'later'].includes(one.state)).map(one => one.number))
     for (const one of await k.ask('rounds')) if (one.state === 'asking') { const S = mem.get('rounds', String(one.round)); if (!S?.asks || S.asks.some(n => open.has(n))) continue; if (S.worse || S.stage === 'end') { await k.round({ round: one.round, state: 'done', ended: now() }); mem.set('rounds', String(one.round), null) } else await k.round({ round: one.round, state: 'waiting', why: `Everything is answered, and it can go on with the ${money(cents(S.dollars - S.spent))} that are left.` }) }
   }
+  /** Whether all of its jobs go to the spool: what it has sent goes on at Harbour, and it goes on with it by itself. */
+  const away = S => Boolean(S && process.env.CANON_HARBOUR_SPOOL && S.worker?.kind === 'harbour' && S.checker?.kind === 'harbour')
   return {
-    trying, leftovers, sorting, findings, begin, goOn, answered, levels, firstPlan, againOutside, over: round => going?.S.round === round ? going.over : null,
+    away, trying, hold, told, untestable, without: rest_, minus: without, leftovers, sorting, findings, begin, goOn, answered, levels, firstPlan, againOutside, over: round => going?.S.round === round ? going.over : null,
     going: () => going, wait: f => queue.push(f), queued: () => queue.length, starting: () => starting > 0, next,
     async stop(numbers) {
-      if (!going || (numbers && !numbers.some(n => going.numbers.has(Number(n))))) return []
+      // Stopping the tests alone leaves the round going: what was tried by then counts.
+      if (!going || (numbers && (!numbers.some(n => going.numbers.has(Number(n))) || numbers.every(n => ctx.tests.has(Number(n)))))) return []
       // One job alone is stopped, and the round goes on with the others. With nothing else at work, it is the round that is stopped.
       if (numbers) { const l = await looks.look(), own = numbers.map(Number); if (l.jobs.some(job => going.numbers.has(job.number) && !own.includes(job.number) && ['running', 'waiting'].includes(job.state))) return [] }
-      const one = going; one.stopped = true; queue.length = numbers ? queue.length : 0; return [...one.numbers] },
+      const one = going; one.stopped = true; one.S.stopped = true; mem.save(); queue.length = numbers ? queue.length : 0; return [...one.numbers] },
     leave() { if (going) going.leaving = true },
     /** After a start: a round that was going on says so. One whose work goes on somewhere else goes on by itself. */
     async sweep(back) {
       for (const one of await k.ask('rounds')) if (one.state === 'running') {
         const S = mem.get('rounds', String(one.round)); if (!S) continue; S.state = 'cut_off'; mem.save()
         const mine = back.filter(({ job }) => job.round === one.round)
-        await k.round({ round: one.round, state: 'cut_off', why: 'The app was ended while it was going on. What is finished is kept, and it can go on from there.' })
-        if (S && mine.length && !going) { await goOn(one.round); for (const row of mine) row.taken = true } else if (S?.proposal != null && !S.beside) await k.proposal(S.proposal, { state: 'making', round: one.round }).catch(() => {})
+        await k.round({ round: one.round, ...(S.stopped ? { state: 'stopped', why: 'It was stopped.' } : { state: 'cut_off', why: 'The app was ended while it was going on. What is finished is kept, and it can go on from there.' }) })
+        if (!S.stopped && (mine.length || away(S)) && !going) { await goOn(one.round); for (const row of mine) row.taken = true } else if (S?.proposal != null && !S.beside) await k.proposal(S.proposal, { state: 'making', round: one.round }).catch(() => {})
       }
       return back.filter(one => !one.taken)
     },

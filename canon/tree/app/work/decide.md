@@ -10,6 +10,7 @@ Canon decides by itself whatever can be decided without the owner, and says what
 - **Not on the list** is what the owner has decided before, in this place or a like one. What they said then holds.
 - **On the list** is what only the owner can know or want: a matter of taste that people will notice, a promise to others, something that can't be undone, something that costs more than was agreed to, or two wishes of theirs that contradict each other.
 - **On the list** is also what only a person can judge or press. All of that is one question, "Look at these six things", with what to do for each.
+- **On the list** is what the [tests from the pages](verifying.md#what-becomes-of-a-no) found and the description doesn't say. Several of these about one part are one question with a point for each.
 - What has the same cause is one question, however many lines and parts it touches.
 - There are at most five at a time, those that matter most first, then firm lines that aren't true, and matters of taste last. How many more wait is said in one sentence below, and one press shows them.
 - "Eight things were decided for you" stands below that as one sentence, and opens them. Each says what was decided and why, and can be changed there. That is never urgent, and is never counted as something that waits.
@@ -49,7 +50,7 @@ Above the list stand three or four sentences about what has happened since someb
 
 ## Who makes the list
 
-After a check, an AI goes through everything that came of it: the lines that aren't true, those that nobody could tell, what the builders decided and wrote down, and what somebody said. This is the **sorter**.
+After a check, an AI goes through everything that came of it: the lines that aren't true, those that nobody could tell, what the tests from the pages said "no" to, what the builders decided and wrote down, and what somebody said. This is the **sorter**.
 
 - It finds the causes, as [Faults](../../process/faults.md) says, and writes for each what to change on which page.
 - It says of each thing which of the [five kinds](../keeper/standing.md#five-kinds-of-open-things) it is.

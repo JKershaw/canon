@@ -1,0 +1,136 @@
+{
+  "number": 378,
+  "kind": "build",
+  "part": "work",
+  "pages": [
+    "app/work.md",
+    "app/work/say.md",
+    "app/work/tickets.md",
+    "app/work/proposals.md",
+    "app/work/making.md",
+    "app/work/verifying.md",
+    "app/work/decide.md",
+    "app/work/money.md",
+    "app/work/workers.md",
+    "app/work/harbour.md",
+    "app/work/running.md"
+  ],
+  "lines": 7,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-30T19:54:38.489Z",
+  "ended": "2026-12-30T20:17:47.745Z",
+  "state": "done",
+  "why": null,
+  "cost": 4.78,
+  "dollars": 12.45,
+  "minutes": 119.87,
+  "in_use": false,
+  "from": 374,
+  "changed": [
+    {
+      "page": "app/work/money.md",
+      "line": "The [tests from the pages](verifying.md) cost nothing to try. Whoever turns lines into sentences has the same limit as whoever sorts, and is named in the offer by itself. When there isn't enough for all, that is the first to be left out, and never counts towards what a build or a check needs at least."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "The app chooses the port and the folder for the data. A `Start:` command that sets `PORT` or `DATA_DIR` itself, in front of the command, loses these words there, as an example of the builder's has no say in it."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "**Most lines that tell of something that happens become stories:** the steps that somebody does, and what is to be seen then. For one line there can be several, also for what must not happen."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "When the part is built already, the worker also gets `there.json`, with the names of what is there now, from `verify.mjs there`. They are only for finding things. What is to happen, it has from the pages alone. Without a build it takes the names from the pages. If a story can't find something by its name after the build, its line goes out once more, with the names that there are."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "Only lines that are new or have changed go out again, and those with a `why` when the packs have learned new words since. It is part of the price of a round or a check, and usually costs about as much as a sort."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "When the amount that was agreed to doesn't do for everything, turning the lines is what is left out first, and is named. Nobody's check waits for it or gets less because of it. The same holds when the worker that turns them fails: the check goes on as it did before there were such tests."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "What the tests said is taken in and shown as soon as they are through, before any fault is planted. Planting them goes on behind that, and nobody has to wait for it. The tests aren't tried once more because of it."
+    }
+  ],
+  "made_from": {
+    "app/work.md": "89fb1bb0f85b3de5bf398fa86e95174a3d47fb8de8d8f073f0a525abd6dad0aa",
+    "app/work/say.md": "fc32f8baeb88c1d06253e79e75619fe568f3de085bf2037bd5cb4c7f2b0d683d",
+    "app/work/tickets.md": "53639f2113d33f5583758132fa396112a1981acbd224b337ef447aa56ff0a02e",
+    "app/work/proposals.md": "e108a173adc803c8c35640e7b7006fac7e17f4c1322744c5700e6de639e57959",
+    "app/work/making.md": "f21d9dcac0a299c7358a6ebabf0789ea885f6c66b14e5c1c23c7db157fc7795e",
+    "app/work/verifying.md": "776bf41c81509a70d2ceb0342776d52147bcca7b61077432e97afc5155e0212f",
+    "app/work/decide.md": "1f57b493bacd5fd493a808bce21032f37ff402021bf292ae5a6bc8bcbb99c4af",
+    "app/work/money.md": "b43e357f42df8ddc0f8a5ce7049d8ed31b32737dd67db9e458d5a82be31d80ca",
+    "app/work/workers.md": "7880b497b6836174653ee9fb73ed1e75f9fb3dac2cf6ff554634d92a3563be8d",
+    "app/work/harbour.md": "11bf5e60aaa1d19aa2173a37f7a9afe32042d08104622ec7e2bc3802b0d08f4c",
+    "app/work/running.md": "40146c7f35096a07fda5460ea9024f10cf4aa10b3c8429910ba35cf18d97d649",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "f81b41ded15055566418ec5f347d88e8ba1fd3417d627f92c684fd1dc26fae86",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/verify": "c45719d1dcc9701c1114b58d66154990f8b71c96901a0c15dc12775ecb0fdea4",
+    "parts/keeper": "45f3c0726173bd6d823747853720bfc4bee37c6ca44c52a0c4d70ddb31d90f0e",
+    "parts/window": "8efb474d7a8ea5cb5eabd49a64518d6fb282bc5830f4575fd8bae97ae7e2bc12",
+    "parts/command": "eff3c94f0dcf554f2a82077983a198beb7b9d8da66a1afeb6cb17490bee41b9e",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d"
+  },
+  "harbour": {
+    "job": "0d32c48a-f41e-42c9-9465-ee81de7d6b98",
+    "dispatch_id": "1655b893-b3b9-4f6a-aecb-a1fc41f34b6a",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "ea54be1d99145f22937616c7c50f3d8023b8428cd94985eb216304b18f080d44",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-30T20:17:47.994Z",
+      "2026-12-30T21:57:44.441Z"
+    ]
+  ],
+  "was_in_use": "2026-12-30T21:57:44.441Z"
+}

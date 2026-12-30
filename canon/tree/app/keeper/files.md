@@ -30,12 +30,13 @@ Each of these is optional. When the app writes into the file, it changes only wh
 - `workers`: see [Workers](../work/workers.md#which-one)
 - `start`: the command that starts the whole, if it is cut into parts. It runs in the folder for what was built. For a part, and for a whole without parts, the builder names it, and it runs in the folder of that part.
 - `tests`: a command that tries what was built, for a project that has [tests of its own](#tests-of-its-own)
+- `verify`: `{ packs: [NAME], project: { … }, parts: { NAME: { … } } }`, for the [tests from the pages](../work/verifying.md), all of it optional. `project` is what the pack is given besides what the app knows itself, such as `places`, and `parts` holds the same for single parts. With `false` in place of all this there are no such tests
 - `care`: `little`, `usual` or `great`, [how much care](standing.md#how-much-care) the project needs
 - `eyes`: a list of `lines`, `missed` and `wish`: [who looks](../work/making.md#who-looks-at-it), whatever the care asks for
 - `tickets`: where the project's list of wishes is, as [Tickets](../work/tickets.md#where-the-list-is) says
 - `limits`: `{ dollars, minutes, at_once }`, as [Money](../work/money.md#limits) says. The first two are for one part, however many goes a check of it takes
 
-`canon.json` can come from somebody else, and its `workers`, `start`, `tests` and `tickets` can hold a command. So before the app runs a command from there for the first time, it shows it and asks, and remembers the answer outside this folder. For any other command it asks again.
+`canon.json` can come from somebody else, and its `workers`, `start`, `tests`, `tickets` and `verify` can hold a command. So before the app runs a command from there for the first time, it shows it and asks, and remembers the answer outside this folder. For any other command it asks again.
 
 The same holds for the programs in `again/` that weren't left behind by a checker on this computer. Before the first of them runs, the app says how many there are and asks once, and it asks again when one is another one than before.
 
@@ -76,6 +77,8 @@ It lies in `~/.canon-app/`, or where `CANON_HOME` says, and only that person can
 | [`stocks.json`](#what-matters-stocks-and-ideas) | Every time that somebody took stock, and the first sentence of how it stands. `stocks/NUMBER.json` beside it holds the [snapshot](snapshot.md) of that moment | yes |
 | `words/` | Every page that a build in use was made from, once, under the SHA-256 of its bytes. One that no kept build was made from is deleted | yes |
 | [`again/`](#answers) | The small programs that try a line | yes |
+| `verify/PART/`, and `verify/_whole/` for `*` | The [tests from the pages](../work/verifying.md): `turned.json`, `places.json`, `faults.json`, `runs.json`, and `said.json` with what `verified` answers | yes |
+| `verify/PART/work/` | What [Verify](../verify.md) wrote the last time, all of it | no |
 | [`decide.json`, `decided.json`](#decisions) | What the owner has to decide, and what was decided for them | yes |
 | [`rounds.json`](#proposals-tickets-and-rounds) | The rounds | yes |
 | [`light/`](#in-the-light) | What others made of the words | yes |
@@ -97,7 +100,7 @@ So somebody who only looks at a project sees how it stands and what it cost, and
 
 `job.json` holds `{ number, kind, part, pages, eyes, lines, again, worker, model, effort, started, ended, state, why, cost, dollars, minutes, in_use, was_in_use, opened, from, made_from, also_fits, files, packs, tests, changed, round, proposal, harbour }`:
 
-- `kind` is `read`, `build`, `check`, `sort`, `say`, `take`, `light`, `explain` or `contradictions`. `lines` is how many lines it was given, and `again` how many of them had an answer before. A check also has `eyes`, which is `lines`, `wish` or `missed`. For `light`, `part` is `null`, `pages` is the list of pages, and `cost` is that of everybody together.
+- `kind` is `read`, `build`, `check`, `sort`, `sentences`, `verify`, `say`, `take`, `light`, `explain` or `contradictions`. `lines` is how many lines it was given, and `again` how many of them had an answer before. A check also has `eyes`, which is `lines`, `wish` or `missed`. For `light`, `part` is `null`, `pages` is the list of pages, and `cost` is that of everybody together.
 - `worker` is the name of the worker and never its command, which can hold a key. Nothing in what goes into git names a folder of this computer or an address that only it knows.
 - `state` is `waiting`, `running`, `done`, `failed`, `stopped` or `cut_off`, and `why` says more in one sentence.
 - `cost` is `null` if it isn't known, and `dollars` and `minutes` are the limits.
@@ -119,7 +122,7 @@ It is the SHA-256 of a text in UTF-8 with one line for each file, in the order o
 `answers.json` is an object with a list for every part, each `{ page, line, answer, saw, picture, by, when, build, check, knew, with, revision, dirty, accepted, mend, sorted, twice, again, was }`:
 
 - `line` is the text of the line. `answer` is `true`, `false`, or `null` for "can't tell". A line that nobody has tried isn't in the list. All answers are kept, and [Lines and answers](lines.md#when-an-answer-still-counts) says which one counts.
-- `by` is `person` if somebody has answered it themselves, `ai` if an AI has done so [in a terminal](../command.md#for-every-command), `program` if a [small program](../work/making.md#small-programs-that-try-a-line) did, and otherwise the worker's name.
+- `by` is `person` if somebody has answered it themselves, `ai` if an AI has done so [in a terminal](../command.md#for-every-command), `program` if a [small program](../work/making.md#small-programs-that-try-a-line) did, `tests` if the tests from the pages did, and otherwise the worker's name. With `tests`, the answer also has `tests: { count, names }`, how many there were and up to five of their texts.
 - `build` and `check` are the numbers of the build that was tried and of the check. For the whole, `build` is `null`.
 - `knew` is a list of the checks whose answers to this line were shown to whoever gave it, and is left out if there were none. Whoever answers in the window or a terminal has seen the one that is shown there.
 - `with` lists the other parts that were in play, and is left out if nobody said.

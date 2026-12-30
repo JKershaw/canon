@@ -9,10 +9,17 @@ const TABLE = /^\s*\|.*\|\s*$/
 const RULE = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/
 const FENCE = /^\s*(`{3,}|~{3,})/
 const QUOTE = /^\s*>/
+const ROW = /^\s*\|.*(?<!\\)\|\s*$/
 const BREAK = /^ {0,3}([-*_])(\s*\1){2,}\s*$/
 const COMMENT = /^\s*<!--/
 
 const cellsOf = row => row.trim().replace(/^\|/, '').replace(/\|$/, '').split(/(?<!\\)\|/).map(cell => cell.trim())
+/** The words of a row of a table, also if it was written as it stands in the file. Anything else stays as it is. */
+export const rowWords = text => typeof text === 'string' && ROW.test(text) && !text.includes('\n') ? cellsOf(text).filter(Boolean).join(': ') : text
+/** Words that are to stand in a row: a | among them isn't the end of a cell. */
+export const inRow = words => rowWords(words).replace(/(?<!\\)\|/g, '\\|')
+/** Whether this row of the file is the heading row of a table. */
+export const headRow = (rows, i) => TABLE.test(rows[i] ?? '') && !RULE.test(rows[i]) && RULE.test(rows[i + 1] ?? '') && !TABLE.test(rows[i - 1] ?? '')
 const LINK = /(!?)\[((?:[^\[\]\\]|\\.|\[[^\]]*\])*)\]\(\s*<?([^)\s>]*)>?(?:\s+"[^"]*")?\s*\)/g
 const withoutCode = text => text.replace(/(`+)(?!`)[\s\S]*?[^`]\1(?!`)/g, code => ' '.repeat(code.length))
 
@@ -150,9 +157,15 @@ export function relink(page, source, from, to) {
 }
 
 const endOf = source => source.includes('\r\n') ? '\r\n' : '\n'
-const cellsFor = (words, row) => { const count = cellsOf(row).length, own = words.split(': '); return `| ${(own.length > count ? [...own.slice(0, count - 1), own.slice(count - 1).join(': ')] : own).join(' | ')} |` }
+const cellsFor = (words, row, was = false) => {
+  const cells = cellsOf(row), own = inRow(words).split(': '), filled = cells.flatMap((cell, i) => cell ? [i] : [])
+  const fit = n => own.length > n ? [...own.slice(0, n - 1), own.slice(n - 1).join(': ')] : own
+  // A row that is said anew keeps its empty cells where they were.
+  const out = was && own.length === filled.length ? cells.map(cell => cell && own.shift()) : [...fit(cells.length), ...Array(Math.max(0, cells.length - own.length)).fill('')]
+  return `|${out.map(cell => cell ? ` ${cell} ` : ' ').join('|')}|`
+}
 /** The line with these words. Words without the quote or the code that belongs to the line are enough. */
-export const lineWith = (lines, words) => words == null ? undefined : lines.find(line => line.text === words) ?? lines.find(line => line.more && line.words === words)
+export const lineWith = (lines, words) => words == null ? undefined : lines.find(line => line.text === words) ?? lines.find(line => line.more && line.words === words) ?? (ROW.test(words) ? lines.find(line => line.kind === 'row' && line.text === rowWords(words)) : undefined)
 
 /** The text of a page with these changes to its lines: [{ was, text, after, first }]. Each that has no place is left, and is in `lost`. */
 export function write(source, changes) {
@@ -176,6 +189,8 @@ export function write(source, changes) {
     if (head >= 0) while (at < rows.length && !rows[at].trim()) at++
     if (!next && head < 0) while (at > 0 && !rows[at - 1].trim()) at--
     const there = POINT.exec(rows[at] ?? ''), table = TABLE.test(rows[at] ?? '')
+    // First in the table whose heading row it follows.
+    if (head >= 0 && headRow(rows, head)) { rows.splice(head + 2, 0, cellsFor(text, rows[head])); return }
     if (table && next) { rows.splice(at, 0, cellsFor(text, rows[at])); return }
     rows.splice(at, 0, ...(at > 0 && rows[at - 1].trim() && !there ? [''] : []), (there ? there[0].replace(/\d+/, '1') : '') + text, ...(!there && (rows[at] ?? '').trim() ? [''] : []), ...(at >= rows.length ? [''] : []))
   }
@@ -189,7 +204,7 @@ export function write(source, changes) {
     if (!anchor && change.after != null && change.after !== '') {
       const line = lineWith(lines, change.after)
       if (line) anchor = { text: line.text }
-      else if (rows.some(row => row.trim() === change.after && HEADING.test(row))) anchor = { heading: change.after }
+      else if (rows.some((row, i) => row.trim() === change.after && (HEADING.test(row) || headRow(rows, i)))) anchor = { heading: change.after }
       else { lost.push(change); continue }
     }
     put(change, change.text, anchor)
@@ -215,7 +230,7 @@ export function write(source, changes) {
       rows.splice(at.row - 1, at.last - at.row + 1)
       // Two empty rows where a paragraph was become one.
       if (at.kind === 'words' && !rows[at.row - 2]?.trim() && !rows[at.row - 1]?.trim()) rows.splice(at.row - 1, 1)
-    } else rows.splice(at.row - 1, at.end - at.row + 1, at.kind === 'row' ? cellsFor(words, rows[at.row - 1]) : at.mark + words)
+    } else rows.splice(at.row - 1, at.end - at.row + 1, at.kind === 'row' ? cellsFor(words, rows[at.row - 1], true) : at.mark + words)
   }
   return { text: rows.join(end), lost }
 }

@@ -12,7 +12,8 @@ const TIMES = { minutes: 2 }
 export function wants(ctx) {
   const { k, place, looks, mem } = ctx, one = inRow(), telling = inRow()
   const pageId = page => String(page ?? '').replace(/^canon\//, '')
-  const strip = text => flat(text).replace(/^([-*+]|\d+[.)])\s+/, '')
+  /** The words of a line as a page has them, also where somebody gives it with the sign of a list or as a row of a table. */
+  const strip = text => { const own = flat(text), row = own.startsWith('|') ? linesOf(own) : []; return row.length === 1 ? row[0].text : own.replace(/^([-*+]|\d+[.)])\s+/, '') }
   const lineOf = (l, page, text) => { const lines = l.pages.get(pageId(page))?.lines ?? [], own = strip(text); return typeof text === 'number' ? lines.find(line => line.number === text) : lines.find(line => line.text === own) ?? lines.find(line => line.text.startsWith(own) && own.length > 20) ?? null }
   const partOf = (l, page) => l.pages.get(pageId(page))?.part ?? null
   /** A change as a reader gives it, in the form of `propose`, or null if it has no place. */
@@ -26,6 +27,12 @@ export function wants(ctx) {
     if (!there) return { ...out, text, ...(words(row.title) ? { title: row.title } : {}), ...(words(row.under) && l.pages.has(pageId(row.under)) ? { under: pageId(row.under) } : {}), ...(words(row.after) ? { after: strip(row.after) } : {}) }
     return there.lines.some(line => line.text === text) ? null : { ...out, text, after: after ?? there.lines.at(-1)?.number ?? 0 }
   }
+  /** What a reader or a sorter wrote that has no place on the pages is kept as an idea, and not dropped. */
+  async function noPlace(who, rows) {
+    if (rows.length) await k.sorted(null, { beside: true, ideas: rows.map(row => ({ text: `${who} wanted this on ${pageId(row.page)}, and it has no place there: ${words(row.text) ? `"${flat(row.text)}"` : 'a line gone'}${words(row.was) ? `, in place of "${flat(row.was)}"` : ''}`, page: pageId(row.page) })) })
+  }
+  /** Whether what was given says nothing new: the line is on the page in these words already. */
+  const there_ = (l, row) => words(row.text) && Boolean(lineOf(l, row.page, row.text))
   /** Makes a proposal. A line that is refused is left out and named, and doesn't stop the others. */
   async function propose(input, lost = []) {
     let lines = input.lines.filter(Boolean)
@@ -58,7 +65,9 @@ export function wants(ctx) {
     decide.sort((a, b) => ['better', 'wish'].includes(a.sort) - ['better', 'wish'].includes(b.sort))
     await k.sorted(number, { decide, mend: mended ? mend.filter(row => !mended.has(`${row.part}\n${row.page}\n${row.line}`)) : mend, other: (Array.isArray(result.other) ? result.other : []).map(at).filter(Boolean), decided: (Array.isArray(result.decided) ? result.decided : []).filter(isObject).map(row => ({ ...row, page: pageId(row.page) })), matters: Array.isArray(result.matters) ? result.matters.filter(isObject).map(row => ({ ...row, page: pageId(row.page) })) : undefined, can: words(isObject(result.can) ? result.can.text : result.can) ?? undefined, ideas: Array.isArray(result.ideas) ? result.ideas : [], ...(isObject(result.care) ? { care: result.care } : {}) })
     let made = null
-    if (isObject(result.propose) && Array.isArray(result.propose.lines)) made = await propose({ lines: result.propose.lines.map(row => change(l, row)), name: words(result.propose.name) ?? undefined, about: words(result.propose.about) ?? undefined, from: { kind: 'sort', when: now(), name: 'What came of the last check' }, ...(proposal != null ? { number: proposal } : {}) }).catch(error => ({ number: null, lost: [{ why: error.message }] }))
+    const wanted = isObject(result.propose) && Array.isArray(result.propose.lines) ? result.propose.lines : []
+    await noPlace('The sorter', wanted.filter(row => isObject(row) && words(row.page) && !change(l, row) && !there_(l, row)))
+    if (isObject(result.propose) && Array.isArray(result.propose.lines)) made = await propose({ lines: wanted.map(row => change(l, row)), name: words(result.propose.name) ?? undefined, about: words(result.propose.about) ?? undefined, from: { kind: 'sort', when: now(), name: 'What came of the last check' }, ...(proposal != null ? { number: proposal } : {}) }).catch(error => ({ number: null, lost: [{ why: error.message }] }))
     if (made?.lost.length) await k.sorted(null, { beside: true, ideas: made.lost.filter(one => one.line?.text).map(one => ({ text: `The sorter wanted this line on ${one.line.page}, and it has no place there: ${one.line.text}`, page: one.line.page })) })
     return { mend, decide, proposal: made?.number ?? null, builds }
   }
@@ -71,7 +80,11 @@ export function wants(ctx) {
     const found = (Array.isArray(result.found) ? result.found : []).filter(isObject), rows = found.filter(one => isObject(one.change)).map(one => ({ row: one, is: change(l, one.change) }))
     const parts = Array.isArray(result.parts) ? result.parts.filter(one => isObject(one) && words(one.name) && words(one.page)) : [], cut = parts.length > 1
     let made = null
-    if (rows.some(one => one.is)) made = await propose({ lines: rows.map(one => one.is), name: cut ? `Cut it into ${parts.length} parts` : 'What somebody found who read the pages', about: cut ? `It is too large for one builder. These would be its parts: ${listed(parts.map(one => one.name))}.` : `${many(rows.length, 'gap')} in the pages would be closed, so that a builder doesn't have to guess.`, from: { kind: 'read', when: now(), name: 'Reading the pages' } }).catch(() => null)
+    // Only what is carried into the proposal is counted.
+    const carried = rows.filter(one => one.is), gaps = n => `${many(n, 'gap')} in the pages would be closed, so that a builder doesn't have to guess.`
+    if (carried.length) made = await propose({ lines: carried.map(one => one.is), name: cut ? `Cut it into ${parts.length} parts` : 'What somebody found who read the pages', about: cut ? `It is too large for one builder. These would be its parts: ${listed(parts.map(one => one.name))}.` : gaps(carried.length), from: { kind: 'read', when: now(), name: 'Reading the pages' } }).catch(() => null)
+    if (!cut && made?.number && made.lost.length) await k.proposal(made.number, { about: gaps(carried.length - made.lost.length) })
+    await noPlace('Somebody who read the pages', [...rows.filter(one => !one.is && !there_(l, one.row.change)).map(one => one.row.change), ...(made?.lost ?? []).map(one => one.line).filter(Boolean)])
     if (cut && made?.number) mem.set('rounds', `cut ${made.number}`, { parts: parts.map(one => ({ name: one.name, page: pageId(one.page), folder: words(one.folder) ?? one.name, ...(Array.isArray(one.needs) && one.needs.length ? { needs: one.needs } : {}) })), meet: words(result.meet) ? pageId(result.meet) : null })
     const advice = [words(result.advice), ...found.filter(one => words(one.text)).map(one => `- ${flat(one.text)}${isObject(one.change) && words(one.change.text) ? ` It should read: "${flat(one.change.text)}"` : ''}`)].filter(Boolean).join('\n')
     return { ask, proposal: made?.number ?? null, cut: cut && Boolean(made?.number), advice: advice || null }

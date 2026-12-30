@@ -1,0 +1,86 @@
+{
+  "number": 382,
+  "kind": "build",
+  "part": "verify",
+  "pages": [
+    "app/verify.md",
+    "app/verify/form.md",
+    "app/verify/example.md"
+  ],
+  "lines": 1,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-30T21:36:05.205Z",
+  "ended": "2026-12-30T21:50:24.022Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.08,
+  "dollars": 10.39,
+  "minutes": 119.82,
+  "in_use": true,
+  "from": 376,
+  "changed": [
+    {
+      "page": "app/verify/form.md",
+      "line": "A thing is found again by its kind and its name after each start. It is waited for up to 10 seconds, and so is a promise that isn't kept yet, up to 3. Starting, and going to a place, can take a minute each, each step of a story 40, so that it can wait as long as its words say, and any other call into a pack 20 seconds."
+    }
+  ],
+  "made_from": {
+    "app/verify.md": "49a90ebc02113a303426f526341e85693ed42bc43ebaf143cdb8e74a039b6cbe",
+    "app/verify/form.md": "bddfb31bafe53b2f7faf2f8774dd6969f1618d47bee9503185660c27ac6b5091",
+    "app/verify/example.md": "19d288b08703d0fb8a187b562acafae563f81ffd76d6a2411d2d44400535bfbc",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "f81b41ded15055566418ec5f347d88e8ba1fd3417d627f92c684fd1dc26fae86",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f"
+  },
+  "harbour": {
+    "job": "36da8e51-29c1-4aff-b8e6-840189a79bab",
+    "dispatch_id": "ccfbeaea-87c7-4335-b0ee-3eb786d8ed87",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "39dc4b6d21ecdbe22c2ed9269b732ee03691c0ebc5d0e576d7295cbfe2cf05f2",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-30T21:57:44.441Z",
+      null
+    ]
+  ]
+}

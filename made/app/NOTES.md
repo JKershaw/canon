@@ -1,7 +1,7 @@
 Start: node canon.js help
 Packs: node, plain-words, phone, ships-log, claude-code
 
-The command `canon` and `pack.js`, which makes the package. By itself this folder can only show its help, its version and its mistakes. Everything else needs the other five parts beside it, as `pack.js` puts them.
+The command `canon` and `pack.js`, which makes the package. By itself this folder can only show its help, its version and its mistakes. Everything else needs the other six parts beside it, as `pack.js` puts them.
 
 ## Packs
 
@@ -10,7 +10,8 @@ The pages name them all or lead to them; I chose none. Node for the whole, Plain
 ## What is where
 
 - `canon.js` begins, `args.js` reads the command and holds the help, `terminal.js` prints and asks, `reach.js` finds or starts the app.
-- The commands are in `stands.js`, `review.js`, `wants.js`, `work.js`, `built.js` and `others.js`, in the groups of the help.
+- The commands are in `stands.js`, `review.js`, `wants.js`, `work.js`, `built.js` and `others.js`, in the groups of the help, and `verify` is in `tests.js`.
+- `order.js` is `canon order` (Work and its relay run inside it), and `handover.js` what it commits and pushes.
 - `page.html` is the page that `review` and `compare` write.
 - `bring.js` keeps the app's own files from standing in the way of `canon bring`.
 
@@ -29,22 +30,33 @@ What the pages left open is in `decided.jsonl`.
 - After the list about cents, proposals, `make` under a budget and `adopt`: test projects with one and two parts, a pretend worker, and a pretend terminal for the question about folders. No real AI, network or browser.
 - After the list of 30 December 2026: test projects, a pretend worker, a git setting that sends an https address to a folder here, a terminal of set height, the package installed with `npm install -g` into a test folder, and Playwright's Chromium for the compare page. No real AI, no network, no window opened in a browser.
 - After the change of name and addresses (29 December 2026): `pack.js`, then `npm pack`, `npm install -g` and `npm uninstall -g` with a prefix inside a test folder, and `new`, `round`, `check`, `status`, `review`, `projects`, `stop` and `remove` with the installed command and a pretend worker. The package isn't in npm's registry, so getting the newest one from there wasn't tried. No browser.
+- After the line about `verify` asking once (30 December 2026): the package put together from the finished parts, a small web app for notes, a pack of my own with two steps and two sights (and one kind and promise, because the Verify in `parts/` doesn't know stories yet, so no story was tried), a worker that writes a fixed answer, a pretend terminal, and the window and compare page in Chromium at 1280 and 390 pixels. The test folder lay inside a worker's folder, so the test copy of Work was told to overlook that. No real AI, pack for screens or Harbour.
 
 ## Where this part makes up for a finished one
 
 - `build` and `round` without a name: Work would build the only part although nothing has changed, and names only the parts that stand as perhaps to be built again. A part with untried lines doesn't stand so, also when the first page changed. So `work.js` looks first and names what is left out.
 - `make` under too little money: Work writes the pages before it finds that out, so `wants.js` asks it for an offer of the same round first. For a page that isn't there yet, `wants.js` reads in `.canon/proposals.json` which page will lead to it. Under a budget that another job uses up in between, the old message still comes.
 - Too little money: Work names the least of one piece, which can be far less than what it must be given. `work.js` (`enoughFor`) asks for offers until it knows the least that is taken. Under a budget, and for `--inputs` when the money isn't enough, `reach.js` (`unbudgeted`) asks a Work of its own on a copy of the project that has no budget, tickets or rounds.
-- The last time a check cost: Work's figure adds up earlier checks, so `work.js` reads it from the jobs.
+- What a check usually costs, and cost the last time: the figures of Work and Keeper add up checks made one after another, so `work.js` (`rightCheck`) makes them from the jobs. The rule stands twice until the Keeper is mended.
 - `bring`: Keeper refuses over any file that isn't committed. `bring.js` hides the app's own for that long, with git's `skip-worktree`, `info/exclude` and a `.canon/.gitignore` that says `*`, and puts all back. If the command is killed outright in that moment (`kill -9`), they stay hidden.
 
 - `make` under a budget: Work says whether each part is changed or made anew only when it asks for the cost. So `wants.js` counts the lines itself, by the rule in `keeper/due.md`, from what `offer` and `status` say. A change of that rule in Work has to be made here too.
 - `adopt`: Keeper suggests parts only from folders in `made/`. For folders elsewhere that are called like the pages under the first one, `built.js` suggests them.
 
+- After the tests from the pages (30 December 2026): `verify`, `verified` and the offer of kind `sentences` were a pretend that answers as `app/service.md` says, put into a copy of `reach.js`. Never tried with the real new Keeper and Work. The package was installed into a test folder, its `verify/` and pack for screens tried two small apps, and its window was opened in Chromium at 1280 and 390 pixels.
+- `verify` without names: Work has no way to say which parts it would try without starting them, so `tests.js` (`toTurn`) takes those that are built or were there already, by what `status` says, and asks for their `sentences` offer. A change of that rule in Work has to be made here too.
+
+## Forms that seemed to be missing between the parts
+
+- The kind of the jobs that `verify` and the turning answer with. The command takes `verify` and `sentences`: a `verify` job is shown without a cost, and `again` leaves it out.
+- Whether `line` in a `no` and in `untold` of `verified` is a number or words. The command takes either.
+- What `verify` would have to run can only be heard from the refusal of `do verify`, which starts the thing when there is nothing left to agree to. So `verify` asks for the money first, and lists once before it turns lines. The `sentences` offer names only the pack and one's own worker, in a `command` that `app/service.md` doesn't give an offer.
+- How `verify` says that no pack can try anything here. The command prints `says` if there is one, and otherwise its own sentence.
+
 ## What isn't right yet
 
 - Where the earlier package `canon-app` is still installed, `npm install -g @jkershaw/canon` stops with `EEXIST`, because both bring the command `canon`. `npm uninstall -g canon-app` first, and it installs.
-- What a check usually costs adds up checks that were made one after another (Keeper, `price.js`, `whole`). The window shows the same figure.
+- In the window, and in the next step of `status`, what a check usually costs still adds up checks made one after another (Keeper, `price.js`, `whole`).
 - `canon open` can't start software of one's own outside `made/`, because Work starts only what lies there. It says so.
 - While the description has one line, `adopt` finds software only in `made/`, because the Keeper looks no further (`own.js`, `softwareOf`). It says so.
 - The copy to show is large because Work's `share.js` copies the workbench with its examples and the whole picture. The package takes it in unchanged, as its line says.
@@ -72,3 +84,16 @@ What the pages left open is in `decided.jsonl`.
 - The copy to show and the package are large: not done. It is Work's `share.js`, and the package takes the copy unchanged.
 - The old address: the command had the new one already. What is left is the Keeper's name to GitHub.
 
+
+## `canon order` (30 December 2026)
+
+Tried from the clone to the push with a `git init --bare` repository here, a pretended Harbour client on a socket and a small program for the jobs, with the finished Work, Keeper and relay: right; a line that isn't true; SIGTERM and SIGKILL during the build, then started again; a branch that moved; too little money; `yes: false`; three faults in the order; the default branch; words and tickets; a question answered later; two parts. The test copy of Work was told to overlook that the test folder is a worker's. The window of one result was opened in Chromium at 1280 and 390 pixels. No real Harbour, AI, https repository or network. The new Work and Verify of this build were not there.
+
+Calls that are missing, so the order does without:
+- Push of one part to a named branch (`send` makes a branch of its own): `handover.js` uses git itself, and takes `secretsIn` from the Keeper's `sending.js`, so that the rule about keys stands once.
+- Asking Harbour's client whether it may send: only whether it answers is seen beforehand, through `relay --pending` on a made-up job.
+- Making two proposals into one: the lines of the second are given to `propose` with the number of the first.
+- What has to be built: `work.js` (`dueParts`) has the rule for `build`, `round` and `order`.
+
+Not tried: a merge conflict at the push, the time running out, a usual cost above `most`, a client that hangs while it is asked to stop.
+`CANON_ORDER_WAIT_MINUTES` shortens the ten minutes, for tests.

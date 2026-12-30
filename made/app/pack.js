@@ -4,10 +4,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const VERSION = '2.2.0'
+export const VERSION = '2.3.0'
 export const NAME = '@jkershaw/canon'
 export const NEWEST = `npm install -g ${NAME}`
-export const PARTS = ['keeper', 'work', 'window', 'picture', 'workbench']
+export const PARTS = ['verify', 'keeper', 'work', 'window', 'picture', 'workbench']
 const here = path.dirname(fileURLToPath(import.meta.url)), LITTER = new Set(['.DS_Store', 'Thumbs.db', 'desktop.ini', '.git', 'node_modules'])
 const isFolder = at => fs.statSync(at, { throwIfNoEntry: false })?.isDirectory() ?? false, isFile = at => fs.statSync(at, { throwIfNoEntry: false })?.isFile() ?? false
 const LICENCE = `MIT License

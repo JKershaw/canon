@@ -84,6 +84,13 @@ function put(raw, files) {
   raw.known.stocks.stocks = listOf(raw.known.stocks.stocks)
   raw.known.light = parseJson(get('.canon/light/light.json'), { rounds: [] }, '.canon/light/light.json')
   raw.known.light.rounds = listOf(raw.known.light.rounds)
+  // What the tests from the pages said last, by the folder of its part.
+  raw.verified = new Map()
+  for (const [name, data] of files) {
+    const at = SAID.exec(name)
+    if (!at || !data) continue
+    try { const value = JSON.parse(data.toString('utf8')); if (isObject(value)) raw.verified.set(at[1], value) } catch { raw.damaged.push(name) }
+  }
   raw.jobs = []
   raw.notes = new Map()
   for (const [name, data] of files) {
@@ -110,7 +117,8 @@ function pagesOf(raw, names, get, folder) {
 }
 
 /** What of a project's files says how it stands. */
-const counts = name => /^canon\//.test(name) || /^\.canon\/([\w-]+\.json|light\/light\.json|builds\/\d+\/(job\.json|notes\.md))$/.test(name)
+const SAID = /^\.canon\/verify\/([^/]+)\/said\.json$/
+const counts = name => /^canon\//.test(name) || SAID.test(name) || /^\.canon\/([\w-]+\.json|light\/light\.json|builds\/\d+\/(job\.json|notes\.md))$/.test(name)
 
 // ---- a folder
 
@@ -121,6 +129,7 @@ export function diskReader(place) {
   const list = () => {
     const names = filesIn(path.join(place, 'canon'), name => name === '.canon' || /(^|\/)(\.git|node_modules)$/.test(name) || LITTER.test(name)).map(name => `canon/${name}`)
     for (const one of [...KNOWN.map(name => `${name}.json`), 'light/light.json']) names.push(`.canon/${one}`)
+    try { for (const part of fs.readdirSync(path.join(place, '.canon', 'verify'))) names.push(`.canon/verify/${part}/said.json`) } catch {}
     let builds = []
     try { builds = fs.readdirSync(path.join(place, '.canon', 'builds')) } catch {}
     for (const number of builds) if (/^\d+$/.test(number)) names.push(`.canon/builds/${number}/job.json`, `.canon/builds/${number}/notes.md`)

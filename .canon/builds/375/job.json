@@ -1,0 +1,104 @@
+{
+  "number": 375,
+  "kind": "build",
+  "part": "command",
+  "pages": [
+    "app/command.md"
+  ],
+  "lines": 6,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-30T18:56:33.610Z",
+  "ended": "2026-12-30T19:04:33.235Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.93,
+  "dollars": 9.63,
+  "minutes": 119.92,
+  "in_use": false,
+  "from": 364,
+  "changed": [
+    {
+      "page": "app/command.md",
+      "line": "`canon status`: The [first sentences](keeper/standing.md#the-first-sentences), and under them the next step as a command, the parts and how each stands, what isn't true, the work that is going on, and the cost. It says beside a part how many of its answers were carried over or are out of date, and for each Harbour job which dispatch it is linked to. Under each part that `verified` answers for stands its sentence about the [tests from the pages](work/verifying.md#what-one-sees)"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon verify [PART...]`: Tries the [tests from the pages](work/verifying.md), for nothing, and prints every \"no\" with what was done and what was seen, what the description doesn't say, and how many lines have a test. `--quick` tries only the quick ones, `--faults` plants all faults again, `--everywhere` tries every thing in every place, `--only \"TEXT\"` only tests with this text, and `--lanes NUMBER` so many at a time. `--list` prints the tests and tries none. Lines that nobody has turned yet are counted, and turned first if somebody agrees to what that costs"
+    },
+    {
+      "page": "app/command.md",
+      "line": "The exit code is 0 when it was done, 1 when it wasn't, and 2 when the command wasn't understood. `check` gives 1 when something isn't true, `verify` when a `no` in `verified` isn't marked `test` or a part couldn't be tried, and `wait` 3 when the time was up first. `status` gives 0, also when something isn't true."
+    },
+    {
+      "page": "app/command.md",
+      "line": "**What has work done** says beforehand what it will do, what that usually costs and the most it can cost, and asks. This is so for `round`, `make`, `read`, `build`, `check`, `verify` when there are lines to turn, `say`, `take`, `light`, `explain`, `again`, `decide --again` and `proposed --contradictions`."
+    },
+    {
+      "page": "app/command.md",
+      "line": "For `verify` with lines to turn, the command asks for an `offer` of kind `sentences` for these parts. On a yes it calls `start` with it, waits, and then calls `verify`."
+    },
+    {
+      "page": "app/command.md",
+      "line": "The folders `verify/`, `keeper/`, `work/`, `window/`, `picture/` and `workbench/` are the other parts, copied in unchanged. No part holds a copy of another before that."
+    }
+  ],
+  "made_from": {
+    "app/command.md": "3c7b80b774edb8c0ea8e9bc1ddf5e5a4e69c8facc21a1a1d50e53a9f223ffa8d",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "261036c09ff2834053175e93d7940e38c4945fdabda331007deafc104f779d90",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/picture": "f651deb8f5d7a82b9cc56cf63868354e38e1831313e9505593c6019fd90279f3",
+    "parts/workbench": "0042705f20aa4591c10e51529b915c67c51c49f00791fec245a90f33151a0b86",
+    "parts/verify": "57f61739a7b52cc10a7a3d0997562eb1eec4bc7259020baf591fa27e9cf1194a",
+    "parts/keeper": "4a18658f4717522c958ab4ff79bb4f1e208a61e1e38ac13d91e7b1674b19ac76",
+    "parts/work": "ae7f91f8b998f30eb30cca451c478cbd53f8b881e1b4d0d9a3d36293c6c3b5ab",
+    "parts/window": "8efb474d7a8ea5cb5eabd49a64518d6fb282bc5830f4575fd8bae97ae7e2bc12"
+  },
+  "harbour": {
+    "job": "8676dc5e-aa15-4ea3-9f31-2b2adf18c930",
+    "dispatch_id": "e54b81a4-8cbb-45f3-a641-0f63a74b83c4",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "eff3c94f0dcf554f2a82077983a198beb7b9d8da66a1afeb6cb17490bee41b9e",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-30T19:39:17.374Z",
+      "2026-12-30T20:17:47.994Z"
+    ]
+  ],
+  "was_in_use": "2026-12-30T20:17:47.994Z"
+}

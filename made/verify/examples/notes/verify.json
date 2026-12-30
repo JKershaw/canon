@@ -1,0 +1,1 @@
+{ "pages": ["notes.md"], "packs": ["pack"], "project": { "server": "server.mjs" } }

@@ -13,6 +13,29 @@ export function startOf(notes) {
   const row = get('Start'), prepare = get('Prepare'), start = row && forPeople(row) ? null : row
   return { start, page: start && /^[^\s]+\.html?$/i.test(start) ? start : null, prepare: prepare && forPeople(prepare) ? null : prepare, ...(row && !start ? { words: row } : {}) }
 }
+const WORD = /(\s+)|(&&|\|\||[;&|\n])|((?:\\.|'[^']*'|"(?:\\.|[^"\\])*"|\$\((?:[^()]|\([^()]*\))*\)|\$\{[^}]*\}|`[^`]*`|[^\s;&|'"\\`$]|\$(?![({]))+|[\s\S])/g
+/**
+ * The app chooses the port and the folder for the data. A command that sets `PORT` or `DATA_DIR` itself, in front of
+ * the command, loses these words wherever the app names them (canon/app/work/verifying.md).
+ */
+export function withoutPlaces(command) {
+  const segments = [{ words: [], then: '' }]
+  for (const [all, , operator] of String(command).matchAll(WORD)) if (operator) { segments.at(-1).then = operator; segments.push({ words: [], then: '' }) } else segments.at(-1).words.push(all)
+  const kept = []
+  for (const segment of segments) {
+    let front = true, lost = false; const words = []
+    for (const word of segment.words) {
+      if (front && /^(PORT|DATA_DIR)=/.test(word)) { lost = true; continue }
+      if (front && !/^\s+$/.test(word)) front = /^\w+=/.test(word) || word === 'env' || word === 'export'
+      words.push(word)
+    }
+    const text = words.join('')
+    // What was only there to set them goes as a whole, with what joined it to the rest.
+    if (lost && /^\s*(export|env)?\s*$/.test(text)) { if (!segment.then && kept.length) kept.at(-1).then = ''; continue }
+    kept.push({ text: lost ? text.replace(/^\s+/, segment === segments[0] ? '' : ' ').replace(/ {2,}(?=\S)/, ' ') : text, then: segment.then })
+  }
+  return kept.map(one => one.text + one.then).join('').trim()
+}
 /** Words that tell a person what to do are no command, and are never run. */
 export function forPeople(text) {
   const row = String(text).trim(), [first = ''] = row.replace(/^(\w+=\S*\s+)+/, '').split(/\s+/)
@@ -50,8 +73,8 @@ export function mades(ctx) {
     if (page) return isFile(path.join(at, page)) ? null : `There is no ${page} in made/.`
     const data = temp('data'), port = await freePort(), env = { PORT: String(port), DATA_DIR: data, CANON_WORKER: '1' }
     try {
-      if (prepare) { const end = await run(prepare, { cwd: at, env, ms: 300000 }).done; if (end.code !== 0 || end.why) return `\`${prepare}\` ${end.why === 'time' ? 'wasn\'t finished after five minutes' : `ended with ${end.code}: ${short(end.err || end.out, 600)}`}` }
-      const one = run(start, { cwd: at, env }); let over = null; one.done.then(end => { over = end })
+      if (prepare) { const end = await run(withoutPlaces(prepare), { cwd: at, env, ms: 300000 }).done; if (end.code !== 0 || end.why) return `\`${prepare}\` ${end.why === 'time' ? 'wasn\'t finished after five minutes' : `ended with ${end.code}: ${short(end.err || end.out, 600)}`}` }
+      const one = run(withoutPlaces(start), { cwd: at, env }); let over = null; one.done.then(end => { over = end })
       for (let i = 0; i < 80 && !over; i++) { await sleep(100); if (i % 5 === 4 && await answers(port)) break }
       // Something that goes on running has started, and so has a command that did its work and ended well.
       if (over) return over.code === 0 ? null : `\`${start}\` ended with ${over.code ?? over.signal}: ${short(over.err || over.out || 'it printed nothing', 800)}`
@@ -99,11 +122,11 @@ export function mades(ctx) {
     }
     const env = { PORT: String(port), DATA_DIR: data }
     if (about.prepare && own && !isFile(path.join(at, 'node_modules', '.canon-ready'))) {
-      const end = await run(about.prepare, { cwd: at, env, ms: 600000 }).done
+      const end = await run(withoutPlaces(about.prepare), { cwd: at, env, ms: 600000 }).done
       if (end.code !== 0) throw new Refusal('failed', `\`${about.prepare}\` has to run before the first start, and ended with ${end.code}: ${short(end.err || end.out, 500)}`, 'Look whether this computer is online, and try it again.')
       if (isFolder(path.join(at, 'node_modules'))) fs.writeFileSync(path.join(at, 'node_modules', '.canon-ready'), '')
     }
-    const one = run(about.start, { cwd: at, env, noted: pids => noteOpen(id, { port, pids, began: now() }) }); let over = null
+    const one = run(withoutPlaces(about.start), { cwd: at, env, noted: pids => noteOpen(id, { port, pids, began: now() }) }); let over = null
     one.done.then(end => { over = end; if (open.get(id)?.run === one) { open.delete(id); noteOpen(id, null); for (const folder of temps) remove(folder); ctx.tell(['status']) } })
     open.set(id, { run: one, port, temps })
     for (let i = 0; i < 100 && !over; i++) { await sleep(100); if (await answers(port)) return { port, address: `http://localhost:${port}/`, printed: one.out().slice(-20000) } }

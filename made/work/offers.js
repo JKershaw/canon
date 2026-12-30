@@ -2,18 +2,18 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import * as say from './messages.js'
-import { asideOf, floorOf, lastCost, leastOf, share, usedBy, waitSays } from './money.js'
+import { asideOf, floorOf, lastCost, leastOf, needOf, share, sparedForTurning, usedBy, waitSays } from './money.js'
 import { mayStart, othersOf } from './workers.js'
 import { chunks } from './plans.js'
 import { linesOf, wouldBe } from './lines.js'
 import { purse } from './rounds.js'
 import { picture } from './image.js'
-import { Refusal, bad, cents, flat, hash, isObject, listed, many, money, now, random, readJson, remove, rowsOf, readText, short, words } from './util.js'
+import { Refusal, bad, cents, flat, hash, isObject, listed, many, money, now, random, readJson, remove, rowsOf, readText, short, sleep, words } from './util.js'
 
 const REPORTED = 'That is what the worker reports. With a subscription it counts towards that, and isn\'t charged.'
 const FROM = { part: 'what the same work cost here last time', project: 'what it cost for as many lines in this project', canon: 'what it cost in Canon\'s own project' }
 export function offers(ctx) {
-  const { k, place, mem, looks, plans, works, rounds, wants, made } = ctx, open = new Map(), checking = { count: 0, rows: [] }
+  const { k, place, mem, looks, plans, works, rounds, wants, made } = ctx, open = new Map(), checking = { count: 0, rows: [], noes: [] }, packs = new Map()
 
   const print = l => hash([...l.pages].map(([id, page]) => `${id}\n${page.text}`).join('\0') + JSON.stringify(l.config))
   const amount = (value, name) => { if (value === undefined || value === null || value === '') return null; const n = Number(value); if (!(n > 0) || !Number.isFinite(n)) throw bad(`\`${name}\` has to be more than nothing.`, 'Give a number, such as 5.'); return n }
@@ -22,7 +22,7 @@ export function offers(ctx) {
   async function plan(given) {
     const input = { ...given }
     if (input.failed != null) return again(input)
-    const l = await looks.look(), kinds = ['round', 'read', 'build', 'check', 'sort', 'say', 'light', 'explain', 'contradictions']
+    const l = await looks.look(), kinds = ['round', 'read', 'build', 'check', 'sort', 'sentences', 'say', 'light', 'explain', 'contradictions']
     if (!kinds.includes(input.kind)) throw bad(`There is no work of the kind ${input.kind}.`, `Choose among ${listed(kinds)}.`)
     if (l.looking && input.kind !== 'explain') throw new Refusal('looking', 'This project is only for looking, so nothing can be built or tried in it.', 'Make a copy of your own first.')
     if (!l.first && input.kind !== 'say' && l.pages.size > 1) throw unclear()
@@ -31,7 +31,7 @@ export function offers(ctx) {
     if (input.builders != null && !(Number.isInteger(Number(input.builders)) && input.builders >= 1 && input.builders <= 6)) throw bad('Between one and six can build a part.', 'Give a number.')
     if (input.kind === 'build' && input.builders > 1) input.kind = 'round'
     const out = { input, l, print: print(l), given: { dollars: amount(input.dollars, 'dollars'), minutes: amount(input.minutes, 'minutes') }, says: [], needs: new Set(), commands: [], files: [], jobs: [] }
-    await ({ round, build: round, check, light }[input.kind] ?? single)(out)
+    await ({ round, build: round, check, sentences, light }[input.kind] ?? single)(out)
     return done(out)
   }
   /** One more row of the offer, with what the Keeper knows about its price. */
@@ -129,6 +129,7 @@ export function offers(ctx) {
       if (eyes ? eyes.includes('missed') : care !== 'little' && matter.length) if (matter.length) { const is = await row(out, { kind: 'check', part: names.length === 1 ? names[0] : l.cut ? '*' : names[0], eyes: 'missed', worker: checker, lines: matter.length, count: matter.length, goes: await goes({ kind: 'check', part: names.length === 1 ? names[0] : l.cut ? '*' : names[0], lines: matter.length }) }); is.message = await preview(l, names[0], 'missed', matter, is) }
       if ((eyes ? eyes.includes('wish') : true) && rows.some(one => one.one.anew || one.one.lines > 10)) { const is = await row(out, { kind: 'check', part: l.cut ? '*' : names[0], eyes: 'wish', worker: checker, goes: await goes({ kind: 'check', part: l.cut ? '*' : names[0] }) }); is.message = await preview(l, names[0], 'wish', [], is); out.says.push(`Somebody who has seen no page tries it with these wishes: ${plans.wishes(l).map((one, i) => `${i + 1}. ${one}`).join(' ')}`) }
       const sort = await row(out, { kind: 'sort', worker: checker, goes: await goes({ kind: 'sort' }) }); sort.message = say.sort({ name: l.name, findings: '(what comes of it)', matters: [], proposal: null, dollars: sort.dollars, minutes: sort.minutes })
+      await turning(out, names, checker)
       out.says.unshift(`It ${out.jobs.some(one => one.kind === 'read') ? 'reads the pages first, then ' : ''}builds ${listed(names.map(l.call))}, has somebody else try ${names.length === 1 ? 'it' : 'them'}, and mends what the pages say clearly.`)
     }
     if (names.length === 1 && !alone && builders > 1) out.says.push(`${builders} build it at once, each is tried, and the best one is taken.`)
@@ -144,10 +145,11 @@ export function offers(ctx) {
     // Nobody is listed with too little to begin. The builds, each with trying and sorting it, come first. Who reads before,
     // and who looks in another way, comes along as far as something is left for them.
     const leastFor = one => floorOf(l, one.kind === 'check' ? leastOf(l.jobs, { kind: 'check', part: one.part, eyes: one.eyes, lines: one.lines ?? 0 }) : leastOf(l.jobs, { kind: one.kind }))
-    const extra = one => one.kind === 'read' || (one.kind === 'check' && (one.eyes !== 'lines' || one.part === '*'))
+    const extra = one => one.kind === 'read' || one.kind === 'sentences' || (one.kind === 'check' && (one.eyes !== 'lines' || one.part === '*'))
     let free = dollars - pieces.reduce((sum, one, i) => sum + (shares.dollars[i] === null ? 0 : one.least), 0)
     const rest = [], without = []
-    for (const one of out.jobs.filter(one => one.kind !== 'build')) {
+    // Turning lines into tests is what is left out first, so it is looked at after everybody else.
+    for (const one of out.jobs.filter(one => one.kind !== 'build').sort((a, b) => (a.kind === 'sentences') - (b.kind === 'sentences'))) {
       if (off.includes(one.part)) without.push(one)
       else if (!extra(one)) rest.push(one)
       else if (leastFor(one) <= free + 1e-6) { rest.push(one); free -= leastFor(one) }
@@ -155,6 +157,7 @@ export function offers(ctx) {
         without.push(one)
         if (one.kind === 'read') out.says = out.says.map(said => said.replace('It reads the pages first, then builds', 'It builds'))
         if (one.eyes === 'wish') out.says = out.says.filter(said => !said.startsWith('Somebody who has seen no page tries it'))
+        if (one.kind === 'sentences') { out.says.push(turningSays([l.call(one.part)], cents(dollars + leastFor(one) - Math.max(0, free)))); continue }
         out.says.push(`${one.kind === 'read' ? 'Nobody is counted on to read the pages first' : one.eyes === 'wish' ? 'Nobody is counted on to try it with wishes' : one.eyes === 'missed' ? 'Nobody is counted on to look for what was missed' : 'The whole isn\'t counted on to be tried'}, because the amount isn't sure to be enough for that as well. It happens only if the others need less than they may. ${money(cents(dollars + leastFor(one) - Math.max(0, free)))} would make sure of it.`)
       }
     }
@@ -182,6 +185,7 @@ export function offers(ctx) {
       rounds.wait(async () => { try { await (await begin(agreed)).finished } finally { done() } }); return { jobs: [], round: null, waits: true, says: 'Another round is going on. This one begins by itself when it is over.', finished }
     }
   }
+  const turningSays = (names, enough) => `Turning the lines of ${listed(names)} into tests is left out, because the amount isn't enough for that as well. ${money(enough)} would be enough for all.`
   const anewSays = (l, name, one) => `${l.call(name)} is ${one.anew ? 'made anew' : 'changed'}, because ${one.why.replace(/\.$/, '')}.`
   const normal = (input, names) => Object.fromEntries(['new', 'change'].map(name => [name, input[name] === true ? names : [input[name] ?? []].flat()]))
   const whole = n => n < 5 ? n : Math.ceil(n)
@@ -204,6 +208,8 @@ export function offers(ctx) {
         bag.done(one.number, end.used); if (end.fine) fine.push({ ...one, ...end })
       }))
       if (fine.length) await takeIn(fine, agreed)
+      // After a build the quick tests are tried, also when nobody tries it otherwise.
+      for (const one of fine) await ctx.tests.tryPart(one.name, { suite: 'quick' })
       await ctx.after(); ctx.message(`${l.name}: ${fine.length ? `${listed(fine.map(one => l.call(one.name)))} ${fine.length === 1 ? 'is' : 'are'} built.` : 'the build came to nothing. Look at why.'}`)
     })()
     ctx.background(over)
@@ -245,15 +251,20 @@ export function offers(ctx) {
     if (busy) out.says.push(`${many(busy, 'line')} ${busy === 1 ? 'is' : 'are'} left out, because another job tries ${busy === 1 ? 'it' : 'them'} at this moment.`)
     if (list.some(one => one.eyes === 'wish')) out.says.push(`The wishes: ${plans.wishes(l).map((one, i) => `${i + 1}. ${one}`).join(' ')}`)
     const sort = await row(out, { kind: 'sort', worker: checker, goes: await goes({ kind: 'sort' }) }); sort.message = say.sort({ name: l.name, findings: '(what comes of it)', matters: [], proposal: null, dollars: sort.dollars, minutes: sort.minutes })
+    const turns = await turning(out, names, checker)
     if (matter.length && !input.matters) { const price = await k.price({ kind: 'check', part: names.length === 1 ? names[0] : null, lines: matter.length }); out.matters = { lines: matter.length, usual: price.usual, dollars: Math.min(price.dollars, l.left ?? Infinity) } }
     // The limit is for each part and each way of looking.
     const pieces = out.jobs.filter(one => one.kind === 'check'), groups = new Map(); for (const one of pieces) groups.set(`${one.part} ${one.eyes}`, Math.max(groups.get(`${one.part} ${one.eyes}`) ?? 0, one.dollars))
-    let dollars = cents([...groups.values()].reduce((sum, n) => sum + n, 0)); if (l.left !== null) dollars = Math.min(dollars, l.left)
+    let dollars = cents([...groups.values()].reduce((sum, n) => sum + n, 0) + turns.reduce((sum, one) => sum + one.dollars, 0)); if (l.left !== null) dollars = Math.min(dollars, l.left)
     out.most = dollars; if (given.dollars) dollars = l.left !== null ? Math.min(given.dollars, l.left) : given.dollars
     // Whoever names more than the offer did raises the limit of each part with it.
     const caps = new Map([...groups].map(([name, n]) => [name, n * Math.max(1, dollars / Math.max(0.01, out.most))])), capOf = one => caps.get(`${one.part} ${one.eyes}`)
-    const aside = Math.min(sort.dollars, Math.max(0.4, leastOf(l.jobs, { kind: 'sort' })), dollars / 3), shares = share(dollars - aside, pieces.map(one => ({ least: floorOf(l, leastOf(l.jobs, { kind: 'check', part: one.part, lines: one.lines ?? 0, eyes: one.eyes })), last: lastCost(l.jobs, { kind: 'check', part: one.part, eyes: one.eyes }), lines: one.lines || 10, limit: one.dollars, group: `${one.part} ${one.eyes}`, cap: capOf(one) })))
-    if (shares.left.length === pieces.length) { const need = cents(leastOf(l.jobs, { kind: 'check', part: pieces[0].part, lines: pieces[0].lines ?? 0, sort: true })); throw new Refusal('budget', `${money(dollars)} isn't enough to begin with: ${money(need)} would be${l.left !== null && dollars === l.left ? `, so ${money(cents(Math.max(0.01, need - dollars)))} are missing from the budget` : ''}.`, 'Give more, or ask for fewer lines.') }
+    const sortAt = Math.min(sort.dollars, Math.max(0.4, leastOf(l.jobs, { kind: 'sort' }))), aside = Math.min(sortAt, dollars / 3)
+    // Turning is paid only out of what trying doesn't need, so no check gets less for it than it takes.
+    const needed = pieces.reduce((sum, one) => sum + needOf(l, { part: one.part, eyes: one.eyes, lines: one.lines ?? 0, limit: one.dollars }), 0), least = floorOf(l, leastOf(l.jobs, { kind: 'sentences' }))
+    const turned = sparedForTurning(dollars - aside - needed, turns.map(one => one.dollars), least), turnFor = turned.reduce((sum, n) => sum + (n ?? 0), 0)
+    const shares = share(dollars - aside - turnFor, pieces.map(one => ({ least: floorOf(l, leastOf(l.jobs, { kind: 'check', part: one.part, lines: one.lines ?? 0, eyes: one.eyes })), last: lastCost(l.jobs, { kind: 'check', part: one.part, eyes: one.eyes }), lines: one.lines || 10, limit: one.dollars, group: `${one.part} ${one.eyes}`, cap: capOf(one) })))
+    if (shares.left.length === pieces.length) { const lowest = Math.min(...pieces.map(one => floorOf(l, leastOf(l.jobs, { kind: 'check', part: one.part, lines: one.lines ?? 0, eyes: one.eyes })))), need = cents(Math.max(lowest + leastOf(l.jobs, { kind: 'sort' }), Math.min(1.5 * lowest, lowest + sortAt))); throw new Refusal('budget', `${money(dollars)} isn't enough to begin with: ${money(need)} would be${l.left !== null && dollars === l.left ? `, so ${money(cents(Math.max(0.01, need - dollars)))} are missing from the budget` : ''}.`, 'Give more, or ask for fewer lines.') }
     if (shares.left.length) out.says.push(waitSays(listed([...new Set(shares.left.map(i => `${l.call(pieces[i].part)}${pieces[i].eyes === 'lines' ? '' : pieces[i].eyes === 'wish' ? ' with a wish' : ' for what was missed'}`))]), cents(shares.enough + aside)))
     pieces.forEach((one, i) => { one.dollars = shares.dollars[i] ?? 0 }); sort.dollars = down_(aside)
     // Whoever isn't started isn't listed among those who work.
@@ -261,42 +272,176 @@ export function offers(ctx) {
     const minutes = given.minutes ?? Math.max(...pieces.map(one => one.minutes)) * Math.max(1, Math.ceil(pieces.length / l.at_once)) + 10
     out.fixed = { dollars, minutes: whole(minutes) }
     await trust(out, null, checker, list)
-    out.run = () => checkAlone(l, list, { dollars, minutes: whole(minutes), checker, aside, caps })
+    const out_ = turns.filter((one, i) => turned[i] === null)
+    turns.forEach((one, i) => { if (turned[i] === null) out.jobs.splice(out.jobs.indexOf(one), 1); else one.dollars = turned[i] })
+    if (out_.length) out.says.push(turningSays(out_.map(one => l.call(one.part)), cents(needed + sortAt + turns.reduce((sum, one, i) => sum + (turned[i] ?? Math.min(least, one.price.dollars)), 0))))
+    out.run = () => checkAlone(l, list, { dollars, minutes: whole(minutes), checker, aside, caps, names })
   }
-  async function checkAlone(l, list, { dollars, minutes, checker, aside, caps = new Map(), again = false }) {
-    const bag = purse(dollars), until = Date.now() + minutes * 60000, left = () => Math.max(0.01, (until - Date.now()) / 60000), limit = (part, eyes) => caps.get(`${part} ${eyes}`) ?? dollars
+  async function checkAlone(l, list, { dollars, minutes, checker, aside, caps = new Map(), again = false, names = [] }) {
+    const bag = purse(dollars); let until = Date.now() + minutes * 60000
+    const left = () => Math.max(0.01, (until - Date.now()) / 60000), limit = (part, eyes) => caps.get(`${part} ${eyes}`) ?? dollars
     bag.set('sort', aside); checking.count++
-    let go, late
+    let first_, late, early, testing, held = [], unpaid = [], release = () => {}
+    const numbers = [], options = { bag, limit, minutes: left, worker: checker }, verdicts = new Map(), noes = new Map()
     try {
-      go = await rounds.trying(l, list.filter(one => !one.after), { bag, limit, minutes: left, worker: checker })
+      // Lines that are nothing for a program are tried at once. The others wait for the tests, so that nobody is paid for what these can tell.
+      const now_ = list.filter(one => !one.after), wait = []
       late = list.filter(one => one.after)
-      if (!go.numbers.length && !late.length) throw new Refusal('nothing', 'Every line that was asked for is being tried by another job already.', 'Wait for it.')
+      early = await rounds.untestable(now_)
+      for (const name of names) if (await ctx.tests.about(name)) wait.push(name)
+      if (!wait.length) early = now_
+      // What waits for the tests, and what trying takes, is set aside before anything is turned.
+      const later = wait.length ? [...rounds.minus(now_, early), ...now_.filter(one => one.eyes === 'wish')] : []
+      const leastFor = one => floorOf(l, leastOf(l.jobs, { kind: 'check', part: one.part, lines: one.lines.length, eyes: one.eyes }))
+      const needed = now_.reduce((sum, one) => sum + needOf(l, { part: one.part, eyes: one.eyes, lines: one.lines.length, limit: limit(one.part, one.eyes) }), 0), turns = []
+      for (const name of wait) { const lines = await ctx.tests.todo(l, name); if (lines.length) turns.push({ name, lines, price: await k.price({ kind: 'sentences', part: name }) }) }
+      const least = floorOf(l, leastOf(l.jobs, { kind: 'sentences' })), turned = sparedForTurning(dollars - aside - needed, turns.map(one => one.price.dollars), least)
+      turns.forEach((one, i) => { one.dollars = turned[i]; if (turned[i] !== null) bag.set(`turn ${one.name}`, turned[i]) })
+      const shares = share(Math.max(0, bag.left()), now_.map(one => ({ least: leastFor(one), last: lastCost(l.jobs, { kind: 'check', part: one.part, eyes: one.eyes }), lines: one.lines.length || 10, limit: limit(one.part, one.eyes) })))
+      // Held until they are taken up, also against the limit of their part, so that who is tried at once doesn't take it all.
+      const holding = later.map((one, i) => { const id = `later ${i}`; bag.set(id, Math.max(0, Math.min(bag.left(), leastFor(one))), `${one.part} ${one.eyes}`); return id })
+      release = () => holding.forEach(id => bag.done(id, 0))
+      first_ = early.length ? await rounds.trying(l, early, options) : null
+      numbers.push(...first_?.numbers ?? [])
+      // The check is begun now and waits, so that whoever asked for it has it, also when it only begins after the tests.
+      // For whom there isn't enough gets no job, and is named as before.
+      const shareOf = one => shares.dollars[now_.findIndex(other => other.part === one.part && other.eyes === one.eyes)]
+      unpaid = later.filter(one => shareOf(one) === null)
+      held = await rounds.hold(l, later.filter(one => shareOf(one) !== null), { dollars: later.filter(one => shareOf(one) !== null).map(shareOf), minutes: left, worker: checker })
+      numbers.push(...held.map(one => one.number))
+      if (wait.length) {
+        let begun; const started = new Promise(done => { begun = done })
+        testing = (async () => {
+          await Promise.all(turns.filter(one => one.dollars !== null).map(async ({ name, lines, price, dollars: kept }) => {
+            const id = `turn ${name}`, mine = bag.allot(id, least, kept); if (mine === null) return
+            const { number } = await k.begin({ kind: 'sentences', part: name, lines: lines.map(line => line.number), worker: checker.kind, model: checker.model, effort: checker.effort, dollars: mine, minutes: Math.min(price.minutes, left()), state: 'waiting' })
+            numbers.push(number); begun()
+            const end = await ctx.tests.turn(number, name, { worker: checker, dollars: mine, minutes: Math.min(price.minutes, left()), book: used => bag.book(id, used) })
+            if (!end.left) bag.done(id, end.used ?? 0)
+          }))
+          for (const name of wait) {
+            const got = await ctx.tests.tryPart(name, { begun: number => { numbers.push(number); begun() } })
+            if (got?.needs) ctx.message(`${l.name}: ${got.needs}`)
+            if (got?.noes) { noes.set(name, got.noes); for (const [at, is] of rounds.told(await looks.look(), { [name]: got })) verdicts.set(at, is) }
+          }
+        })().catch(error => { if (process.env.CANON_DEBUG) console.error(error); ctx.message(`${l.name}: the tests from the pages couldn't be tried: ${short(error.message, 300)}`) })
+        await Promise.race([started, testing])
+      }
+      if (!numbers.length && !late.length && !wait.length) throw new Refusal('nothing', 'Every line that was asked for is being tried by another job already.', 'Wait for it.')
     } catch (error) { checking.count--; throw error }
     const over = (async () => {
-      const first = await go.over, rows = [...first.list]
+      const rows = [], never = []
+      let gone = false
+      const from = Date.now(); if (testing) await testing.then(() => { until += Date.now() - from })
+      const take = async go => { const got = await go.over; gone ||= got.gone; rows.push(...got.list); never.push(...go.leftOut) }
+      const halted = () => rows.some(row => row.state === 'stopped')
+      if (first_) await take(first_)
+      // What the tests have told is taken out of what waited for them.
+      const waited = [...held, ...unpaid].map(one => ({ ...one, lines: one.lines.filter(line => !verdicts.has(`${one.part}\n${line.page}\n${line.text}`)) })).filter(one => one.number !== undefined || one.eyes === 'wish' || one.lines.length)
+      release()
+      if (waited.length && !gone) await take(await rounds.trying(l, waited, options))
       // Whoever looks for what was missed gets the lines that were called true just now.
-      const next = late.map(one => { const got = rows.filter(row => row.part === one.part && row.eyes === 'lines').flatMap(row => row.answers), is = line => got.find(row => row.line === line.number)?.answer; return { ...one, lines: one.lines.filter(line => is(line) === true), known: got.filter(row => row.answer !== true).map(row => ({ text: row.text, saw: row.saw || 'nobody could tell' })) } }).filter(one => one.lines.length)
-      const never = [...go.leftOut], halted = () => rows.some(row => row.state === 'stopped')
-      if (next.length && !first.gone && !halted()) { const after = await rounds.trying(l, next, { bag, limit, minutes: left, worker: checker }); never.push(...after.leftOut); rows.push(...(await after.over).list) }
-      if (!first.gone) {
-        const rest = await rounds.leftovers(l, rows, never, { bag, limit, minutes: left, worker: checker }, { stopped: halted })
-        rows.push(...rest.rows)
-        if (rest.still && !halted()) { const says = `${many(rest.still, 'line')} couldn't be got to, because the money or the time for the check was used up.`; mem.set('byHand', 'untried', { at: now(), says }); ctx.message(`${l.name}: ${says}`) }
+      const next = late.map(one => { const got = rows.filter(row => row.part === one.part && row.eyes === 'lines').flatMap(row => row.answers), is = line => got.find(row => row.line === line.number)?.answer ?? verdicts.get(`${one.part}\n${line.page}\n${line.text}`)?.answer; return { ...one, lines: one.lines.filter(line => is(line) === true), known: got.filter(row => row.answer !== true).map(row => ({ text: row.text, saw: row.saw || 'nobody could tell' })) } }).filter(one => one.lines.length)
+      if (next.length && !gone && !halted()) await take(await rounds.trying(l, next, options))
+      if (!gone) {
+        const more = await rounds.leftovers(l, rows, never, options, { stopped: halted })
+        rows.push(...more.rows)
+        if (more.still && !halted()) { const says = `${many(more.still, 'line')} couldn't be got to, because the money or the time for the check was used up.`; mem.set('byHand', 'untried', { at: now(), says }); ctx.message(`${l.name}: ${says}`) }
         else if (!halted()) mem.set('byHand', 'untried', null)
       }
-      checking.count--; checking.rows.push(...rows)
-      if (first.gone) return
+      // At the end the faults are planted that no sentence has noticed yet.
+      if (testing && !gone && !halted()) for (const name of noes.keys()) await ctx.tests.tryPart(name, { suite: 'proof', faults: true })
+      checking.count--; checking.rows.push(...rows); checking.noes.push(...[...noes].map(([part, list]) => ({ part, noes: list })))
+      if (gone) return
       // When several checks go on at the same time, one sort after the last of them goes through what came of all.
       if (checking.count) return
-      const all = checking.rows; checking.rows = []; bag.done('sort', 0)
-      const now_ = await looks.look(), text = all.every(row => row.state === 'stopped') ? null : await rounds.findings(now_, all)
-      if (text) await rounds.sorting(now_, text, { bag, minutes: () => Math.min(10, left()), worker: checker })
+      const all = checking.rows, tried = checking.noes; checking.rows = []; checking.noes = []; bag.done('sort', 0)
+      const seen = await looks.look(), tested = ctx.tests.findings(seen, tried), text = all.length && all.every(row => row.state === 'stopped') ? '' : [await rounds.findings(seen, all), tested.text].filter(Boolean).join('\n\n')
+      if (text) await rounds.sorting(seen, text, { bag, minutes: () => Math.min(10, left()), worker: checker, tested: tested.items })
       await rounds.againOutside(await looks.look(), all)
       await ctx.after(); ctx.message(`${l.name}: ${(await k.ask('standing'))[0]?.text ?? 'somebody has tried it.'}`)
     })()
     ctx.background(over)
-    if (!go.numbers.length) return { jobs: [], round: null }
-    return { jobs: go.numbers, round: null, again }
+    return { jobs: [...numbers], round: null, ...(numbers.length ? { again } : {}) }
+  }
+
+  // ---- tests from the pages
+
+  /** A row of the offer for each part that has lines to turn, and what it has to be asked before the pack may run. */
+  async function turning(out, names, worker) {
+    const rows = []
+    for (const name of names) {
+      const lines = await ctx.tests.todo(out.l, name); if (!lines.length) continue
+      const is = await row(out, { kind: 'sentences', part: name, worker, lines: lines.length, count: lines.length })
+      is.message = say.sentences({ name: out.l.name, places: null, dollars: is.dollars, minutes: is.minutes }); rows.push(is)
+    }
+    const not = await ctx.tests.unagreed(out.l, names)
+    if (not.length) out.says.push(`The tests from the pages are left out until somebody has agreed to run ${listed(not.map(one => one.shown))}. \`canon verify\` asks about it.`)
+    return rows
+  }
+  /** The parts that have something to try: what is in use, software that was there, and the whole over them. */
+  const testable = l => l.parts.filter(part => part.lines.length && (part.name !== '*' ? l.inUse(part.name) || part.own : l.free.some(one => l.inUse(one.name)))).map(part => part.name)
+  async function mustAgree(l, names, agreed) {
+    const not = await ctx.tests.unagreed(l, names); if (!not.length) return
+    if (!agreed.includes('trust')) { const seen = listed(not.map(one => one.shown)); throw new Refusal('trust', `This came with the project, and would run on this computer: ${seen}`, 'Read it. If it may run, agree to `trust`.', { command: not.map(one => one.shown).join('\n') }) }
+    for (const one of not) await k.agree(one.key)
+  }
+  async function sentences(out) {
+    const { l, input, given } = out, worker = plans.who(l, 'check', input)
+    const names = input.parts?.length ? plans.named(l, input.parts) : l.parts.filter(part => part.lines.length).map(part => part.name)
+    for (const name of names) {
+      const lines = await ctx.tests.todo(l, name); if (!lines.length) continue
+      const is = await row(out, { kind: 'sentences', part: name, worker, lines: lines.length, count: lines.length }); is.minutes = given.minutes ?? is.minutes
+      is.message = say.sentences({ name: l.name, places: null, dollars: is.dollars, minutes: is.minutes })
+    }
+    if (!out.jobs.length) throw new Refusal('nothing', 'Every line is turned already, or there is no pack that could try any.', 'Have them tried.')
+    let dollars = cents(out.jobs.reduce((sum, one) => sum + one.dollars, 0)); if (l.left !== null) dollars = Math.min(dollars, l.left); out.most = dollars
+    if (given.dollars) dollars = l.left !== null ? Math.min(given.dollars, l.left) : given.dollars
+    const share_ = dollars / out.jobs.reduce((sum, one) => sum + one.dollars, 0); for (const one of out.jobs) one.dollars = down_(one.dollars * share_)
+    enough(l, 'sentences', dollars, out.jobs.length)
+    out.fixed = { dollars, minutes: given.minutes ?? Math.max(...out.jobs.map(one => one.minutes)) }; await trust(out, null, worker)
+    for (const one of await ctx.tests.unagreed(l, out.jobs.map(one => one.part))) { if (!one.key.startsWith('pack ')) continue; packs.set(one.key, one.shown); out.commands.push(one.key) }
+    out.run = async () => {
+      const list = []
+      for (const one of out.jobs) list.push({ ...one, part: one.part, dollars: one.dollars, minutes: one.minutes, number: (await k.begin({ kind: 'sentences', part: one.part, lines: (await ctx.tests.todo(l, one.part)).map(line => line.number), worker: worker.kind, model: worker.model, effort: worker.effort, dollars: one.dollars, minutes: one.minutes, state: 'waiting' })).number })
+      ctx.tell(['jobs', 'status'])
+      ctx.background((async () => { await Promise.all(list.map(one => ctx.tests.turn(one.number, one.part, { worker, dollars: one.dollars, minutes: one.minutes }))); await ctx.after() })())
+      return { jobs: list.map(one => one.number), round: null }
+    }
+  }
+  /** Tries the tests again, which costs nothing. With `cost` agreed, lines that nobody has turned are turned first. */
+  async function verify(input = {}) {
+    const l = await looks.look(), agreed = [input.agreed ?? []].flat()
+    if (l.looking) throw new Refusal('looking', 'This project is only for looking, so nothing of it is started.', 'Make a copy of your own first.')
+    const names = input.parts?.length ? plans.named(l, [input.parts].flat()) : testable(l)
+    if (!names.length) throw new Refusal('not_found', 'Nothing is built yet, so nothing can be tried.', 'Have it built first.')
+    for (const name of names) if (name !== '*' && !l.inUse(name) && !l.part(name).own) throw new Refusal('not_found', `${l.call(name)} isn't built yet, so it can't be tried.`, 'Have it built first.')
+    await mustAgree(l, names, agreed)
+    let untold = 0; for (const name of names) { const again = new Set(ctx.tests.dueAgain(name)); untold += (await ctx.tests.todo(l, name)).filter(line => !again.has(`${line.page}\n${line.text}`)).length }
+    const options = { all: true, suite: input.quick ? 'quick' : 'whole', faults: input.faults ? 'all' : !input.quick && !input.only, everywhere: Boolean(input.everywhere), only: input.only ?? null, lanes: input.lanes ?? null }
+    const jobs = []
+    if (input.list) {
+      const tests = [], needs = []
+      for (const name of names) { const got = await ctx.tests.tryPart(name, { ...options, list: true }); tests.push(...got?.tests ?? []); if (got?.needs) needs.push(got.needs) }
+      return { tests, untold, ...(needs.length ? { says: needs.join(' ') } : {}) }
+    }
+    let first = null
+    if (untold && agreed.includes('cost')) { const offered = await offer({ kind: 'sentences', parts: names }); first = await open.get(offered.offer).out.run(new Set(agreed)); jobs.push(...first.jobs); untold = 0 }
+    const says = [], waiting = []
+    for (const name of names) {
+      let begun; const started = new Promise(done => { begun = done })
+      const over = (async () => {
+        // The lines are turned before they are tried.
+        while (first && (await k.ask('jobs')).some(job => first.jobs.includes(job.number) && ['running', 'waiting'].includes(job.state))) await sleep(200)
+        const got = await ctx.tests.tryPart(name, { ...options, begun: number => { jobs.push(number); begun() } })
+        if (got?.needs) { says.push(got.needs); if (first) ctx.message(`${l.name}: ${got.needs}`) }
+        await ctx.after()
+      })()
+      ctx.background(over)
+      if (!first) waiting.push(Promise.race([started, over]))
+    }
+    await Promise.all(waiting)
+    return { jobs: [...jobs], untold, ...(says.length ? { says: says.join(' ') } : {}) }
   }
 
   // ---- everything that is one piece of work
@@ -305,13 +450,14 @@ export function offers(ctx) {
     const { l, input, given } = out, { kind } = input, worker = plans.who(l, 'check', input)
     let text = null, message, before = null, finish, begin = {}, form = true, two = 1, pictures = []
     if (kind === 'read') { const build = l.free[0] ? await k.price({ kind: 'build', part: l.free[0].name }) : { dollars: 30, minutes: 120 }; message = more => say.read({ name: l.name, build, cut: l.cut, ...more }); finish = (number, end) => wants.read(number, end.result) }
-    if (kind === 'sort') { text = await rounds.findings(l, [], { all: true }); if (!text) throw new Refusal('nothing', 'There is nothing to sort: every line that was tried is true, and no builder has written anything down since the last time.', 'Have something tried first.'); message = more => say.sort({ name: l.name, findings: text, matters: l.parts.flatMap(part => part.lines).filter(line => line.matters), proposal: null, ...more }); finish = (number, end) => wants.sorted(number, end.result) }
+    let tested = { items: [], text: null }
+    if (kind === 'sort') { const all = await k.ask('verified').catch(() => []); tested = ctx.tests.findings(l, (Array.isArray(all) ? all : []).map(one => ({ part: one.part, noes: one.noes ?? [] }))); text = [await rounds.findings(l, [], { all: true }), tested.text].filter(Boolean).join('\n\n'); if (!text) throw new Refusal('nothing', 'There is nothing to sort: every line that was tried is true, and no builder has written anything down since the last time.', 'Have something tried first.'); message = more => say.sort({ name: l.name, findings: text, tests: tested.items.length > 0, matters: l.parts.flatMap(part => part.lines).filter(line => line.matters), proposal: null, ...more }); finish = async (number, end) => { await wants.sorted(number, end.result); if (tested.items.length) await ctx.tests.sorted(await looks.look(), tested.items, end.result) } }
     if (kind === 'explain') { const list = await k.ask('changes').catch(() => []); form = false; message = more => say.explain({ name: l.name, only: l.looking, changes: list.slice(0, 12).map(one => `- ${String(one.when ?? '').slice(0, 10)} ${flat(one.what)}${(one.pages ?? []).slice(0, 6).map(page => `\n  - ${page.page}: ${page.lines.slice(0, 4).map(line => line.is ? `"${short(line.is, 160)}"` : `gone: "${short(line.was, 160)}"`).join('; ')}`).join('')}`).join('\n') || 'None.', ...more }) }
     if (kind === 'contradictions') { const [one] = await k.ask('proposed', { number: Number(input.number) }).catch(() => []); if (!one) throw new Refusal('not_found', `There is no proposal ${input.number}.`, 'Look which ones there are.'); if (!['waits', 'beside'].includes(one.state)) throw bad('This proposal is over, so nobody has to look for contradictions in it.', 'Choose one that waits.'); two = 2; begin = { proposal: one.number }; message = more => say.contradictions({ name: l.name, ...more }) }
     if (kind === 'say') return saying(out, worker)
     const price = await k.price({ kind }), jobs = []; let dollars = price.dollars * two; if (l.left !== null) dollars = Math.min(dollars, l.left); out.most = dollars
     if (given.dollars) dollars = l.left !== null ? Math.min(given.dollars, l.left) : given.dollars
-    enough(l, kind, dollars / two)
+    enough(l, kind, dollars, two)
     for (let i = 0; i < two; i++) { const is = await row(out, { kind, worker }); is.dollars = down_(dollars / two); is.minutes = given.minutes ?? is.minutes; is.message = message({ dollars: is.dollars, minutes: is.minutes }); jobs.push(is) }
     out.fixed = { dollars, minutes: given.minutes ?? price.minutes }; await trust(out, null, worker)
     out.run = async () => {
@@ -326,7 +472,7 @@ export function offers(ctx) {
       return { jobs: numbers, round: null }
     }
   }
-  function enough(l, kind, dollars) { const least = floorOf(l, ['read', 'sort', 'say', 'explain', 'contradictions'].includes(kind) ? leastOf(l.jobs, { kind }) : Math.min(0.4, leastOf(l.jobs, { kind }))); if (dollars + 0.001 < least) throw new Refusal('budget', `${money(dollars)} isn't enough for this: ${money(least)} would be, so ${money(cents(least - dollars))} are missing.`, 'Set a larger budget, or give more.') }
+  function enough(l, kind, dollars, count = 1) { const least = cents(count * floorOf(l, ['read', 'sort', 'say', 'explain', 'contradictions'].includes(kind) ? leastOf(l.jobs, { kind }) : Math.min(0.4, leastOf(l.jobs, { kind })))); if (dollars + 0.001 < least) throw new Refusal('budget', `${money(dollars)} isn't enough for this: ${money(least)} would be, so ${money(cents(least - dollars))} are missing.`, 'Set a larger budget, or give more.') }
 
   /** What somebody said is read together with the pages. */
   async function saying(out, worker) {
@@ -593,7 +739,7 @@ export function offers(ctx) {
     if (out.files.length && !agreed.includes('replace')) throw new Refusal('replace', `There are files that Canon didn't put there: ${listed(out.files.slice(0, 6))}${out.files.length > 6 ? ` and ${out.files.length - 6} more` : ''}. They would be replaced.`, 'Agree to `replace`, or put them somewhere else first.', { files: out.files })
     for (const command of out.commands) await k.agree(command)
   }
-  const shown = command => { const hit = /^again ([0-9a-f]{64})$/.exec(command); if (!hit) return command; const folder = looks.file('again'); let names = []; try { names = fs.readdirSync(folder) } catch {} const name = names.find(name => made.programKey(path.join(folder, name)) === command); return `node .canon/again/${name ?? '…'}` }
+  const shown = command => { if (packs.has(command)) return packs.get(command); const hit = /^again ([0-9a-f]{64})$/.exec(command); if (!hit) return command; const folder = looks.file('again'); let names = []; try { names = fs.readdirSync(folder) } catch {} const name = names.find(name => made.programKey(path.join(folder, name)) === command); return `node .canon/again/${name ?? '…'}` }
 
   /** For a part that was only ever built the other way round: what that cost, and what this should cost beside it. */
   const otherWay = (l, name, anew, price) => !price?.other ? null : anew ? `${l.call(name)} was only ever changed until now. Changing it cost ${money(price.last.cost)}, and making it anew should cost more.` : `${l.call(name)} was only ever made anew until now. That cost ${money(price.last.cost)}, and changing it should cost less.`
@@ -637,6 +783,8 @@ export function offers(ctx) {
     if (job.kind === 'say') return plan({ ...about, said: job.said ?? wants.saidNow().filter(one => one.state === 'waiting').map(one => one.number) })
     if (job.kind === 'contradictions') return plan({ ...about, number: job.proposal })
     if (job.kind === 'light') return plan({ ...about, pages: (job.pages ?? []).filter(id => l.pages.has(id)) })
+    if (job.kind === 'sentences') return plan({ ...about, parts: [job.part] })
+    if (job.kind === 'verify') throw bad('The tests are tried again with `verify`, which costs nothing.', 'Run `canon verify`.')
     if (job.kind === 'take') throw bad('A pile of tickets is taken again with `take`.', 'Take the list again. Those that were read are left out.')
     if (job.kind === 'check') {
       const rows = readJson(looks.file('builds', String(job.number), 'lines.json'), []), part = l.part(job.part), own = looks.answers(job.part)
@@ -690,5 +838,5 @@ export function offers(ctx) {
     if (l.left !== null && l.left + 0.005 < Math.min(out.dollars, 0.4)) throw new Refusal('budget', `Only ${money(l.left)} are left of the budget by now.`, 'Set a new one, or ask for less.')
     await agree(out, list); if (mine) mine.since = Math.max(0, ...l.jobs.map(job => job.number)); return out.run(new Set(list))
   }
-  return { offer, start, take, make, outlook, plan, takeIn, againNow, checkAlone, picture }
+  return { offer, start, verify, take, make, outlook, plan, takeIn, againNow, checkAlone, picture }
 }

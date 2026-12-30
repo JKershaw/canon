@@ -36,13 +36,14 @@ export function folders({ place, reader }) {
   }
 
   /** Everything that goes out: { files: [{ to, from | data }], folders, pages, packs, lines, missing }. */
-  function plan(d, s, own, { kind, part = null, from = null, builds = [], eyes = 'lines', lines = null, about = null, mends = [], known = null }) {
+  function plan(d, s, own, { kind, part = null, from = null, builds = [], eyes = 'lines', lines = null, about = null, mends = [], known = null, given = null }) {
     const files = [], shown = [], missing = [], put = (to, more) => files.push({ to, ...more })
     const shelf = onShelf(d, own), pages = [...d.pages.keys()].sort(byBytes)
     if (!(kind === 'check' && eyes === 'wish')) {
       for (const id of pages) put(`canon/${id}`, { data: d.pages.get(id).text, page: id })
       for (const id of d.raw.others) put(`canon/${id}`, { from: at(d.raw.folder, id), other: true })
-      const { pages: _, workers, tests, tickets, ...config } = d.raw.config
+      // What the tests are tried with stays here: nobody who builds is to know how one gets to the places.
+      const { pages: _, workers, tests, tickets, verify, ...config } = d.raw.config
       if (d.raw.files.has('canon/canon.json')) put('canon/canon.json', { data: JSON.stringify(config, null, 2) + '\n', other: true })
     }
     const mine = part !== null && part !== '*' ? d.part(part) : null
@@ -78,7 +79,7 @@ export function folders({ place, reader }) {
       }
       const old = from != null ? readJson(at('.canon', 'builds', String(from), 'lines.json'), []) : []
       const seen = line => old.find(one => one.page === line.page && one.line === line.text) ?? old.find(one => one.line === line.text)
-      const rows = [...(mine ?? d.parts[0]).lines.map(line => { const was = about && !about.some(one => one.page === line.page && one.line === line.text) ? seen(line) : null; return { number: line.number, page: line.page, line: line.text, seen: was?.seen ?? null, open: was?.open ?? null } }), ...mends.map(line => ({ number: line.number, page: line.page, line: line.text, seen: null, open: null }))]
+      const rows = [...(mine ?? d.parts[0]).lines.map(line => { const was = about && !about.some(one => one.page === line.page && one.line === line.text) ? seen(line) : null; return { number: line.number, page: line.page, line: line.text, seen: was?.seen ?? null, open: was?.open ?? null } }), ...mends.map(line => ({ number: line.number, page: line.page, line: line.text, seen: null, open: null, ...(line.pack ? { saw: line.saw } : {}) }))]
       put('lines.json', { data: JSON.stringify(rows, null, 1) + '\n', other: true })
       lines = rows.length
     } else if (kind === 'check' || kind === 'light') {
@@ -92,6 +93,8 @@ export function folders({ place, reader }) {
         for (const file of rest) put(goal + file, { from: path.join(made.folder, file) })
         shown.push({ at: goal, from: made.from, files: rest, left, notes: [], tests: rest.filter(file => TESTS.test(file)) })
       }
+    } else if (kind === 'sentences') {
+      put('lines.json', { data: JSON.stringify(given ?? [], null, 1) + '\n', other: true })
     } else if (known) {
       for (const [name, value] of Object.entries(known.files)) put(name, { data: value, other: true })
       for (const [name, file] of Object.entries(known.pictures)) put(name, { from: file, other: true })

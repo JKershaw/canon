@@ -1,5 +1,16 @@
 # Changes
 
+## 2.3.0
+
+- Canon makes tests from the pages by itself. After every build it finds everything that can be pressed or typed into, tries what the pages say about it, and names each line with a "yes" or a "no" and what was seen. That costs nothing. `canon verify` does it at any time.
+- An AI turns the lines of your pages into such tests, once for each line and again only when its words change. It says beforehand what that costs.
+- A test can be a story: what somebody does, step by step, and what they should see then.
+- A line only counts as proven when its test has also noticed a fault that was planted on purpose, or has made the difference itself.
+- Whoever checks a build is only paid for what no test could prove.
+- The pack **Screens** is new. It knows how to try anything that is looked at in a browser.
+- `canon order FILE` does a whole round that nobody sits beside, from the clone to the push, with the work done in Harbour. It says how it goes, stays below the amount it was given, and goes on where it was when it is started again.
+- Whoever builds never sees the tests. They hear in plain words what isn't so.
+
 ## 2.2.0
 
 - A project opens faster. One with 128 pages was read in 0.6 seconds instead of 0.85.

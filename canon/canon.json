@@ -19,6 +19,11 @@
       "folder": "workbench"
     },
     {
+      "name": "verify",
+      "page": "app/verify.md",
+      "folder": "verify"
+    },
+    {
       "name": "keeper",
       "page": "app/keeper.md",
       "folder": "keeper"
@@ -28,7 +33,8 @@
       "page": "app/work.md",
       "folder": "work",
       "needs": [
-        "keeper"
+        "keeper",
+        "verify"
       ]
     },
     {
@@ -47,6 +53,7 @@
       "needs": [
         "picture",
         "workbench",
+        "verify",
         "keeper",
         "work",
         "window"

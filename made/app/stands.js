@@ -6,7 +6,7 @@ import { lastPrinted, printed } from './reach.js'
 import { capital, flat, left, listed, many, money, short, stop, time, typed, when } from './terminal.js'
 
 export const STATES = { never_built: 'Not built yet', changed: 'Has to be built', not_true: 'Not everything is true', not_checked: 'Has lines that have to be tried', to_look_at: 'Somebody couldn\'t tell', perhaps_changed: 'Perhaps to be built again', done: 'Done', unknown: 'Nobody knows what was built' }
-export const KINDS = { build: 'build', check: 'check', sort: 'sorting', read: 'reading', say: 'taking in what was said', take: 'taking in tickets', light: 'light', explain: 'explaining', contradictions: 'looking for contradictions' }
+export const KINDS = { build: 'build', check: 'check', sort: 'sorting', read: 'reading', say: 'taking in what was said', take: 'taking in tickets', light: 'light', explain: 'explaining', contradictions: 'looking for contradictions', sentences: 'turning lines into sentences', verify: 'trying the tests' }
 export const RUNNING = ['waiting', 'running']
 
 // ---- names and lines
@@ -110,6 +110,14 @@ export function counts(part) {
   const untried = part.lines.length - part.true - part.not_true - part.cannot_tell - part.accepted - part.conflicting - part.stale, rows = [[part.true, 'true', 'true'], [part.accepted, 'accepted', 'accepted'], [part.not_true, 'not true', 'not true'], [part.conflicting, 'with two answers that disagree', 'with two answers that disagree'], [part.cannot_tell, 'that nobody could tell', 'that nobody could tell'], [untried, 'not tried', 'not tried'], [part.stale, 'out of date', 'out of date']]
   return `${many(part.lines.length, 'line')}${part.lines.length ? `: ${rows.filter(one => one[0]).map(([n, word]) => `${n} ${word}`).join(', ')}` : ''}.${part.carried ? ` ${part.carried} of the answers ${part.carried === 1 ? 'was' : 'were'} carried over.` : ''}`
 }
+/** What the tests from the pages said last about one part, in a sentence (canon/app/work/verifying.md, "What one sees"). */
+export function testsSay(one) {
+  if (one.needs) return `The tests from the pages can't be tried here: ${stop(flat([one.needs].flat().join(' ')))}`
+  if (one.left) return `The tests from the pages are being tried: ${one.left.tried} of ${one.left.of}, ${one.left.no} said no, about ${time(one.left.seconds / 60)} still.`
+  return `${many(one.tests, 'test')} from the pages: ${one.yes} yes, ${one.no} no, ${one.unknown} that nobody could tell. ${one.with_test} of its ${many(one.lines, 'line')} ${one.with_test === 1 ? 'has' : 'have'} one.`
+}
+/** What `verified` answers. An app that knows nothing about such tests has none. */
+export const verified = ctx => ctx.s.ask('verified').catch(error => { if (['not_found', 'bad_input'].includes(error.code)) return []; throw error })
 export async function status(ctx) {
   const { t, s, project } = ctx, value = await s.ask('status'); ctx.parts = value.parts; remember(ctx, linesOf(value.parts))
   if (t.json) { t.value(value); return 0 }
@@ -121,12 +129,14 @@ export async function status(ctx) {
   if (next?.to?.go && /:\d+$/.test(next.to.go) && command) t.say(`  or: ${command.replace(' answer ', ' accept ').replace(/ mend\b/, ' "WHY"')}`)
   const near = parts.length > 1 ? besideSays(ctx, parts, await s.ask('jobs')) : null
   if (near) t.say(`\n${near.says}\n  ${near.command}`)
+  const tests = await verified(ctx)
   t.head('The parts')
   for (const part of parts) {
     // While a part is being built, how it stood before would read as if nothing went on.
     const at = value.working.find(job => job.kind === 'build' && job.part === part.name), state = at ? `${at.state === 'waiting' ? 'Waits to be built' : 'Being built'}${part.built ? ' again' : ''}, by job ${at.number}.` : `${STATES[part.state] ?? part.state}. ${stop(part.why ?? '')}`
     t.say(`${called(ctx, part.name)}${part.name === '*' ? ', the whole' : ''}: ${state}`, 2)
     t.say(`  ${counts(part)}`)
+    for (const one of tests.filter(one => one.part === part.name)) t.say(`  ${testsSay(one)}`, 4)
   }
   const rows = parts.flatMap(part => part.lines.map(line => ({ ...line, part: part.name }))), list = (title, keep, more) => { const mine = rows.filter(keep); if (!mine.length) return; t.head(title); for (const line of mine) { t.say(row(ctx, line.part, line.number, line.text), 4); const saw = more?.(line); if (saw) t.say(`    ${saw}`) } }
   const saw = line => [line.matters && `It matters most: ${stop(flat(line.matters))}`, line.saw ? `${line.by ? `${capital(BY(line.by))} saw` : 'Seen'}: ${stop(flat(line.saw))}` : 'What was seen: not recorded.', line.turned === 'software' ? 'It was true before, and the software has changed since.' : line.turned === 'harder' ? 'It was called true before, and somebody looked harder.' : null, line.mend ? 'It is to be mended.' : null, line.waits].filter(Boolean).join(' ')
@@ -241,7 +251,13 @@ export async function notes(ctx) {
   const { t, s, args } = ctx, parts = (await partsOf(ctx)).filter(one => one.name !== '*'), jobs = await s.ask('jobs')
   const part = args[0] !== undefined ? await thePart(ctx, args[0]) : [...parts].filter(one => one.number != null).sort((a, b) => b.number - a.number)[0] ?? parts[0]
   const number = part?.number ?? jobs.find(job => job.kind === 'build' && job.part === part?.name)?.number
-  if (number == null) throw new Wrong('not_found', part?.name === '*' ? 'The whole has no builder of its own.' : `Nobody has built ${part ? called(ctx, part.name) : 'anything'} yet, so there are no notes.`, parts.length > 1 ? `Name one of the parts: ${listed(parts.map(one => typed(one.name)))}.` : 'Have it built first.')
+  // Nothing has gone wrong where nobody has built anything yet: there is just nothing to show.
+  if (number == null) {
+    if (t.json) { t.value({ job: null, notes: null }); return 0 }
+    t.say(part?.name === '*' ? 'The whole has no builder of its own, so it has no notes.' : `Nobody has built ${part ? called(ctx, part.name) : 'anything'} yet, so there are no notes.`)
+    if (parts.length > 1) t.say(`Name one of the parts: ${listed(parts.map(one => typed(one.name)))}.`); else t.say(`\`${ctx.type('build')}\` has it built.`)
+    return 0
+  }
   const value = await s.ask('job', { number })
   if (t.json) { t.value(value); return 0 }
   t.say(value.notes?.trim() || `The builder of ${called(ctx, part.name)} left no notes.`)

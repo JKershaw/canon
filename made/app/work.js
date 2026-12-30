@@ -38,7 +38,7 @@ export async function agree(ctx, { needs, usual = null, dollars = null, minutes 
 
 /**
  * Does something that may first need a yes. What `do` refuses as not agreed to is asked for, or refused in the end with
- * what is missing. `input` gets `agreed`.
+ * what is missing. `input` gets `agreed`. `extra` gives what else is asked in the same go.
  */
 export async function doing(ctx, name, input, { go, extra } = {}) {
   // The yes to the cost is only handed on after the cost was said, also if somebody gave it beforehand.
@@ -46,9 +46,9 @@ export async function doing(ctx, name, input, { go, extra } = {}) {
   for (let i = 0; ; i++) {
     try { return await s.do(name, { ...input, agreed }) } catch (error) {
       if (!FLAGS[error.code] || agreed.includes(error.code) || i > 3) throw error
-      const more = await extra?.(error).catch(() => null) ?? {}, needs = [error.code, ...(more.needs ?? []).filter(one => one !== error.code)], { usual = null, dollars = null, minutes = null } = error
+      const more = await extra?.(error).catch(() => null) ?? {}, needs = [error.code, ...(more.needs ?? []).filter(one => one !== error.code)], [usual, dollars, minutes] = ['usual', 'dollars', 'minutes'].map(key => more[key] ?? error[key] ?? null)
       if (error.code === 'cost') { for (const one of error.says ?? []) t.tell(one); if (dollars === null) t.tell(error.message); else t.tell(`\n${price({ usual, dollars, minutes })}`) } else t.tell(error.message)
-      agreed = [...new Set([...agreed, ...await agree(ctx, { needs, usual, dollars, minutes, command: error.command ?? more.command, files: error.files ?? more.files, go })])]
+      agreed = [...new Set([...agreed, ...await agree(ctx, { needs, usual, dollars, minutes, command: more.command ?? error.command, files: error.files ?? more.files, go })])]
     }
   }
 }
@@ -81,27 +81,57 @@ export async function enoughFor(ctx, input, error) {
 }
 
 /**
- * What the same check cost the last time. Work's figure can add up checks that were made one after another, so it is read
- * from the jobs: for each that is offered, the last of its kind, which is the one that Work held it against.
+ * The jobs of the last check of this part, looked at in this way, as one: their cost, lines and minutes. The pieces of
+ * one check are begun together, and what is left over is begun as soon as they have ended. So a job belongs to it if it
+ * hadn't ended before the later ones began. Null if there is none, or if one of them didn't tell its cost.
  */
-async function lastCheck(ctx, offer) {
-  if (!offer.last) return null
-  const done = (await ctx.s.ask('jobs')).filter(job => job.state === 'done').sort((a, b) => b.number - a.number)
-  const was = offer.jobs.map(one => done.find(job => job.kind === one.kind && (one.kind !== 'check' || (job.part === one.part && (job.eyes ?? 'lines') === (one.eyes ?? 'lines')))))
-  if (new Set(was).size !== was.length || was.some(job => typeof job?.cost !== 'number')) return null
-  return { cost: was.reduce((sum, job) => sum + job.cost, 0), minutes: was.reduce((sum, job) => sum + (Date.parse(job.ended) - Date.parse(job.started)) / 60000, 0) }
+function lastRun(done, { part, eyes = 'lines' }) {
+  const list = done.filter(job => job.kind === 'check' && job.part === part && (job.eyes ?? 'lines') === eyes).sort((a, b) => b.number - a.number)
+  if (!list.length) return null
+  const run = []; let from = Infinity
+  for (const job of list) { if (run.length && Date.parse(job.ended) + 250 < from) break; run.push(job); from = Math.min(from, Date.parse(job.started)) }
+  if (run.some(job => typeof job.cost !== 'number')) return null
+  const sum = f => run.reduce((all, job) => all + f(job), 0)
+  return { cost: sum(job => job.cost), lines: sum(job => job.lines ?? 0), minutes: sum(job => (Date.parse(job.ended) - Date.parse(job.started)) / 60000) }
+}
+const cents = n => Math.round(n * 100) / 100
+/** What so many lines usually cost after such a check (canon/app/work/money.md, "Before" and "Sharing it out"). */
+const usually = (run, lines, eyes = 'lines') => cents(Math.max(eyes === 'lines' ? Math.min(0.4, run.cost) : 0, lines && run.lines ? run.cost * lines / run.lines : run.cost))
+/**
+ * What a check usually costs, and what it cost the last time. The figures that come with an offer add up checks that
+ * were made one after another (canon/app/command.md, "What has work done"), so for trying they are made from the jobs.
+ */
+async function rightCheck(ctx, offer) {
+  const checks = offer.jobs.filter(job => job.kind === 'check')
+  if (!checks.length) return
+  const done = (await ctx.s.ask('jobs')).filter(job => job.state === 'done'), runs = new Map(checks.map(job => [job, lastRun(done, job)]))
+  if (offer.usual !== null && offer.usual !== undefined) offer.usual = Math.min(offer.dollars ?? Infinity, cents(offer.jobs.reduce((all, job) => all + (runs.get(job) ? usually(runs.get(job), job.lines, job.eyes) : job.usual ?? 0), 0)))
+  const parts = [...new Set(checks.map(job => job.part))], run = parts.length === 1 ? lastRun(done, { part: parts[0] }) : null
+  if (offer.matters && run && offer.matters.usual !== null) offer.matters.usual = Math.min(offer.matters.dollars, usually(run, offer.matters.lines))
+  if (offer.kind !== 'check' || !offer.last) return
+  // Each part and way of looking once, however many pieces it is in now, and whatever else comes with it.
+  const was = [...new Map(offer.jobs.map(job => [`${job.kind} ${job.part} ${job.eyes ?? 'lines'}`, job])).values()].map(job => {
+    if (job.kind === 'check') return lastRun(done, job)
+    const one = done.filter(other => other.kind === job.kind).sort((a, b) => a.number - b.number).at(-1)
+    return typeof one?.cost === 'number' ? { cost: one.cost, minutes: (Date.parse(one.ended) - Date.parse(one.started)) / 60000 } : null
+  })
+  offer.last = was.every(Boolean) ? { cost: cents(was.reduce((all, one) => all + one.cost, 0)), minutes: was.reduce((all, one) => all + one.minutes, 0) } : null
 }
 
 // ---- what is offered
 
 const WHAT = {
   read: () => 'Somebody reads all the pages, and builds nothing.', say: () => 'An AI reads what was said together with the pages.', explain: () => 'An AI explains what this is and what has been going on.', sort: () => 'An AI goes once more through what the last check found. No line is tried again.', contradictions: () => 'Two readers look for contradictions between the lines that are proposed and the pages.',
+  sentences: () => null,
   light: offer => `Others say what they would make of these pages, and nothing is built: ${listed(offer.pages ?? [])}.`,
 }
 function show(ctx, offer) {
   const { t } = ctx, checks = offer.jobs.filter(job => job.kind === 'check')
   if (offer.kind === 'check') for (const job of checks) t.tell(job.eyes === 'wish' ? `Somebody who has seen no page tries ${called(ctx, job.part)} with a wish.` : `Somebody ${job.eyes === 'missed' ? 'looks for what was missed at' : 'tries'} ${many(job.lines ?? 0, 'line')} of ${called(ctx, job.part)}.`)
-  else if (WHAT[offer.kind]) t.tell(WHAT[offer.kind](offer))
+  else if (WHAT[offer.kind]?.(offer)) t.tell(WHAT[offer.kind](offer))
+  // Whoever turns lines into sentences is named by itself (canon/app/work/money.md, "Before").
+  const turned = offer.jobs.filter(job => job.kind === 'sentences'), lines = turned.reduce((all, job) => all + (job.lines ?? 0), 0)
+  if (turned.length) t.tell(`An AI turns ${lines ? many(lines, 'line') : 'the lines'} into sentences that a program can try.`)
   // Said before the yes (canon/app/keeper/projects.md, "Explain"): what is only looked at was written by somebody else.
   if (offer.kind === 'explain' && ctx.project?.looking && offer.jobs.some(job => !['claude', 'harbour'].includes(job.worker))) t.tell('Somebody else\'s words go to your command, and they could ask it to do something.')
   const [first, later] = [[], []]; for (const one of offer.says ?? []) (/^(What it usually costs|That is what the worker|Nobody has done this yet)|of the budget/.test(one) ? later : first).push(one)
@@ -126,16 +156,19 @@ async function beforeBuilding(ctx, offer) {
   if ((first || jobs.length > 1) && !done.some(job => job.kind === 'read' && job.state === 'done')) out.push(`${first ? 'Nothing is built here yet' : 'More than one part is to be built'}, so somebody should read the pages first. That costs little and finds most of the gaps: ${ctx.type('read')}`)
   return out
 }
-/** Offers it, asks, starts it and follows it. `after` gets what came of it, and gives what else belongs to the answer. */
-export async function run(ctx, input, { pages } = {}) {
+/**
+ * Offers it, asks, starts it and follows it. `after` gets what came of it, and gives what else belongs to the answer.
+ * `agreeing` asks in place of the usual way, and gives the list for `agreed`.
+ */
+export async function run(ctx, input, { pages, after, agreeing = offer => agree(ctx, { ...offer, needs: offer.needs }) } = {}) {
   const { s } = ctx; await s.app(); if (s.said) ctx.t.tell(s.said)
   const offer = await s.ask('offer', { ...input, ...limits(ctx.options) }).catch(async error => { throw await enoughFor(ctx, input, error) }); if (pages) offer.pages = pages
-  if (offer.kind === 'check') offer.last = await lastCheck(ctx, offer)
+  await rightCheck(ctx, offer)
   show(ctx, offer)
   if (ctx.command === 'build') for (const one of await beforeBuilding(ctx, offer)) ctx.t.tell(one)
-  const agreed = await agree(ctx, { ...offer, needs: offer.needs })
+  const agreed = await agreeing(offer)
   const before = await marks(ctx), out = await s.do('start', { offer: offer.offer, agreed })
-  return follow(ctx, offer.kind, out, before)
+  return follow(ctx, offer.kind, out, before, after)
 }
 /** What is there already, so that what came of the work can be told from it. */
 export async function marks(ctx) {
@@ -151,20 +184,23 @@ const first = text => { const one = flat(text).replace(/^#+\s*/, ''); return sho
 /** One line about a job that has ended. */
 async function ended(ctx, job) {
   let said = ''; try { const { answer } = await ctx.s.ask('job', { number: job.number }); if (typeof answer === 'string' && !/^\s*[{[]/.test(answer)) said = first(answer) } catch {}
-  return [`${jobName(ctx, job)}: ${ENDED[job.state] ?? job.state}${job.lines ? `, ${many(job.lines, 'line')}` : ''}, ${typeof job.cost === 'number' ? money(job.cost) : 'cost not known'}.`, job.harbour ? `${capital(linked(job))}.` : null, job.why ? full(flat(job.why)) : null, said ? full(said) : null].filter(Boolean).join(' ')
+  return [`${jobName(ctx, job)}: ${ENDED[job.state] ?? job.state}${job.lines ? `, ${many(job.lines, 'line')}` : ''}${job.kind === 'verify' ? '' : `, ${typeof job.cost === 'number' ? money(job.cost) : 'cost not known'}`}.`, job.harbour ? `${capital(linked(job))}.` : null, job.why ? full(flat(job.why)) : null, said ? full(said) : null].filter(Boolean).join(' ')
 }
 export const TICKET = { proposed: 'proposed', making: 'being made', done: 'done', back: 'back to you' }
-const NEXT = { build: [], check: ['check', 'sort'], say: ['say'], light: ['light'], take: ['take'] }
+// Trying the tests costs nothing, and that they couldn't be tried is no fault of what was done before.
+const priced = jobs => jobs.filter(job => job.kind !== 'verify')
+const NEXT = { build: [], check: ['check', 'sort', 'sentences', 'verify'], say: ['say'], light: ['light'], take: ['take'] }
 
 /** Stays until the work is over, and says what really came of it. `out` is what `start`, `take` or `make` answered. */
-export async function follow(ctx, kind, out, before) {
+export async function follow(ctx, kind, out, before, after = came) {
   const { t, s, options } = ctx, mine = new Set(out.jobs ?? []); let round = out.round ?? null
   if (out.says) t.tell(out.says)
   // A round that goes on has jobs that ended before, and those aren't news.
   const all = async () => (await s.ask('jobs')).filter(job => !(before.over.has(job.number) && before.over.get(job.number) === job.ended) && (mine.has(job.number) || (round !== null ? job.round === round : (NEXT[kind] ?? []).includes(job.kind) && job.number > before.last && job.round == null && mine.size))).sort((a, b) => a.number - b.number)
   if (options['no-wait']) {
     const jobs = await all()
-    if (t.json) t.value({ jobs, ...(round !== null ? { round } : {}) })
+    const got = { jobs, ...(round !== null ? { round } : {}), ...(out.untold !== undefined ? { untold: out.untold } : {}) }
+    if (t.json) { if (ctx.values) ctx.values.push(got); else t.value(got) }
     else { if (jobs.length) t.say(jobs.map(job => `${jobName(ctx, job)}, has begun.`).join('\n')); if (round !== null) t.say(`It is round ${round}.`); if (jobs.length || round !== null) t.say(`\`${ctx.type('wait', ...(jobs.length === 1 && round === null ? [jobs[0].number] : []))}\` waits until it is finished.`) }
     return 0
   }
@@ -201,16 +237,20 @@ export async function follow(ctx, kind, out, before) {
         // Other work can keep the app busy, so nobody waits for that for ever.
         if (busy !== true || ++quiet > 8) break
       } else quiet = 0
+      if (kind === 'verify' && going && Date.now() - beat > 10000) {
+        beat = Date.now()
+        for (const one of await s.ask('verified').catch(() => [])) if (one.left) say(`${called(ctx, one.part)}: ${one.left.tried} of ${one.left.of} tried, ${one.left.no} said no, about ${time(one.left.seconds / 60)} still.`)
+      }
       if (Date.now() - beat > 300000) { beat = Date.now(); for (const job of jobs.filter(job => job.state === 'running')) say(`${jobName(ctx, job)}: still going on, for ${time((Date.now() - Date.parse(job.started)) / 60000)} now.`) }
       await sleep(round === null ? 700 : 1200)
     }
   } finally { process.removeListener('SIGINT', interrupted) }
-  return came(ctx, kind, { jobs, round, before, out, stopping })
+  return after(ctx, kind, { jobs, round, before, out, stopping })
 }
 
 /** What really came of it. */
 async function came(ctx, kind, { jobs, round, before, out, stopping }) {
-  const { t, s } = ctx, more = {}, fine = !stopping && jobs.every(job => job.state === 'done')
+  const { t, s } = ctx, more = {}, fine = !stopping && priced(jobs).every(job => job.state === 'done')
   let ok = fine && (jobs.length > 0 || Boolean(out.says)); t.tell('')
   ctx.parts = null
   const fresh = async () => { const { list, waits = [] } = await s.ask('decide'); return [...list, ...waits].filter(one => !before.decide.has(one.number) && one.state === 'open') }
@@ -273,8 +313,8 @@ async function came(ctx, kind, { jobs, round, before, out, stopping }) {
     const parts = await partsOf(ctx), near = !ctx.trying && parts.length > 1 ? besideSays(ctx, parts, await s.ask('jobs')) : null
     if (near) t.say(`${near.says}\n  ${near.command}`)
   }
-  const cost = jobs.filter(job => typeof job.cost === 'number').reduce((sum, job) => sum + job.cost, 0), unknown = jobs.filter(job => typeof job.cost !== 'number').length
-  if (jobs.length) t.say(`It cost ${unknown === jobs.length ? 'an amount that isn\'t known' : `${money(Math.round(cost * 100) / 100)}${unknown ? `, and what ${many(unknown, 'job')} cost isn't known` : ''}`}.`)
+  const paid = priced(jobs), cost = paid.filter(job => typeof job.cost === 'number').reduce((sum, job) => sum + job.cost, 0), unknown = paid.filter(job => typeof job.cost !== 'number').length
+  if (paid.length) t.say(`It cost ${unknown === paid.length ? 'an amount that isn\'t known' : `${money(Math.round(cost * 100) / 100)}${unknown ? `, and what ${many(unknown, 'job')} cost isn't known` : ''}`}.`)
   if (!fine && jobs.some(job => ['failed', 'cut_off'].includes(job.state)) && round === null && kind !== 'take') t.say(`\`${ctx.type('again')}\` does again only what is left of it.`)
   if (t.json) { if (ctx.values) ctx.values.push({ jobs, ...more }); else t.value({ jobs, ...more }) }
   return ok ? 0 : 1
@@ -288,6 +328,9 @@ export const showFound = (ctx, one) => { ctx.t.say(`  ${full(flat(one.text ?? ''
 const names = async ctx => { if (!ctx.args.length) return {}; const out = []; for (const name of ctx.args) out.push((await thePart(ctx, name)).name); return { parts: out } }
 export const explain = ctx => run(ctx, { kind: 'explain' })
 export const read = ctx => run(ctx, { kind: 'read' })
+const theirs = part => part.state === 'unknown' && part.own
+/** The parts that have to be built, as their state says. */
+export const dueParts = parts => parts.filter(part => part.name !== '*' && ['never_built', 'changed', 'unknown'].includes(part.state) && !theirs(part))
 /**
  * What `build` and `round` without a name go by (canon/app/keeper/due.md, "Building"). Work would build the only part of
  * a project although nothing has changed, and names what it leaves out only where that stands as perhaps to be built
@@ -295,8 +338,7 @@ export const read = ctx => run(ctx, { kind: 'read' })
  * about the whole has changed. Software that was there already is tried and not built.
  */
 async function needing(ctx) {
-  const parts = (await partsOf(ctx)).filter(part => part.name !== '*'), theirs = part => part.state === 'unknown' && part.own
-  const due = parts.filter(part => ['never_built', 'changed', 'unknown'].includes(part.state) && !theirs(part)), out = parts.filter(part => !due.includes(part)), name = part => called(ctx, part.name)
+  const parts = (await partsOf(ctx)).filter(part => part.name !== '*'), due = dueParts(parts), out = parts.filter(part => !due.includes(part)), name = part => called(ctx, part.name)
   if (!parts.length) return {}
   // With software of one's own beside them, Work is told which parts to build, and then names none that it leaves out.
   const told = due.length > 0 && parts.some(theirs)
@@ -411,9 +453,10 @@ function showLight(ctx, pages, things) {
 }
 
 export async function again(ctx) {
-  const { s, args } = ctx, jobs = await s.ask('jobs'), rounds = await s.ask('rounds'), FAILED = ['failed', 'cut_off', 'stopped'], waits = one => ['cut_off', 'waiting', 'stopped'].includes(one?.state)
+  const { s, args } = ctx, all = await s.ask('jobs'), jobs = all.filter(job => job.kind !== 'verify'), rounds = await s.ask('rounds'), FAILED = ['failed', 'cut_off', 'stopped'], waits = one => ['cut_off', 'waiting', 'stopped'].includes(one?.state)
   if (args[0] !== undefined) {
-    const number = whole(args[0], 'NUMBER', 'again'), job = jobs.find(one => one.number === number)
+    const number = whole(args[0], 'NUMBER', 'again'), job = all.find(one => one.number === number)
+    if (job?.kind === 'verify') throw new Wrong('nothing', 'Trying the tests costs nothing, and is simply done again.', `\`${ctx.type('verify')}\` does it.`)
     if (!job) throw new Wrong('not_found', `There is no job ${number}.`, `\`${ctx.type('costs')}\` lists them.`)
     return run(ctx, { kind: job.kind, failed: number })
   }

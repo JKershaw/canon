@@ -70,7 +70,7 @@ When a line was true and isn't any more, the app says which of these it is, from
 Pressing a line, or `canon review --page FILE`, shows all that was ever answered to it, the oldest first. All of this is firm, except for the wording.
 
 - For each: the answer, who gave it, on which build and which revision, when, what was seen, and why it counts or doesn't.
-- Why it counts is said in words, such as "tried by a checker who didn't build it", "tried by a program", "the builder's own try", "the owner's own answer" or "accepted by the owner: WHY". For one that was carried over it goes on with "carried over from build 139, because only other lines were changed since".
+- Why it counts is said in words, such as "tried by a checker who didn't build it", "tried by a program", "tried by 14 tests", "the builder's own try", "the owner's own answer" or "accepted by the owner: WHY". For one that was carried over it goes on with "carried over from build 139, because only other lines were changed since".
 - What the record doesn't hold is shown as "not recorded" and never guessed.
 - An answer about a build that isn't in use any more is marked as past, with what took its place.
 - **The owner's answer settles a line.** So does that of somebody who was shown the earlier one, such as whoever looks for what was missed, or whoever tries the line again. The earlier one stays in the record, as past.

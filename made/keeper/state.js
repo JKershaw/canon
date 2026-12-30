@@ -1,8 +1,9 @@
 // What is known about every line, and what is due (canon/app/keeper/lines.md and due.md). Only worked out from what
 // was read, and nothing here reads or writes a file, so that the window, a snapshot and a copy get the same.
-import { day, listed, isObject, alike } from './util.js'
+import { day, listed, isObject, alike, many } from './util.js'
 import { parsed, isPack } from './describe.js'
 import { beside } from './pages.js'
+import { leftBy } from './verified.js'
 
 export const RUNNING = ['waiting', 'running']
 const at = (page, line) => `${page}\n${line}`
@@ -47,7 +48,11 @@ export function stateOf(d, { old = new Map(), packs = null } = {}) {
   const { raw, cut } = d
   const builds = new Map(d.parts.map(part => [part.name, part.name === '*' ? null : buildsOf(raw, part.name, cut)]))
   const jobOf = new Map(raw.jobs.map(job => [job.number, job]))
+  const left = leftBy(raw)
   const care = ['little', 'usual', 'great'].includes(raw.config.care) ? raw.config.care : 'usual'
+
+  /** The build whose builder tried it, if a builder's own try is what an answer is. */
+  const tryOf = entry => entry.check == null && !isOwner(entry) && entry.by !== 'ai' && entry.by !== 'tests' ? entry.build : null
 
   /** What became of a neighbour since an answer: null if it is the same, or { how: 'changed' | 'anew', name, build }. */
   function neighbour(name, entry) {
@@ -55,7 +60,7 @@ export function stateOf(d, { old = new Map(), packs = null } = {}) {
     if (!of?.now?.files) return null
     const check = entry.check != null ? jobOf.get(entry.check) : null
     // A builder's own try saw what its build was made with.
-    const by = check ?? (entry.check == null && !isOwner(entry) && entry.by !== 'ai' ? jobOf.get(entry.build) : null)
+    const by = check ?? jobOf.get(tryOf(entry))
     const noted = isObject(by?.made_from) ? by.made_from[`parts/${name}`] : undefined
     const then = noted ?? of.then(entry.when)?.files
     if (!then || then === of.now.files) return null
@@ -70,6 +75,8 @@ export function stateOf(d, { old = new Map(), packs = null } = {}) {
     const of = builds.get(part), owner = isOwner(entry), good = Boolean(entry.accepted) || entry.answer === true
     const said = (page, given) => given.has(at(page, line.text)) || given.has(at(entry.page, entry.line)) || (entry.was != null && given.has(at(entry.page, entry.was)))
     let carried = null, level = 0
+    // A sorter has found that the test may be wrong, or that the description doesn't say what it asks for.
+    if (entry.doubted) return { counts: false, owner }
     if (of) {
       const way = entry.build == null ? (of.now ? null : { given: new Set(), carried: false, since: [] }) : of.way.get(entry.build) ?? null
       if (!way || (way.carried && said(line.page, way.given))) {
@@ -91,9 +98,9 @@ export function stateOf(d, { old = new Map(), packs = null } = {}) {
   }
 
   const buildName = number => jobOf.get(number)?.own ? 'yours' : `build ${number}`
-  const sourceOf = entry => entry.check != null ? `check ${entry.check}` : isOwner(entry) ? 'owner' : entry.by === 'ai' ? 'terminal' : entry.build != null ? buildName(entry.build) : null
+  const sourceOf = entry => entry.check != null ? `check ${entry.check}` : isOwner(entry) ? 'owner' : entry.by === 'ai' ? 'terminal' : entry.build != null ? buildName(entry.build) : entry.by === 'tests' ? 'tests' : null
   function basisOf(entry, how, before) {
-    const who = entry.accepted ? `accepted by the owner: ${entry.accepted}` : entry.by === 'person' ? 'the owner\'s own answer' : entry.said ? `the owner's own answer, passed on by an AI: ${entry.said}` : entry.by === 'program' ? 'tried by a program' : entry.by === 'ai' ? 'answered by an AI in a terminal'
+    const who = entry.accepted ? `accepted by the owner: ${entry.accepted}` : entry.by === 'person' ? 'the owner\'s own answer' : entry.said ? `the owner's own answer, passed on by an AI: ${entry.said}` : entry.by === 'tests' ? `tried by ${entry.tests?.count ? many(entry.tests.count, 'test') : 'the tests from the pages'}` : entry.by === 'program' ? 'tried by a program' : entry.by === 'ai' ? 'answered by an AI in a terminal'
       : entry.by == null ? null : entry.check == null && entry.build != null ? 'the builder\'s own try' : 'tried by a checker who didn\'t build it'
     if (who === null) return null
     const more = []
@@ -129,6 +136,12 @@ export function stateOf(d, { old = new Map(), packs = null } = {}) {
     // were shown all that had been answered when they began, also by several and by a builder, who has no check.
     const missed = (one, other) => { const job = one.entry.check != null ? jobOf.get(one.entry.check) : null; return job?.eyes === 'missed' && time(other.entry.when) <= time(job.started ?? one.entry.when) }
     for (const [i, one] of heard.entries()) for (const other of heard.slice(0, i)) if (!other.how.owner && !one.how.owner && ((other.entry.check != null && (one.entry.knew ?? []).includes(other.entry.check)) || (one.entry.check != null && one.entry.check === other.entry.check) || missed(one, other))) past(other, nameOf(one))
+    // The tests that try a line again take the place of what they said before. And whoever tried it again because
+    // it was in dispute was shown what they had said.
+    for (const [i, one] of heard.entries()) {
+      const job = one.entry.check != null ? jobOf.get(one.entry.check) : null
+      for (const other of heard) if (other !== one && other.entry.by === 'tests' && !one.how.owner && ((one.entry.by === 'tests' && heard.indexOf(other) < i) || (job?.knew_tests?.includes(at(line.page, line.text)) && time(other.entry.when) <= time(job.started)))) past(other, nameOf(one))
+    }
     // The owner's answer settles a line.
     const owners = live.filter(one => one.how.owner), owner = owners.at(-1) ?? null
     let held = false
@@ -201,7 +214,7 @@ export function stateOf(d, { old = new Map(), packs = null } = {}) {
     const names = Array.isArray(good.with) ? good.with : d.part(part).uses
     const filesAt = (name, entry) => {
       // What it was tried with is noted in the check, or for a builder's own try in its build.
-      const job = jobOf.get(entry.check ?? (isOwner(entry) || entry.by === 'ai' ? null : entry.build)), noted = job?.made_from?.[`parts/${name}`]
+      const job = jobOf.get(entry.check ?? tryOf(entry)), noted = job?.made_from?.[`parts/${name}`]
       if (noted) return noted
       const of = builds.get(name), then = of.then(entry.when)
       if (then) return then.files ?? null
@@ -349,7 +362,9 @@ export function stateOf(d, { old = new Map(), packs = null } = {}) {
       const of = builds.get(part)
       return !of.all.some(job => job.in_use && time(job.started ?? job.ended) > time(line.when) && (job.changed ?? []).some(one => one.page === line.page && one.line === line.text))
     })
-    return { own, whole }
+    const last = (lines.get(part) ?? []).length
+    const theirs = part === '*' ? [] : left.mends(part).map((one, i) => ({ ...one, number: last + i + 1, by: 'tests', pack: true }))
+    return { own, whole: [...whole, ...theirs] }
   }
 
   // ---- How each part stands
@@ -369,6 +384,7 @@ export function stateOf(d, { old = new Map(), packs = null } = {}) {
   function dueOf(line) {
     const open = ['untried', 'stale', 'conflicting'].includes(line.kind)
     if (line.kind === 'accepted') return false
+    if (line.kind === 'true' && line.matters && line.shown.entry.by === 'tests' && !line.list.some(one => one.how.counts && one.entry.by !== 'tests') && !setAside(line)) return true
     if (care === 'great' && line.matters && line.carried != null && line.kind !== 'conflicting') return true
     if (!open) return false
     if (line.kind === 'conflicting') return true

@@ -32,6 +32,9 @@ export function firstOf(raw, chosen) {
   return free.length === 1 ? { first: free[0] } : { first: null, choose: free.length ? free : top }
 }
 
+/** The folder in .canon/verify/ for a part. A name from canon.json never leads out of there. */
+export const verifyFolder = part => { const name = String(part).replace(/[\\/]/g, '-'); return name === '*' ? '_whole' : name === '.' || name === '..' ? '_' : name }
+
 /** `texts` stands in for the pages, as when a proposal is tried: a Map of id to text. */
 export function describe(raw, { chosen = null, texts = null, place = null } = {}) {
   const settings = settingsOf(raw.config, { place })

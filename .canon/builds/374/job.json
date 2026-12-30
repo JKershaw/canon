@@ -1,0 +1,296 @@
+{
+  "number": 374,
+  "kind": "build",
+  "part": "work",
+  "pages": [
+    "app/work.md",
+    "app/work/say.md",
+    "app/work/tickets.md",
+    "app/work/proposals.md",
+    "app/work/making.md",
+    "app/work/verifying.md",
+    "app/work/decide.md",
+    "app/work/money.md",
+    "app/work/workers.md",
+    "app/work/harbour.md",
+    "app/work/running.md"
+  ],
+  "lines": 47,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-30T18:56:33.599Z",
+  "ended": "2026-12-30T19:39:17.158Z",
+  "state": "done",
+  "why": "work: the builder couldn't try 8 lines: \"What it wrote is checked against the words of the packs before it is used. What a person has…\" (Checking against the words of the packs is left to Verify, which reads turned.json by the same rules; Work only drops answers of the wrong shape. The old…); \"A line that was only turned in part is given to a checker for the rest of it.\" (Verify answers `not proven` for such a line, and Work gives it to a checker; the old Verify has no `part`, so not tried); \"**The test is wrong.** Then it is kept among what [could be…\" (Written (an idea for the pack, not mended, not told again by `is`), but no run with `test` was made); \"Until such a question is answered, it doesn't make the new whole worse than the old one, and no…\" (By the code pack noes are no lines and don't enter the comparison; not tried against an older whole); \"`canon status` has one sentence for each part that has some: \"312 tests from the pages: 309 yes, 2…\" (`canon status` is Command's. Work hands `k.verified` the counts), and 3 more.",
+  "cost": 3.95,
+  "dollars": 7.2,
+  "minutes": 119.92,
+  "in_use": false,
+  "from": 369,
+  "changed": [
+    {
+      "page": "app/work.md",
+      "line": "[Tests from the pages](work/verifying.md): what a program tries after every build, for nothing."
+    },
+    {
+      "page": "app/work/decide.md",
+      "line": "**On the list** is what the [tests from the pages](verifying.md#what-becomes-of-a-no) found and the description doesn't say. Several of these about one part are one question with a point for each."
+    },
+    {
+      "page": "app/work/decide.md",
+      "line": "After a check, an AI goes through everything that came of it: the lines that aren't true, those that nobody could tell, what the tests from the pages said \"no\" to, what the builders decided and wrote down, and what somebody said. This is the **sorter**."
+    },
+    {
+      "page": "app/work/making.md",
+      "line": "**What a program can try, a program tries.** The project's own tests run first, then the [tests from the pages](verifying.md). So do the [small programs](#small-programs-that-try-a-line) that earlier checkers left behind. None of them costs anything."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "The [tests from the pages](verifying.md) cost nothing to try. Whoever turns lines into sentences has the same limit as whoever sorts, and is named in the offer by itself."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "What the pages say is turned into tests, and a program tries them after every build. So they don't go out of date: when a line changes, its tests do. Trying them costs nothing. [Verify](../verify.md) makes the tests and tries them. This page says when that happens, and what becomes of the answers."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "A [pack](../../packs.md) that can try things: one with a `pack.mjs` beside its page, such as [Screens](../../packs/screens.md). It is one that the project's pages name, or that stands under `verify` in [`canon.json`](../keeper/files.md#canonjson). When what was made has an address or is a web page and neither names one, Screens is taken."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "When there is none that fits, as for a kind of thing that nobody has made a pack for yet, the app says so in one sentence, and everything goes on without these tests."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "What was made is started for them as [`open`](running.md) starts it, with a port and an empty folder for its data of its own, so that nothing that somebody has saved is touched. The pack gets the command, the folder and the address from the app, and whatever else it asks for from `verify` in `canon.json`. In `project`, `start` is the builder's `Start:` command, or `canon.json`'s for the whole; `folder` is a whole path; `env` is `{ \"PORT\": \"{port}\", \"DATA_DIR\": \"{data}\" }` and `address` `http://127.0.0.1:{port}/`. For a web page that needs no server, `start` is a command of Work's own that serves the folder on `PORT`. A `Prepare:` command is run first, as before any start."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "Work runs `node ../verify/verify.mjs`, seen from its own folder, on `.canon/verify/PART/work/`, where it writes `verify.json`. `pages` are the part's pages, the first page and the page about how the parts meet. `packs` are the folders that hold `pack.md` and `pack.mjs`, of the pack that tries and of every pack those pages name. `turned` is made from `turned.json`. `.verify/` stays there from one run to the next, so that what is proven stays proven."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "A pack can need something that isn't there, such as a browser. Then `prepare` or `start` throws with a last line `Get it: COMMAND`, Verify passes that line on, and the app says that command and goes on without these tests. When there is no such line, it says the last of what was written. That is never a fault of what was built."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "A pack that didn't come with Canon runs its code on this computer. So it is shown and asked about before the first time, like a command that came with the project."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "The builder's `Start:` and `Prepare:` commands are asked about as for `open`. While nobody has agreed, the tests are left out, `needs` says so, and the round goes on. For a pack, what is agreed to is the hash of its folder, so a changed pack is shown and asked about again."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "A worker turns the lines of a part into [sentences](../verify/form.md#sentences) that a program can try, all of them in one go. It gets the pages, the lines, and the words that the packs know, and it is never the one that builds. It also writes down which places there are and how one gets to them, where the pack knows places."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "It says of each line that can't be tried in this way that it can't, and why: only a person can judge it, or the packs have no words for it. That is as good an answer as a sentence."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "Only lines that are new or have changed go out again. It is part of the price of a round or a check, and usually costs about as much as a sort."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "What it wrote is checked against the words of the packs before it is used. What a person has corrected in `.canon/verify/PART/` stays."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "How to get to the places in `canon.json` counts more than what a worker wrote."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "**After a build,** the quick ones, or all when there is no list from before. When these say \"no\" to a line, nobody is paid to look for the same thing again."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "**At the end of a round or a check,** all of them, once."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "**When somebody asks:** `canon verify`."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "Faults are planted once for each sentence that hasn't noticed one yet, and again when the pack has changed. That happens at the end too."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "They are tried on this computer, also when the workers are somewhere else, and in the background. While that goes on, one sees how many were tried, how many said \"no\", and about how long it still takes. How long it takes is no reason to leave them out. Whoever doesn't want to wait can stop them, and what was tried by then counts."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "A line is given to a checker only once the tests that it has are through, so that nobody is paid for what they can tell."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "A round doesn't wait for them where it needn't: a checker who tries other lines begins at the same time."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "When all tests of a line say yes, and its sentence has noticed a planted fault, the line is **true**, \"tried by 14 tests\". It isn't given to a checker, except when it [matters most](../keeper/standing.md#what-matters-most)."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "When its sentence has noticed none yet, the line is tried by a checker as before, who hears what the tests saw."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "A line that was only turned in part is given to a checker for the rest of it."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "What has the same cause is one thing, however many tests said it."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "At a line of the project, the line is **not true**, with what was done and what was seen. An AI looks at it before anything is mended, because the test may be what is wrong."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "A pack also asks for things that the project's pages may never have spoken of. For those the [sorter](decide.md#who-makes-the-list) looks at the pages and says which of these it is:"
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "**The pages say it,** also by naming the pack. Then it is a [mend](../keeper/due.md#building), like any other."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "Its line is then the pack's sentence, with the pack's page: it stands in `mend` of `k.sorted` and in the builder's `lines.json` under these, with what was seen, in every round until a run no longer says `no` to it."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "**The description doesn't say.** Then it is a question for the owner: \"Your description doesn't say what becomes of a half-written note when its window is closed. It is gone then. Should it stay?\" The answer goes onto the page as a line, whichever it is, and the tests follow it. It is never asked again."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "Several about one part are one entry of `decide.json`: its `text` has one point in each line, the answer that keeps them writes a line for every point onto the page, and one's own words answer the rest."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "**The test is wrong.** Then it is kept among what [could be better](../keeper/standing.md#five-kinds-of-open-things) as something for the pack, with what was seen. The same isn't told again as long as the pack is the same."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "Until such a question is answered, it doesn't make the new whole worse than the old one, and no line is untrue because of it."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "\"Can't tell\" is counted and shown, and nobody is asked about it."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "A builder hears what is wrong in plain sentences: where, what was done, and what was seen. It never gets the tests, the sentences that were made from its pages, or the places, and never hears that there are any for a line that is true. What a pack asks for it may know, because that stands on the pack's page."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "`canon status` has one sentence for each part that has some: \"312 tests from the pages: 309 yes, 2 no, 1 that nobody could tell. 31 of its 40 lines have one.\""
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "At a line, who tried it: \"tried by 14 tests\". [The record behind it](../keeper/lines.md#the-record-behind-a-line) names up to five of them."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "[`canon verify`](../command.md#having-it-made) prints all of them."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "After each round, how many lines have a test, how many planted faults were noticed, how many \"no\"s were the test's own mistake, and how long it took, beside the rounds before. So one sees whether it gets better."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "For a check, a line that the tests tried and that isn't true by them alone has in `seen` what they saw, in plain sentences without the text of any test."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "**It gets none of these:** an earlier build of its own part when it is made anew, the tests, the sentences that were made from its pages, anything that a checker's small program or a test says of a line that is true, and what other builders decided or wrote down."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "Whoever [turns lines into sentences](verifying.md#turning-the-lines) gets the pages, `lines.json` as a builder does, and `words.json`, what the packs know. Their form is `{ lines: [{ page, line, sentences: [TEXT], why }], places: { NAME: [STEP] } }`, with `why` for a line that has no sentence, or whose sentences say only a part of it, and `places` only if the pack knows places. It is told that no builder will see it, and what the pack says about places."
+    },
+    {
+      "page": "app/work/workers.md",
+      "line": "`words.json` is what `verify.mjs words` prints for the packs of these tests. Work writes it into the folder that `k.folder` gave."
+    }
+  ],
+  "made_from": {
+    "app/work.md": "89fb1bb0f85b3de5bf398fa86e95174a3d47fb8de8d8f073f0a525abd6dad0aa",
+    "app/work/say.md": "fc32f8baeb88c1d06253e79e75619fe568f3de085bf2037bd5cb4c7f2b0d683d",
+    "app/work/tickets.md": "53639f2113d33f5583758132fa396112a1981acbd224b337ef447aa56ff0a02e",
+    "app/work/proposals.md": "e108a173adc803c8c35640e7b7006fac7e17f4c1322744c5700e6de639e57959",
+    "app/work/making.md": "f21d9dcac0a299c7358a6ebabf0789ea885f6c66b14e5c1c23c7db157fc7795e",
+    "app/work/verifying.md": "c9e2953a77751fb4891c6b8d79407739d58427a56841087241d08b9305ddf0be",
+    "app/work/decide.md": "1f57b493bacd5fd493a808bce21032f37ff402021bf292ae5a6bc8bcbb99c4af",
+    "app/work/money.md": "bf48bd4337dc5799188629d6aff325ad5870bade2f174b542bd6a0596a84165b",
+    "app/work/workers.md": "7880b497b6836174653ee9fb73ed1e75f9fb3dac2cf6ff554634d92a3563be8d",
+    "app/work/harbour.md": "11bf5e60aaa1d19aa2173a37f7a9afe32042d08104622ec7e2bc3802b0d08f4c",
+    "app/work/running.md": "40146c7f35096a07fda5460ea9024f10cf4aa10b3c8429910ba35cf18d97d649",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "261036c09ff2834053175e93d7940e38c4945fdabda331007deafc104f779d90",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/verify": "57f61739a7b52cc10a7a3d0997562eb1eec4bc7259020baf591fa27e9cf1194a",
+    "parts/keeper": "4a18658f4717522c958ab4ff79bb4f1e208a61e1e38ac13d91e7b1674b19ac76",
+    "parts/window": "8efb474d7a8ea5cb5eabd49a64518d6fb282bc5830f4575fd8bae97ae7e2bc12",
+    "parts/command": "0fd3d36d3ba95aa7e7fae93582fb1cc99a44ba950de1c2f03d80a291a4a596e3",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d"
+  },
+  "harbour": {
+    "job": "f941bc33-d295-4c12-b292-27f4f7379313",
+    "dispatch_id": "736233c4-402d-44ef-8059-75304473ea40",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "d69be3742f5f8d82ea24431c572c3e69424552f4975fea2de249d57354fcaf4d",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-30T19:39:17.374Z",
+      "2026-12-30T20:17:47.994Z"
+    ]
+  ],
+  "was_in_use": "2026-12-30T20:17:47.994Z"
+}

@@ -1,0 +1,123 @@
+{
+  "number": 372,
+  "kind": "build",
+  "part": "verify",
+  "pages": [
+    "app/verify.md",
+    "app/verify/form.md",
+    "app/verify/example.md"
+  ],
+  "lines": 10,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-30T18:56:33.511Z",
+  "ended": "2026-12-30T19:24:02.040Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.89,
+  "dollars": 20,
+  "minutes": 119.92,
+  "in_use": false,
+  "from": 371,
+  "changed": [
+    {
+      "page": "app/verify.md",
+      "line": "Somebody else can have turned the lines before, all in one go. Then their sentences are taken as an AI's would be, by the same rules, and no AI is asked about those lines."
+    },
+    {
+      "page": "app/verify.md",
+      "line": "**Quick** is run after each change and takes about a minute, also the first time: making the list has shown how long a start and a place take. It has at least one test of every sentence that said \"yes\" the last time, as one that says \"no\" already can't notice anything new, all that said \"no\", for each planted fault that was noticed at least one test that noticed it, and as many others as fit. When even the first three take longer than a minute, it says so and names what takes the longest. **Whole** has all of them."
+    },
+    {
+      "page": "app/verify.md",
+      "line": "It can plant only those that a sentence without a proof yet could notice, so that a second run after a small change takes little."
+    },
+    {
+      "page": "app/verify/form.md",
+      "line": "`node verify.mjs STEP FOLDER`, where STEP is `sentences`, `list`, `suites`, `run`, `faults`, `compare` or `words`. `all` does the first four. A step whose files from the step before are missing makes them first."
+    },
+    {
+      "page": "app/verify/form.md",
+      "line": "FOLDER holds `verify.json`: `{ \"pages\": [FILE], \"packs\": [FOLDER], \"project\": ANYTHING }`. Paths are seen from there. `project` is handed to the packs as it is. `\"turned\": FILE` can name what somebody has turned already, `[{ file, line, words, sentences: [TEXT], why }]`, with no sentences and a `why` for a line that can't be tried, and with both sentences and a `why` for a line of which they say only a part. `lines.json` has `part: true` for such a line, and its answer is never `yes`: it is `not proven` when all its tests say yes. It counts for a line as long as its words are the same."
+    },
+    {
+      "page": "app/verify/form.md",
+      "line": "A line's `words` are its paragraph or its item of a list, without the sign of the list, with its rows joined by one space, and otherwise as written. They are the same words that the Keeper calls the text of the line, and a line in `turned` is found by `file` and `words` alone: its `line` can be left out."
+    },
+    {
+      "page": "app/verify/form.md",
+      "line": "`words` prints what the packs bring as one JSON object, `{ kinds, situations, actions, promises, sentences }`, each a list of texts, for whoever turns lines into sentences. It starts nothing."
+    },
+    {
+      "page": "app/verify/form.md",
+      "line": "`faults` plants every fault, one after another, and with `--new` only those that a sentence without a proof could notice. `compare` runs `whole` and `each`, and says where they differ."
+    },
+    {
+      "page": "app/verify/form.md",
+      "line": "`sentences.json`: `[{ id, text, file, line, words, by, proven }]`. `file`, `line` and `words` are where it stands, by its first row, and what the line says. `by` is `page`, `pack` or `ai`. `proven` are the names of the faults it has noticed. `untold.json` has the lines that gave none: `[{ file, line, words, why }]`, with `why` if somebody has said it."
+    },
+    {
+      "page": "app/verify/form.md",
+      "line": "`going.json`: while a step goes on, `{ step, tried, of, no, seconds, left }`, new every five seconds. It is gone afterwards."
+    }
+  ],
+  "made_from": {
+    "app/verify.md": "5a7dd599d0785c4a7d39b7293eca8d0df0440a6bfd739ee2b58c84bcf2043168",
+    "app/verify/form.md": "5b1e850eb10108e4e146db85b5f04683bf574a17dbd0eb7447f830c857bed859",
+    "app/verify/example.md": "19d288b08703d0fb8a187b562acafae563f81ffd76d6a2411d2d44400535bfbc",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "261036c09ff2834053175e93d7940e38c4945fdabda331007deafc104f779d90",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f"
+  },
+  "harbour": {
+    "job": "636d6060-3bc4-489f-9609-5a41973a579f",
+    "dispatch_id": "3cd82e62-6605-4ed8-b8bf-72d31d9d8ff0",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "c45719d1dcc9701c1114b58d66154990f8b71c96901a0c15dc12775ecb0fdea4",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-30T19:39:17.374Z",
+      "2026-12-30T20:17:47.994Z"
+    ]
+  ],
+  "was_in_use": "2026-12-30T20:17:47.994Z"
+}

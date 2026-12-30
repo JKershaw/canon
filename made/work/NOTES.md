@@ -113,3 +113,44 @@ The two faults named for work. Seen with a pretend worker, the finished Keeper a
 - **Changing a part that was only made anew had `last: null`.** `last` was only filled where the work was the same. It now holds what building it the other way took, for both directions. The sentence about it was only in the offer of a round, and is now in every offer and in what `make` says before its yes.
 
 Not mended: what a builder writes into `NOTES.md` isn't gone through. Builders aren't given the words of tickets. A pretend one that wrote a title all the same got it into `made/NOTES.md` and `notes.md`, which git gets; the copy left it out. What was written into `answers.json` earlier stays as it is.
+
+## Tests from the pages (30 December 2026)
+
+`verifying.js` runs them: a copy of what was built, a new data folder, without the Harbour variables. `serve.js` serves a web page for them. They are jobs of the kind `verify` (worker `null`, cost 0), the turning is a job of the kind `sentences`.
+
+What Work counts on from the parts made at the same time:
+
+- Keeper: `k.verifying`, `k.verified`, `k.turned`, `k.trying` (with `{}` to clear), `k.sorted` with `tests` and `mend` with `number: null` for a pack's line, `k.begin` of the kinds `verify` and `sentences`, a `lines.json` in the folder of a `sentences` job, `ask verified`. The Keeper chooses the packs, also Screens when none is named. Without `k.verifying` everything goes on as before.
+- A `noes` entry of a pack also has `sentence`, the pack's sentence, which the builder's `lines.json` needs. The forms don't name a field for it.
+- Verify: `words`, `faults --new`, `turned`, `.verify/going.json`.
+
+Where forms seemed missing: the sorter's answer about a "no" (`tests: [{ n, is, ask, page, keep, gone }]`, in Work's message), and `verified.runs` (`when, build, with_test, lines, faults {noticed, planted}, wrong, seconds`).
+
+Tried with a stand-in around the old Keeper, a stand-in for the new commands of the old Verify, a fixed program as worker, the Screens pack and Chromium. Not with the new Keeper, Verify or Command, and no real AI. Not tried: a `no` that is the test's mistake, `turned` with a part, what a checker's `lines.json` gets in `seen`, a whole (`*`) over several parts, a build without a round, a proposal tried beside. Planting all faults for a two-line page took 8 minutes.
+
+## Stories, and what was seen with all parts together (30 December 2026)
+
+- `made.js` `withoutPlaces`: a `Start:` or `Prepare:` command loses its own `PORT=` and `DATA_DIR=` wherever Canon starts it (the tests, `open`, the trial after a build). What a person agreed to is still the command as written.
+- Money: turning gets only what trying doesn't need (`money.js` `needOf`, `sparedForTurning`), in the offer, in a check and in a round. A refusal doesn't name less than was given.
+- A check begins the jobs that wait for the tests at once (`rounds.hold`), so `start` answers with them and `wait` waits, also when the turning fails.
+- Tests run once. `verify.mjs faults` runs behind, without anybody waiting (`ctx.tests.planting()` keeps the app awake; stopping everything halts it).
+- Stories: the sorter's message has the new form, `there.json` comes from `verify.mjs there` (only where the start command was agreed to), and a line whose story couldn't find something by its name goes out once more.
+- Proposals from a reader or a sorter: a row of a table is found, only carried lines are counted, and what has no place is kept as an idea.
+
+Forms that seemed missing: what `there` prints (taken: one JSON object on stdout), and that `faults` holds the answers there are and writes `lines.json` anew (counted on).
+
+Seen, and not changed: `check --trust` of code that isn't in use yet doesn't ask about its `Start:` command, so its tests wait for `canon verify`. A command worker that reports no cost counts with its whole limit, so in a round little can be left for checking.
+
+Tried with the new Work, the finished Keeper, Window and Command (with a stand-in `tests.js`), a stand-in Verify, a pack of two steps and two sights, a fixed program as worker, and Chromium at 1400 and 390 wide (empty stand-ins for picture and workbench). Not tried: the new Verify and Screens steps, a real AI, `stop` while faults are planted, `open` of an app with `PORT=` by itself.
+
+## Two lines of "Tests from the pages", and a round that goes on by itself (30 December 2026)
+
+- **Not tried again on the same build** (`verifying.js` `printOf`, `keep`, `onlyNew`). The answers are kept in `.canon/verify/PART/work/.tried.json`, which git doesn't get, for the last four builds. The build is everything that was made, but not the pages, with how it is started, the settings for the packs in `canon.json` (not the places) and the packs. `canon verify`, also with `--quick`, `--only` or `--everywhere`, runs what it is asked to.
+- **A call that is missing in Verify:** "try only these tests, and take the others as they were". Without it, Work hands the kept answers to Verify as a run that was stopped (`.verify/going.jsonl`, whose form isn't in `form.md`) and has it go on with `run --on`. The first row of that file is Verify's own, so a run is begun and killed as soon as the row is there. If Verify ever can't go on like this, everything is tried, as before.
+- The same cause did harm when faults were planted: the progress that is shown is written into Verify's own folder (`trying.json`, by the Keeper), so after any run longer than a second Verify took the folder for changed and tried the whole suite again. Work now goes over the kept answers once more before planting. It would be better if Verify left that file out, or the Keeper wrote it elsewhere.
+- **A button that says nearly the same:** this is said to whoever turns lines and to whoever sorts (`messages.js`). Only that the messages say it was checked. No AI read them.
+- **A round whose builder and checker are both Harbour goes on by itself** after the app was ended or killed, also when nothing of it was at Harbour just then. It needs `CANON_HARBOUR_SPOOL` in the environment. One that was stopped doesn't. Jobs that turn lines are now waited for like the others, in a round and outside one; before, they were sent a second time, or their answer was thrown away. The order needs no new call: `start` with `round` goes on with one that was cut off, as it did.
+
+Seen, and not changed: in a round for a project of which nothing is built yet, `trust` didn't agree to a pack of the project's own, so turning its lines failed with "Nobody has agreed yet". If the app is killed in the moment between noting a job for Harbour and laying its folder into the spool, the job fails with "Its folder in the spool is gone"; nothing is sent twice.
+
+Tried with the finished Keeper, Window and Verify, a pack of my own with one step and one sight, a small program that answers the spool as the relay would, and Chromium at 1280 and 390 wide (empty stand-ins for picture and workbench). Not tried: a real AI or Harbour, the new Verify and Command, `canon order`, a stop while only the new tests run.

@@ -127,6 +127,10 @@ The forms that they write their answers in are the app's own business.
 
 > The description of a piece of software is in PAGES. Below are the latest changes to it, the newest first. Read them, and tell somebody who comes back after a while, in at most ten short sentences: what this is, what has been going on lately and why, as far as one can see, what isn't true or isn't decided yet, and which page to read first. Use plain words. Say when you are not sure. Don't change anything.
 
+## To somebody who turns lines into sentences
+
+> The description of a piece of software is in PAGES, and `lines.json` has its lines. A program will try them, and it understands only sentences in this form: FORM. The words that it knows are in `words.json`. Write for each line the sentences that follow from it, with these words alone, and as many as it takes to say all of it. A line that tells what somebody does and what comes of it is a story: the steps, and then what is to be seen. `there.json`, if it is there, has the names of the things as they are now, and is only for finding them: what should happen, you have from the pages alone. Where a line can't be said with them, write none and say in a few words why: only a person can judge it, or which word is missing. Never bend a line until it fits. A sentence that asks for more than the line says is worse than none. Also write how to get to each place that the pages tell of, from where the software opens, with the names of things as the pages have them. Nobody who builds will see any of this. Don't change the pages.
+
 ## To somebody who writes the tests
 
 > Write tests for THE THING from its description in PAGES, before it is made. The builders won't see them. Test what the pages call firm, what must never happen, and the main things that somebody will do with it, from the outside and as a person or another program would. Accept everything that the pages allow, and use only names, words and places that the pages give. Make each test say in one line what went wrong. Then try them on something that you know is wrong.

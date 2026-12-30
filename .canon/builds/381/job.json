@@ -1,0 +1,115 @@
+{
+  "number": 381,
+  "kind": "build",
+  "part": "work",
+  "pages": [
+    "app/work.md",
+    "app/work/say.md",
+    "app/work/tickets.md",
+    "app/work/proposals.md",
+    "app/work/making.md",
+    "app/work/verifying.md",
+    "app/work/decide.md",
+    "app/work/money.md",
+    "app/work/workers.md",
+    "app/work/harbour.md",
+    "app/work/running.md"
+  ],
+  "lines": 2,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-30T21:36:05.146Z",
+  "ended": "2026-12-30T21:57:44.195Z",
+  "state": "done",
+  "why": null,
+  "cost": 3.08,
+  "dollars": 13.96,
+  "minutes": 119.82,
+  "in_use": true,
+  "from": 378,
+  "changed": [
+    {
+      "page": "app/work/verifying.md",
+      "line": "Where the page names a button only in passing, and the thing has one that says nearly the same, such as \"Put it back\" for \"Put them back\", that is a \"no\" like any other. The owner says which of the two it is to be."
+    },
+    {
+      "page": "app/work/verifying.md",
+      "line": "**What was tried on this very build isn't tried again.** When a check begins, or lines have been turned since, and neither the build nor the packs have changed, only the tests that are new are run, and the answers of the others are taken as they were. `canon verify` by itself runs all."
+    }
+  ],
+  "made_from": {
+    "app/work.md": "89fb1bb0f85b3de5bf398fa86e95174a3d47fb8de8d8f073f0a525abd6dad0aa",
+    "app/work/say.md": "fc32f8baeb88c1d06253e79e75619fe568f3de085bf2037bd5cb4c7f2b0d683d",
+    "app/work/tickets.md": "53639f2113d33f5583758132fa396112a1981acbd224b337ef447aa56ff0a02e",
+    "app/work/proposals.md": "e108a173adc803c8c35640e7b7006fac7e17f4c1322744c5700e6de639e57959",
+    "app/work/making.md": "f21d9dcac0a299c7358a6ebabf0789ea885f6c66b14e5c1c23c7db157fc7795e",
+    "app/work/verifying.md": "b842a487d0ea1df5d77b829ea09b3ff04e03ee0da88fa64b7c7274dce4338c48",
+    "app/work/decide.md": "1f57b493bacd5fd493a808bce21032f37ff402021bf292ae5a6bc8bcbb99c4af",
+    "app/work/money.md": "b43e357f42df8ddc0f8a5ce7049d8ed31b32737dd67db9e458d5a82be31d80ca",
+    "app/work/workers.md": "7880b497b6836174653ee9fb73ed1e75f9fb3dac2cf6ff554634d92a3563be8d",
+    "app/work/harbour.md": "11bf5e60aaa1d19aa2173a37f7a9afe32042d08104622ec7e2bc3802b0d08f4c",
+    "app/work/running.md": "40146c7f35096a07fda5460ea9024f10cf4aa10b3c8429910ba35cf18d97d649",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "f81b41ded15055566418ec5f347d88e8ba1fd3417d627f92c684fd1dc26fae86",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/verify": "80a5ec6d769b25f06ac6b0a664509534d2102d34291b86c93d3c0bd99bedab31",
+    "parts/keeper": "c31123457422a1d49166f763353b6f87debc16f8b132dcb75cfaa6dfa7ad2d57",
+    "parts/window": "8efb474d7a8ea5cb5eabd49a64518d6fb282bc5830f4575fd8bae97ae7e2bc12",
+    "parts/command": "d81972799dc678b45e8e92c9576138cff96852d7aad6c06d6abb29ea7e8388ae",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d"
+  },
+  "harbour": {
+    "job": "f5714876-38aa-4456-a0cf-220397d71df3",
+    "dispatch_id": "1c81c74f-c509-4a8b-9585-cc04907b233f",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "76950dcf8501cd25741bd6cef7c41a9c18f90d2c43f7fb5fe36b7705252c0f91",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-30T21:57:44.441Z",
+      null
+    ]
+  ]
+}

@@ -40,6 +40,9 @@ export function price({ jobs, canon = [], config, left = null, cut = true }, { k
     const each = f => counted.length && n !== null ? sum(counted, f) / sum(counted, job => job.lines) * n : sum(all, f) / all.length
     out.usual = cents(Math.max(n ? least : 0, each(job => job.cost))); out.usual_minutes = cents(each(minutesOf)); out.from = from
   }
+  // Turning lines into sentences usually costs about as much as a sort, and trying them costs nothing.
+  if (kind === 'sentences' && out.usual === null) { const sort = price({ jobs, canon, config, cut }, { kind: 'sort', part }); Object.assign(out, { usual: sort.usual, usual_minutes: sort.usual_minutes }) }
+  if (kind === 'verify') return { ...out, usual: 0, dollars: 0, minutes: limits.minutes }
   let most
   if (kind === 'build' || kind === 'check') {
     most = { dollars: limits.dollars, minutes: limits.minutes }

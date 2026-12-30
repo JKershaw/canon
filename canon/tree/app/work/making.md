@@ -51,7 +51,7 @@ Somebody only reads all the pages. It costs little and finds most of the gaps.
 
 ## Trying
 
-- **What a program can try, a program tries.** The project's own tests run first. So do the [small programs](#small-programs-that-try-a-line) that earlier checkers left behind. Both cost nothing.
+- **What a program can try, a program tries.** The project's own tests run first, then the [tests from the pages](verifying.md). So do the [small programs](#small-programs-that-try-a-line) that earlier checkers left behind. None of them costs anything.
 - **An AI tries the rest**, line by line, by using the thing as a person does.
 - **Only a person can judge** some lines. These come to the owner, all together, with what to do for each.
 - When a part was made anew, or was changed for lines that are new or read differently, it is tried first, then the lines of others that these [can touch](../keeper/lines.md#when-an-answer-still-counts), and then the whole.

@@ -19,6 +19,13 @@ export function asideOf(jobs, { part, lines, limit }) {
   const check = lastCost(jobs, { kind: 'check', part }), sort = lastCost(jobs, { kind: 'sort' })
   return cents(Math.min(limit / 3, check !== null ? (check + (sort ?? 0.4)) * 1.25 : 0.05 * lines + 0.5))
 }
+/** What a check is likely to take, and so isn't there for anything that is left out before it: twice the last time, up to its limit, and never less than its least. */
+export const needOf = (l, { part, lines = 0, eyes, limit }) => Math.max(floorOf(l, leastOf(l.jobs, { kind: 'check', part, lines, eyes })), Math.min(limit, 2 * (lastCost(l.jobs, { kind: 'check', part, eyes }) ?? 0)))
+/**
+ * Turning lines into sentences is left out first: it is paid out of `spare`, which is what nobody else needs. Gives for
+ * each of `prices` what it gets, or null if that would be less than its least.
+ */
+export const sparedForTurning = (spare, prices, least) => prices.map(price => { const got = down(Math.max(0, Math.min(price, spare))); if (got + 1e-6 < Math.min(least, price)) return null; spare -= got; return got })
 /**
  * Shares `total` among pieces, each { least, last, lines, limit, [group, cap] }, in their order. Those of one group get
  * no more than `cap` all together.

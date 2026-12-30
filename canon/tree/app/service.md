@@ -10,7 +10,7 @@ Whoever wants something has an object with three functions. [Keeper](keeper.md) 
 
 `input` is an object, and can be left out if nothing in it is needed. In the lists below, what stands in brackets can be left out. Times are ISO texts. `usual` is always what something usually costs, and `dollars` the most that it can cost. Where an answer is as in a file, each `{ page, line }` in it is `{ part, page, line, text }` here, with `line` as the number, or `null` if that line is gone. A `place` is a folder or the address of a repository.
 
-What is in `say`, `take`, `make`, `offer`, `start`, `stop`, `refuse`, `open`, `close`, `share`, `visit` and `choose` is Work's. All else is Keeper's.
+What is in `say`, `take`, `make`, `offer`, `start`, `verify`, `stop`, `refuse`, `open`, `close`, `share`, `visit` and `choose` is Work's. All else is Keeper's.
 
 Whoever makes one of the parts tries what a person sees in a real browser, with Playwright 1.63.0. Where it isn't there: `npm install --no-save playwright@1.63.0`, and `npx playwright install chromium` if its browser is missing too. What a part takes from another one that isn't there yet is tried with a stand-in that refuses what the other one's pages don't promise.
 
@@ -48,6 +48,7 @@ The promise is refused with `{ code, message, next }`. Over the network the answ
 | `versions` | `{ page }` | `[{ when, by, text }]`, where `by` is `app`, `git` or `elsewhere` |
 | `changes` | `{ [since], [part] }` | `[{ id, when, what, made, pages: [{ page, lines: [{ was, is }] }] }]`. `id` is `null` for what isn't in git yet, and `made` is true if what was built changed as well |
 | `packs` | `{ [name] }` | `[{ name, title, about, from, used_by, chosen, newer, made_with, text }]`. `chosen` is true if a builder chose it and no page names it. `newer` is true if it has changed where it came from, and then `different` holds the lines that would change here, as `[{ was, is }]`. `made_with` are the packs that it leads to |
+| `verified` | `{ [part] }` | What the [tests from the pages](work/verifying.md) said last, one for each part that has some: `[{ part, build, when, tests, yes, no, unknown, lines, with_test, proven, left, noes: [{ text, saw, did, tests, page, line, from, is }], untold: [{ page, line, why }], runs, needs }]`. `lines` is how many the part has. `from` is `page` or the name of the pack, and `page` and `line` are `null` for a pack's. `is` is what the sorter said: `mend`, `ask`, `test`, or `null`. `left` is there while they are being tried, `{ tried, of, no, seconds }`, and `needs` says what is missing if they can't be tried here |
 | `bench` | `{ page }` | What the [workbench](workbench.md) is given |
 | `review` | | One [snapshot](keeper/snapshot.md) of how the project stands |
 | `compare` | `{ [from], [to] }` | [Two versions](keeper/snapshot.md#compare) side by side |
@@ -139,6 +140,7 @@ The promise is refused with `{ code, message, next }`. Over the network the answ
 | `say` | `{ text, [picture], later: true }` or `{ number, state }` | Keeps [what somebody said](work/say.md) for later, or says that it is `settled`. To have it read now, it is `offer` with the kind `say` |
 | `take` | `{ [pile], [harbour], [dollars], [agreed] }` | Reads a pile of [tickets](work/tickets.md), or the project's own list, and has one proposal made of it. Answers `{ jobs }` |
 | `make` | `{ number, [beside], [then], [dollars], [agreed] }` | Agrees to a proposal, for at most `dollars` if that is there: the pages are changed, and a round begins for the parts. With `beside`, it is built and tried beside what is in use, and nothing is changed. `then` is `take` or `leave`, for one that was tried so, or `back`, which [puts back](work/proposals.md#the-yes) one that was made. Answers `{ jobs, round }` |
+| `verify` | `{ [parts], [quick], [faults], [everywhere], [only], [lanes], [list], [agreed] }` | Tries the [tests from the pages](work/verifying.md) again, which costs nothing. Lines that nobody has turned yet are left out and counted, unless `agreed` holds `cost`: then they are turned first. Answers `{ jobs, untold }`, where `untold` is how many were left out. With `list`, nothing is tried and nothing costs. The thing is started all the same, so `trust` is needed as for trying it, and if it can't be listed, that is refused as `failed` with the reason. It answers `{ tests: [{ part, text }], untold }` |
 | `stop` | `{ [number], [app] }` | Stops this job, or all. With `app: true` it also ends the app for this project, and makes a new secret word. Answers `{ stopped, asked }`: `asked` are those that go on somewhere else and were only asked to stop, because nobody has confirmed it yet |
 | `refuse` | `{ number }` | Refuses the [link](work/harbour.md#the-link) of this Harbour job. Answers `{ number, refused }`, or is refused when nothing is linked or something has been taken in |
 | `budget` | `{ dollars, [agreed] }` | What may be spent from now on. `null` ends it. A first one, or more than is left of the last one, is refused as `cost`, unless `agreed` holds that |
@@ -159,7 +161,7 @@ The promise is refused with `{ code, message, next }`. Over the network the answ
 
 Nothing that costs money starts without one, except `take` and `make`. Without `agreed` these are refused as `cost`, with what an offer would say.
 
-- `kind` is `round`, `read`, `build`, `check`, `sort`, `say`, `light`, `explain` or `contradictions`, which has the `number` of a proposal. `sort` goes once more through what came of the last check, without trying any line again.
+- `kind` is `round`, `read`, `build`, `check`, `sort`, `sentences`, `say`, `light`, `explain` or `contradictions`, which has the `number` of a proposal. `sort` goes once more through what came of the last check, without trying any line again.
 - With it go, as far as they fit: `parts`, `pages`, `text`, `picture`, `said`, which are numbers of what was said or kept before, in place of `text`, `lines`, `again`, `carried`, `missed`, `matters`, `everything`, `new` and `change`, which choose for these parts whether they are made anew or changed, `eyes`, `builders`, `worker`, `model`, `effort`, `dollars`, `minutes`. `round` is the number of one that waits, to go on with it. `failed` is the number of a job that failed, to do again [only what failed](work/making.md#mending).
 - The answer is `{ offer, jobs: [{ kind, part, eyes, worker, model, anew, why, usual, usual_minutes, dollars, minutes, goes, message }], usual, usual_minutes, dollars, minutes, last, matters, needs, says }`.
 - `anew` is there for a build, true or false, and `why` says why.

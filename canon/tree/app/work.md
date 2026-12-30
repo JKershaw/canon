@@ -8,6 +8,7 @@ What goes in, and what comes out:
 - [Tickets](work/tickets.md): a pile of wishes from a list that is kept elsewhere.
 - [What could be](work/proposals.md): the lines that all of that would become, before anybody agrees.
 - [Making it](work/making.md): built, tried and mended, in one go.
+- [Tests from the pages](work/verifying.md): what a program tries after every build, for nothing.
 - [Yours to decide](work/decide.md): what only the owner can say.
 - [Money](work/money.md): prices, limits, and what is left.
 

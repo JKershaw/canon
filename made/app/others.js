@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { COMMANDS, Wrong, misread, whole } from './args.js'
 import { again, find, homeOf, isAddress, isFolder, readJson, relayAt, running, shelf } from './reach.js'
-import { RUNNING, called, jobName, linked, thePart } from './stands.js'
+import { RUNNING, called, jobName, kindSays, linked, thePart } from './stands.js'
 import { doing } from './work.js'
 import { side } from './review.js'
 import { bring as kept } from './bring.js'
@@ -47,6 +47,9 @@ export async function projects(ctx) {
     if (one.more) t.say(`  and ${one.more} more.`)
     if (one.proposed) t.say(`  ${many(one.proposed, 'line')} ${one.proposed === 1 ? 'is' : 'are'} proposed or not made yet.`)
   })
+  // Where this folder has no description of its own, the list isn't the end of it.
+  const here = await s.ask('project').catch(() => null)
+  if (here && ['empty', 'loose', 'software', 'elsewhere'].includes(here.kind)) { const { says, next } = kindSays({ ...ctx, project: here }); t.say(`\n${says}`); if (next) t.say(`\n  ${next}`) }
   return 0
 }
 export async function copy(ctx) {

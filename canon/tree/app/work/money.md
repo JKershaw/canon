@@ -20,6 +20,7 @@ All of this is firm, except for the wording.
 - For a round, the limit of a part holds for everything that is done to it together: building, trying, sorting and mending. The amount can be changed beside **Start** before one agrees, and the app says at once what would be left out for it.
 - For a pile of tickets it is 2 dollars and 10 minutes, and 20 cents and one minute more for each ticket.
 - For the light it is 4 dollars and 30 minutes for up to 12 pages, for everybody in it together.
+- The [tests from the pages](verifying.md) cost nothing to try. Whoever turns lines into sentences has the same limit as whoever sorts, and is named in the offer by itself. When there isn't enough for all, that is the first to be left out, and never counts towards what a build or a check needs at least.
 - For whoever reads, sorts, explains, looks for contradictions, or takes in what somebody said, it is 2 dollars and 10 minutes, and never more than for a part.
 - The app doesn't limit a worker's memory.
 

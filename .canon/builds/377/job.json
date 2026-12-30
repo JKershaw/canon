@@ -1,0 +1,114 @@
+{
+  "number": 377,
+  "kind": "build",
+  "part": "keeper",
+  "pages": [
+    "app/keeper.md",
+    "app/keeper/standing.md",
+    "app/keeper/lines.md",
+    "app/keeper/due.md",
+    "app/keeper/own.md",
+    "app/keeper/projects.md",
+    "app/keeper/packs.md",
+    "app/keeper/files.md",
+    "app/keeper/snapshot.md",
+    "app/keeper/calls.md"
+  ],
+  "lines": 2,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-30T19:54:38.421Z",
+  "ended": "2026-12-30T20:06:21.899Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.81,
+  "dollars": 12.7,
+  "minutes": 119.87,
+  "in_use": true,
+  "from": 373,
+  "changed": [
+    {
+      "page": "app/keeper/calls.md",
+      "line": "`k.verified(part, folder, said)` takes over what [Verify](../verify.md) wrote into `folder`, keeps `said`, which is what `verified` answers for this part, and gives an answer by `tests` to each line that has one. `k.turned(number, { lines, places })` keeps what the worker of job `number` turned, `lines` as it wrote them, where `line` is the number in `lines.json` of that job. `turned.json` is `{ lines: [{ page, line, sentences, why }], places }`, with `line` the words. A person corrects this file, and what they changed is never written over. `packs` in it is a hash of the words that the packs had then."
+    },
+    {
+      "page": "app/keeper/calls.md",
+      "line": "`k.verifying(part)` answers `{ folder, pages, packs, turned, todo, places, project }`: the work folder, the pages' paths, the pack folders, everything in `turned.json`, the lines `[{ page, line }]` that nobody has turned in these words, with those that have a `why` when the packs have learned new words since they were turned, the places with `canon.json`'s before a worker's, and `verify` from `canon.json` for this part. For `false` there, it answers `null`."
+    }
+  ],
+  "made_from": {
+    "app/keeper.md": "cfb8f1bc462910d95a934d1ec929f55135925f5f7859058b4fb22a32fc4a8cc8",
+    "app/keeper/standing.md": "be68f353c7d407879cafba2f7327a367746b0bfd3f1205f6c306b92651e2f182",
+    "app/keeper/lines.md": "a5d52479b233d2b5cfed7b44670b6a5057c30a715e15cf4f24a845a5a868ef34",
+    "app/keeper/due.md": "20c3781112d9f423d50992542b684f61d843e9a98503472fa0ad2cc0d46b8c63",
+    "app/keeper/own.md": "9aa9afb0fc0207aaad2d5674b37f3f09a06fbfc276248ef0d218a9dce33912c8",
+    "app/keeper/projects.md": "3a90b36a002f83722716316d4b7476a601a9f66d11c5c43f3fa08cca018665ab",
+    "app/keeper/packs.md": "fd02b0c7e4988df230c43f52d6b3e48ec76189197a14baa6e30125cf9d423a53",
+    "app/keeper/files.md": "3a690528f06f9ea5b59b2c1212eb090f9782f85b9ea01d23b11af0893808db6a",
+    "app/keeper/snapshot.md": "9072e584faf375f374a6955450ca71588b10836939847804976b8fa84b988183",
+    "app/keeper/calls.md": "3728851e8bd70ae42c03122eab681899e8e95aae43153abcea2d199c28ef0aa7",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "f81b41ded15055566418ec5f347d88e8ba1fd3417d627f92c684fd1dc26fae86",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/workbench": "0042705f20aa4591c10e51529b915c67c51c49f00791fec245a90f33151a0b86",
+    "parts/verify": "c45719d1dcc9701c1114b58d66154990f8b71c96901a0c15dc12775ecb0fdea4",
+    "parts/work": "d69be3742f5f8d82ea24431c572c3e69424552f4975fea2de249d57354fcaf4d",
+    "parts/window": "8efb474d7a8ea5cb5eabd49a64518d6fb282bc5830f4575fd8bae97ae7e2bc12",
+    "parts/command": "eff3c94f0dcf554f2a82077983a198beb7b9d8da66a1afeb6cb17490bee41b9e",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/reading-from-github.md": "89f980b5f4defe1b4ca761292eb1368404f7d60cdfbd9250fb3a09909dab5b76"
+  },
+  "harbour": {
+    "job": "da937c63-a73e-4cb7-bdac-5d23095bb945",
+    "dispatch_id": "49711ce9-b1c7-4fe1-8474-d7151720a63a",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "c31123457422a1d49166f763353b6f87debc16f8b132dcb75cfaa6dfa7ad2d57",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "reading-from-github",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-30T20:17:47.994Z",
+      null
+    ]
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "number": 371,
+  "kind": "build",
+  "part": "verify",
+  "pages": [
+    "app/verify.md",
+    "app/verify/form.md",
+    "app/verify/example.md"
+  ],
+  "lines": 87,
+  "again": 0,
+  "worker": null,
+  "started": "2026-12-30T18:16:01.071Z",
+  "ended": "2026-12-30T18:16:01.071Z",
+  "state": "done",
+  "why": "It was there already, and somebody said that it was built from the pages as they were then.",
+  "cost": null,
+  "in_use": false,
+  "used": [
+    [
+      "2026-12-30T18:16:01.071Z",
+      "2026-12-30T19:39:17.374Z"
+    ]
+  ],
+  "opened": "2026-12-30T18:16:01.071Z",
+  "made_from": {
+    "app/verify.md": "50eef5f3446521ee97874e8e73dcd403176aa2b9844175b1c41e7d82ec2b8ed3",
+    "app/verify/form.md": "003cec3e64634fa5b724f5c180d5c7de8bf1b83bdcb78209c3e62748897e8885",
+    "app/verify/example.md": "19d288b08703d0fb8a187b562acafae563f81ffd76d6a2411d2d44400535bfbc",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "4ab1766440d21047bfa670600e09d48e8981f4d5f33da9b6ccb90d98853c681f",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f"
+  },
+  "files": "57f61739a7b52cc10a7a3d0997562eb1eec4bc7259020baf591fa27e9cf1194a",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    }
+  ],
+  "extra": true,
+  "was_in_use": "2026-12-30T19:39:17.374Z"
+}

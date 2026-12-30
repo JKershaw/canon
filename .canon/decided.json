@@ -404,6 +404,72 @@
       "undone": "easily",
       "by": "builder",
       "build": 368
+    },
+    {
+      "number": 1387,
+      "page": "app/work/verifying.md",
+      "line": "A [pack](../../packs.md) that can try things: one with a `pack.mjs` beside its page, such as [Screens](../../packs/screens.md). It is one that the project's pages name, or that stands under `verify` in [`canon.json`](../keeper/files.md#canonjson). When what was made has an address or is a web page and neither names one, Screens is taken.",
+      "asked": "How does the app know that what was made has an address or is a web page?",
+      "decided": "It is, if it has an .html file, its Start line names one, or its code or notes speak of PORT.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 373
+    },
+    {
+      "number": 1388,
+      "page": "app/keeper/standing.md",
+      "line": null,
+      "asked": "A line that matters most is true by the tests alone. Is it still to be tried by a checker?",
+      "decided": "Yes, until somebody other than the tests has tried it.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 373
+    },
+    {
+      "number": 1389,
+      "page": "app/work/decide.md",
+      "line": null,
+      "asked": "What becomes of a line's \"no\" when the sorter says that the test is wrong?",
+      "decided": "The answer stays in the record and no longer counts, so a checker tries the line.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 373
+    },
+    {
+      "number": 1390,
+      "page": "app/work/verifying.md",
+      "line": null,
+      "asked": "A run of one part also has tests of lines of the whole. Do they get an answer?",
+      "decided": "No. Only the part's own lines do; the whole's get theirs when the whole is tried.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 373
+    },
+    {
+      "number": 1391,
+      "page": "app/keeper/calls.md",
+      "line": null,
+      "asked": "A new row for a table is proposed after a heading, or at the top of a page, written as a row.",
+      "decided": "It goes first into the table that is there.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 373
+    },
+    {
+      "number": 1400,
+      "page": "app/keeper/calls.md",
+      "line": "`k.verified(part, folder, said)` takes over what [Verify](../verify.md) wrote into `folder`, keeps `said`, which is what `verified` answers for this part, and gives an answer by `tests` to each line that has one. `k.turned(number, { lines, places })` keeps what the worker of job `number` turned, `lines` as it wrote them, where `line` is the number in `lines.json` of that job. `turned.json` is `{ lines: [{ page, line, sentences, why }], places }`, with `line` the words. A person corrects this file, and what they changed is never written over. `packs` in it is a hash of the words that the packs had then.",
+      "asked": "How does the Keeper know which words a pack has, without running its code?",
+      "decided": "It hashes pack.md and the code of the pack. So a change of the code without a new word sends the lines with a why out once more, and so do lines turned before this was kept.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 377
     }
   ],
   "command": [
@@ -595,6 +661,182 @@
       "undone": "easily",
       "by": "builder",
       "build": 364
+    },
+    {
+      "number": 1378,
+      "page": "app/command.md",
+      "line": "For `verify` with lines to turn, the command asks for an `offer` of kind `sentences` for these parts. On a yes it calls `start` with it, waits, and then calls `verify`.",
+      "asked": "What happens without a yes to the cost of turning?",
+      "decided": "Nothing is turned, and the tests that there are get tried all the same, because that costs nothing. With no tests at all it is refused and names --yes and the most it can cost.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 375
+    },
+    {
+      "number": 1379,
+      "page": "app/command.md",
+      "line": "`canon notes [PART]`: What the builder wrote down",
+      "asked": "How does it end when nothing was built?",
+      "decided": "With one sentence and 0. With --json it gives { job: null, notes: null }.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 375
+    },
+    {
+      "number": 1380,
+      "page": "app/command.md",
+      "line": "`canon projects`: The list of [projects](keeper/projects.md), and how each stands. `--forget NAME` takes one off",
+      "asked": "What is the next step in a folder without a description?",
+      "decided": "Under the list stands what `canon status` says there, with its command.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 375
+    },
+    {
+      "number": 1381,
+      "page": "app/command.md",
+      "line": "**What has work done** says beforehand what it will do, what that usually costs and the most it can cost, and asks. This is so for `round`, `make`, `read`, `build`, `check`, `verify` when there are lines to turn, `say`, `take`, `light`, `explain`, `again`, `decide --again` and `proposed --contradictions`.",
+      "asked": "Which figure is said for a check, when the one that comes with the offer adds up earlier checks?",
+      "decided": "The command works it out from the last check of each part. The window still shows the other figure.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 375
+    },
+    {
+      "number": 1397,
+      "page": "app/command.md",
+      "line": "`verify` asks for everything once and before it starts anything: whether the commands and packs may run, and what turning lines costs. `--trust` and `--yes` answer that beforehand, also with `--list`. When the tests can't be listed or tried, it prints why, and never that there are none.",
+      "asked": "Which question comes first in a terminal?",
+      "decided": "The money, and then what may run. Only the refusal of the listing says what would run without starting it, and the listing starts the thing once everything is agreed to.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 379
+    },
+    {
+      "number": 1398,
+      "page": "app/command.md",
+      "line": "`verify` asks for everything once and before it starts anything: whether the commands and packs may run, and what turning lines costs. `--trust` and `--yes` answer that beforehand, also with `--list`. When the tests can't be listed or tried, it prints why, and never that there are none.",
+      "asked": "Does `--list` ask about turning lines, and turn them?",
+      "decided": "Yes, as `verify` does, and under a budget without asking, as every other work. After a no it lists what there is.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 379
+    },
+    {
+      "number": 1399,
+      "page": "app/command.md",
+      "line": "`verify` asks for everything once and before it starts anything: whether the commands and packs may run, and what turning lines costs. `--trust` and `--yes` answer that beforehand, also with `--list`. When the tests can't be listed or tried, it prints why, and never that there are none.",
+      "asked": "What does `--list` give where nobody can be asked, the money wasn't agreed to and no test is there yet?",
+      "decided": "It says how many lines wait and what turning them costs at most, and ends with 0. `verify` without `--list` is refused as before.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 379
+    },
+    {
+      "number": 1409,
+      "page": "app/command/order.md",
+      "line": null,
+      "asked": "`yes`, `trust`, `workspace.model` and `effort`: may they be left out?",
+      "decided": "Yes. They then count as false or not named. Every other field has to be there.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 380
+    },
+    {
+      "number": 1410,
+      "page": "app/command/order.md",
+      "line": null,
+      "asked": "Which folders are taken as `repo`?",
+      "decided": "Only a full path. An https address with a name or password in it is refused.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 380
+    },
+    {
+      "number": 1411,
+      "page": "app/command/order.md",
+      "line": null,
+      "asked": "What is `most` in a `now` line?",
+      "decided": "The dollars, as a number, beside `cost`.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 380
+    },
+    {
+      "number": 1412,
+      "page": "app/command/order.md",
+      "line": null,
+      "asked": "Files that the app didn't put there would be replaced. Does `yes` cover that?",
+      "decided": "No. It is asked about on its own.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 380
+    },
+    {
+      "number": 1413,
+      "page": "app/command/order.md",
+      "line": null,
+      "asked": "What if the owner answers the question before the round in other words than yes or no?",
+      "decided": "It is not taken as a yes. Nothing is built, and the words stand in `waits`.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 380
+    },
+    {
+      "number": 1414,
+      "page": "app/command/order.md",
+      "line": null,
+      "asked": "The money is below the least that a job needs.",
+      "decided": "It ends with `could not begin` and says what is needed; no question, because no answer could raise the limit.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 380
+    },
+    {
+      "number": 1415,
+      "page": "app/command/order.md",
+      "line": null,
+      "asked": "An order that ended `right` is started again.",
+      "decided": "It prints the same `end` and begins nothing.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 380
+    },
+    {
+      "number": 1416,
+      "page": "app/command/order.md",
+      "line": null,
+      "asked": "Under which name are the commits?",
+      "decided": "git's own user, and `Canon` where git has none.",
+      "why": null,
+      "undone": "hardly",
+      "by": "builder",
+      "build": 380
+    },
+    {
+      "number": 1417,
+      "page": "app/command/order.md",
+      "line": null,
+      "asked": "What of `.canon/` is pushed?",
+      "decided": "What Canon's .gitignore lets through, without model, effort and worker, and with this computer's paths taken out. A file of the pages or of made/ that names a path, the client, the model or looks like a secret keeps its part from being pushed.",
+      "why": null,
+      "undone": "hardly",
+      "by": "builder",
+      "build": 380
     }
   ],
   "work": [
@@ -908,6 +1150,138 @@
       "undone": "easily",
       "by": "builder",
       "build": 369
+    },
+    {
+      "number": 1392,
+      "page": "app/work/verifying.md",
+      "line": null,
+      "asked": "What does the offer of a round do with a pack that nobody has agreed to?",
+      "decided": "It says so and doesn't block: the tests are left out until `canon verify` has asked about the pack.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 374
+    },
+    {
+      "number": 1393,
+      "page": "app/work/verifying.md",
+      "line": null,
+      "asked": "When has a pack come with Canon?",
+      "decided": "When it holds no file that the shipped pack doesn't hold, byte for byte, also behind links. Any other pack is asked about.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 374
+    },
+    {
+      "number": 1394,
+      "page": "app/work/verifying.md",
+      "line": null,
+      "asked": "Do the tests count against the minutes of a round or a check?",
+      "decided": "No.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 374
+    },
+    {
+      "number": 1395,
+      "page": "app/work/verifying.md",
+      "line": null,
+      "asked": "What are the two answers of a question from the tests?",
+      "decided": "Yes writes the sorter's line for yes, No writes its line for no; both go onto the page.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 374
+    },
+    {
+      "number": 1396,
+      "page": "app/work/verifying.md",
+      "line": null,
+      "asked": "Does stopping the tests stop the round?",
+      "decided": "Stopping only the tests' job doesn't; the round goes on and doesn't begin them again.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 374
+    },
+    {
+      "number": 1405,
+      "page": "app/work/verifying.md",
+      "line": null,
+      "asked": "Does that hold only for the tests, or also for `open`, the trial after a build and `Prepare:`?",
+      "decided": "For all of them, with one rule, so that saved data is never somebody's own.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 378
+    },
+    {
+      "number": 1406,
+      "page": "app/work/verifying.md",
+      "line": null,
+      "asked": "Where does `there.json` come from before anybody has agreed to the start command?",
+      "decided": "Nowhere: without a yes nothing is started, and the sentences are written from the pages alone.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 378
+    },
+    {
+      "number": 1407,
+      "page": "app/work/verifying.md",
+      "line": null,
+      "asked": "What becomes of a line from a reader or a sorter that has no place on the pages?",
+      "decided": "It is kept as an idea, and isn't counted in the proposal.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 378
+    },
+    {
+      "number": 1418,
+      "page": "app/work/verifying.md",
+      "line": null,
+      "asked": "A canon.json setting for a pack was changed, the build and the packs weren't: are all tests run again?",
+      "decided": "Yes, the settings count like the build. How to get to a place doesn't, so turning more lines never runs the old tests again.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 381
+    },
+    {
+      "number": 1419,
+      "page": "app/work/verifying.md",
+      "line": null,
+      "asked": "One part was built anew. Are the tests of the others run again?",
+      "decided": "Yes, for a part whose tests start the whole: what was made is compared as a whole, without the pages.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 381
+    },
+    {
+      "number": 1420,
+      "page": "app/work/verifying.md",
+      "line": null,
+      "asked": "An earlier answer was \"nobody could tell\": is that test run again on the same build?",
+      "decided": "No, it is taken as it was. `canon verify` runs it.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 381
+    },
+    {
+      "number": 1421,
+      "page": "app/work/running.md",
+      "line": null,
+      "asked": "Which rounds go on by themselves when the app is started again?",
+      "decided": "Those whose builder and checker are both Harbour, if the spool is named, and not one that was stopped.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 381
     }
   ],
   "window": [
@@ -1205,6 +1579,118 @@
       "undone": "easily",
       "by": "builder",
       "build": 360
+    }
+  ],
+  "verify": [
+    {
+      "number": 1382,
+      "page": "app/verify.md",
+      "line": "It can plant only those that a sentence without a proof yet could notice, so that a second run after a small change takes little.",
+      "asked": "Which faults could a sentence notice? A pack doesn't say what a fault affects.",
+      "decided": "Any fault that the sentence's tests haven't been tried with. The whole suite is still tried first without faults.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 372
+    },
+    {
+      "number": 1383,
+      "page": "app/verify.md",
+      "line": null,
+      "asked": "Which sentences does quick owe a test: what about one never tried, or one nobody could tell about?",
+      "decided": "One never tried is owed one. One that only couldn't be told is not, and gets one if there is room.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 372
+    },
+    {
+      "number": 1384,
+      "page": "app/verify/form.md",
+      "line": null,
+      "asked": "A line has a quote or code under it, and only its own words are sentences. Is it true when they are?",
+      "decided": "No: it is marked as tried in part and shown as not proven, unless somebody turned the whole line.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 372
+    },
+    {
+      "number": 1385,
+      "page": "app/verify.md",
+      "line": "A line is so when all of its tests say yes. The answer says how many there were. A line with no test is untried, and that isn't \"yes\" either.",
+      "asked": "A line has two sentences and one of them has no test. Is it true when the other one's tests say yes?",
+      "decided": "No, it is untried.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 372
+    },
+    {
+      "number": 1386,
+      "page": "app/verify/form.md",
+      "line": null,
+      "asked": "May a line that was turned by somebody else, and refused, still be given to the AI?",
+      "decided": "No. No AI is asked about a line that has an entry in turned.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 372
+    },
+    {
+      "number": 1401,
+      "page": "app/verify.md",
+      "line": "Nothing is tried again only to have it said again. When the whole suite was tried without a fault, and the list, the sentences and the project are still the same, those answers are what the faulty ones are held against. Planting faults leaves these answers as they are, also when it is stopped in the middle, and afterwards it brings the lines up to date from them, with what is proven now.",
+      "asked": "What counts as \"the project is still the same\"?",
+      "decided": "The project entry of verify.json, the files in the folder and in what that entry names, and the packs' files. A change to any of them means the suite is tried again.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 376
+    },
+    {
+      "number": 1402,
+      "page": "app/verify.md",
+      "line": null,
+      "asked": "Does a \"Never:\" for one place hold for a story that begins elsewhere?",
+      "decided": "Yes. A story can go from place to place, so the step is held back and the story is told as not done.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 376
+    },
+    {
+      "number": 1403,
+      "page": "app/verify.md",
+      "line": null,
+      "asked": "What becomes of lines.json and answers.json of \"run --fault\"?",
+      "decided": "They go into .verify/faulty/, so the files at the top are always those of the thing itself.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 376
+    },
+    {
+      "number": 1404,
+      "page": "app/verify.md",
+      "line": null,
+      "asked": "wait \"30\" seconds is longer than the 20 s that the form gives a call into a pack.",
+      "decided": "The form's 20 s is kept. A longer wait ends as can't tell.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 376
+    },
+    {
+      "number": 1408,
+      "page": "app/verify/form.md",
+      "line": "A thing is found again by its kind and its name after each start. It is waited for up to 10 seconds, and so is a promise that isn't kept yet, up to 3. Starting, and going to a place, can take a minute each, each step of a story 40, so that it can wait as long as its words say, and any other call into a pack 20 seconds.",
+      "asked": "What happens to a story whose wait is longer than 40 seconds?",
+      "decided": "It gives no test. The list step names its line and the longest wait, 40 seconds, and ends with 2. The other tests are tried, and the line is \"untried\". A wait is a step whose words have \"wait\" and a number of seconds or minutes. A wait of exactly 40 seconds is taken.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 382
     }
   ]
 }

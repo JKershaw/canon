@@ -1,0 +1,123 @@
+{
+  "number": 376,
+  "kind": "build",
+  "part": "verify",
+  "pages": [
+    "app/verify.md",
+    "app/verify/form.md",
+    "app/verify/example.md"
+  ],
+  "lines": 10,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-30T19:54:38.381Z",
+  "ended": "2026-12-30T20:14:35.663Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.69,
+  "dollars": 9.91,
+  "minutes": 119.87,
+  "in_use": false,
+  "from": 372,
+  "changed": [
+    {
+      "page": "app/verify.md",
+      "line": "**A story** is several steps, one after another, and what is so after the last one. It is for a line that tells what somebody does and what comes of it. A pack brings the steps and the sights, and a story puts them together as it needs them, so a few of each say very much."
+    },
+    {
+      "page": "app/verify.md",
+      "line": "**Quick** is run after each change and takes about a minute, also the first time: making the list has shown how long a start and a place take. It has at least one test of every sentence and every story that said \"yes\" the last time, as one that says \"no\" already can't notice anything new, all that said \"no\", for each planted fault that was noticed at least one test that noticed it, and as many others as fit. When even the first three take longer than a minute, it says so and names what takes the longest. **Whole** has all of them."
+    },
+    {
+      "page": "app/verify.md",
+      "line": "Nothing is tried again only to have it said again. When the whole suite was tried without a fault, and the list, the sentences and the project are still the same, those answers are what the faulty ones are held against. Planting faults leaves these answers as they are, also when it is stopped in the middle, and afterwards it brings the lines up to date from them, with what is proven now."
+    },
+    {
+      "page": "app/verify.md",
+      "line": "**A story can prove itself.** What it expects is asked before its first step too. If one of these wasn't so then, and all are so afterwards, its steps have made the difference, and it is proven without a planted fault. If all were so from the beginning, it is not proven yet."
+    },
+    {
+      "page": "app/verify/form.md",
+      "line": "`node verify.mjs STEP FOLDER`, where STEP is `sentences`, `list`, `suites`, `run`, `faults`, `compare`, `words` or `there`. `all` does the first four. A step whose files from the step before are missing makes them first."
+    },
+    {
+      "page": "app/verify/form.md",
+      "line": "`words` prints what the packs bring as one JSON object, `{ kinds, situations, actions, promises, steps, sights, sentences }`, each a list of texts, for whoever turns lines into sentences. It starts nothing. `there` starts the thing and prints what is in it, as `{ PLACE: [{ kind, name }] }`."
+    },
+    {
+      "page": "app/verify/form.md",
+      "line": "`faulty/`: the list and the answers with a fault planted, so that `list.json`, `answers.json` and `suites.json` are always those of the thing itself."
+    },
+    {
+      "page": "app/verify/form.md",
+      "line": "`steps`: `{ WORDS: { of, action, do(at, ...values) } }`, for stories. When it throws, the step can't be done, and nobody can tell. Where a value `{NAME}` stands for a thing, `of` is its KIND and `action` the action that this step is, so that a `Never:` about it holds here too. Both can be left out."
+    },
+    {
+      "page": "app/verify/form.md",
+      "line": "`sights`: `{ WORDS: { seen(at, ...values) } }`. `seen` gives back `true`, or in words what was seen in place of it, and changes nothing. It is waited for like a promise. A sight that says that something isn't there, or is still as it was, has `still: true`. It is asked again a second later, and has to be so both times."
+    },
+    {
+      "page": "app/verify/form.md",
+      "line": "`Story: STEP; STEP; STEP. Then SIGHT; SIGHT.` does the steps in this order from a fresh start, and then asks every sight. It has at least one of each. A `;` or `. Then ` inside double quotes doesn't count. `\\n` inside them is a new row. With `At \"PLACE\", ` in front it begins there, and otherwise at the first place where its first step can be done. A story is one test, with the kind and the thing `null`, and has a start of its own. In `answers.json`, `did` has its steps, and `before` which of its sights were so before the first one. Nothing else is crossed with it. `Never:` holds for a story too: one with a step that presses or types into such a thing isn't done, and is told."
+    }
+  ],
+  "made_from": {
+    "app/verify.md": "49a90ebc02113a303426f526341e85693ed42bc43ebaf143cdb8e74a039b6cbe",
+    "app/verify/form.md": "bf05612c8ce69762eb473742464cc83cef7cf928f5909dca799329b4aa7dce5d",
+    "app/verify/example.md": "19d288b08703d0fb8a187b562acafae563f81ffd76d6a2411d2d44400535bfbc",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "f81b41ded15055566418ec5f347d88e8ba1fd3417d627f92c684fd1dc26fae86",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f"
+  },
+  "harbour": {
+    "job": "65feab56-e042-425c-a8e2-e9b58906ba58",
+    "dispatch_id": "13b75659-1b96-4a2b-a16f-7046df35537a",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "80a5ec6d769b25f06ac6b0a664509534d2102d34291b86c93d3c0bd99bedab31",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-30T20:17:47.994Z",
+      "2026-12-30T21:57:44.441Z"
+    ]
+  ],
+  "was_in_use": "2026-12-30T21:57:44.441Z"
+}

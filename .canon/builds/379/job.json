@@ -1,0 +1,85 @@
+{
+  "number": 379,
+  "kind": "build",
+  "part": "command",
+  "pages": [
+    "app/command.md"
+  ],
+  "lines": 1,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-30T19:54:38.502Z",
+  "ended": "2026-12-30T20:03:56.930Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.9,
+  "dollars": 9.94,
+  "minutes": 119.87,
+  "in_use": false,
+  "from": 375,
+  "changed": [
+    {
+      "page": "app/command.md",
+      "line": "`verify` asks for everything once and before it starts anything: whether the commands and packs may run, and what turning lines costs. `--trust` and `--yes` answer that beforehand, also with `--list`. When the tests can't be listed or tried, it prints why, and never that there are none."
+    }
+  ],
+  "made_from": {
+    "app/command.md": "091246c74d5b21ca44c725d9e0622d5640d273ee0ef3d27fea00df96657ea8a1",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "f81b41ded15055566418ec5f347d88e8ba1fd3417d627f92c684fd1dc26fae86",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/picture": "f651deb8f5d7a82b9cc56cf63868354e38e1831313e9505593c6019fd90279f3",
+    "parts/workbench": "0042705f20aa4591c10e51529b915c67c51c49f00791fec245a90f33151a0b86",
+    "parts/verify": "c45719d1dcc9701c1114b58d66154990f8b71c96901a0c15dc12775ecb0fdea4",
+    "parts/keeper": "45f3c0726173bd6d823747853720bfc4bee37c6ca44c52a0c4d70ddb31d90f0e",
+    "parts/work": "d69be3742f5f8d82ea24431c572c3e69424552f4975fea2de249d57354fcaf4d",
+    "parts/window": "8efb474d7a8ea5cb5eabd49a64518d6fb282bc5830f4575fd8bae97ae7e2bc12"
+  },
+  "harbour": {
+    "job": "d1634b51-8eba-473c-8cf6-8ccb7bbbd439",
+    "dispatch_id": "aa06dc8d-b358-48e8-abb1-38b81a79d3e7",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "d81972799dc678b45e8e92c9576138cff96852d7aad6c06d6abb29ea7e8388ae",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-30T20:17:47.994Z",
+      "2026-12-30T21:57:44.441Z"
+    ]
+  ],
+  "extra": true,
+  "was_in_use": "2026-12-30T21:57:44.441Z"
+}

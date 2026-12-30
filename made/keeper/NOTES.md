@@ -109,3 +109,34 @@ Mended, of the faults seen in the app (those for Work and Window are theirs):
 Tried with the whole app from parts/ on made-up projects, in a browser at 1400 and 390 pixels. The window needs the Picture part, which isn't here: a stand-in took its place, and no view but the log was seen. The pretended GitHub was a stand-in for `fetch`. Not tried: workers, the real GitHub, Linux and Windows.
 
 Still slow, and not the Keeper's: Work asks `status` and `project` once for every proposal (for `proposed`, in Work). With 186 proposals "192 more" in the log took 5.0 s and takes 3.9 s now, about 1 s of it the Keeper working out the proposals.
+
+## Tests from the pages
+
+`verified.js` is the Keeper's half: `verifying`, `turned`, `trying`, `verified`, `k.sorted`'s `tests`, and the ask `verified`. `.canon/verify/PART/said.json` also has `own`: what the Keeper wrote into turned.json and places.json (so that what a person changed stays), what a sorter said of a test, the pack sentences to mend, and what a checker hears.
+
+Where the forms in which the parts meet leave something open:
+
+- `k.verified` takes the work folder or its `.verify/`. It reads `verify.json` there for the packs, and takes `file` in lines.json as seen from that folder.
+- `turned` in `k.verifying` is the whole of turned.json, `{ lines, places }`.
+- files.md names `places.json` and nothing says what it holds. The places of turned.json are written there too.
+- Asking and doing has no name for "this pack can try things". `packs` answers `tries: true`.
+- Two things are noted that no page names: `doubted` on an answer whose test a sorter called wrong, and `knew_tests` on a check that tried a disputed line again.
+- What `left` and `needs` say lies in `work/trying.json`, because it is about this computer.
+- Nothing says who puts the `project` that Work gives Verify and `places` together.
+
+Rows of tables: a proposal, an answer to decide and `after` take a row as the file has it, and a line that can't be written onto its page is refused with its number. Still lost, and Work's (`parts/work/wants.js`): `change` drops a change whose `was` is written as `| a | b |` without saying so, and `read` says "N gaps" counting what it didn't carry and ignores what was refused.
+
+Tried with Verify from parts/, the Screens pack and small apps, and with the whole app in a browser at 1400 and 390 pixels (a stand-in for Picture). Planting all faults took 7.5 minutes for a page with one button and one field. Not tried: the new Work, a real worker, `verify.packs` and `verify.parts`, news to a listener, Linux and Windows.
+
+## Lines that couldn't be turned, and new words
+
+- A line with a `why` goes out again when the words of the packs are other ones than it was turned with. `turned.json` has `packs` for the last turn; each such line also has its own in `said.json`, so that one which a worker didn't send back isn't lost.
+- Which words a pack has only its `pack.mjs` says, and the Keeper doesn't run code that may have come from elsewhere. So `packs` is a hash of `pack.md` and the pack's code, not of the list of words. A change of the code without a new word sends those lines once more. A page added to a pack doesn't.
+- `turned.json` from before this has no `packs`: its lines with a `why` go out once.
+- What a person changed now also stays when its line has moved to another page.
+- The words that a worker was given are noted when `k.folder` makes its folder.
+- "tried by N tests" counted a story as one already.
+
+For the other parts: nothing in the calls changed. Work writes `words.json` into the worker's folder, which is gone before `k.turned`, so no form hands the Keeper the words themselves.
+
+Tried: the Keeper's calls with a pack of my own (two steps, two sights), and the app from parts/ with a fixed answer for the worker, in a browser at 1400 and 390 pixels (a stand-in for Picture). Not tried: the new Verify, Work and Command (parts/command has no `verify` command here), stories run for real, a worker started by Canon (.canon-worker above this folder), Linux and Windows.

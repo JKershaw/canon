@@ -49,6 +49,11 @@ export function onShelf(d, own) {
   for (const page of d.pages.values()) if (isPack(page.id) && page.id.split('/').length === 2) { const id = page.id.slice(6, -3); out.set(id, pack(id, page.text, { kind: 'project', from: source(d.raw.config.packs?.[id]) ?? (path.isAbsolute(own.get(id)?.from ?? '') ? own.get(id).from : null), page: page.id, code: own.get(id)?.code ?? null })) }
   return out
 }
+/** Where the files lie that come with a pack: the project's own folder beside its page, or else that of the pack it copies. */
+export function packCode(d, one) {
+  const its = one.kind === 'project' && d.raw.place ? path.join(d.raw.place, d.raw.folder, 'packs', one.id) : null
+  return its && isFolder(its) ? its : one.code && isFolder(one.code) ? one.code : null
+}
 /** The packs that one leads to, by their names. */
 export const leadsTo = (one, shelf) => [...new Set([...one.is.links.map(link => target(`packs/${one.id}.md`, link.to)).filter(id => id && isPack(id)).map(id => id.slice(6, -3)), ...one.is.packs.filter(row => row.how !== 'without').flatMap(row => row.names.map(name => packId(name.link ?? name.name)))])].filter(id => id !== one.id && shelf.has(id))
 /** These packs with all that they lead to. */

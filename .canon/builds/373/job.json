@@ -1,0 +1,159 @@
+{
+  "number": 373,
+  "kind": "build",
+  "part": "keeper",
+  "pages": [
+    "app/keeper.md",
+    "app/keeper/standing.md",
+    "app/keeper/lines.md",
+    "app/keeper/due.md",
+    "app/keeper/own.md",
+    "app/keeper/projects.md",
+    "app/keeper/packs.md",
+    "app/keeper/files.md",
+    "app/keeper/snapshot.md",
+    "app/keeper/calls.md"
+  ],
+  "lines": 13,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-30T18:56:33.553Z",
+  "ended": "2026-12-30T19:27:56.511Z",
+  "state": "done",
+  "why": null,
+  "cost": 4.15,
+  "dollars": 8.17,
+  "minutes": 119.92,
+  "in_use": false,
+  "from": 368,
+  "changed": [
+    {
+      "page": "app/keeper/calls.md",
+      "line": "`k.verified(part, folder, said)` takes over what [Verify](../verify.md) wrote into `folder`, keeps `said`, which is what `verified` answers for this part, and gives an answer by `tests` to each line that has one. `k.turned(number, { lines, places })` keeps what the worker of job `number` turned, `lines` as it wrote them, where `line` is the number in `lines.json` of that job. `turned.json` is `{ lines: [{ page, line, sentences, why }], places }`, with `line` the words. A person corrects this file, and what they changed is never written over."
+    },
+    {
+      "page": "app/keeper/calls.md",
+      "line": "While tests are being tried, and when they can't be, Work calls `k.trying(part, { left })` or `k.trying(part, { needs })`. The Keeper answers both in `verified`, also for a part that has never been tried, and tells `news` with `verified`."
+    },
+    {
+      "page": "app/keeper/calls.md",
+      "line": "Only `yes` and `no` in Verify's `lines.json` become answers, `true` and `false`. `not proven`, `can't tell` and `untried` become none and leave what was there. A run that isn't complete gives only its `no`s."
+    },
+    {
+      "page": "app/keeper/calls.md",
+      "line": "`k.verifying(part)` answers `{ folder, pages, packs, turned, todo, places, project }`: the work folder, the pages' paths, the pack folders, everything in `turned.json`, the lines `[{ page, line }]` that nobody has turned in these words, the places with `canon.json`'s before a worker's, and `verify` from `canon.json` for this part. For `false` there, it answers `null`."
+    },
+    {
+      "page": "app/keeper/calls.md",
+      "line": "`k.sorted` also takes `tests`, as `[{ part, text, is, about }]`, for what the tests said `no` to: `text` is the test's, `is` is `mend`, `ask` or `test`, and `about` the lines it goes by. The Keeper writes `is` into what `verified` answers, and keeps it for the same test while the pack is the same."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`verify`: `{ packs: [NAME], project: { … }, parts: { NAME: { … } } }`, for the [tests from the pages](../work/verifying.md), all of it optional. `project` is what the pack is given besides what the app knows itself, such as `places`, and `parts` holds the same for single parts. With `false` in place of all this there are no such tests"
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`canon.json` can come from somebody else, and its `workers`, `start`, `tests`, `tickets` and `verify` can hold a command. So before the app runs a command from there for the first time, it shows it and asks, and remembers the answer outside this folder. For any other command it asks again."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`verify/PART/`, and `verify/_whole/` for `*`: The [tests from the pages](../work/verifying.md): `turned.json`, `places.json`, `faults.json`, `runs.json`, and `said.json` with what `verified` answers: yes"
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`verify/PART/work/`: What [Verify](../verify.md) wrote the last time, all of it: no"
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`kind` is `read`, `build`, `check`, `sort`, `sentences`, `verify`, `say`, `take`, `light`, `explain` or `contradictions`. `lines` is how many lines it was given, and `again` how many of them had an answer before. A check also has `eyes`, which is `lines`, `wish` or `missed`. For `light`, `part` is `null`, `pages` is the list of pages, and `cost` is that of everybody together."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`by` is `person` if somebody has answered it themselves, `ai` if an AI has done so [in a terminal](../command.md#for-every-command), `program` if a [small program](../work/making.md#small-programs-that-try-a-line) did, `tests` if the tests from the pages did, and otherwise the worker's name. With `tests`, the answer also has `tests: { count, names }`, how many there were and up to five of their texts."
+    },
+    {
+      "page": "app/keeper/lines.md",
+      "line": "Why it counts is said in words, such as \"tried by a checker who didn't build it\", \"tried by a program\", \"tried by 14 tests\", \"the builder's own try\", \"the owner's own answer\" or \"accepted by the owner: WHY\". For one that was carried over it goes on with \"carried over from build 139, because only other lines were changed since\"."
+    },
+    {
+      "page": "app/keeper/packs.md",
+      "line": "**A pack that can try things** has a `pack.mjs` beside its page. The app says so on the pack's own page, and uses it for the [tests from the pages](../work/verifying.md)."
+    }
+  ],
+  "made_from": {
+    "app/keeper.md": "cfb8f1bc462910d95a934d1ec929f55135925f5f7859058b4fb22a32fc4a8cc8",
+    "app/keeper/standing.md": "be68f353c7d407879cafba2f7327a367746b0bfd3f1205f6c306b92651e2f182",
+    "app/keeper/lines.md": "a5d52479b233d2b5cfed7b44670b6a5057c30a715e15cf4f24a845a5a868ef34",
+    "app/keeper/due.md": "20c3781112d9f423d50992542b684f61d843e9a98503472fa0ad2cc0d46b8c63",
+    "app/keeper/own.md": "9aa9afb0fc0207aaad2d5674b37f3f09a06fbfc276248ef0d218a9dce33912c8",
+    "app/keeper/projects.md": "3a90b36a002f83722716316d4b7476a601a9f66d11c5c43f3fa08cca018665ab",
+    "app/keeper/packs.md": "fd02b0c7e4988df230c43f52d6b3e48ec76189197a14baa6e30125cf9d423a53",
+    "app/keeper/files.md": "3a690528f06f9ea5b59b2c1212eb090f9782f85b9ea01d23b11af0893808db6a",
+    "app/keeper/snapshot.md": "9072e584faf375f374a6955450ca71588b10836939847804976b8fa84b988183",
+    "app/keeper/calls.md": "20b967b23a34ef82351a6f522591121fa6c33447c9bd26e50d9f210d07a7f073",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "261036c09ff2834053175e93d7940e38c4945fdabda331007deafc104f779d90",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/workbench": "0042705f20aa4591c10e51529b915c67c51c49f00791fec245a90f33151a0b86",
+    "parts/verify": "57f61739a7b52cc10a7a3d0997562eb1eec4bc7259020baf591fa27e9cf1194a",
+    "parts/work": "ae7f91f8b998f30eb30cca451c478cbd53f8b881e1b4d0d9a3d36293c6c3b5ab",
+    "parts/window": "8efb474d7a8ea5cb5eabd49a64518d6fb282bc5830f4575fd8bae97ae7e2bc12",
+    "parts/command": "0fd3d36d3ba95aa7e7fae93582fb1cc99a44ba950de1c2f03d80a291a4a596e3",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/reading-from-github.md": "89f980b5f4defe1b4ca761292eb1368404f7d60cdfbd9250fb3a09909dab5b76"
+  },
+  "harbour": {
+    "job": "4658dd84-4ce0-4f3d-bc3e-f2a35cf01d2c",
+    "dispatch_id": "44f86c09-b7e7-45cf-bc91-3c96cb2687dd",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "45f3c0726173bd6d823747853720bfc4bee37c6ca44c52a0c4d70ddb31d90f0e",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "reading-from-github",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-30T19:39:17.374Z",
+      "2026-12-30T20:17:47.994Z"
+    ]
+  ],
+  "was_in_use": "2026-12-30T20:17:47.994Z"
+}

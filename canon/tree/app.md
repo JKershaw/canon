@@ -8,6 +8,7 @@ Canon on your own computer: read and write a description, have it built and trie
 - **Look at it from three distances** in the [window](app/window.md): [the log](app/window/log.md) of all projects, [a picture](app/picture.md) of one, and [the words](app/window/words.md) themselves.
 - **Say what one wants** [in one's own words](app/work/say.md), or bring [a pile of tickets](app/work/tickets.md). It comes back as [a proposal](app/work/proposals.md): the lines that would change, with one price and one yes.
 - **Have it made** in [one go](app/work/making.md): built, tried by somebody else, and mended until it is right.
+- **Have the pages tried by a program**, for nothing, [after every build](app/work/verifying.md). What the description doesn't say comes back as a question.
 - **Decide** [only what is truly one's own](app/work/decide.md) to decide.
 - **Close a version**: [take stock](app/keeper/standing.md#taking-stock) of what one has, what it cost, and what stays open.
 - **Hold a page to the light** on the [workbench](app/workbench.md): what would others make of these words?
@@ -36,16 +37,17 @@ All of this is firm.
 
 ## Its parts
 
-It is cut into six [parts](process/large/parts.md), so that one of them can be made again without touching the others. [Asking and doing](app/service.md) says how they meet.
+It is cut into seven [parts](process/large/parts.md), so that one of them can be made again without touching the others. [Asking and doing](app/service.md) says how they meet.
 
 | Part | What it does | Needs |
 | --- | --- | --- |
 | [Picture](app/picture.md) | Draws a project | nothing |
 | [Workbench](app/workbench.md) | Shows what others make of the words | nothing |
+| [Verify](app/verify.md) | Turns sentences into tests, and tries them | nothing |
 | [Keeper](app/keeper.md) | Looks after the files, and knows how a project stands | nothing |
-| [Work](app/work.md) | Has things done, and is the service that the others talk to | Keeper |
+| [Work](app/work.md) | Has things done, and is the service that the others talk to | Keeper and Verify |
 | [Window](app/window.md) | What people see | Work, and shows Picture and Workbench |
-| [Command](app/command.md) | What is typed, and the package with all six in it | all of them |
+| [Command](app/command.md) | What is typed, and the package with all seven in it | all of them |
 
 Whoever makes a part that needs another one gets the finished one, or makes a stand-in from the page about how they meet.
 
@@ -56,6 +58,6 @@ Whoever makes a part that needs another one gets the finished one, or makes a st
 - Where systems differ, such as in how programs are ended or how paths are written, the app says so and doesn't pretend.
 - On a phone one uses it inside Harbour OS, or looks at a [copy to show](app/window/copy.md). The one on a computer can't be reached from a phone, on purpose.
 
-Not in this version: more than one person at a time, writing a description from existing software, writing tests, putting what was built where others can use it, and building a page several times to hold it to the light.
+Not in this version: more than one person at a time, writing a description from existing software, putting what was built where others can use it, and building a page several times to hold it to the light.
 
 Made with [Node](packs/node.md), [Ship's log](packs/ships-log.md), [Phone](packs/phone.md), [Plain words](packs/plain-words.md) and [Claude Code](packs/claude-code.md).

@@ -10,6 +10,8 @@ import { capital, listed, terminal, typed } from './terminal.js'
 const MODULES = {
   stands: ['status', 'pages', 'find', 'matters', 'changes', 'stock', 'notes', 'costs'], review: ['review', 'compare'],
   wants: ['new', 'say', 'wishes', 'take', 'tickets', 'propose', 'proposed', 'make', 'decide'],
+  tests: ['verify'],
+  order: ['order'],
   work: ['explain', 'round', 'read', 'build', 'check', 'light', 'again', 'wait', 'stop', 'budget'],
   built: ['open', 'close', 'use', 'back', 'answer', 'accept', 'same', 'adopt'],
   others: ['projects', 'copy', 'pack', 'bring', 'send', 'share', 'link', 'relay', 'settings', 'remove', 'guide'],

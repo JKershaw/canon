@@ -215,7 +215,11 @@ export function works(ctx) {
       return { number, state: 'done', ...result([...done.values()]), left: [], cost: 0, used: 0 }
     }
     const message = spec.message
-    const given_ = { ...spec, message: more => message({ ...more, lines: rest, programs }) }
+    const given_ = { ...spec, before: async folder => {
+      await spec.before?.(folder)
+      // One that was begun before the tests were through gets only what is left for a checker.
+      if (spec.held) { const at = path.join(folder, 'lines.json'), rows = readJson(at); if (Array.isArray(rows)) fs.writeFileSync(at, JSON.stringify(rows.filter(row => rest.some(line => line.number === row.number)), null, 1) + '\n') }
+      ctx.tests.hears(folder, spec.part) }, message: more => message({ ...more, lines: rest, programs }) }
     let end = await hand(given_)
     if (!end) return { left_: true }
     const { folder } = end, rows = new Map()
@@ -284,6 +288,7 @@ export function works(ctx) {
     for (const job of mine) {
       const one = live.get(job.number), saved = mem.get('jobs', job.number)?.saved
       if (saved) { harbour.askStop(path.join(saved.spool, saved.job)); const state = harbour.stateOf(path.join(saved.spool, saved.job), job.harbour); await k.job(job.number, { harbour: state }); (state.stop === 'confirmed' ? stopped : asked).push(job.number); one?.stop(); continue }
+      if (ctx.tests.has(job.number)) { await ctx.tests.stop(job.number); stopped.push(job.number); continue }
       if (!one && job.state === 'waiting' && ours(job.number)) { cancelled.add(job.number); await k.job(job.number, { state: 'stopped', why: 'It was stopped before it began.', ended: now(), cost: null }); stopped.push(job.number); ctx.tell(['jobs', 'job', 'status']); continue }
       if (!one && numbers && !OVER.includes(job.state) && !ours(job.number)) throw new Refusal('bad_input', `Job ${job.number} goes on at another computer, so it can't be stopped from here.`, 'Stop it where it was started.')
       if (!one) { if (numbers) throw new Refusal('bad_input', `Job ${job.number} isn't going on. ${{ done: 'It is done', failed: 'It failed', stopped: 'It was stopped', cut_off: 'It was cut off' }[job.state] ?? 'It is over'}${job.why ? `: ${job.why}` : '.'}`, 'Look at what is with `canon status`.'); continue }

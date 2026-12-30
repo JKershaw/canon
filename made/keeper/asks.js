@@ -8,7 +8,7 @@ import { commitReader, diskReader } from './load.js'
 import { gitIn, addressOf, blobs } from './git.js'
 import { commitsOf, changesOf, versionsOf, differences } from './history.js'
 import { RUNNING, inARow } from './state.js'
-import { onShelf, leadsTo, findPack } from './packs.js'
+import { onShelf, leadsTo, findPack, packCode } from './packs.js'
 import { review as reviewOf, compare as compareOf, builtFrom, idOf, LISTS } from './snapshot.js'
 import { minutesOf, cents, together } from './price.js'
 import { OPEN, wouldBe, numbered, partsOf, around, fromOf } from './proposals.js'
@@ -235,7 +235,7 @@ export function asks(core) {
       return used_by.length || (!pages && other.known?.packs?.includes(id)) ? [{ name: other.known?.name ?? other.name, place: other.place, used_by }] : []
     })
     return Promise.all(all.map(async one => {
-      const used_by = usedOn(one.id), parts = chosenBy(one.id), out = { name: one.id, title: one.title, about: one.about, from: one.from ?? (one.kind === 'canon' ? CANON : null), used_by, chosen: !used_by.length && parts.length > 0, newer: false, made_with: leadsTo(one, shelf), text: one.text, kind: one.kind, parts }
+      const used_by = usedOn(one.id), parts = chosenBy(one.id), code = packCode(d, one), out = { ...(code && isFile(path.join(code, 'pack.mjs')) || one.kind === 'project' && raw.others.includes(`packs/${one.id}/pack.mjs`) ? { tries: true } : {}), name: one.id, title: one.title, about: one.about, from: one.from ?? (one.kind === 'canon' ? CANON : null), used_by, chosen: !used_by.length && parts.length > 0, newer: false, made_with: leadsTo(one, shelf), text: one.text, kind: one.kind, parts }
       const others = elsewhere(one.id)
       if (others.length) out.elsewhere = others
       // How many parts would have to be built again if somebody changed it.

@@ -6,7 +6,7 @@ import { hash, isObject, readJson, writeWhole, json } from './util.js'
 
 export function memory(home, place, branch) {
   const at = path.join(home, 'work', `${hash(`${place}\n${branch ?? ''}`).slice(0, 24)}.json`), read = readJson(at, {})
-  const all = { place, branch: branch ?? null, jobs: {}, opened: {}, rounds: {}, trials: {}, mine: {}, anew: {}, byHand: {}, given: {}, looked: null, ...(isObject(read) ? read : {}) }
+  const all = { place, branch: branch ?? null, jobs: {}, opened: {}, rounds: {}, trials: {}, mine: {}, anew: {}, byHand: {}, given: {}, again: {}, looked: null, ...(isObject(read) ? read : {}) }
   let last = JSON.stringify(all)
   const save = () => { const next = JSON.stringify(all); if (next !== last) { writeWhole(at, json(all)); last = next } }
   return {

@@ -7,7 +7,8 @@ export async function jobsBack(ctx, rows) {
   await Promise.all(rows.map(async ({ job, one }) => {
     const l = await looks.look(), about = { number: job.number, kind: job.kind, part: job.part, call: l.call(job.part), worker: { kind: 'harbour', model: job.model, effort: job.effort }, dollars: job.dollars, minutes: job.minutes, saved: one.saved, folder: one.folder, record: job.harbour, proposal: job.proposal, round: job.round ?? null, message: () => '' }
     const lines = readJson(looks.file('builds', String(job.number), 'lines.json'), [])
-    if (job.kind === 'build') { const end = await works.build({ ...about, lines: null }); if (end.fine) await offers.takeIn([{ number: job.number }], []) } else if (job.kind === 'check') await works.check({ ...about, eyes: job.eyes, lines: lines.map(line => ({ number: line.number, page: line.page, text: line.line })) }); else {
+    if (job.kind === 'build') { const end = await works.build({ ...about, lines: null }); if (end.fine) await offers.takeIn([{ number: job.number }], []) } else if (job.kind === 'sentences') await ctx.tests.turn(job.number, job.part, about)
+    else if (job.kind === 'check') await works.check({ ...about, eyes: job.eyes, lines: lines.map(line => ({ number: line.number, page: line.page, text: line.line })) }); else {
       const end = await works.plain({ ...about, form: job.kind !== 'explain' }), { result } = end
       if (end.left || !result || end.state === 'stopped') return
       if (job.kind === 'sort') await wants.sorted(job.number, result)

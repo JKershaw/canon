@@ -41,6 +41,7 @@ export const COMMANDS = {
   read: one(MADE, 'read', 'Has somebody only read the pages', { work: true }),
   build: one(MADE, 'build [PART...]', 'Builds these parts, or those that need it. --new makes them anew, --change changes them, --inputs only shows what would go out', { max: 999, options: { new: 0, change: 0, inputs: 0 }, work: true }),
   check: one(MADE, 'check [PART...]', 'Has the lines tried that need it. --matters, --again, --carried or --lines 12,15 choose others, --by lines,wish,missed says who looks, --missed looks for what the last one missed, --inputs only shows what would go out', { max: 999, options: { matters: 0, again: 0, carried: 0, lines: 1, by: 1, missed: 0, inputs: 0, text: 1 }, work: true }),
+  verify: one(MADE, 'verify [PART...]', 'Tries the tests from the pages, for nothing. --quick only the quick ones, --faults plants all faults again, --everywhere tries every thing in every place, --only "TEXT" only tests with this text, --lanes NUMBER so many at a time, --list prints them and tries none', { max: 999, options: { quick: 0, faults: 0, everywhere: 0, only: 1, lanes: 1, list: 0 }, work: true }),
   light: one(MADE, 'light [PAGE...]', 'Asks others what they would make of these pages, and shows what is loose. --show only shows what is known', { max: 999, options: { show: 0 }, work: true }),
   again: one(MADE, 'again [NUMBER]', 'Does again only what failed in the last piece of work, or in this one', { max: 1, work: true }),
   wait: one(MADE, 'wait [NUMBER]', 'Waits for the work that is going on, and says how it ended. --minutes MINUTES waits no longer than that', { max: 1, options: { minutes: 1 }, needs: 'page' }),
@@ -64,6 +65,7 @@ export const COMMANDS = {
   share: one(OTHERS, 'share FOLDER', 'Writes a copy to show. --compare FROM chooses what its comparison starts from', { min: 1, max: 1, options: { compare: 1, replace: 0 } }),
   link: one(OTHERS, 'link [NUMBER]', 'Which Harbour dispatch each job is linked to. --refuse refuses that link', { max: 1, options: { refuse: 0 }, needs: 'page' }),
   relay: one(OTHERS, 'relay', 'The owner\'s relay to Harbour. `canon relay --help` shows its own options', { raw: true, needs: null }),
+  order: one(OTHERS, 'order FILE', 'Does a whole order by itself, from the clone to the push, with the work done in Harbour. --answers FILE gives it the answers to what it asked', { min: 1, max: 1, options: { answers: 1 }, needs: null }),
   settings: one(OTHERS, 'settings [NAME VALUE]', 'What you have chosen: the workers, and messages from the computer', { max: 2, needs: null }),
   remove: one(OTHERS, 'remove', 'Takes the app off this computer', { options: { yes: 0 }, needs: null }),
   guide: one(OTHERS, 'guide [PAGE]', 'How to work with Canon, for an AI that has never heard of it, or one page of Canon', { max: 1, needs: null }),
@@ -114,7 +116,8 @@ export function read(argv) {
   }
   if (!name && args.length) throw misread(`There is no command \`${args[0]}\`.`)
   for (const key of ['max', 'minutes']) if (options[key] !== undefined) options[key] = amount(options[key], `--${key}`, name, { none: name === 'wait' })
-  for (const key of ['builders', 'drop', 'round']) if (options[key] !== undefined) options[key] = whole(options[key], `--${key}`, name)
+  if (options.lanes !== undefined && !/^0*[1-9]\d*$/.test(options.lanes)) throw misread(`--lanes needs a whole number above nothing, and not "${options.lanes}".`, name)
+  for (const key of ['builders', 'drop', 'round', 'lanes']) if (options[key] !== undefined) options[key] = whole(options[key], `--${key}`, name)
   return { command: name, args, options }
 }
 export function amount(text, what, command, { none = false } = {}) {

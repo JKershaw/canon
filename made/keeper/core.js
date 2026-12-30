@@ -271,7 +271,7 @@ export async function openCore({ place: given, branch = null, home: homeGiven, s
   function writable(what = 'changed') {
     if (looking) throw new Refusal('looking', `This project is only for looking, so nothing in it can be ${what}.`, 'Make a copy of your own, and work on that.')
   }
-  const GITIGNORE = '# Written by Canon, so that git gets what others need to see how the project stands, and nothing that is private.\n/*\n!/.gitignore\n!/answers.json\n!/matters.json\n!/stocks.json\n!/stocks/\n!/again/\n!/decide.json\n!/decided.json\n!/rounds.json\n!/light/\n!/words/\n!/builds/\n/builds/*/*\n!/builds/*/job.json\n!/builds/*/notes.md\n'
+  const GITIGNORE = '# Written by Canon, so that git gets what others need to see how the project stands, and nothing that is private.\n/*\n!/.gitignore\n!/answers.json\n!/matters.json\n!/stocks.json\n!/stocks/\n!/again/\n!/decide.json\n!/decided.json\n!/rounds.json\n!/light/\n!/words/\n!/verify/\n/verify/*/work/\n!/builds/\n/builds/*/*\n!/builds/*/job.json\n!/builds/*/notes.md\n'
   const real = one => { try { return fs.realpathSync(one) } catch { return one } }
   const cleaned = localNames({ project: looking ? [] : [place, real(place)], others: [os.homedir(), real(os.homedir()), os.tmpdir(), real(os.tmpdir()), '/tmp', '/private/tmp', home, process.env.CANON_HARBOUR_SPOOL] })
   /** What was written by somebody, in the files that git gets. */
@@ -285,7 +285,8 @@ export async function openCore({ place: given, branch = null, home: homeGiven, s
       const out = await locked(lock, async () => {
         // One that Canon wrote for an earlier version is brought up to date.
         const ignores = readText(path.join(root, '.gitignore'))
-        if (ignores === null || ignores.startsWith('# Written by Canon') && !ignores.includes('!/words/')) writeWhole(path.join(root, '.gitignore'), ignores === null ? GITIGNORE : `${ignores.replace(/\n*$/, '\n')}!/words/\n`)
+        const lacks = ignores?.startsWith('# Written by Canon') ? [['!/words/'], ['!/verify/', '/verify/*/work/']].filter(rows => !ignores.includes(rows[0])).flat() : []
+        if (ignores === null || lacks.length) writeWhole(path.join(root, '.gitignore'), ignores === null ? GITIGNORE : `${ignores.replace(/\n*$/, '\n')}${lacks.join('\n')}\n`)
         finish(root)
         const v = await current(), changes = new Changes(root)
         if (history) { past.settle(); past.notice(v.d.pages) }

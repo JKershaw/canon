@@ -12,6 +12,7 @@ import { notesOf } from './folders.js'
 import { limitsOf } from './price.js'
 import { partIn } from './asks.js'
 import { perhaps } from './core.js'
+import { leftBy } from './verified.js'
 import { bare } from './change.js'
 
 const bad = (message, next) => new Refusal('bad_input', message, next)
@@ -19,7 +20,7 @@ const LETTERS = 'abcdefghijklmnopqrstuvwxyz'
 const rowsOf = text => String(text ?? '').split(/\r?\n/).filter(row => row.trim()).flatMap(row => { try { const one = JSON.parse(row); return isObject(one) ? [one] : [] } catch { return [] } })
 const over = state => !RUNNING.includes(state)
 
-export function calls(core, change, use, asks) {
+export function calls(core, change, use, asks, tests) {
   const { root, me, place, looking } = core, { write, built } = change
   const jobAt = (number, ...way) => path.join(asks.jobsRoot, 'builds', String(number), ...way)
 
@@ -34,7 +35,7 @@ export function calls(core, change, use, asks) {
 
   async function begin(input = {}) {
     const { kind, part = null, pages, lines, eyes, from, message, answer, proposal, about } = input
-    if (!['read', 'build', 'check', 'sort', 'say', 'take', 'light', 'explain', 'contradictions'].includes(kind)) throw bad(`There is no work of the kind ${kind}.`, 'Look at the list of kinds.')
+    if (!['read', 'build', 'check', 'sort', 'sentences', 'verify', 'say', 'take', 'light', 'explain', 'contradictions'].includes(kind)) throw bad(`There is no work of the kind ${kind}.`, 'Look at the list of kinds.')
     if (looking) {
       if (kind !== 'explain') core.writable('built or checked')
       return beginAway(input)
@@ -50,6 +51,8 @@ export function calls(core, change, use, asks) {
       }
       const all = own ? s.lines.get(own.name) : [], numbers = Array.isArray(lines) ? lines.map(one => isObject(one) ? one.number ?? one.line : one) : null
       let mine = numbers ? numbers.map(n => { const one = all.find(line => line.number === Number(n)); if (!one) throw new Refusal('not_found', `${own ? own.name === '*' ? 'The whole' : own.name : 'This'} has no line ${n}.`, 'Look at the lines as they are now.'); return one }) : kind === 'build' ? all : []
+      // Without a list, whoever turns lines gets those that nobody has turned in these words.
+      if (kind === 'sentences' && !numbers && own) { const todo = (await tests.verifying(own.name))?.todo ?? []; mine = all.filter(line => todo.some(one => one.page === line.page && one.line === line.text)) }
       if (kind === 'check' && own && eyes !== 'wish') {
         const taken = new Map()
         for (const job of w.raw.jobs) if (job.kind === 'check' && RUNNING.includes(job.state) && job.part === own.name && (job.eyes ?? 'lines') === (eyes ?? 'lines') && (job.proposal ?? null) === (proposal ?? null) && isFile(jobAt(job.number, 'lines.json'))) for (const one of job.trying ?? []) taken.set(one, job.number)
@@ -79,7 +82,9 @@ export function calls(core, change, use, asks) {
       if (kind === 'check' && own && own.name !== '*') job.build = adopted ?? s.builds.get(own.name)?.now?.number ?? null
       if (kind === 'check' && eyes !== 'wish') job.trying = mine.map(line => `${line.page}\n${line.text}`)
       change.putJob(w, job)
-      w.changes.json(path.join(folder, 'lines.json'), [...mine, ...mends].map(line => ({ number: line.number, page: line.page, line: line.text, seen: null, open: null })))
+      // What the tests saw of a line that isn't true by them alone, without the text of any test.
+      const heard = line => kind === 'check' && eyes !== 'wish' && own ? leftBy(w.raw).heard(own.name, job.build ?? null, line.page, line.text) : null
+      w.changes.json(path.join(folder, 'lines.json'), [...mine, ...mends].map(line => ({ number: line.number, page: line.page, line: line.text, seen: heard(line), open: null, ...(line.pack ? { saw: line.saw } : {}) })))
       const shelf = onShelf(d, w.own)
       for (const id of job.made_from ? Object.keys(job.made_from).filter(id => id.endsWith('.md')) : job.pages) { const text = d.pages.get(id)?.text ?? (isPack(id) ? shelf.get(id.slice(6, -3))?.text : null); if (text != null) w.changes.write(path.join(folder, 'pages', id), text) }
       for (const [file, text] of [['message.md', message], ['answer.md', answer]]) if (typeof text === 'string') w.changes.write(path.join(folder, file), text)
@@ -181,6 +186,7 @@ export function calls(core, change, use, asks) {
         // Who looks for what was missed, or tries a line again on which two disagree, was shown every answer that stood.
         const stood = (missed || now_?.conflicting) && now_ ? now_.list.filter(other => other.how.counts && !other.past && other.entry.check !== Number(number) && (!missed || other.entry === shown || !(Date.parse(other.entry.when) > Date.parse(one.started)))).map(other => other.entry.check) : []
         const knew = Array.isArray(row.knew) ? row.knew : stood.filter(n => n != null)
+        if (now_?.conflicting && now_.list.some(other => other.how.counts && !other.past && other.entry.by === 'tests')) one.knew_tests = [...new Set([...one.knew_tests ?? [], `${at.page}\n${at.line}`])]
         const entry = { page: at.page, line: at.line, answer: row.answer, saw: words(row.saw) ?? '', ...(name ? { picture: name } : {}), by: row.by ?? one.worker ?? null, when: row.when ?? now(), build: one.part === '*' || one.part == null ? null : one.kind === 'build' ? Number(number) : one.build ?? null, check: one.kind === 'build' ? null : Number(number), ...(knew.length ? { knew: [...new Set(knew)] } : {}), ...(others && (others.length || !row.with.length) ? { with: others } : {}), revision: about.revision, dirty: about.dirty }
         const program = keepProgram(w, row, now_, from, `${number}-${at.number}`)
         if (program) entry.again = program
@@ -272,9 +278,9 @@ export function calls(core, change, use, asks) {
           const list = all[part.name]
           if (!list) continue
           for (const line of w.s.lines.get(part.name)) {
-            const last = line.list.findLast(one => one.entry.check != null && !one.how.owner), what = names.get(`${part.name}\n${line.page}\n${line.text}`)
+            const last = line.list.findLast(one => (one.entry.check != null || one.entry.by === 'tests' && one.entry.answer === false) && !one.how.owner), what = names.get(`${part.name}\n${line.page}\n${line.text}`)
             if (!last || (last.entry.sorted != null && !what) || (last.entry.answer === true && !what)) continue
-            const entry = list.find(one => one.check === last.entry.check && one.line === last.entry.line && one.page === last.entry.page && one.when === last.entry.when)
+            const entry = list.find(one => (one.check ?? null) === (last.entry.check ?? null) && one.line === last.entry.line && one.page === last.entry.page && one.when === last.entry.when)
             if (!entry) continue
             if (sort !== undefined) entry.sorted = sort
             // A line that was tried and is true isn't built for.
@@ -284,6 +290,7 @@ export function calls(core, change, use, asks) {
         }
         w.save('answers', all)
       }
+      tests.sortedTests(w, given.tests, sort)
       for (const row of given.decided ?? []) {
         const place = named(row), part = place ? d.pages.get(place.page).part ?? d.parts[0].name : d.parts[0].name
         w.save('decided', { ...w.known.decided, [part]: [...w.known.decided[part] ?? [], { number: change.next(w, 'decide'), page: place?.page ?? null, line: place?.line ?? null, asked: words(row.asked) ?? '', decided: words(row.decided) ?? '', why: words(row.why), ...(row.undone ? { undone: row.undone } : {}), by: 'canon' }] })
@@ -380,8 +387,11 @@ export function calls(core, change, use, asks) {
     const v = await core.current(), job = asks.jobsOf(v).find(job => job.number === Number(number))
     if (!job) throw new Refusal('not_found', `There is no job ${number}.`, 'Look at the list of them.')
     const trial = proposal ?? job.proposal, about = job.changed ?? null
-    const known = ['build', 'check', 'light'].includes(job.kind) ? null : knownFor(v)
-    const { d, s, plan } = planned(v, { kind: job.kind, part: job.part, from: job.from ?? null, builds, eyes: job.eyes, proposal: trial, about, mends: job.kind === 'build' ? v.s.mendsOf(job.part).whole.filter(line => !about || about.some(one => one.page === line.page && one.line === line.text)) : [], known })
+    const known = ['build', 'check', 'light', 'sentences', 'verify'].includes(job.kind) ? null : knownFor(v)
+    const given = job.kind === 'sentences' ? readJson(jobAt(job.number, 'lines.json'), []) : null
+    const { d, s, plan } = planned(v, { kind: job.kind, part: job.part, from: job.from ?? null, builds, eyes: job.eyes, proposal: trial, about, given, mends: job.kind === 'build' ? v.s.mendsOf(job.part).whole.filter(line => !about || about.some(one => one.page === line.page && one.line === line.text)) : [], known })
+    // Whoever turns lines is given the words that the packs have now.
+    if (!looking && job.kind === 'sentences') await tests.givenOut(job.number, job.part)
     // A check says with what it was tried, and a build with what it was made, also where these stand in for what is in use.
     if (!looking && ['build', 'check'].includes(job.kind) && job.part != null) await write(async w => {
       const one = change.job(w, number), own = builds.find(n => s.jobOf.get(n)?.kind === 'build' && s.jobOf.get(n).part === job.part)
@@ -443,8 +453,8 @@ export function calls(core, change, use, asks) {
     out.from = from.number; out.others = was.others; out.parts = was.parts; out.packs = was.packs; out.also = was.also
     out.rows = was.rows.map(row => { const line = mends.own.find(line => line.text === row.is && line.page === row.page); return line ? { ...row, wrong: true, ...seen(line) } : row })
     for (const line of mends.own) if (!out.rows.some(row => row.is === line.text && row.page === line.page)) out.rows.push({ page: line.page, number: line.number, was: null, is: line.text, wrong: true, ...seen(line) })
-    for (const line of mends.whole) out.rows.push({ page: line.page, number: line.number, was: null, is: line.text, wrong: true, whole: true, of: '*', key: `*:${line.number}`, ...seen(line) })
-    const own = out.rows.filter(row => !row.whole).length, all = part.lines.length, kept = isFolder(jobAt(from.number, 'made')) || isFolder(core.at(d.folderOf(part.name)))
+    for (const line of mends.whole) out.rows.push({ page: line.page, number: line.number, was: null, is: line.text, wrong: true, ...(line.pack ? { pack: true } : { whole: true, of: '*', key: `*:${line.number}` }), ...seen(line) })
+    const own = out.rows.filter(row => !row.whole && !row.pack).length, all = part.lines.length, kept = isFolder(jobAt(from.number, 'made')) || isFolder(core.at(d.folderOf(part.name)))
     out.can = kept && !was.own?.length && !was.unknown && (out.rows.length > 0 || was.packs.length > 0)
     const n = `${own} of its ${all} lines ${own === 1 ? 'is' : 'are'}`, more = `${own} ${own === 1 ? 'line is' : 'lines are'} new, changed, gone or to mend, and that is more than a third of the ${all} that it has now`
     if (was.unknown) { out.why = 'it wasn\'t written down from which pages it was made'; out.adopt = true }
@@ -453,7 +463,7 @@ export function calls(core, change, use, asks) {
     else if (was.packs.length) out.why = `${was.packs.length === 1 ? 'the pack' : 'the packs'} ${listed(was.packs.map(one => one.name))} ${was.packs.some(one => one.how === 'gone') ? 'isn\'t wanted any more' : was.packs.some(one => one.how === 'new') ? 'came to its pages' : was.packs.length === 1 ? 'has changed' : 'have changed'}`
     else if (!out.rows.length) out.why = 'nothing on its pages has changed since it was built'
     else if (own > all / 3) out.why = more
-    else { out.way = 'change'; out.why = own ? `only ${n} new, changed, gone or to mend` : 'only lines of the whole are to mend' }
+    else { out.way = 'change'; out.why = own ? `only ${n} new, changed, gone or to mend` : mends.whole.every(line => line.pack) ? 'only what a pack asks for is to mend' : 'only lines of the whole are to mend' }
     // What a pack said before and says now is told to the builder like lines of a page.
     for (const pack of was.packs) for (const line of pack.rows) out.rows.push({ page: `packs/${pack.name}.md`, number: null, was: line.was, is: line.is })
     // Changed again and again, a part can drift away from what its pages say.
@@ -481,6 +491,7 @@ export function calls(core, change, use, asks) {
   }
 
   return {
+    verified: tests.verified, turned: tests.turned, trying: tests.trying, verifying: tests.verifying,
     begin, wrote, job, keep, tried, sorted, lit, said, round, places, goes, folder, whole, price, proposal, tickets, since, file, data,
     use: (numbers, { agreed = [] } = {}) => write(async w => {
       if (!Array.isArray(numbers)) throw bad('Which builds is a list of numbers.', 'Give one.')

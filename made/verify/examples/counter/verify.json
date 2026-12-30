@@ -1,0 +1,1 @@
+{ "pages": ["counter.md"], "packs": ["pack"], "project": { "tool": "count.mjs", "counts": ["apples", "pears"] } }

@@ -30,11 +30,13 @@ export function plans(ctx) {
   // ---- building
 
   /** Every line of the part that isn't true, with what was seen there, also where its words have changed since. */
-  function found(l, part, rows) {
-    const out = part.lines.filter(line => line.answer === false && !line.accepted).map(line => ({ page: line.page, number: line.number, text: line.text, saw: line.saw, by: looks.sawBy(part.name, line), matters: line.matters, firm: line.firm }))
+  function found(l, part, rows, tested = new Map()) {
+    // What the tests saw is told in plain sentences, never in the words of a test or of a sentence.
+    const seenBy = (line, saw) => line.by === 'tests' ? tested.get(`${line.page}\n${line.text ?? line.line}`) ?? 'A program tried it, and it isn\'t so.' : saw
+    const out = part.lines.filter(line => line.answer === false && !line.accepted).map(line => ({ page: line.page, number: line.number, text: line.text, saw: seenBy(line, line.saw), by: line.by === 'tests' ? 'a checker' : looks.sawBy(part.name, line), matters: line.matters, firm: line.firm }))
     for (const row of rows) if (row.by === 'the owner') { const line = part.lines.find(line => line.text === row.is && line.page === row.page); if (line && looks.sawBy(part.name, line) === 'a checker') row.by = 'a checker' }
-    for (const row of rows) if (row.was && row.is && row.was !== row.is && !out.some(one => one.text === row.is)) { const old = looks.answers(part.name).findLast(one => one.line === row.was && one.page === row.page); if (old?.answer === false && !old.accepted) out.push({ page: row.page, number: row.number, text: row.is, was: row.was, saw: old.saw, by: old.by === 'person' ? 'the owner' : old.by }) }
-    for (const row of rows) if (row.whole && !out.some(one => one.whole && one.text === row.is)) out.push({ page: row.page, number: row.number, text: row.is, saw: row.saw, by: row.by, whole: true })
+    for (const row of rows) if (row.was && row.is && row.was !== row.is && !out.some(one => one.text === row.is)) { const old = looks.answers(part.name).findLast(one => one.line === row.was && one.page === row.page); if (old?.answer === false && !old.accepted) out.push({ page: row.page, number: row.number, text: row.is, was: row.was, saw: old.by === 'tests' ? seenBy({ by: 'tests', page: row.page, text: row.is }) : old.saw, by: old.by === 'person' ? 'the owner' : old.by === 'tests' ? 'a checker' : old.by }) }
+    for (const row of rows) if (row.whole && !out.some(one => one.whole && one.text === row.is)) out.push({ page: row.page, number: row.number, text: row.is, saw: seenBy(l.part('*')?.lines.find(line => line.text === row.is && line.page === row.page) ?? {}, row.saw), by: row.by, whole: true })
     // What matters most comes first, then what is firm.
     return out.sort((a, b) => Boolean(b.matters) - Boolean(a.matters) || Boolean(b.firm) - Boolean(a.firm))
   }
@@ -49,8 +51,11 @@ export function plans(ctx) {
     // Whoever chose to have it made anew, on the list, has that until it is built.
     const anew = mem.get('anew', name)?.after, input = anew != null && !l.jobs.some(job => job.kind === 'build' && job.part === name && job.state === 'done' && job.number > anew) ? { ...given_, new: given_.new === true ? true : [...[given_.new ?? []].flat(), name] } : given_
     const part = l.part(name), way = await looks.way(l, name), old = goesOn(l, name, input)
-    const rows = way.rows.filter(row => !row.whole && row.was !== row.is && (row.is === null || !row.wrong || row.was)), seen = found(l, part, way.rows)
-    const change = has(input.new, name) ? false : has(input.change, name) ? way.from !== null && (way.can || (!way.rows.length && seen.length > 0)) : way.way === 'change'
+    const rows = way.rows.filter(row => !row.whole && row.was !== row.is && (row.is === null || !row.wrong || row.was)), noes = (await k.ask('verified', { part: name }).catch(() => []))?.find?.(one => one.part === name)?.noes ?? [], whole_ = l.cut ? (await k.ask('verified', { part: '*' }).catch(() => []))?.find?.(one => one.part === '*')?.noes ?? [] : [], seen = found(l, part, way.rows, new Map([...noes, ...whole_].filter(no => no.line).map(no => [`${no.page}\n${no.line}`, ctx.tests.plain(no)])))
+    // What a pack asks for and the pages say is mended like any other, until a run no longer says "no" to it.
+    const packs = await ctx.tests.packMends(name)
+    seen.push(...packs.map(one => ({ page: one.page, number: null, text: one.text, saw: one.saw, by: 'a checker', pack: true })))
+    const change = has(input.new, name) ? false : has(input.change, name) ? way.from !== null && (way.can || (!way.rows.length && seen.length > 0)) : way.way === 'change' || (packs.length > 0 && !way.rows.length && way.from !== null)
     const why = has(input.new, name) || (has(input.change, name) && change) ? 'you chose that' : way.why
     const given = change ? [...way.rows.filter(row => row.is !== null).map(row => ({ page: row.page, line: row.is })), ...seen.filter(one => !one.whole).map(one => ({ page: one.page, line: one.text }))].filter((one, i, all) => all.findIndex(other => other.page === one.page && other.line === one.line) === i) : null
     return { part: name, anew: !change, why, from: change ? way.from : null, rows, found: seen, given, all: part.lines.length, lines: change ? given.length : part.lines.length, goesOn: old && (old.from == null) === !change ? old.number : null, stood: old?.state ?? null, also: way.also ?? [], adopt: way.adopt }
@@ -63,10 +68,14 @@ export function plans(ctx) {
     return {
       message: ({ dollars, minutes, beside: now_ = beside }) => say.build({ name: l.name, part: one.part, page: part.page ?? l.first, first: l.first, meet: l.meet, cut: l.cut, beside: now_, others, dollars, minutes, change, start: String(notes ?? '').split(/\r?\n/).slice(0, 2).filter(row => row.trim()), goesOn: one.goesOn, stood: one.stood, advice }),
       before: folder => {
-        if (one.goesOn == null) return
+        // A pack's lines stand under those of the pages.
+        const asked = (one.found ?? []).filter(row => row.pack)
+        const add = () => { if (!asked.length) return; const lines = readJson(path.join(folder, 'lines.json'), []), top = Math.max(0, ...lines.map(line => line.number)); fs.writeFileSync(path.join(folder, 'lines.json'), json([...lines, ...asked.filter(row => !lines.some(line => line.page === row.page && line.line === row.text)).map((row, i) => ({ number: top + i + 1, page: row.page, line: row.text, saw: row.saw, seen: null, open: null }))])) }
+        if (one.goesOn == null) return add()
         const at = looks.file('builds', String(one.goesOn)); fs.rmSync(path.join(folder, 'made'), { recursive: true, force: true }); copyTree(path.join(at, 'made'), path.join(folder, 'made'))
         const old = readJson(path.join(at, 'lines.json'), []), lines = readJson(path.join(folder, 'lines.json'), [])
         if (Array.isArray(old)) fs.writeFileSync(path.join(folder, 'lines.json'), json(lines.map(line => { const was = old.find(one => one.page === line.page && one.line === line.line); return was ? { ...line, seen: line.seen ?? was.seen ?? null, open: line.open ?? was.open ?? null } : line })))
+        add()
       },
     }
   }

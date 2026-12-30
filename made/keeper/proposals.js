@@ -1,6 +1,6 @@
 // What could be: changes to the pages that somebody wants, line by line (canon/app/work/proposals.md).
 import { Refusal, flat, alike, now, isObject, words, short, listed } from './util.js'
-import { parse, write, lineWith, target } from './pages.js'
+import { parse, write, lineWith, target, packsIn, rowWords, inRow, headRow } from './pages.js'
 import { describe, parsed, isPack } from './describe.js'
 import path from 'node:path'
 
@@ -62,7 +62,9 @@ function read(d, given, index, before) {
   if (given.under !== undefined && !d.pages.has(given.under)) throw no(`names ${given.under} as the page that leads to it, and there is none.`)
   if (!there && !before.some(line => line.page === page) && given.was == null && given.line == null && !given.title && !words(given.text)) throw no('has no words.')
   if (given.text != null && typeof given.text !== 'string') throw no('has no words.')
-  const text = given.text === null ? null : given.text === undefined ? undefined : flat(given.text)
+  let text = given.text === null ? null : given.text === undefined ? undefined : flat(given.text)
+  const asRow = text !== rowWords(text)
+  text = rowWords(text)
   if (text === '') throw no('has no words.')
   if (text && parse(text.replace(/^([-*+]|\d+[.)]|#+|>)\s+/, '')).lines.length > 1) throw no('is more than one line.')
   if (text && (/^#{1,6}\s/.test(text) || /^([-*+]|\d+[.)])\s/.test(text))) throw no('begins with a sign of Markdown for a heading or a list. Write only its words.')
@@ -81,25 +83,36 @@ function read(d, given, index, before) {
     const line = byNumber(given.line)
     if (!line) throw no(`names line ${given.line} of ${page}, which isn't there.`)
     if (text === undefined) throw no('doesn\'t say what it would be.')
-    return finishOne({ ...out, text, was: line.text })
+    return finishOne({ ...out, text: text !== null && lineWith(there.is.lines, line.text)?.kind === 'row' ? inRow(text) : text, was: line.text })
   }
   if (given.was != null) {
     const was = flat(given.was), line = lineWith(there?.is.lines ?? [], was)
     if (!line) throw no(`has old words that aren't on ${page}: "${short(was, 60)}".`)
     if (text === undefined) throw no('doesn\'t say what it would be.')
-    return finishOne({ ...out, text: text !== null && line.more && line.words === was && text !== null ? text + line.text.slice(line.words.length) : text, was: line.text, ...(typeof given.after === 'string' ? { after: flat(given.after) } : {}) })
+    if (line.kind === 'row' && text !== null) text = inRow(text)
+    return finishOne({ ...out, text: text !== null && line.more && line.words === was ? text + line.text.slice(line.words.length) : text, was: line.text, ...(typeof given.after === 'string' ? { after: flat(given.after) } : {}) })
   }
   if (text == null) throw no('is to go, and doesn\'t say which one it is.')
   let after = null
   if (typeof given.after === 'number' && given.after > 0) { const line = byNumber(given.after); if (!line) throw no(`is to stand after line ${given.after} of ${page}, which isn't there.`); after = line.text }
   else if (typeof given.after === 'string' && given.after.trim()) {
     const wanted = flat(given.after), line = lineWith(there?.is.lines ?? [], wanted), head = there?.text.split(/\r\n|\n/).find(row => row.trim() === wanted && /^#{1,6}\s/.test(wanted))
+    const top = there?.text.split(/\r\n|\n/).find((row, i, rows) => row.trim() === wanted && headRow(rows, i))
     if (line) after = line.text
-    else if (head) after = wanted
+    else if (head || top) after = wanted
     else if (before.some(one => one.page === page && one.text === wanted)) after = wanted
     else throw no(`is to stand after "${short(wanted, 60)}", which isn't on ${page}.`)
   } else if (given.after === undefined && there?.lines.length && typeof given.line !== 'number') after = there.lines.at(-1).text
   else if (typeof given.line === 'number' && given.line > 1) after = lines.findLast(line => line.number < given.line)?.text ?? null
+  // A row that is to stand at the top of a page or under a heading goes into the table that is there.
+  const rows = there?.text.split(/\r\n|\n/) ?? []
+  if (asRow && !lineWith(there?.is.lines ?? [], after)) {
+    let at = after === null ? 0 : rows.findIndex(row => row.trim() === after)
+    while (at >= 0 && at < rows.length && !headRow(rows, at) && !(after !== null && at > rows.findIndex(row => row.trim() === after) && /^#{1,6}\s/.test(rows[at]))) at++
+    if (headRow(rows, at)) after = rows[at].trim()
+  }
+  const last = lineWith(there?.is.lines ?? [], after)
+  if (last?.kind === 'row' || rows.some((row, i) => row.trim() === after && headRow(rows, i))) text = inRow(text)
   if (lineWith(there?.is.lines ?? [], text)) throw no(`stands on ${page} already.`)
   return [{ ...out, text, was: null, after }]
   function finishOne(line) {
@@ -125,14 +138,21 @@ export function propose(d, list, input) {
       if (fresh.some(other => other.page === line.page && other.was !== null && other.was === line.was)) throw no('is about a line that another one of the list is about too.')
       if (line.text !== null && line.was !== line.text && fresh.some(other => other.page === line.page && other.text === line.text)) throw no('has the same words as another one of the list.')
       if (line.was === null && line.after && fresh.some(other => other.page === line.page && other.was === line.after && other.text === null)) line.after = before(d, line.page, line.after, fresh)
-      fresh.push(line)
+      fresh.push(Object.assign(line, { from: i }))
     }
   })
   for (const line of fresh) {
     // A change to the same line takes the place of the one that the proposal has.
     const at = lines.findIndex(old => old.page === line.page && (line.was !== null ? old.was === line.was : old.was == null && old.text === line.text))
-    if (at >= 0) { const { out, ...old } = lines[at]; lines[at] = { ...line, ...(line.for === undefined && old.for !== undefined ? { for: old.for } : both(old.for, line.for)), ...(line.chosen === undefined && old.chosen !== undefined ? { chosen: old.chosen } : {}) } } else lines.push(line)
+    if (at >= 0) { const { out, ...old } = lines[at]; lines[at] = { from: line.from, ...line, ...(line.for === undefined && old.for !== undefined ? { for: old.for } : both(old.for, line.for)), ...(line.chosen === undefined && old.chosen !== undefined ? { chosen: old.chosen } : {}) } } else lines.push(line)
   }
+  // Whatever can't be carried onto its page is named, so that a proposal counts only what it carries.
+  const { texts } = wouldBe(d, { lines }), stands = new Map()
+  const onPage = (page, text) => { if (!stands.has(page)) stands.set(page, parse(texts.get(page) ?? '').lines); return Boolean(lineWith(stands.get(page), text)) }
+  input.lines.forEach((given, i) => {
+    for (const line of fresh) if (line.from === i && line.text !== null && !packsIn(line.text) && !onPage(line.page, line.text)) throw new Refusal('bad_input', `Line ${i + 1} of the list can't be written onto ${line.page} as it is: "${short(line.text, 60)}".`, 'Say it in words that can stand there as one line.', { number: i + 1 })
+  })
+  for (const line of lines) delete line.from
   const touches = input.touches === undefined ? one?.touches ?? [] : touchesOf(d, input.touches)
   if (one) return { number, list: list.map(old => old !== one ? old : { ...one, lines, touches, ...(words(input.name) ? { name: input.name.trim() } : {}), ...(words(input.about) ? { about: input.about.trim() } : {}), ...(input.from !== undefined && !one.from ? { from: input.from } : {}) }) }
   const next = Math.max(0, ...list.map(one => one.number || 0)) + 1

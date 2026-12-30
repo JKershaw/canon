@@ -19,8 +19,9 @@ All of the rest of this page is firm, except for the wording.
 - an empty folder `made/` for the part. When the part is changed, what is in use is in it
 - a copy of each finished part that its pages lead to in `parts/NAME/`, without its tests and notes
 - `lines.json` with the lines of the part, and those of the whole that this part is to mend, `[{ number, page, line, seen, open }]`, the last two empty
+- For a check, a line that the tests tried and that isn't true by them alone has in `seen` what they saw, in plain sentences without the text of any test.
 
-**It gets none of these:** an earlier build of its own part when it is made anew, the tests, any answer that a program gave, and what other builders decided or wrote down.
+**It gets none of these:** an earlier build of its own part when it is made anew, the tests, the sentences that were made from its pages, anything that a checker's small program or a test says of a line that is true, and what other builders decided or wrote down.
 
 **The message** names the limits, and which other parts are being built at the same time, and only those. The others are there already, or come later, and what the pages say about how they meet is firm all the same.
 
@@ -67,7 +68,9 @@ All of the rest of this page is firm, except for the wording.
 
 Somebody who reads before anything is built, who [sorts](decide.md#who-makes-the-list), who takes in what somebody [said](say.md) or a pile of [tickets](tickets.md), or who explains, gets the pages, the answers, the notes and what was decided, and changes none of them.
 
+- Whoever [turns lines into sentences](verifying.md#turning-the-lines) gets the pages, `lines.json` as a builder does, and `words.json`, what the packs know. Their form is `{ lines: [{ page, line, sentences: [TEXT], why }], places: { NAME: [STEP] } }`, with `why` for a line that has no sentence, or whose sentences say only a part of it, and `places` only if the pack knows places. It is told that no builder will see it, and what the pack says about places.
 - In the folder these are `canon/`, `answers.json`, `decided.json` and `said.json` as in [the files](../keeper/files.md#in-canon), `notes/PART.md`, and `seen/` with the pictures that they name.
+- `words.json` is what `verify.mjs words` prints for the packs of these tests. Work writes it into the folder that `k.folder` gave.
 - Whoever is asked for a form writes it into `tries/result.json`, and the message says so. That comes back from every kind of worker.
 - The app also takes `result.json` in the worker's folder, and, if neither is there or can be read, a JSON object in the answer, fenced or not, in that order.
 

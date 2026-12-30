@@ -5,7 +5,7 @@ import os from 'node:os'
 import crypto from 'node:crypto'
 import { Refusal, hash, now, isObject, flat, words, listed, money, capital, inside, scrubbed } from './util.js'
 import { isFolder, readText, writeWhole, filesIn } from './store.js'
-import { relink, unlink, namePack, target, lineWith, beside, write as writeLines } from './pages.js'
+import { relink, unlink, namePack, target, lineWith, beside, write as writeLines, rowWords } from './pages.js'
 import { describe, parsed, packId, isPack } from './describe.js'
 import { onShelf, withAll, findPack } from './packs.js'
 import { propose, unpropose, between, OPEN } from './proposals.js'
@@ -354,6 +354,8 @@ export function dos(core, change, use, asks) {
   function applied(w, changes) {
     const texts = new Map(), get = id => texts.has(id) ? texts.get(id) : w.d.pages.get(id)?.text ?? null
     let already = 0
+    // A row of a table may come as it stands in the file.
+    const strip = one => rowWords(flat(String(one).replace(/^\s*([-*+]|\d+[.)])\s+/, '')))
     for (const one of changes) {
       if (!isObject(one)) throw bad('One of the changes isn\'t { page, old, new }.', 'Look at the answer again.')
       const id = pageName(one.page), text = get(id), old = one.old ?? null, next = one.new ?? null
@@ -361,14 +363,14 @@ export function dos(core, change, use, asks) {
       if (old === null) {
         if (next === null) continue
         if (text === null) { texts.set(id, /\n$/.test(next) ? next : next + '\n'); continue }
-        if (text === next || lineWith(parsed(text).lines, flat(next.replace(/^\s*([-*+]|\d+[.)])\s+/, ''))) || text.includes(next.trim())) { already++; continue }
-        texts.set(id, writeLines(text, [{ was: null, text: flat(next.replace(/^\s*([-*+]|\d+[.)])\s+/, '')), after: parsed(text).lines.at(-1)?.text ?? null }]).text)
+        if (text === next || lineWith(parsed(text).lines, strip(next)) || text.includes(next.trim())) { already++; continue }
+        texts.set(id, writeLines(text, [{ was: null, text: strip(next), after: parsed(text).lines.at(-1)?.text ?? null }]).text)
         continue
       }
       if (text === null) { if (next === null) { already++; continue } throw gone() }
       if (text === old) { texts.set(id, next); continue }
       if (next !== null && (text === next)) { already++; continue }
-      const strip = one => flat(String(one).replace(/^\s*([-*+]|\d+[.)])\s+/, '')), lines = parsed(text).lines, was = lineWith(lines, strip(old))
+      const lines = parsed(text).lines, was = lineWith(lines, strip(old))
       // A line that comes after another one is given as that one with the new one below it.
       const below = next === null || /\n/.test(old.trim()) ? [] : next.trim().split(/\r?\n/).map(strip).filter(Boolean)
       if (below.length > 1) {
