@@ -39,6 +39,8 @@ function build(k) {
     opened(page) {
       const at = here(); if (at?.name !== 'picture') return true
       if (at.query.get('bench')) return false
+      const twice = which(at) === 'now' && shown.docked?.find(d => d.page === page)
+      if (twice) { import('./dockedview.js').then(m => go(m.wayOfDocked(twice.part))); return true }
       if (shown.project.pages.length < 2) return false
       const w = which(at), at1 = w === 'wrong' ? [...shown.lines.values()].filter(l => l.page === page && wrong(l)).sort((a, b) => byMatter(a, b) || a.number - b.number)[0]?.number : w === 'could' ? shown.changes.find(c => c.page === page)?.line : null
       go(wayTo('words', page + (at1 ? ':' + at1 : '')))
@@ -88,6 +90,7 @@ const linesOf = (k, s) => (s.lines ?? []).map(l => k.lines.get(`${l.page}:${l.li
 function sentence(k, s, i, open, toggle) {
   const lines = linesOf(k, s), long = lines.length > 30
   return h('div.sentence', { key: 'sentence' + i }, lines.length ? h('button.say', { 'aria-expanded': String(open), onclick: toggle }, s.text) : h('p.say', s.text),
+    s.to?.show === 'docked' ? h('button', { onclick: () => import('./work.js').then(m => m.follow(s.to, k)) }, s.button ?? (s.to.view === 'you' ? 'Look at them' : `Open ${k.twice(k.docked?.find(d => d.part === s.to.part) ?? { part: s.to.part })}`)) : null,
     open ? h('ul.plain.lines', lines.slice(0, 30).map(l => row(k, l)), long ? h('li.quiet', `and ${lines.length - 30} more. All of them are in `, h('button.link', { onclick: () => go('/stands') }, 'how it stands'), '.') : null) : null)
 }
 
@@ -95,7 +98,7 @@ async function around(k, at) {
   const page = pageHere(k, at), part = page === k.first ? undefined : { page }, w = which(at), open = at.query.get('open')
   const [sentences, status] = await Promise.all([maybe('standing', part, null), part ? maybe('status', part, k.status) : k.status])
   let all = sentences ?? status.sentences ?? []
-  const next = copy ? null : status.next, own = all.filter(s => s.kind !== 'help')
+  const next = copy ? status.next?.to?.show === 'docked' ? status.next : null : status.next, own = all.filter(s => s.kind !== 'help')
   const toggle = i => () => { tour = null; const on = open !== String(i); show(on ? own[i].lines ?? [] : null); rename(wayTo('picture', place(here()), { ...Object.fromEntries(here().query), open: on ? i : null })); draw() }
   const listed = f => own.map((s, i) => f(s) ? sentence(k, s, i, open === String(i), toggle(i)) : null)
   const c = could(k, page)

@@ -12,6 +12,7 @@ import { asks as asksOf } from './asks.js'
 import { dos as dosOf } from './dos.js'
 import { calls as callsOf } from './calls.js'
 import { testsOf } from './verified.js'
+import { dockedWith } from './docked.js'
 
 const ALWAYS = ['standing', 'status', 'review', 'compare', 'projects']
 /** Whose answers a changed file can change. */
@@ -21,12 +22,14 @@ const TELLS = [
   [/^\.canon\/decide\.json/, ['decide', 'project']], [/^\.canon\/decided\.json/, ['decide', 'project']], [/^\.canon\/rounds\.json/, ['rounds']], [/^\.canon\/light\//, ['bench', 'project']],
   [/^\.canon\/proposals\.json/, ['proposed', 'tickets']], [/^\.canon\/tickets\.json/, ['tickets', 'decide']], [/^\.canon\/said\.json/, ['said', 'decide']], [/^\.canon\/ideas\.json/, ['ideas']],
   [/^\.canon\/verify\//, ['verified', 'status', 'project', 'matters', 'decide']],
+  [/^canon\/docking\//, ['docked', 'project', 'standing', 'status', 'projects']],
   [/^\.canon\/builds\//, ['jobs', 'job', 'costs', 'project', 'packs', 'proposed', 'decide', 'explained', 'changes']],
 ]
 
 export async function keeper(options = {}) {
   const core = await openCore(isObject(options) ? options : { place: options })
-  const change = changing(core), use = using(core, change), asks = asksOf(core), dos = dosOf(core, change, use, asks), tests = testsOf(core, change), calls = callsOf(core, change, use, asks, tests)
+  const change = changing(core), use = using(core, change), asks = asksOf(core), dos = dosOf(core, change, use, asks), tests = testsOf(core, change), calls = callsOf(core, change, use, asks, tests), docked = dockedWith(core, change)
+  asks.table.docked = docked.table.docked; dos.table.settle = docked.table.settle
   asks.table.verified = tests.answer
   // What was cut off in the middle is cleared up before anything is read.
   if (!core.looking) await core.read()
@@ -141,7 +144,7 @@ export async function keeper(options = {}) {
     },
     place: core.place, looking: core.looking,
   }
-  for (const [name, f] of Object.entries(calls)) k[name] = (...all) => guarded(() => f(...all))
+  for (const [name, f] of Object.entries({ ...calls, ...docked.calls })) k[name] = (...all) => guarded(() => f(...all))
   return k
 }
 

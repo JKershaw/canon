@@ -19,6 +19,7 @@ const PLACES = { projects: '/open', changes: '/changes', decide: '/decide', jobs
 export async function follow(to, k) {
   if (!to) return
   if (typeof to.go === 'string') return go(k && !to.go.includes(':') && k.inside.has(to.go) ? wayTo('picture', to.go) : wayTo('words', to.go))
+  if (to.show === 'docked') { const { wayOfDocked } = await import('./dockedview.js'); return go(wayOfDocked(to.part, { view: to.view })) }
   if (to.show) return to.show === 'proposed' && k?.open.length ? go(wayTo('picture', '', { side: 'could' })) : go(PLACES[to.show] ?? '/stands')
   if (to.open) return openPart(k, to.open)
   if (to.offer) return offer(to.offer)

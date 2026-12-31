@@ -15,6 +15,7 @@ import { OPEN, wouldBe, numbered, partsOf, around, fromOf } from './proposals.js
 import { foundClaude } from './person.js'
 import { packId, parsed, describe } from './describe.js'
 import { CANON, repository } from './remote.js'
+import { hasDocked } from './docked.js'
 
 export const pageIn = (d, given) => {
   const id = typeof given === 'string' ? path.posix.normalize(given.replace(/^canon\//, '')) : null
@@ -47,6 +48,8 @@ export function asks(core) {
   const nameOf = (d, part) => part === '*' ? d.name : part
   function why(part, d, s) {
     const since = part.since, n = since?.rows.length ?? 0, mends = (part.mends?.own.length ?? 0) + (part.mends?.whole.length ?? 0)
+    if (part.name === '*' && s.parts.length > 1 && s.parts.every(one => one.name === '*' || !one.build && hasDocked(d.raw, one.name))) return 'What exists twice is not built here, and nothing about it is due.'
+    if (part.name !== '*' && !part.build && hasDocked(d.raw, part.name)) return 'It exists twice, the one in use and one made from its pages, and nothing of it was built here. Nothing about it is due.'
     if (part.own?.choose) return 'There is software in more than one folder, and it isn\'t known which is meant.'
     if (part.own && !part.build && part.lines.every(line => !line.list.length)) return 'It is there already, and nobody has tried it yet.'
     if (part.state === 'never_built') return part.name === '*' ? 'Nothing of it is built yet.' : 'It was never built.'
@@ -88,6 +91,7 @@ export function asks(core) {
         name: part.name, page: part.page, state: part.state, why: [why(part, d, s), rests.of(part.name)].filter(Boolean).join(' '), lines: first(part.lines).map(line => { const waits = rests.at(line); return { ...lineRow(line), ...(waits ? { waits } : {}) } }), true: part.true, not_true: part.not_true, cannot_tell: part.cannot_tell, accepted: part.accepted, conflicting: part.conflicting, stale: part.stale, carried: part.carried,
         cost: told.length ? cents(told.reduce((sum, job) => sum + job.cost, 0)) : null, built: part.build?.ended ?? null, back: before ? before.ended ?? before.was_in_use : null, gone: part.gone ?? [], due: first(part.due).map(line => line.number), uses: part.uses,
       }
+      if (part.name !== '*' && hasDocked(d.raw, part.name)) out.docked = true
       if (part.name !== '*') Object.assign(out, { again: inARow(s, part.build), replaced: part.replaced, number: part.build?.number ?? null })
       if (part.tests) out.tests = part.tests
       out.own = part.own?.at ? { at: part.own.at, files: part.own.files } : part.own ? { at: null, files: [], choose: part.own.choose } : null

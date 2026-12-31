@@ -326,7 +326,7 @@ view('words', {
     const ups = k.up(page)
     const text = h('div.text', { key: 'text', 'data-scroll': true, class: plainly ? 'plainly' : '' }, h('article.column', { key: page },
       p && ups.length ? h('nav.where', { key: 'where', 'aria-label': 'Where this page is' }, ups.map((id, i) => [i ? h('span.faint', ' › ') : null, h('button.link', { onclick: () => go(wayTo('words', id)) }, k.title(id))])) : null,
-      h('h1', { key: 'title' }, p?.title ?? coming.find(c => c.change.title)?.change.title ?? names.get(page) ?? 'A new page', p?.new ? h('span.new', 'New') : null), wide() ? null : h('div.under', { key: 'under' }, about, !plainly && extra.length ? h('div.row', extra) : null), draft,
+      h('h1', { key: 'title' }, p?.title ?? coming.find(c => c.change.title)?.change.title ?? names.get(page) ?? 'A new page', p?.new ? h('span.new', 'New') : null), k.docked?.some(d => d.page === page) ? h('div.row', { key: 'docked' }, h('button', { onclick: () => import('./dockedview.js').then(m => go(m.wayOfDocked(k.docked.find(d => d.page === page).part))) }, 'Today’s and the new one')) : null, wide() ? null : h('div.under', { key: 'under' }, about, !plainly && extra.length ? h('div.row', extra) : null), draft,
       !plainly && (p?.new || p?.lines?.some(l => l.new)) ? newRow(k, { at: { page, line } }) : null,
       plainly ? editor(k, page) : h('div.body', { key: 'body' }, pageBody(k, page)),
       plainly || !p ? null : h('footer.end', { key: 'end' }, k.looking ? null : [buildRow(k, page, { words: true }), h('div.pair', clear(), h('p.quiet', 'Several AIs say what they would make of this page. Where they differ, the words are loose.'))], k.looking ? h('div.row', clear()) : null,

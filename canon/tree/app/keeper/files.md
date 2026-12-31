@@ -6,6 +6,7 @@ What lies in a folder that the app looks after, and in what form. All of this is
 | --- | --- |
 | `canon/` | The description, as [Pages](../../mechanics/pages.md) says. Packs are in `canon/packs/` |
 | `canon/canon.json` | [The few things](#canonjson) that can't be read from the pages. It may be missing |
+| `canon/docking/PART/` | What is known about [a part that exists twice](docked.md) |
 | `made/` | What was built and is in use, unless `canon.json` names another folder |
 | `data/` | [What the software has saved](#what-the-software-saves), unless `canon.json` names another folder |
 | `.canon/` | [What the app remembers](#in-canon) |
@@ -36,7 +37,7 @@ Each of these is optional. When the app writes into the file, it changes only wh
 - `tickets`: where the project's list of wishes is, as [Tickets](../work/tickets.md#where-the-list-is) says
 - `limits`: `{ dollars, minutes, at_once }`, as [Money](../work/money.md#limits) says. The first two are for one part, however many goes a check of it takes
 
-`canon.json` can come from somebody else, and its `workers`, `start`, `tests`, `tickets` and `verify` can hold a command. So before the app runs a command from there for the first time, it shows it and asks, and remembers the answer outside this folder. For any other command it asks again.
+`canon.json` can come from somebody else, and its `workers`, `start`, `tests`, `tickets` and `verify` can hold a command. So before the app runs a command from there for the first time, it shows it and asks, and remembers the answer outside this folder. For any other command it asks again. The same goes for the command in the `docked.json` of a [docked part](docked.md).
 
 The same holds for the programs in `again/` that weren't left behind by a checker on this computer. Before the first of them runs, the app says how many there are and asks once, and it asks again when one is another one than before.
 
@@ -75,7 +76,7 @@ It lies in `~/.canon-app/`, or where `CANON_HOME` says, and only that person can
 | [`answers.json`](#answers) | Every answer to a line | yes |
 | [`matters.json`](#what-matters-stocks-and-ideas) | What matters most | yes |
 | [`stocks.json`](#what-matters-stocks-and-ideas) | Every time that somebody took stock, and the first sentence of how it stands. `stocks/NUMBER.json` beside it holds the [snapshot](snapshot.md) of that moment | yes |
-| `words/` | Every page that a build in use was made from, once, under the SHA-256 of its bytes. One that no kept build was made from is deleted | yes |
+| `words/` | Every page that a build in use was made from, once, under the SHA-256 of its bytes. One that no kept build was made from is deleted here. `history/` keeps it all the same | yes |
 | [`again/`](#answers) | The small programs that try a line | yes |
 | `verify/PART/`, and `verify/_whole/` for `*` | The [tests from the pages](../work/verifying.md): `turned.json`, `places.json`, `faults.json`, `runs.json`, and `said.json` with what `verified` answers | yes |
 | `verify/PART/work/` | What [Verify](../verify.md) wrote the last time, all of it | no |

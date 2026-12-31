@@ -1,6 +1,6 @@
 # A copy to show
 
-`canon share FOLDER` writes the project into a folder of plain files, for looking at in a browser. It is the same window, with the picture, the pages, the answers, the [light](../workbench.md) with its pictures, the changes, the notes, the cost and the last explanation.
+`canon share FOLDER` writes the project into a folder of plain files, for looking at in a browser. It is the same window, with the picture, the pages, the answers, the [light](../workbench.md) with its pictures, the [docked parts](docked.md), the changes, the notes, the cost and the last explanation.
 
 All of this is firm, except for the wording.
 
@@ -17,7 +17,8 @@ All of this is firm, except for the wording.
 
 - Any web host can serve it, however simple and at whatever address, without a program running there. Opened as a file it can't work, because browsers don't load modules that way, and it says so in one sentence.
 - It holds the window with everything that belongs to it, the pictures in `light/`, those in `seen/` that belong to a line that isn't true, or that nobody could tell, or to something that is still to decide, and `project.json`.
-- `project.json` is `{ day, ask }`, where `ask` holds the answers of [Asking and doing](../service.md) under their names. Under `bench`, `job` and `versions` there is one for each page or number, and `standing` and `status` are each `{ project, pages }`: the answer for the project itself, and an object with one answer under the `id` of each page. `compare` starts from the side that `share` was given, and ends at the project as it is. A window that finds this file beside itself takes its answers from there.
+- `project.json` is `{ day, ask }`, where `ask` holds the answers of [Asking and doing](../service.md) under their names. Under `bench`, `job`, `versions` and `docked` there is one for each page, number or part, and `standing` and `status` are each `{ project, pages }`: the answer for the project itself, and an object with one answer under the `id` of each page. `compare` starts from the side that `share` was given, and ends at the project as it is. A window that finds this file beside itself takes its answers from there.
+- `canon share FILE.html` writes only a docked part, [into one file](docked.md#in-a-copy).
 - Running the command again renews it. It replaces only what it wrote there itself. If something else is in the way, it says what, and asks first.
 
 ## What it leaves out

@@ -1,0 +1,84 @@
+{
+  "number": 394,
+  "kind": "build",
+  "part": "work",
+  "pages": [
+    "app/work.md",
+    "app/work/say.md",
+    "app/work/tickets.md",
+    "app/work/proposals.md",
+    "app/work/making.md",
+    "app/work/verifying.md",
+    "app/work/decide.md",
+    "app/work/money.md",
+    "app/work/workers.md",
+    "app/work/harbour.md",
+    "app/work/running.md"
+  ],
+  "lines": 450,
+  "again": 324,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-31T17:32:06.103Z",
+  "ended": "2026-12-31T17:41:56.768Z",
+  "state": "failed",
+  "why": "What was made doesn't start: `node app.js PLACE   (example: node app.js ~/projects/hello; prints the address with the secret word after #)` ended with 2: /bin/sh: -c: line 0: syntax error near unexpected token `(' /bin/sh: -c: line 0: `node app.js PLACE   (example: node app.js ~/projects/hello; prints the address with the secret word after #)' It is kept and wasn't put in use. It can be all the same: `canon use work 394`. work: the builder couldn't try 425 lines: \"What goes in, and what comes out:\" (Not made, or only in part: see NOTES.md); \"[Say it](work/say.md): what somebody noticed or wants, in their own words.\" (Not made, or only in part: see NOTES.md); \"[Tickets](work/tickets.md): a pile of wishes from a list that is kept elsewhere.\" (Not made, or only in part: see NOTES.md); \"[What could be](work/proposals.md): the lines that all of that would become, before anybody agrees.\" (Not made, or only in part: see NOTES.md); \"[Making it](work/making.md): built, tried and mended, in one go.\" (Not made, or only in part: see NOTES.md), and 420 more.",
+  "cost": 1.79,
+  "dollars": 4.87,
+  "minutes": 119.99,
+  "in_use": false,
+  "made_from": {
+    "app/work.md": "3735732e529faa6e2ad1f6fc3e3176fec38493c36db6e7be73bdb9f4bf78404e",
+    "app/work/say.md": "fc32f8baeb88c1d06253e79e75619fe568f3de085bf2037bd5cb4c7f2b0d683d",
+    "app/work/tickets.md": "53639f2113d33f5583758132fa396112a1981acbd224b337ef447aa56ff0a02e",
+    "app/work/proposals.md": "e108a173adc803c8c35640e7b7006fac7e17f4c1322744c5700e6de639e57959",
+    "app/work/making.md": "fd12648cf01e41ae9beb0a3122bcab87b56cb018bd989b9b0b2ef2323cf9c5ac",
+    "app/work/verifying.md": "b842a487d0ea1df5d77b829ea09b3ff04e03ee0da88fa64b7c7274dce4338c48",
+    "app/work/decide.md": "1f57b493bacd5fd493a808bce21032f37ff402021bf292ae5a6bc8bcbb99c4af",
+    "app/work/money.md": "10e89d291e40120b3f2af1f25513e4f7852b61ce094bce22cd4b62b3fef3cf8d",
+    "app/work/workers.md": "7880b497b6836174653ee9fb73ed1e75f9fb3dac2cf6ff554634d92a3563be8d",
+    "app/work/harbour.md": "c5581a40bbd25efdb44dfd6fd55a685cdf5de95b2c01835e18a9e4a05fb908ab",
+    "app/work/running.md": "40146c7f35096a07fda5460ea9024f10cf4aa10b3c8429910ba35cf18d97d649",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "e15dac465f7f327ff6393a0190598abd64c24a0c456e642f541457fc2f00d99a",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/verify": "39dc4b6d21ecdbe22c2ed9269b732ee03691c0ebc5d0e576d7295cbfe2cf05f2",
+    "parts/keeper": "8f502dc6964285fd758dea0b8e2db9dbd11813ff0b440ac8aae6701d8e63d97c",
+    "parts/window": "bf1d9c86f7bb8a9f5efb4abe09967dd44518cef8f82d247e25798a9fb82bfc3f",
+    "parts/command": "ddaa74a1697603177ec977a6bce501e9be9b716fa7c3aa2f9c27d23b1b1de208"
+  },
+  "harbour": {
+    "job": "ce62d9cc-fa0a-4f7b-8f93-cec1d024562b",
+    "dispatch_id": "ef6c785d-46a3-460b-8ebd-120c95ea9202",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "8d4a5a19e84245c46011905965ef13b765fb44c3e02068f7c2252613edb3ee24",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ]
+}

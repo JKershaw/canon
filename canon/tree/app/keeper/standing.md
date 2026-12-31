@@ -20,6 +20,14 @@ A project opens with at most five, in this order. If a line that [matters most](
 - The first one is written by whoever [sorts](../work/decide.md#who-makes-the-list) after a check, who also says which lines it rests on, is kept with its day, and costs nothing extra. Until there is one, it is the opening paragraph of the first page, and says that nobody has tried it yet if that is so.
 - The app puts together the other four from what it knows, without asking an AI.
 
+## For a docked part
+
+For a project with a [docked part](docked.md) that was never built here, the sentences speak of that:
+
+- The first one doesn't say that nobody has tried it. In place of what nobody knows yet stands: "Bookings exists twice, the one in use and one made from these pages. They differ in 12 things." If something came out different that nobody has explained, it stands there as what is wrong.
+- The last one is "2 questions about Bookings wait for you.", with the button **Look at them**, or without any, "See how the two differ.", with **Open Bookings**. Both have `{ show: "docked", part }` as `to`, the first with `view: "you"`.
+- The same words stand for the project in the [log](../window/log.md) and in `canon status`.
+
 ## What matters most
 
 Not every line counts the same. One that isn't true about losing work can weigh more than a hundred true ones about a menu.

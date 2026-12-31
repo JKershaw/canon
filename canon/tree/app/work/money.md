@@ -31,10 +31,10 @@ When one amount has to do for several pieces of work:
 - **Nobody is sent to work with too little to begin.** A build gets at least a dollar, or ten cents for each of its lines if that is more. A check gets at least 60 cents, or five cents for each line if that is more, and 40 for the sort after it. A sort, a read or a say gets at least 40, because getting to know a part costs about 40 cents before the first line is tried. When the same work was done before, the least is what its cheapest finished run cost.
 - If the amount isn't enough for everybody's least, fewer are started, in the order of the parts. The app says before it asks which ones wait, and what amount would be enough for all.
 - Each gets twice what the same work cost last time. One that was never done gets a share by the number of its lines, and never less than the least. If there is more, all of them get more, up to their limits.
-- Before a build, enough is set aside to try and sort what it makes: what that cost last time and a quarter more. If there was no last time, it is five cents for each line and fifty cents for sorting, and never more than a third of the limit.
+- Before a build, enough is set aside to try and sort what it makes: what that cost last time and a quarter more. If there was no last time, it is five cents for each line and 40 for sorting, and never more than a third of the limit.
 - What one doesn't use goes to those that come after it.
 - **What is left over at the end of a check goes to the lines that nobody could tell only because the money or the time had run out.** They are tried in another go, and in one more, until none is left or the amount is used up. The app says how many it still couldn't get to.
-- **What one uses beyond its share is taken from those that come after it**, before they start. So the whole never goes over the amount that was agreed to by more than the last worker's last step.
+- **What one uses beyond its share is taken from those that come after it**, before they start. So the whole only goes over the amount that was agreed to by what those still at work use beyond their own shares before they are stopped. The app says that where it says "at most".
 - A piece that would get less than its least is left out and named, with what would be enough.
 - Whoever [looks in another way](../../process/checking.md) does a check of their own with a limit of its own, and what is offered adds them up.
 - What is shown for the single steps never adds up to more than the whole.
@@ -45,8 +45,8 @@ When one amount has to do for several pieces of work:
 - When somebody's money was used up, the app says that, with the amount: "The 13 cents for it were used up."
 - What a job in [Harbour](harbour.md) cost is what its receipt says, whatever the worker says itself. If the two are more than a tenth apart, the work shows both.
 - A receipt can come after the work was taken in, and then the cost is written down afterwards, also for work that failed, was stopped or came too late.
-- When nobody tells what something cost, the app says "not known" and never guesses, and the whole limit counts as spent.
-- A sum in which something isn't known says so, with how many: "About $116, without 3 that nobody knows."
+- When nobody tells what something cost, the app says "not known" and never guesses. For what may still be spent, its whole limit counts, and the app says so there.
+- A sum in which something isn't known says so, with how many: "About $116, without 3 that nobody knows." Such a sum tells what is known to be spent, and is never what a budget is measured by.
 - Work that broke off is never the first thing that somebody hears about a project. It stands with the work, with what to do.
 - **What it cost** lists every piece of work, the newest first, with its kind, its part, how many lines, how many of these had been tried before, how long and how much. Above them stand the sums: for building, for trying, for everything else, and for what was thrown away, because it failed or wasn't put in use.
 
@@ -54,5 +54,5 @@ When one amount has to do for several pieces of work:
 
 - `canon budget DOLLARS` says what may still be spent on this project. From then on everything that is started counts, and needs no other yes.
 - What is left of it is also the most that anything started may cost: its limits are made smaller to fit. It is refused only if less is left than its [least](#sharing-it-out), and then the app says how much is missing.
-- Without a terminal it can only be made smaller than what is left of it. A first or larger one needs `--yes`, so that an AI doesn't renew its own by accident. That stops nobody who does it on purpose. So the window shows every budget, when it was set and whether from a terminal, and can change or end it.
+- Without a terminal it can only be made smaller than what is left of it. A first or larger one needs `--yes`, so that an AI doesn't renew its own by accident. That stops nobody who does it on purpose. In the window it is the same: whoever sets a first or larger one there is asked once more, with the amount. It shows every budget, when it was set and whether from a terminal, and can end it.
 - A person decides about money. An AI asks for one amount, sets it, and works within it.

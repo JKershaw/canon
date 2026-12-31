@@ -6,6 +6,7 @@ All of this is firm.
 
 ## Building
 
+- A [docked part](docked.md) that was never built here isn't due for building, trying or anything else, and never the reason for a next step such as "Nothing is built yet". What is known about it stands in its files, and whoever leads its rounds has it built.
 - A part with [software that was there already](own.md) has to be tried and not built.
 - Any other part has to be built when it never was, or when one of its pages has changed since, or a pack that it was made with.
 - A pack that was only taken from the shelf and stands on no page yet is an exception: when a new version of the app brings another one, the app says so and leaves the part as it is.

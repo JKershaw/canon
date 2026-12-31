@@ -22,6 +22,8 @@ How to write a description and improve it.
 ## Opens into
 
 - [Existing software](process/existing.md): start from software you already have, instead of from an idea.
+- [Docking](process/docking.md): describe software in use until it can be built again from the words, and know that it is so.
+- [Leading a round](process/leading.md): what to tell an AI that brings something to its end by itself.
 - [Unfinished software](process/unfinished.md): start again from a project that is messy or half done.
 - [Checking](process/checking.md): know when it is done.
 - [Faults](process/faults.md): find out what to change when something is wrong.

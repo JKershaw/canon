@@ -1,5 +1,20 @@
 # Changes
 
+## 2.4.0
+
+For software that is in use and is being described until it can be built anew from the words:
+
+- What is known about such a part stands in one place, in files that people, agents and Canon read: where the two differ and why, what both answered, how each generation went, and what the owner is asked.
+- The window shows it to somebody who has never read code, on a phone too: an overview, the differences side by side, the questions with what each choice would mean, how anybody knows, and the history. What the owner answers is kept with the project.
+- `canon dock` asks both the same again, with the project's own script, for nothing, and says what nobody has explained yet. `canon docked` says all of it in the terminal.
+- `canon share` takes it along, and `canon share FILE.html` writes it into one file that opens by itself, without the internet.
+- The guide has the whole way of doing this, and what to tell whoever leads it: `canon guide process/docking`.
+
+And `canon order`:
+
+- It never ends without saying why, as long as something that was ordered isn't built.
+- Every question that comes up while it runs is asked, also a proposal of the round's own. With `yes` such a proposal is agreed to, and the round goes on.
+
 ## 2.3.1
 
 What a first real `canon order` showed:

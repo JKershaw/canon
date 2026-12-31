@@ -35,11 +35,12 @@ Each of these steps can also be asked for alone: only reading, only building, on
 
 Somebody only reads all the pages. It costs little and finds most of the gaps.
 
-- They list what contradicts itself, what a builder would have to guess, what can't work, and whether it is too large for one builder.
+- They list what contradicts itself, what a builder would have to guess, what can't work, and, if it isn't cut into parts yet, whether it is too large for one builder.
 - They name the lines that [matter most](../keeper/standing.md#what-matters-most) and propose how much care the project needs.
 - The round stops only for what is [the owner's](decide.md) and can't be changed afterwards without losing something. It keeps what is left of its money, and when the last of these is answered, the next step is to go on with it, without agreeing again.
 - Everything else that they found becomes one [proposal](proposals.md), which waits, and goes to the builder as the reader's advice.
-- If the thing is too large for one builder, the round stops with a proposal: the parts, their pages, and the page about how they meet. The yes writes them, and `canon.json` too.
+- If the thing has no parts yet and is too large for one builder, the round stops with a proposal: the parts, their pages, and the page about how they meet. The yes writes them, and `canon.json` too.
+- What is cut into parts already isn't cut again by whoever reads. They aren't asked about it, and when they name its parts all the same, the round goes on. If one part seems too large to them, that goes along to the builders with the rest.
 
 ## Building
 

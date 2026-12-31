@@ -108,6 +108,8 @@ const fresh = more => ({ damaged: [], old: new Map(), ...more })
 function pagesOf(raw, names, get, folder) {
   raw.pages = new Map(); raw.others = []
   for (const name of [...names].sort(byBytes)) {
+    // What is known about a part that exists twice is not part of the description: no builder is given it, and no page is changed by it.
+    if (name.startsWith('canon/docking/')) continue
     if (!name.startsWith(folder + '/')) { if (name.startsWith('canon/') && name !== 'canon/canon.json' && !hiddenName(name)) raw.beside = true; continue }
     const id = name.slice(folder.length + 1)
     if (hiddenName(id) || name === 'canon/canon.json') continue

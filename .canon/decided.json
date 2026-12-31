@@ -470,6 +470,72 @@
       "undone": "easily",
       "by": "builder",
       "build": 377
+    },
+    {
+      "number": 1434,
+      "page": "app/keeper/docked.md",
+      "line": "`today` and `new` are what each does, in a sentence or two, and `why` is the reason why it is of this kind, or why it matters.",
+      "asked": "What does a `settle` with a choice for a difference (not a question) do?",
+      "decided": "A difference has no choices, so `settle` with `answer` on a difference id is refused as bad_input and says to use `words`. Only `words` or neither (taking back) are taken for it.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 387
+    },
+    {
+      "number": 1435,
+      "page": "app/keeper/standing.md",
+      "line": "The first one doesn't say that nobody has tried it. In place of what nobody knows yet stands: \"Bookings exists twice, the one in use and one made from these pages. They differ in 12 things.\" If something came out different that nobody has explained, it stands there as what is wrong.",
+      "asked": "What stands for a docked part with no differences, or whose docked.json can't be read, and where the name of the part goes?",
+      "decided": "No differences: \"Nobody has found anything in which they differ.\" Unreadable: \"What is known about the two can't be read now.\" The name is the part's name in canon.json, with a capital at the beginning of a sentence only.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 387
+    },
+    {
+      "number": 1436,
+      "page": "app/keeper/docked.md",
+      "line": "`asked` are the ids of the things in `seen.json` that show it, and `seen` says in a sentence how it is known where no command can ask. `question` is the id of a question that is about it, and `matters` is true for the few that matter most.",
+      "asked": "What counts as 'came out different' for what nobody has explained and what isn't seen any more?",
+      "decided": "A thing counts as different when its `same` isn't `true`. A difference with no `asked` is never called gone, because nothing could be asked for it. Without seen.json, nothing is gone and nothing unexplained.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 387
+    },
+    {
+      "number": 1437,
+      "page": "app/keeper/due.md",
+      "line": "A [docked part](docked.md) that was never built here isn't due for building, trying or anything else, and never the reason for a next step such as \"Nothing is built yet\". What is known about it stands in its files, and whoever leads its rounds has it built.",
+      "asked": "Which state does such a part have in `status`, and what about software that lies beside it in the project?",
+      "decided": "Its state stays `never_built` (the list of states has no other), with `docked: true` on its row and a `why` that says that it exists twice. Software that lies where own software would be is not taken for the part's own, so no check is offered for it. Work's offers still treat `never_built` as to be built; that is Work's.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 387
+    },
+    {
+      "number": 1438,
+      "page": "app/keeper/files.md",
+      "line": "`canon/docking/PART/`: What is known about [a part that exists twice](docked.md)",
+      "asked": "Do the files of canon/docking go to builders with the pages?",
+      "decided": "No. They are left out of the pages and of the files that lie among them, so no builder or checker is given them: the builder never hears that there is software in use (process/docking.md).",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 387
+    },
+    {
+      "number": 1439,
+      "page": "app/keeper/calls.md",
+      "line": "`k.asked(part, { about, asked })` takes over what came of [asking both](docked.md#asking-both), works out `changed`, and writes `seen.json`. It tells `news` with `docked`. While they are being asked, Work calls `k.asking(part, { done, of })`, with `of` as how many there were the last time, or `null`, and `k.asking(part, null)` when that is over, and `docked` says so as `going`.",
+      "asked": "What does `k.asked` answer, and in a project that is only for looking?",
+      "decided": "It answers { asked, same, changed, unexplained } like `dock` (first two numbers, `changed` null the first time). In a project only for looking it is refused, as every writing is. `settle` takes `by: 'ai'` like `answer` does.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 387
     }
   ],
   "command": [
@@ -870,6 +936,105 @@
       "undone": "easily",
       "by": "builder",
       "build": 383
+    },
+    {
+      "number": 1427,
+      "page": "app/command/order.md",
+      "line": "**It does the round.** Every job goes to the workspace that the order names, through the [owner's relay](../work/harbour.md#the-owners-relay), which runs inside this same command. A question of the round's becomes an `ask`, and what doesn't depend on it goes on. That is every question that has come since the order began, however many were open in the project before.",
+      "asked": "A question of the reader's holds its whole round. Are the parts it doesn't name built meanwhile?",
+      "decided": "No. The app can't go on with part of a round, and building those parts in another round would pay for them again when the held one goes on. `waits` has the question.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 385
+    },
+    {
+      "number": 1428,
+      "page": "app/command/order.md",
+      "line": "When the round itself stops for something, such as a proposal to cut the thing into parts, that is an `ask` too. With `yes`, a proposal of this round's is agreed to, and the round goes on. An order never ends without `waits` saying why it stopped, as long as anything that was ordered isn't built.",
+      "asked": "A round stopped for a proposal and also has questions of its reader. Which comes first?",
+      "decided": "The questions. The proposal is made once they are answered, and without an answer `waits` has them and why the round stopped.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 385
+    },
+    {
+      "number": 1429,
+      "page": "app/command/order.md",
+      "line": "When the round itself stops for something, such as a proposal to cut the thing into parts, that is an `ask` too. With `yes`, a proposal of this round's is agreed to, and the round goes on. An order never ends without `waits` saying why it stopped, as long as anything that was ordered isn't built.",
+      "asked": "Without yes, how is the proposal that a round stopped for agreed to?",
+      "decided": "By an `ask` of its own with yes and no. On no, nothing is made and the whole isn't built as one instead.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 385
+    },
+    {
+      "number": 1440,
+      "page": "app/command.md",
+      "line": "`canon docked [PART]`: What is known about [a part that exists twice](keeper/docked.md), as text: how the two differ, by kind, the questions with their choices, and what the owner has answered. `--proof` has everything that was asked, and `--history` the generations. `--answer QUESTION CHOICE` keeps an answer of the owner's, with `--words \"…\"` for their own words, also in place of CHOICE. The names of questions and choices stand beside them",
+      "asked": "`canon docked` without a part when several are docked",
+      "decided": "Without a name, one docked part is shown in full, and several are listed with one command each. With --answer and no name and several parts, it asks which",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 390
+    },
+    {
+      "number": 1441,
+      "page": "app/command.md",
+      "line": "`canon dock [PART]`: [Asks both](keeper/docked.md#asking-both), the software in use and the one made from its description, with the project's own command, and says how many answers were the same, what has changed since the last time, and what nobody has explained. It costs nothing. `--trust` agrees to the command beforehand",
+      "asked": "`canon dock` without a part when several are docked",
+      "decided": "It asks the first, as the service does, and says so and names the others",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 390
+    },
+    {
+      "number": 1442,
+      "page": "app/command.md",
+      "line": "`canon docked [PART]`: What is known about [a part that exists twice](keeper/docked.md), as text: how the two differ, by kind, the questions with their choices, and what the owner has answered. `--proof` has everything that was asked, and `--history` the generations. `--answer QUESTION CHOICE` keeps an answer of the owner's, with `--words \"…\"` for their own words, also in place of CHOICE. The names of questions and choices stand beside them",
+      "asked": "What `--answer` writes when an AI passes on the owner's words",
+      "decided": "The owner's words go into `words` of `settle`, with the choice as `answer`. `settle` has no field for who passed it on, so none is sent, and only the command's own message says it. With --words and --owner that differ, both stand in `words`",
+      "why": null,
+      "undone": "hardly",
+      "by": "builder",
+      "build": 390
+    },
+    {
+      "number": 1443,
+      "page": "app/command.md",
+      "line": "`canon docked [PART]`: What is known about [a part that exists twice](keeper/docked.md), as text: how the two differ, by kind, the questions with their choices, and what the owner has answered. `--proof` has everything that was asked, and `--history` the generations. `--answer QUESTION CHOICE` keeps an answer of the owner's, with `--words \"…\"` for their own words, also in place of CHOICE. The names of questions and choices stand beside them",
+      "asked": "`--proof` and `--history` beside the usual text",
+      "decided": "They add their parts after the usual text, so one command can show everything",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 390
+    },
+    {
+      "number": 1444,
+      "page": "app/command.md",
+      "line": "`canon share FOLDER`: Writes a [copy to show](window/copy.md). `canon share FILE.html` writes [one file](window/docked.md#in-a-copy) with a docked part, which `--part` names. `--compare FROM` chooses what its comparison starts from",
+      "asked": "`share FILE.html` with --compare, or --part with a folder",
+      "decided": "Both are refused as not understood (exit 2), because the page gives each only one meaning",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 390
+    },
+    {
+      "number": 1445,
+      "page": "app/command.md",
+      "line": "`canon docked [PART]`: What is known about [a part that exists twice](keeper/docked.md), as text: how the two differ, by kind, the questions with their choices, and what the owner has answered. `--proof` has everything that was asked, and `--history` the generations. `--answer QUESTION CHOICE` keeps an answer of the owner's, with `--words \"…\"` for their own words, also in place of CHOICE. The names of questions and choices stand beside them",
+      "asked": "How to take an answer back",
+      "decided": "Not offered: the line names no way, although the service allows it",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 390
     }
   ],
   "work": [
@@ -1337,6 +1502,72 @@
       "undone": "easily",
       "by": "builder",
       "build": 384
+    },
+    {
+      "number": 1430,
+      "page": "app/work/making.md",
+      "line": "What is cut into parts already isn't cut again by whoever reads. They aren't asked about it, and when they name its parts all the same, the round goes on. If one part seems too large to them, that goes along to the builders with the rest.",
+      "asked": "What does the yes do for a proposal \"Cut it into N parts\" that an earlier version left waiting in a project with parts?",
+      "decided": "Its lines are written and the parts that they touch are built. canon.json is not changed. Its title stays.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 386
+    },
+    {
+      "number": 1431,
+      "page": "app/work/money.md",
+      "line": null,
+      "asked": "Is 40 cents or 40 dollars?",
+      "decided": "40 cents, as elsewhere on the page ('40 for the sort after it').",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 388
+    },
+    {
+      "number": 1432,
+      "page": "app/work/money.md",
+      "line": null,
+      "asked": "Where exactly does the app say the most?",
+      "decided": "Every offer says it once, and each 'never more than $X' refusal has the clause.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 388
+    },
+    {
+      "number": 1433,
+      "page": "app/work.md",
+      "line": null,
+      "asked": "What does a command that prints no `end` or exits non-zero count as?",
+      "decided": "Refused as failed, nothing written.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 388
+    },
+    {
+      "number": 1453,
+      "page": "app/work.md",
+      "line": "`share` writes the folder with the window and its `project.json`. That has `docked`, without a part and for each docked part, and says for `standing` and `status` what the project and each page get.",
+      "asked": "A JSON value can't be both a list (docked without a part) and an object with a key for each part. Which does `project.json` hold?",
+      "decided": "An object with one answer for each part, each with its `sentence`; the window already makes the list without a part from it.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 391
+    },
+    {
+      "number": 1454,
+      "page": "app/work.md",
+      "line": "With a `folder` that ends in `.html` it writes [one file](window/docked.md#in-a-copy): `docked.js` and `docked.css` of the window, the answer of `docked` for that part with the words of its description as `text`, and nothing else. Nothing in the file names a folder of this computer. If a file with that name is there already, it needs `agreed`.",
+      "asked": "Which word of `agreed` allows replacing the file, and does the file have a heading and a title?",
+      "decided": "`replace`, as for a folder copy. It has a heading and a title of the part's name, since the window's heading isn't part of `docked.js`.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 391
     }
   ],
   "window": [
@@ -1473,6 +1704,127 @@
       "undone": "easily",
       "by": "builder",
       "build": 370
+    },
+    {
+      "number": 1446,
+      "page": "app/window/docked.md",
+      "line": null,
+      "asked": "Which pages count as a docked part when somebody presses one in the picture",
+      "decided": "The window asks `docked` without a part and takes a press on the page that a part names (`page`) at Now. A part that has pages in it is gone into first, as for every part; the view opens when its own page is pressed.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 389
+    },
+    {
+      "number": 1447,
+      "page": "app/window/docked.md",
+      "line": null,
+      "asked": "What the five-view switch looks like when the window is narrow, and how much of it stays in sight",
+      "decided": "A row of five buttons that sticks to the top of the page, with the count under the name on a phone and beside it on a wide screen. The counts have a spoken name ('7 differences').",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 389
+    },
+    {
+      "number": 1448,
+      "page": "app/window/docked.md",
+      "line": "Today's and the new one have the same place, name and colour everywhere, today's always first. The colours aren't those for true and not true.",
+      "asked": "The colours and marks for today's and the new one",
+      "decided": "Today's is blue with a square and a solid edge, the new one brown with a circle and a dashed edge, so that they differ without colour too. Both have a value of their own in docked.css and are not the teal and orange of the window.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 389
+    },
+    {
+      "number": 1449,
+      "page": "app/window/docked.md",
+      "line": "**Proof** says how anybody knows:",
+      "asked": "What 'Ask both again' does when the project didn't say how to ask both",
+      "decided": "The button is left out, and one sentence says that nobody has said how to ask both. When it can't be done in a copy, one sentence says it can only be done in Canon.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 389
+    },
+    {
+      "number": 1450,
+      "page": "app/window/docked.md",
+      "line": null,
+      "asked": "What History says for a generation whose cost nobody knows",
+      "decided": "'Nobody knows.' in its card, and the sentence above counts only the known costs and says how many are not known.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 389
+    },
+    {
+      "number": 1451,
+      "page": "app/window/copy.md",
+      "line": null,
+      "asked": "How `docked` stands in a copy's project.json, which share doesn't write yet",
+      "decided": "`ask.docked` is read as `{ PART: answer }`, as for `bench` and `versions`; the list without a part is worked out from it. If a list is there, that is used.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 389
+    },
+    {
+      "number": 1452,
+      "page": "app/window/docked.md",
+      "line": null,
+      "asked": "Whether a copy keeps the next step when it leads to a docked part",
+      "decided": "Yes: a copy has no next step, except one that leads to a docked part, because looking at it is possible there.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 389
+    },
+    {
+      "number": 1455,
+      "page": "app/window/docked.md",
+      "line": null,
+      "asked": "How the title and the rest are joined, and whether the menu line and the 'Open …' button should use the title as well",
+      "decided": "'TITLE: today’s and the new one', with a colon; the menu line and the fallback button use the title too, and the part's name only where the page isn't known",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 392
+    },
+    {
+      "number": 1456,
+      "page": "app/window/docked.md",
+      "line": "What is recommended and why are two sentences, or have a line each.",
+      "asked": "What the second line is called",
+      "decided": "'Recommended: OPTION.' and a line of its own that begins 'Why: '",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 392
+    },
+    {
+      "number": 1457,
+      "page": "app/window/docked.md",
+      "line": null,
+      "asked": "share (not mine) writes the part's name as heading; the page wants the page's title.",
+      "decided": "docked.js sets the heading and title of the file from the first line of the words.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 395
+    },
+    {
+      "number": 1458,
+      "page": "app/window/docked.md",
+      "line": null,
+      "asked": "Which differences count as ones that can't be asked with a script",
+      "decided": "Those with no id in `asked` that is among the things that were asked; their `seen` sentence says how they are known.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 396
     }
   ],
   "picture": [

@@ -112,10 +112,12 @@ async function hear() {
   }
 }
 
-const NAMED = { bench: 'page', job: 'number', versions: 'page' }
+const NAMED = { bench: 'page', job: 'number', versions: 'page', docked: 'part' }
 function fromCopy(name, input = {}) {
   const all = copy.ask, not = () => Promise.reject(new Refused({ code: 'not_found', message: 'That isn’t in this copy.', next: 'Look at it in Canon itself.' }))
   if (name === 'projects') return Promise.resolve([])
+  // `docked` without a part is the list: one line for each part, worked out from what the copy has of each.
+  if (name === 'docked' && !input?.part) return Promise.resolve(Array.isArray(all.docked) ? all.docked : Object.values(all.docked ?? {}).map(d => ({ part: d.part, page: d.page, name: d.name, sentence: d.sentence ?? null, differences: d.docked?.differences?.length ?? 0, waiting: d.waiting?.length ?? 0, unexplained: d.unexplained?.length ?? 0, when: d.seen?.when ?? null })))
   if (NAMED[name]) { const one = all[name]?.[input?.[NAMED[name]]]; return one ? Promise.resolve(one) : not() }
   if (['standing', 'status'].includes(name) && all[name]) {
     // The page says `{ project, pages }`. `canon share` as it is writes the answer itself with `pages` in it, and for `standing` `sentences`.

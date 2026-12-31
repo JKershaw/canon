@@ -28,6 +28,10 @@ Only [Work](../work.md) uses these.
 - `k.sorted(number, { decide, decided, other, mend, matters, care, can, ideas })` writes down what the sorter or the reader of job `number` gave: what is to be decided, `decided` as `[{ page, line, asked, decided, why }]` for what it decided for the owner, `care` as `{ proposed, why }`, the lines at which something else was seen than before, those that only the software is wrong about, as `{ part, page, line, number, in }`, with `line` its words, `number` its number and `in` the parts that are to change if it is a line of the whole, what matters most, the first sentence of how it stands, and ideas.
 - `k.sorted` also takes `tests`, as `[{ part, text, is, about }]`, for what the tests said `no` to: `text` is the test's, `is` is `mend`, `ask` or `test`, and `about` the lines it goes by. The Keeper writes `is` into what `verified` answers, and keeps it for the same test while the pack is the same.
 
+**A docked part**
+
+- `k.asked(part, { about, asked })` takes over what came of [asking both](docked.md#asking-both), works out `changed`, and writes `seen.json`. It tells `news` with `docked`. While they are being asked, Work calls `k.asking(part, { done, of })`, with `of` as how many there were the last time, or `null`, and `k.asking(part, null)` when that is over, and `docked` says so as `going`.
+
 **What it may cost**
 
 - `k.price({ kind, part, lines, anew, proposal })` answers `{ usual, usual_minutes, last, dollars, minutes }`, by the rules of [Money](../work/money.md). The Keeper uses it for `status`, `projects` and `proposed`, and Work for every offer, so that the button and the question after it name the same amount.

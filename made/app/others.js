@@ -7,6 +7,7 @@ import { again, find, homeOf, isAddress, isFolder, readJson, relayAt, running, s
 import { RUNNING, called, jobName, kindSays, linked, thePart } from './stands.js'
 import { doing } from './work.js'
 import { side } from './review.js'
+import { dockedPart } from './docked.js'
 import { bring as kept } from './bring.js'
 import { flat, listed, many, short, stop, typed, when } from './terminal.js'
 import { NAME } from './pack.js'
@@ -111,10 +112,13 @@ export async function send(ctx) {
   t.say('Others, and your own other computers, get it only after that.'); return 0
 }
 export async function share(ctx) {
-  const { t, s, args, options } = ctx, folder = path.resolve(args[0])
+  const { t, s, args, options } = ctx, folder = path.resolve(args[0]), file = /\.html$/i.test(folder)
+  // Which docked part goes into the file is known before anything is written, and it is said if there is none.
+  const part = file ? (await dockedPart(ctx, options.part)).part : null
   await s.app(); if (s.said) t.tell(s.said)
-  const out = await doing(ctx, 'share', { folder, ...(options.compare !== undefined ? { compare: side(options.compare) } : {}) })
+  const out = await doing(ctx, 'share', file ? { folder, part: part.part } : { folder, ...(options.compare !== undefined ? { compare: side(options.compare) } : {}) })
   if (t.json) { t.value(out); return 0 }
+  if (file) { t.say(`${part.name ?? part.part}, today's and the new one, is in ${out.folder ?? folder}, as one file. It opens with a double click, also on a phone, without a server and without the internet.`); for (const one of [out.says ?? []].flat()) t.say(one); return 0 }
   t.say(`The copy to show is in ${out.folder}, with ${many(Array.isArray(out.files) ? out.files.length : out.files, 'file')}, as of ${String(out.day).slice(0, 10)}.`); for (const one of [out.says ?? []].flat()) t.say(one); return 0
 }
 

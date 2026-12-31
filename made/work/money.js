@@ -17,7 +17,7 @@ export const floorOf = (l, least) => Math.min(least, l.limits.dollars > 0 ? l.li
 /** What is set aside before a build, to try and sort what it makes. */
 export function asideOf(jobs, { part, lines, limit }) {
   const check = lastCost(jobs, { kind: 'check', part }), sort = lastCost(jobs, { kind: 'sort' })
-  return cents(Math.min(limit / 3, check !== null ? (check + (sort ?? 0.4)) * 1.25 : 0.05 * lines + 0.5))
+  return cents(Math.min(limit / 3, check !== null ? (check + (sort ?? 0.4)) * 1.25 : 0.05 * lines + 0.4))
 }
 /** What a check is likely to take, and so isn't there for anything that is left out before it: twice the last time, up to its limit, and never less than its least. */
 export const needOf = (l, { part, lines = 0, eyes, limit }) => Math.max(floorOf(l, leastOf(l.jobs, { kind: 'check', part, lines, eyes })), Math.min(limit, 2 * (lastCost(l.jobs, { kind: 'check', part, eyes }) ?? 0)))
@@ -53,3 +53,11 @@ export const costsApart = (said, receipt) => typeof said === 'number' && typeof 
 /** What a piece of work has used up. One that didn't tell counts with its whole limit. */
 export const usedBy = job => typeof job.cost === 'number' ? job.cost : job.worker == null ? 0 : job.dollars ?? 0
 export const waitSays = (names, enough) => `${names} ${/ and |,/.test(names) ? 'wait' : 'waits'}, because the amount isn't enough for everybody. ${money(enough)} would be enough for all.`
+
+/** Said wherever the most that something can cost is said: what those still at work use beyond their shares isn't in it. */
+export const OVER = 'What is said to be the most is what was agreed to. Those still at work when one goes over its share use something beyond their own before they are stopped, so the whole can go over by that.'
+/** The clause that follows an amount that is named as the most. */
+export const BUT = 'but for what those still at work use beyond their own shares before they are stopped'
+/** How many pieces of work since `since` told nothing of their cost, and so count with their whole limit towards what may still be spent. */
+export const unknownIn = (jobs, since) => jobs.filter(job => job.ended && (!since || Date.parse(job.started ?? job.ended) >= Date.parse(since)) && typeof job.cost !== 'number' && job.worker != null && (job.dollars ?? 0) > 0).length
+export const unknownSays = n => n ? `${n === 1 ? 'One piece of work' : `${n} pieces of work`} didn't tell what ${n === 1 ? 'it' : 'they'} cost, so ${n === 1 ? 'it counts' : 'each counts'} with its whole limit towards what may still be spent.` : null

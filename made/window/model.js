@@ -7,12 +7,14 @@ let last = null
 
 /** Everything that the picture and the words need. The same object as before if nothing has changed. */
 export async function known() {
-  const [project, status, proposed, costs] = await Promise.all([get('project'), get('status'), maybe('proposed', undefined, []), maybe('costs', undefined, null)])
-  if (last && last.project === project && last.status === status && last.proposals === proposed && last.costs === costs) return last
-  const k = { project, status, costs, proposals: proposed ?? [], looking: !!project.looking || !!copy, copy: !!copy, described: project.kind === 'described' || !project.kind && project.pages?.length > 0 }
+  const [project, status, proposed, costs, parts] = await Promise.all([get('project'), get('status'), maybe('proposed', undefined, []), maybe('costs', undefined, null), maybe('docked', undefined, [])])
+  if (last && last.project === project && last.status === status && last.proposals === proposed && last.costs === costs && last.docked === parts) return last
+  const k = { project, status, costs, docked: Array.isArray(parts) ? parts : [], proposals: proposed ?? [], looking: !!project.looking || !!copy, copy: !!copy, described: project.kind === 'described' || !project.kind && project.pages?.length > 0 }
   k.pages = new Map((project.pages ?? []).map(p => [p.id, p]))
   k.first = project.first
   k.title = id => k.pages.get(id)?.title ?? id
+  // What a part that exists twice is called to somebody: the title of its page, as it stands in the page's first line.
+  k.twice = d => d?.page && k.pages.has(d.page) ? k.title(d.page) : d?.name ?? d?.part
   k.name = project.name
   k.inside = new Map()
   for (const p of k.pages.values()) if (p.parent) { if (!k.inside.has(p.parent)) k.inside.set(p.parent, []); k.inside.get(p.parent).push(p) }

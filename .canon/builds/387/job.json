@@ -1,0 +1,276 @@
+{
+  "number": 387,
+  "kind": "build",
+  "part": "keeper",
+  "pages": [
+    "app/keeper.md",
+    "app/keeper/standing.md",
+    "app/keeper/lines.md",
+    "app/keeper/due.md",
+    "app/keeper/own.md",
+    "app/keeper/docked.md",
+    "app/keeper/projects.md",
+    "app/keeper/packs.md",
+    "app/keeper/files.md",
+    "app/keeper/snapshot.md",
+    "app/keeper/calls.md"
+  ],
+  "lines": 42,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-31T16:47:14.187Z",
+  "ended": "2026-12-31T16:56:44.607Z",
+  "state": "done",
+  "why": "keeper: the builder couldn't try 5 lines: \"The command starts both, does the same with each, and ends both. How it does that is the project's.…\" (The command that asks both is run by Work (`dock`), which is being made at the same time; the Keeper only takes over what came of it. I tried `k.asked` and…); \"`{ \"about\": { today: { name, version }, new: { name, version } } }`, once and first.\" (The line `about` of the command's output is read by Work. The Keeper keeps it as the `about` of `k.asked` in seen.json and in the run: tried with a given…); \"`{ \"failed\": TEXT }` when it couldn't go on, or `{ \"end\": { asked, same } }` when it is through.\" (`failed` and `end` are lines of the command's output, which Work reads. The Keeper has nothing to do with `failed`; it never gets `k.asked` for it, so nothing…); \"It is written only when the command came to its `end`. When it failed or was stopped, everything…\" (Half of this is Work's: whether the command came to its `end`. What the Keeper does is write seen.json only inside `k.asked`; with no call nothing is written,…); \"`canon.json` can come from somebody else, and its `workers`, `start`, `tests`, `tickets` and…\" (Half is the Keeper's: `k.agreed(text)` and `k.agree(text)` take any command text, with the project's place, and keep it in ~/.canon-app/agreed.json outside the…).",
+  "cost": 2.25,
+  "dollars": 5.94,
+  "minutes": 120,
+  "in_use": true,
+  "from": 377,
+  "changed": [
+    {
+      "page": "app/keeper.md",
+      "line": "[A docked part](keeper/docked.md): what is known about software in use and the one that was made from its description."
+    },
+    {
+      "page": "app/keeper/calls.md",
+      "line": "**A docked part**"
+    },
+    {
+      "page": "app/keeper/calls.md",
+      "line": "`k.asked(part, { about, asked })` takes over what came of [asking both](docked.md#asking-both), works out `changed`, and writes `seen.json`. It tells `news` with `docked`. While they are being asked, Work calls `k.asking(part, { done, of })`, with `of` as how many there were the last time, or `null`, and `k.asking(part, null)` when that is over, and `docked` says so as `going`."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "What is known about a part that exists twice: the software that is in use, called **today's**, and one that was made from its description, called **the new one**. [Docking](../../process/docking.md) says why somebody would do that, and [the window](../window/docked.md) shows it. All of this is firm."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "It lies with the description, in `canon/docking/PART/`, beside `canon.json`, as three files that people, agents and Canon can read. They are in git like the pages. PART is the name of the part in `canon.json`. A folder there without `docked.json`, or for a part that `canon.json` doesn't have, counts as nothing."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`docked.json`: What the two do, where they differ and why, how each generation went, and what the owner is asked: Whoever leads the work. Canon never changes it"
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`seen.json`: What both answered when they were asked last: Canon, after [asking both](#asking-both)"
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`decided.json`: What the owner said: Canon, when the owner decides"
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "Every text in them is for somebody who uses the software and has never seen its code. A field that this page doesn't name is left alone and shown nowhere. When a file can't be read, or a field is missing that isn't in brackets here, everything else is shown all the same, with one sentence that says which file and what is wrong with it."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`docked.json` is `{ part, page, names, ask, about, differences, rounds, questions, [later] }`."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`page` is the page with the whole description, and `names` is `{ today, new }`, what the two are called."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`ask` is `{ command, [takes], [needs] }`: the project's own command that asks both, run in the project's folder, and in a few words how long it takes and what has to be there for it. It can be left out."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`about` is `{ short, two, state, made_of, special, not_here }`: what the part is for, what the two are, where the work stands, what the part is made of as `[{ name, text }]`, its special cases as `[{ title, text }]`, and what somebody may look for here that belongs elsewhere."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`differences` is `[{ id, title, today, new, kind, why, [matters], [asked], [seen], [question] }]`."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`today` and `new` are what each does, in a sentence or two, and `why` is the reason why it is of this kind, or why it matters."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`kind` is `today` if today's is at fault, `new` if the new one is, `purpose` if they differ on purpose, `open` if nobody has settled it, and `either` if it doesn't matter."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`asked` are the ids of the things in `seen.json` that show it, and `seen` says in a sentence how it is known where no command can ask. `question` is the id of a question that is about it, and `matters` is true for the few that matter most."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`rounds` is `[{ number, when, words, built, found, changed, dollars }]`, one for each generation, the oldest first: how the description was then, who or what built from it, what was found when it was compared, what was changed in the description because of that, and what building and comparing cost, or `null` if nobody knows."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`questions` is `[{ id, question, background, options: [{ id, text, means }], recommended, because }]`. `means` is what would follow from this choice, and `recommended` the id of an option."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`later` is a list of sentences: ideas that nobody has taken up."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "The command starts both, does the same with each, and ends both. How it does that is the project's. It prints one JSON object in each line, and what isn't one of these is left out:"
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`{ \"about\": { today: { name, version }, new: { name, version } } }`, once and first."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`{ \"asked\": { id, group, text, today, new, same } }` for each thing that it did. `text` says it in one sentence, such as \"Book a bike without a day.\" `group` is a heading. `today` and `new` are each `{ did, detail, like }`: `did` is what came of it in one sentence, `detail` a list of lines for a programmer, and `like` a short text for comparing, which is the same as long as it does the same, also where `did` holds a time or a number that is another one each time. `same` is whether the two did the same."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`{ \"failed\": TEXT }` when it couldn't go on, or `{ \"end\": { asked, same } }` when it is through."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`seen.json` is `{ when, about, asked, runs }`. `asked` is as it came. `runs` has one more entry for each time, the newest first and 20 at most: `{ when, asked, same, changed, about }`, where `changed` are the ids of the things for which `like` is another one in today's or in the new one than the time before, or that weren't asked then or aren't any more. For the first run it is `null`."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "It is written only when the command came to its `end`. When it failed or was stopped, everything stays as it was, and the reason is said."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "`decided.json` is `{ list: [{ question, answer, words, when, by }] }`, the oldest first. `question` is the id of a question or of a difference. `answer` is the id of an option, or `null` when `words` say it. `by` is `person`, or `ai` for one given [in a terminal](../command.md#for-every-command) with what the owner said as `words`."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "The last one for each question counts, and none is ever taken out. To take an answer back, one with neither an answer nor words is added."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "An answer to a question about a difference doesn't change its `kind`. Whoever leads the next round reads the answers first, and changes `docked.json`."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "The Keeper works these out, and nobody writes them down:"
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "**How many are there of each kind**, and how many questions have no answer yet."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "**What nobody has explained:** things that came out different and that no difference names in `asked`. They are shown before all differences, because either something has changed or something was overlooked."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "**What isn't seen any more:** a difference of which none of the things in its `asked` came out different the last time."
+    },
+    {
+      "page": "app/keeper/docked.md",
+      "line": "**Whether the words have changed since the two were asked:** when the page was committed or saved later than `when`."
+    },
+    {
+      "page": "app/keeper/due.md",
+      "line": "A [docked part](docked.md) that was never built here isn't due for building, trying or anything else, and never the reason for a next step such as \"Nothing is built yet\". What is known about it stands in its files, and whoever leads its rounds has it built."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`canon/docking/PART/`: What is known about [a part that exists twice](docked.md)"
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`canon.json` can come from somebody else, and its `workers`, `start`, `tests`, `tickets` and `verify` can hold a command. So before the app runs a command from there for the first time, it shows it and asks, and remembers the answer outside this folder. For any other command it asks again. The same goes for the command in the `docked.json` of a [docked part](docked.md)."
+    },
+    {
+      "page": "app/keeper/files.md",
+      "line": "`words/`: Every page that a build in use was made from, once, under the SHA-256 of its bytes. One that no kept build was made from is deleted here. `history/` keeps it all the same: yes"
+    },
+    {
+      "page": "app/keeper/standing.md",
+      "line": "For a project with a [docked part](docked.md) that was never built here, the sentences speak of that:"
+    },
+    {
+      "page": "app/keeper/standing.md",
+      "line": "The first one doesn't say that nobody has tried it. In place of what nobody knows yet stands: \"Bookings exists twice, the one in use and one made from these pages. They differ in 12 things.\" If something came out different that nobody has explained, it stands there as what is wrong."
+    },
+    {
+      "page": "app/keeper/standing.md",
+      "line": "The last one is \"2 questions about Bookings wait for you.\", with the button **Look at them**, or without any, \"See how the two differ.\", with **Open Bookings**. Both have `{ show: \"docked\", part }` as `to`, the first with `view: \"you\"`."
+    },
+    {
+      "page": "app/keeper/standing.md",
+      "line": "The same words stand for the project in the [log](../window/log.md) and in `canon status`."
+    }
+  ],
+  "made_from": {
+    "app/keeper.md": "e3c004bdda9f8414777bdb123aa75917871b1dc885d3deb87be2543689929502",
+    "app/keeper/standing.md": "25f06f303f51dcfc7c7252ca66976cbe7cf8dcac38f2a97bf99f33a29870c331",
+    "app/keeper/lines.md": "a5d52479b233d2b5cfed7b44670b6a5057c30a715e15cf4f24a845a5a868ef34",
+    "app/keeper/due.md": "cecf4e8c2cc27c0448007c08c1fee83d2fd201ce445419fb06c9c69d1561c76d",
+    "app/keeper/own.md": "9aa9afb0fc0207aaad2d5674b37f3f09a06fbfc276248ef0d218a9dce33912c8",
+    "app/keeper/docked.md": "b2959c15ec16246109f26dcdd69769080d2c9a7b0e27928e3d0e2e592a553100",
+    "app/keeper/projects.md": "3a90b36a002f83722716316d4b7476a601a9f66d11c5c43f3fa08cca018665ab",
+    "app/keeper/packs.md": "fd02b0c7e4988df230c43f52d6b3e48ec76189197a14baa6e30125cf9d423a53",
+    "app/keeper/files.md": "8d004ef02d3ac2ba756dc25e0d76a2e79d65bc154d33b57cc350e062908f3114",
+    "app/keeper/snapshot.md": "9072e584faf375f374a6955450ca71588b10836939847804976b8fa84b988183",
+    "app/keeper/calls.md": "a0162e6f1a7a0a590f2cef42d235e4a31a746211ad1d5ff1e59a7fc72c142abd",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "8e3474647cbb24555d60bc9b359ba37d76a7346885efac577a073bdb46f4040f",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/workbench": "0042705f20aa4591c10e51529b915c67c51c49f00791fec245a90f33151a0b86",
+    "parts/verify": "39dc4b6d21ecdbe22c2ed9269b732ee03691c0ebc5d0e576d7295cbfe2cf05f2",
+    "parts/work": "5bdf8f4953cbbe1c79c94c99e551d5cbd062d1e11d9d3bd922136d26aab0b178",
+    "parts/window": "8efb474d7a8ea5cb5eabd49a64518d6fb282bc5830f4575fd8bae97ae7e2bc12",
+    "parts/command": "5f49d2d1167576ad245a80fa5aef95a892724d2406bc0c53293fb8e591da3df3",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/reading-from-github.md": "89f980b5f4defe1b4ca761292eb1368404f7d60cdfbd9250fb3a09909dab5b76"
+  },
+  "harbour": {
+    "job": "e49c737f-2cb8-41da-8a86-21fd40477b98",
+    "dispatch_id": "cc85334e-5f3d-4b9d-ab59-afa4125bd13c",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "8f502dc6964285fd758dea0b8e2db9dbd11813ff0b440ac8aae6701d8e63d97c",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "reading-from-github",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-31T17:00:10.587Z",
+      null
+    ]
+  ]
+}

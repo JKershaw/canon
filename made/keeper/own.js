@@ -90,6 +90,8 @@ export function softwareOf(place, d) {
   if (d.cut) {
     for (const part of d.parts) {
       if (part.name === '*') continue
+      // What is in use of a docked part is looked at beside the new one, and never tried as if nobody had held it against the pages.
+      if (d.raw.files?.get(`canon/docking/${part.name}/docked.json`) != null) continue
       const sub = path.posix.relative(d.settings.made, d.folderOf(part.name))
       for (const base of named ? [named] : [d.settings.made, '.']) {
         const at = path.posix.join(base, sub)

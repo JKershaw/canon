@@ -25,7 +25,7 @@ export async function to(p, way) {
 }
 export const gone = p => !p.looking && p.when === null || /folder (is(n’t|n't) there|is gone)/i.test(p.how ?? '')
 const WHERE = { proposed: '/picture?side=could', decide: '/decide', jobs: '/work', changes: '/changes', projects: '/open', stock: '/stock', stocks: '/stock', tickets: '/tickets' }
-const wayOf = t => !t ? '/picture' : typeof t.go === 'string' ? wayTo('words', t.go) : t.show ? WHERE[t.show] ?? '/stands' : '/picture'
+const wayOf = t => !t ? '/picture' : t.show === 'docked' ? wayTo('docked', encodeURIComponent(t.part), { view: t.view && t.view !== 'overview' ? t.view : null }) : typeof t.go === 'string' ? wayTo('words', t.go) : t.show ? WHERE[t.show] ?? '/stands' : '/picture'
 
 const stageOf = j => ['say', 'take', 'read'].includes(j.kind) ? [0, 'Said, and being read'] : ['light', 'explain', 'contradictions'].includes(j.kind) ? [.25, j.kind === 'contradictions' ? 'Proposed, and being looked through' : j.kind === 'light' ? 'Being held to the light' : 'Being explained'] : j.kind === 'build' ? [.4, 'Being made'] : j.kind === 'check' ? [.62, 'Being tried'] : [.75, 'Tried, and being gone through']
 function work(p, j, several, seen) {

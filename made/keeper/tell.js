@@ -4,6 +4,7 @@ import { many, listed, plain, short, about, day, Count, capital, money, words, b
 import { RUNNING, isOwner } from './state.js'
 import { together, cents, minutesOf } from './price.js'
 import { OPEN, fromOf } from './proposals.js'
+import { neverBuilt, twice, unexplainedSays, waitingSays } from './docked.js'
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 const sinceWhen = iso => { const ago = Date.now() - Date.parse(iso); return ago < 6 * 86400000 ? DAYS[new Date(iso).getDay()] : day(iso, ago > 300 * 86400000) }
@@ -27,6 +28,9 @@ export function telling(c) {
   const weight = line => (line.matters ? 0 : line.firm ? 1 : 2)
   const wrongLines = see => s.allLines.filter(line => line.kind === 'not_true' && see(line) && !s.setAside(line)).sort((a, b) => weight(a) - weight(b))
   const openLines = see => s.parts.flatMap(part => part.state === 'never_built' || part.state === 'unknown' ? [] : part.due.filter(see))
+  // Parts that exist twice and were never built here: nothing about them is due, and what is known about them speaks for them.
+  const dock = c.kind === 'described' ? neverBuilt(raw, d, s) : [], dockNames = new Set(dock.map(one => one.name))
+  const onlyDock = dock.length > 0 && s.parts.every(part => part.name === '*' || dockNames.has(part.name))
   // Software of one's own that somebody has answered about is as good as built.
   const isBuilt = s.parts.some(part => part.build || part.own && part.lines.some(line => line.list.length))
 
@@ -168,10 +172,13 @@ export function telling(c) {
     if (unopened.length) return step(`${capital(begin(unopened.map(part => part.name)))} ${unopened.length === 1 ? 'is' : 'are'} built. Open ${unopened.length === 1 ? 'it' : 'the first one'}.`, 'Open it', { open: unopened[0].name })
     const asks = waiting().filter(one => !page || page === d.first || one.about.some(place => place.text ? see(place) : see({ page: place.page })))
     if (asks.length) return step(`${ended(asks.length === 1 ? `This is yours to decide: ${short(asks[0].text, 140)}` : `${capital(short(asks[0].text, 120))}: that and ${many(asks.length - 1, 'other thing')} are yours to decide`)} Look at ${asks.length === 1 ? 'it' : 'them'}.`, 'Look at it', { show: 'decide' })
+    // What the owner is asked about a part that exists twice.
+    const questions = dock.find(one => one.known.waiting.length)
+    if (questions) return step(waitingSays(questions), 'Look at them', { show: 'docked', part: questions.name, view: 'you' })
     const could = raw.known.proposals.filter(one => OPEN.includes(one.state) && one.lines.some(line => line.out == null && see(line)))
     if (could.length) { const n = could.reduce((sum, one) => sum + one.lines.filter(line => line.out == null).length, 0); return step(`${n === 1 ? 'A changed line is' : 'Changed lines are'} proposed: ${ended(`${short(could[0].name, 100)}${could.length > 1 ? `, and ${many(could.length - 1, 'other proposal')}` : ''}`)} Read ${n === 1 ? 'it' : 'them'}.`, 'Read the lines', { show: 'proposed' }) }
     if (c.fresh.pages.length || c.fresh.lines.some(see)) return step(`Since you last looked, ${what(c.fresh)}. See what is different.`, 'Show what is new', { show: 'changes' })
-    const work = s.parts.filter(part => part.name !== '*' && !busy.has(part.name) && (part.state === 'changed' || part.state === 'never_built') && partIn(part))
+    const work = s.parts.filter(part => part.name !== '*' && !busy.has(part.name) && (part.state === 'changed' || part.state === 'never_built') && !dockNames.has(part.name) && partIn(part))
     if (work.length && ownParts(work)) { const ways = twoWays(work); return step(`Something in ${some(work.map(part => part.name))} isn't as the pages say. ${ways.text}`, 'Go on from yours', { offer: { kind: 'round', parts: work.map(part => part.name), change: true } }, ways.usual) }
     if (work.length) {
       const { usual } = costs(work), never = work.filter(part => part.state === 'never_built'), one = work[0], n = one.since?.rows.length ?? 0, mend = (one.mends?.own.length ?? 0) + (one.mends?.whole.length ?? 0), to = { offer: { kind: 'round', parts: work.map(part => part.name) } }
@@ -190,6 +197,7 @@ export function telling(c) {
     if (alone.length && !busy.size) return step(`Something around ${some(alone.map(part => part.name))} has changed. Look whether ${alone.length === 1 ? 'it has' : 'they have'} to be built or tried again.`, 'Look at it', { show: 'status' })
     const loose = c.loosest?.(underPage(page))
     if (loose) return step(`${d.pages.get(loose.page).title} can be read in more than one way. See where.`, 'Hold it to the light', { go: loose.page })
+    if (dock.length && !busy.size) return step('See how the two differ.', `Open ${dock[0].name}`, { show: 'docked', part: dock[0].name })
     if (building || busy.size) return step(`${capital(begin([...busy].filter(Boolean)))} ${busy.size === 1 ? 'is' : 'are'} being worked on. There is nothing to do until then.`, 'See the work', { show: 'jobs' })
     return step(`${allTrueOfYours() ? 'Every line is true of yours, so nothing has to be built.' : 'Nothing waits.'} What would you like next?`, 'Say it', { do: 'say' })
   }
@@ -208,7 +216,7 @@ export function telling(c) {
   }
   function goodEnough() {
     const parts = s.parts, marked = s.allLines.filter(line => line.matters)
-    const fine = isBuilt && marked.every(line => ['true', 'accepted'].includes(line.kind)) && parts.every(part => !['never_built', 'unknown', 'changed'].includes(part.state) && !part.due.length) && !unlooked().once.length && !unlooked().unused && !waiting().length && !raw.known.decide.some(one => one.sort === 'in_the_way' && one.state === 'open' && stillAsks(one))
+    const fine = isBuilt && marked.every(line => ['true', 'accepted'].includes(line.kind)) && parts.every(part => dockNames.has(part.name) || !['never_built', 'unknown', 'changed'].includes(part.state) && !part.due.length) && !unlooked().once.length && !unlooked().unused && !waiting().length && !raw.known.decide.some(one => one.sort === 'in_the_way' && one.state === 'open' && stillAsks(one))
     const open = s.allLines.filter(line => ['not_true', 'cannot_tell', 'conflicting'].includes(line.kind) || (line.kind === 'untried'))
     const small = s.allLines.filter(line => ['not_true', 'cannot_tell', 'conflicting'].includes(line.kind)), untried = open.length - small.length
     return { is: fine, open, text: `This is a good place to stop.${allTrueOfYours() ? ' Every line is true of yours, so nothing has to be built.' : ''}${small.length ? ` ${Count(small.length)} small ${small.length === 1 ? 'thing stays' : 'things stay'} open.` : ''}${untried > 0 ? ` Some lines weren't tried, and nothing depends on them.` : ''}${sinceStock() ? ' Take stock of what you have.' : ''}` }
@@ -243,7 +251,9 @@ export function telling(c) {
     if (c.looking && !own) can = `${c.whence} ${can}`
     const broken = marked.filter(line => line.kind === 'not_true')
     if (broken.length) can += ` Except that this isn't so: ${broken.slice(0, 2).map(quoted).join(', nor ')}.`
-    else if (!tried && (raw.hasKnown || !c.looking)) can += ' Nobody has tried it yet.'
+    else if (!tried && (raw.hasKnown || !c.looking) && !onlyDock) can += ' Nobody has tried it yet.'
+    // What nobody knows yet is not that nobody has tried it, but how the two differ.
+    if (!own && dock.length) can += ` ${dock.map(twice).join(' ')}`
     // The sentence that a sorter wrote rests on the lines that they named.
     const rests = own ? [] : (raw.known.stocks.can?.lines ?? []).map(one => s.allLines.find(line => line.page === one.page && line.text === one.line)).filter(Boolean)
     if (can) out.push({ kind: 'can', text: can, lines: (rests.length ? rests : marked).map(place), to: { go: own ? page : '' } })
@@ -251,6 +261,8 @@ export function telling(c) {
       const many_ = wrong.length - 2
       out.push({ kind: 'wrong', text: `This isn't so: ${quoted(wrong[0])}.${wrong[1] ? ` Nor is this: ${quoted(wrong[1])}.` : ''}${many_ > 0 ? ` And ${many(many_, 'more thing')} ${many_ === 1 ? 'isn\'t' : 'aren\'t'} right either.` : ''}`, lines: wrong.map(place), to: goTo(wrong[0]) })
     }
+    const unexplained = dock.filter(one => one.known.unexplained.length)
+    if (unexplained.length) { const says = unexplained.map(unexplainedSays).join(' '); const there = out.find(one => one.kind === 'wrong'); if (there) there.text += ` ${says}`; else out.push({ kind: 'wrong', text: says, lines: [], to: { show: 'docked', part: unexplained[0].name } }) }
     if (c.looking && !raw.hasKnown) out.push({ kind: 'unknown', text: 'It isn\'t known what was built here, or what of it is true.', lines: [], to: null })
     else {
       const kinds = kind => s.allLines.filter(line => line.kind === kind && see(line) && !s.setAside(line) && (kind !== 'untried' || s.part(line.part).due.includes(line))).sort((a, b) => Boolean(b.matters) - Boolean(a.matters))
@@ -264,7 +276,7 @@ export function telling(c) {
       if (stale.length) say.push(`nobody has tried ${some(stale, '')} since a part beside ${stale.length === 1 ? 'it' : 'them'} was made anew`)
       if (unclear.length) say.push(`nobody could tell about ${unclear.length === 1 ? quoted(unclear[0]) : many(unclear.length, 'line')}`)
       if (say.length) out.push({ kind: 'unknown', text: `${capital(say.length > 1 ? `${say.slice(0, -1).join(', ')}, and ${say.at(-1)}` : say[0])}.`, lines: all.map(place), to: goTo(all[0]) })
-      else if (!isBuilt && !s.parts.some(part => part.own) && !tried) out.push({ kind: 'unknown', text: 'Nothing is built yet, so nobody can know whether it does what the pages say.', lines: [], to: null })
+      else if (!isBuilt && !s.parts.some(part => part.own) && !tried && !onlyDock) out.push({ kind: 'unknown', text: 'Nothing is built yet, so nobody can know whether it does what the pages say.', lines: [], to: null })
     }
     const fresh = { pages: c.fresh.pages.filter(id => see({ page: id })), lines: c.fresh.lines.filter(see) }
     if (fresh.pages.length || fresh.lines.length) {
@@ -292,12 +304,13 @@ export function telling(c) {
       for (const line of wrong.filter(line => line.matters)) waits.push({ text: short(bareWords(line.text), 200), from: ended(`It isn't true, and it matters most: ${short(line.matters, 90)}`), usual: line.mend ? c.price({ kind: 'build', part: line.part, lines: 1, anew: false }).usual : null, to: goTo(line), matters: true })
       for (const one of waiting()) if (!one.about.some(place => waits.some(other => other.to?.go === `${place.page}:${place.number}`))) waits.push({ text: short(one.text, 200), from: { not_true: 'Somebody tried it, and it isn\'t so', cannot_tell: 'Nobody but you can tell', said: 'It comes from what somebody said', round: 'It came of the last work' }[one.kind] ?? 'It is yours to decide', usual: null, to: { show: 'decide' }, matters: false })
       for (const one of raw.known.proposals.filter(one => OPEN.includes(one.state))) waits.push({ text: short(one.about ?? one.name, 200), from: cameFrom(one), usual: null, to: { show: 'proposed' }, matters: false })
+      for (const one of dock) if (one.known.waiting.length) waits.push({ text: waitingSays(one), from: 'What is known about the two asks you', usual: null, to: { show: 'docked', part: one.name, view: 'you' }, matters: false })
     }
     const proposed = raw.known.proposals.filter(one => [...OPEN, 'making'].includes(one.state)).reduce((sum, one) => sum + one.lines.filter(line => line.out == null).length, 0)
     const work = s.parts.filter(part => part.state === 'changed'), never = c.kind !== 'described' || s.parts.every(part => ['never_built'].includes(part.state))
     const n = wrong.length + waiting().filter(one => one.kind !== 'not_true').length
     const how = c.kind === 'described' && unheld() ? 'There is software, and nobody knows yet whether it agrees with the description.' : c.kind !== 'described' ? { empty: 'Nothing is written down yet.', loose: 'There are pages, and no description yet.', software: 'There is software, and no description yet.', unclear: 'It isn\'t clear which page is about the whole.' }[c.kind] ?? 'It has no description.'
-      : c.looking && !raw.hasKnown ? 'It isn\'t known what was built.' : never ? 'Nothing is built yet.' : wrong.length || n ? `Works, with ${n === 1 ? 'one thing' : many(n, 'thing')} to look at.` : proposed ? `${Count(proposed)} ${proposed === 1 ? 'line is' : 'lines are'} proposed.` : work.length ? 'Something has changed on the pages since it was built.' : s.allLines.every(line => line.kind === 'untried') ? 'Nobody has tried it yet.' : openLines(() => true).length ? 'Works, as far as it was tried.' : 'Works.'
+      : c.looking && !raw.hasKnown ? 'It isn\'t known what was built.' : never ? (onlyDock ? [...dock.map(twice), ...dock.map(unexplainedSays)].filter(Boolean).join(' ') : 'Nothing is built yet.') : wrong.length || n ? `Works, with ${n === 1 ? 'one thing' : many(n, 'thing')} to look at.` : proposed ? `${Count(proposed)} ${proposed === 1 ? 'line is' : 'lines are'} proposed.` : work.length ? 'Something has changed on the pages since it was built.' : s.allLines.every(line => line.kind === 'untried') ? 'Nobody has tried it yet.' : openLines(() => true).length ? 'Works, as far as it was tried.' : 'Works.'
     const failed = raw.jobs.filter(job => ['failed', 'cut_off'].includes(job.state) && c.here(job.number) && !(c.about.looked && Date.parse(c.about.looked) > Date.parse(job.ended ?? job.started)) && !raw.jobs.some(other => other.number > job.number && other.kind === job.kind && other.part === job.part))
     const working = [...running, ...failed].map(job => ({ number: job.number, kind: job.kind, part: job.part ?? null, state: job.state, started: job.started ?? null, why: job.why ?? null, round: job.round ?? null, usual_minutes: c.price({ kind: job.kind, part: job.part, lines: job.lines, anew: job.from == null, eyes: job.eyes ?? 'lines' }).usual_minutes }))
     const week = Date.now() - 7 * 86400000, came = []

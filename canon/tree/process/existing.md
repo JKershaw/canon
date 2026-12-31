@@ -11,6 +11,7 @@ How to get a description out of software that already exists, so that you can ch
    - *It doesn't matter.* Add nothing.
 5. **Repeat** until everyday use shows no differences that matter.
 
+- [Docking](docking.md) does this for large software, one part at a time, and keeps what was found where the owner can read it.
 - If the software has tests, run them on the new builds too. They know about things that random use can miss.
 - Decide how much detail you want before you start. Matching everyday use takes little. Every odd corner after that costs more and makes the description longer.
 - Matching on everything you tried does not prove that two programs are the same.

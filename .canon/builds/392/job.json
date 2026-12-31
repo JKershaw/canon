@@ -1,0 +1,115 @@
+{
+  "number": 392,
+  "kind": "build",
+  "part": "window",
+  "pages": [
+    "app/window.md",
+    "app/window/log.md",
+    "app/window/words.md",
+    "app/window/served.md",
+    "app/window/docked.md",
+    "app/window/evidence.md",
+    "app/window/copy.md"
+  ],
+  "lines": 5,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-31T17:11:30.393Z",
+  "ended": "2026-12-31T17:20:51.091Z",
+  "state": "done",
+  "why": "window: the builder couldn't try 4 lines: \"Everything can be reached with the keyboard and is read out in a good order.\" (Every control is a real button, radio, field or details, in the order of the page, with names that tell the number, and the switch is a nav. Not tried with a…); \"`canon share FILE.html` writes the docked part alone into **one file**, with everything in it, that…\" (That is the writing of canon share in parts/work (share.js), which has nothing about docked or about FILE.html. I can't change it. docked.js and docked.css…); \"`project.json` is `{ day, ask }`, where `ask` holds the answers of [Asking and…\" (Not as the pages say, and not the window's: parts/work/share.js writes standing as { sentences, pages } and status flat, with pages in it, and no docked at…); \"`canon share FILE.html` writes only a docked part, [into one file](docked.md#in-a-copy).\" (Same as line 204: share.js in parts/work doesn't write FILE.html. Not made here).",
+  "cost": 1.16,
+  "dollars": 5.07,
+  "minutes": 119.99,
+  "in_use": false,
+  "from": 389,
+  "changed": [
+    {
+      "page": "app/window/docked.md",
+      "line": "The heading is the title of the page, as it stands there in its first line, and then \"today's and the new one\". One switch leads to them: **Overview**, **Differences**, **For you**, **Proof** and **History**. It stays in sight while one reads. **Differences** has how many there are beside it, and **For you** how many questions wait. On a phone all five fit without moving sideways, and each can be pressed with a thumb. Changing the view begins at its top, and coming back finds what was open."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "**Ask both again** does it now. It says how long that takes and what it needs. While it runs, it says so, and one can go on reading. If it can't go on, the reason stands there, and what was known before stays. The first time it asks before it runs a command that came with the project."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "What can't be pressed doesn't look as if it could: the signs \"Different\", \"Same\" and \"Recommended\" have no line under them."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "While one scrolls, nothing shows between the bar of the window and the switch."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "What is recommended and why are two sentences, or have a line each."
+    }
+  ],
+  "made_from": {
+    "app/window.md": "262035fd277856ec164e13d8407942c2ca47290d4d92318cdc115e4a0fc9386c",
+    "app/window/log.md": "aa09bf42f4a447a06f4b3a39ed146f3f039f275a2a0fff8e761e820a76e6934f",
+    "app/window/words.md": "b99db3853eb392a84948c55ac76ccad4d7990bf3b26d89a7482a4af6a5761e43",
+    "app/window/served.md": "9a6c0e1dbded693e96357001600da137e333d49168e40732b0c7aa13fdf838b5",
+    "app/window/docked.md": "58f05279774705317735832c60f623b6a4d4d3f18d7896eb618889b367a08deb",
+    "app/window/evidence.md": "e0e84dc4c6ee3adde52b89867348a8cfae69f462a96629d110783e1ed49f34e9",
+    "app/window/copy.md": "f10d4f9035fa0d512ae061150c4eeaa9dc1f19739575c2a18224523bcba4a548",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "e15dac465f7f327ff6393a0190598abd64c24a0c456e642f541457fc2f00d99a",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/picture": "f651deb8f5d7a82b9cc56cf63868354e38e1831313e9505593c6019fd90279f3",
+    "parts/workbench": "0042705f20aa4591c10e51529b915c67c51c49f00791fec245a90f33151a0b86",
+    "parts/keeper": "8f502dc6964285fd758dea0b8e2db9dbd11813ff0b440ac8aae6701d8e63d97c",
+    "parts/work": "a41a1e2f733809c48c9246e114fa56a6c93343bfe4d58d8fd6a1ef6aa8da915d",
+    "packs/static-page.md": "0d33d57a6b02d4a46145df6cf9c12e33a7d6462381316f286a696e945148a215"
+  },
+  "harbour": {
+    "job": "068e666c-6ff4-4c85-83b8-807b3bfbced0",
+    "dispatch_id": "98f77b77-d55f-451f-a550-ce43b859440c",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "bf1d9c86f7bb8a9f5efb4abe09967dd44518cef8f82d247e25798a9fb82bfc3f",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "static-page",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-31T17:20:51.314Z",
+      "2026-12-31T17:41:56.997Z"
+    ]
+  ],
+  "was_in_use": "2026-12-31T17:41:56.997Z"
+}

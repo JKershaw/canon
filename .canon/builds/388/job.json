@@ -1,0 +1,132 @@
+{
+  "number": 388,
+  "kind": "build",
+  "part": "work",
+  "pages": [
+    "app/work.md",
+    "app/work/say.md",
+    "app/work/tickets.md",
+    "app/work/proposals.md",
+    "app/work/making.md",
+    "app/work/verifying.md",
+    "app/work/decide.md",
+    "app/work/money.md",
+    "app/work/workers.md",
+    "app/work/harbour.md",
+    "app/work/running.md"
+  ],
+  "lines": 6,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-31T16:47:02.450Z",
+  "ended": "2026-12-31T16:52:42.273Z",
+  "state": "done",
+  "why": "work: the builder couldn't try 1 line: \"Without a terminal it can only be made smaller than what is left of it. A first or larger one needs…\" (This is the window's and the Keeper's: Work's `budget` call (a first or larger one refused as `cost` unless `agreed`) is the Keeper's, and the window already…).",
+  "cost": 1.21,
+  "dollars": 5.56,
+  "minutes": 120,
+  "in_use": false,
+  "from": 386,
+  "changed": [
+    {
+      "page": "app/work.md",
+      "line": "[Asking both](keeper/docked.md#asking-both): running a project's own script that asks a docked part and the software in use the same."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "Before a build, enough is set aside to try and sort what it makes: what that cost last time and a quarter more. If there was no last time, it is five cents for each line and 40 for sorting, and never more than a third of the limit."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "**What one uses beyond its share is taken from those that come after it**, before they start. So the whole only goes over the amount that was agreed to by what those still at work use beyond their own shares before they are stopped. The app says that where it says \"at most\"."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "When nobody tells what something cost, the app says \"not known\" and never guesses. For what may still be spent, its whole limit counts, and the app says so there."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "A sum in which something isn't known says so, with how many: \"About $116, without 3 that nobody knows.\" Such a sum tells what is known to be spent, and is never what a budget is measured by."
+    },
+    {
+      "page": "app/work/money.md",
+      "line": "Without a terminal it can only be made smaller than what is left of it. A first or larger one needs `--yes`, so that an AI doesn't renew its own by accident. That stops nobody who does it on purpose. In the window it is the same: whoever sets a first or larger one there is asked once more, with the amount. It shows every budget, when it was set and whether from a terminal, and can end it."
+    }
+  ],
+  "made_from": {
+    "app/work.md": "84a26aed7d970c752ac5fd381caaadbe2d4045da75a66a1931d8c347f7cf2927",
+    "app/work/say.md": "fc32f8baeb88c1d06253e79e75619fe568f3de085bf2037bd5cb4c7f2b0d683d",
+    "app/work/tickets.md": "53639f2113d33f5583758132fa396112a1981acbd224b337ef447aa56ff0a02e",
+    "app/work/proposals.md": "e108a173adc803c8c35640e7b7006fac7e17f4c1322744c5700e6de639e57959",
+    "app/work/making.md": "fd12648cf01e41ae9beb0a3122bcab87b56cb018bd989b9b0b2ef2323cf9c5ac",
+    "app/work/verifying.md": "b842a487d0ea1df5d77b829ea09b3ff04e03ee0da88fa64b7c7274dce4338c48",
+    "app/work/decide.md": "1f57b493bacd5fd493a808bce21032f37ff402021bf292ae5a6bc8bcbb99c4af",
+    "app/work/money.md": "10e89d291e40120b3f2af1f25513e4f7852b61ce094bce22cd4b62b3fef3cf8d",
+    "app/work/workers.md": "7880b497b6836174653ee9fb73ed1e75f9fb3dac2cf6ff554634d92a3563be8d",
+    "app/work/harbour.md": "c5581a40bbd25efdb44dfd6fd55a685cdf5de95b2c01835e18a9e4a05fb908ab",
+    "app/work/running.md": "40146c7f35096a07fda5460ea9024f10cf4aa10b3c8429910ba35cf18d97d649",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "8e3474647cbb24555d60bc9b359ba37d76a7346885efac577a073bdb46f4040f",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/verify": "39dc4b6d21ecdbe22c2ed9269b732ee03691c0ebc5d0e576d7295cbfe2cf05f2",
+    "parts/keeper": "c31123457422a1d49166f763353b6f87debc16f8b132dcb75cfaa6dfa7ad2d57",
+    "parts/window": "8efb474d7a8ea5cb5eabd49a64518d6fb282bc5830f4575fd8bae97ae7e2bc12",
+    "parts/command": "5f49d2d1167576ad245a80fa5aef95a892724d2406bc0c53293fb8e591da3df3",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d"
+  },
+  "harbour": {
+    "job": "dc3c9d2c-bd7f-4700-a4fe-6004a937a75c",
+    "dispatch_id": "e2f7d458-79c1-4d7e-ac71-eaf8ea98e244",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "a41a1e2f733809c48c9246e114fa56a6c93343bfe4d58d8fd6a1ef6aa8da915d",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-31T17:00:10.587Z",
+      "2026-12-31T17:20:51.314Z"
+    ]
+  ],
+  "was_in_use": "2026-12-31T17:20:51.314Z"
+}

@@ -201,7 +201,7 @@ export function visit(address, name) {
 // ---- beginning
 
 export async function run() {
-  await Promise.all(['log', 'far', 'words', 'work', 'say', 'more', 'stands', 'start'].map(name => import(`./${name}.js`)))
+  await Promise.all(['log', 'far', 'words', 'work', 'say', 'more', 'stands', 'start', 'dockedview'].map(name => import(`./${name}.js`)))
   const way = await api.begin()
   if (api.problem) return refused()
   addEventListener('scroll', () => { clearTimeout(run.t); run.t = setTimeout(() => over || remember(), 150) }, true)

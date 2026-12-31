@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url'
 import * as claude from './kinds/claude.js'
 import * as harbour from './kinds/harbour.js'
 import { jobsBack } from './fetched.js'
+import { docking } from './dock.js'
+import { unknownIn, unknownSays } from './money.js'
 import { looks as looksOf } from './look.js'
 import { mades } from './made.js'
 import { memory } from './memory.js'
@@ -62,7 +64,8 @@ export async function service({ keeper: k, place, home, shelf, window: folders, 
   /** A message from the computer, if this person wants that and no window is open that says it. */
   ctx.message = text => { (async () => { const { messages } = await k.ask('settings'); if (!messages || server?.windows() || leaving) return; const said = String(text).slice(0, 400); if (process.platform === 'darwin') spawn('osascript', ['-e', 'on run argv', '-e', 'display notification (item 1 of argv) with title "Canon"', '-e', 'end run', said], { stdio: 'ignore' }).on('error', () => {}); else if (process.platform === 'linux') spawn('notify-send', ['Canon', said], { stdio: 'ignore' }).on('error', () => {}) })().catch(() => {}) }
 
-  ctx.looks = looksOf(ctx); ctx.made = mades(ctx); ctx.works = worksOf(ctx); ctx.wants = wantsOf(ctx); ctx.plans = plansOf(ctx); ctx.tests = verifyingOf(ctx); ctx.rounds = roundsOf(ctx)
+  ctx.budgetSince = () => readJson(path.join(base, 'places.json'), {})?.[at]?.budget?.since ?? null
+  ctx.looks = looksOf(ctx); ctx.docking = docking(ctx); ctx.made = mades(ctx); ctx.works = worksOf(ctx); ctx.wants = wantsOf(ctx); ctx.plans = plansOf(ctx); ctx.tests = verifyingOf(ctx); ctx.rounds = roundsOf(ctx)
   const { looks, made, works, wants, rounds } = ctx, offers = offersOf(ctx); ctx.offers = offers
   /** What follows from every answer: what was said is settled, tickets are told, rounds go on. */
   ctx.after = async () => { if (k.looking || leaving) return; await works.throwAway().catch(() => {}); await cameTrue().catch(() => {}); await wants.settle().catch(() => {}); await rounds.answered().catch(() => {}); await wants.tell(); ctx.tell(['status', 'decide', 'tickets', 'said', 'proposed']) }
@@ -98,6 +101,7 @@ export async function service({ keeper: k, place, home, shelf, window: folders, 
       // What somebody has to know or do, and what nobody else says.
       const more = k.looking ? [] : [...wants.byHandSince(), ...leftToRead()]
       let sentences = one.sentences?.map(row => ({ ...row, text: seenBy(got, row.text) }))
+      if (typeof got.left === 'number' && !k.looking && !input.page) { const none = unknownSays(unknownIn((await k.ask('jobs')) ?? [], ctx.budgetSince())); if (none) more.push(none) }
       if (more.length && !input.page) sentences = [...sentences ?? [], ...more.map(text => ({ kind: 'to_know', text, lines: [] }))]
       const out = { ...one, ...(sentences ? { sentences } : {}) }
       return { ...(outdated && busy() ? toldOfUpdate(out) : out), stays, ...(l ? { round: l.S.round } : {}), ...(rounds.queued() ? { queued: rounds.queued() } : {}) } },
@@ -202,6 +206,7 @@ export async function service({ keeper: k, place, home, shelf, window: folders, 
     },
     async refuse(input) { mustWrite(); const l = await looks.look(), job = l.jobs.find(job => job.number === Number(input.number)), saved = mem.get('jobs', input.number)?.saved; if (!job?.harbour || !saved) throw new Refusal('not_found', `Job ${input.number} isn't one at Harbour that waits.`, 'Look at `canon link`.'); const { refused } = harbour.refuse(path.join(saved.spool, saved.job), job.harbour); await k.job(job.number, { harbour: harbour.stateOf(path.join(saved.spool, saved.job), { ...job.harbour, dispatch_id: null }), state: 'waiting', why: 'The owner refused the link. It waits for another one.' }); ctx.tell(['jobs', 'job']); return { number: job.number, refused } },
     verify: input => offers.verify(input),
+    dock: input => ctx.docking.dock(input),
     open: input => made.opens(input), close: input => made.close(input),
     share: input => sharing({ ask, place: at, looks, window: folders ?? defaults() })(input),
     async visit(input) { if (!words(input.place)) throw bad('It isn\'t said which project.', 'Give its folder or address.'); const there = await launch({ place: input.place, branch: input.branch, home: base }); there.end(); return { address: there.address } },
@@ -249,7 +254,7 @@ export async function service({ keeper: k, place, home, shelf, window: folders, 
   const busy = () => works.going() > 0 || Boolean(rounds.going()) || running.size > 0 || rounds.queued() > 0 || rounds.starting()
   async function end() {
     if (ended) return; leaving = true; clearInterval(beat); clearTimeout(timer)
-    const round = rounds.going(); rounds.leave(); await ctx.tests.endAll().catch(() => {}); await works.endAll().catch(() => {}); await Promise.race([Promise.allSettled([...running, round?.over]), sleep(8000)])
+    const round = rounds.going(); rounds.leave(); await ctx.tests.endAll().catch(() => {}); await ctx.docking.end().catch(() => {}); await works.endAll().catch(() => {}); await Promise.race([Promise.allSettled([...running, round?.over]), sleep(8000)])
     // One whose jobs all go to the spool stays as it is, and goes on when the app is started again.
     if (round && !['done', 'failed', 'stopped', 'asking', 'cut_off'].includes(round.S.state) && !(rounds.away(round.S) && !round.S.stopped)) { round.S.state = 'cut_off'; mem.save(); if (![...round.numbers].some(n => mem.get('jobs', n)?.saved)) await k.round({ round: round.S.round, state: 'cut_off', why: 'The app was ended while it was going on. What is finished is kept, and it can go on from there.' }).catch(() => {}) }
     await made.end(); ended = true; endNews(); listeners.clear(); await server?.end()

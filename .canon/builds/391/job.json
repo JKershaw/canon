@@ -1,0 +1,119 @@
+{
+  "number": 391,
+  "kind": "build",
+  "part": "work",
+  "pages": [
+    "app/work.md",
+    "app/work/say.md",
+    "app/work/tickets.md",
+    "app/work/proposals.md",
+    "app/work/making.md",
+    "app/work/verifying.md",
+    "app/work/decide.md",
+    "app/work/money.md",
+    "app/work/workers.md",
+    "app/work/harbour.md",
+    "app/work/running.md"
+  ],
+  "lines": 3,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-31T17:11:42.228Z",
+  "ended": "2026-12-31T17:16:20.029Z",
+  "state": "done",
+  "why": "work: the builder couldn't try 1 line: \"Without a terminal it can only be made smaller than what is left of it. A first or larger one needs…\" (This is the window's and the Keeper's: Work's `budget` call (a first or larger one refused as `cost` unless `agreed`) is the Keeper's, and the window already…).",
+  "cost": 1.01,
+  "dollars": 3.46,
+  "minutes": 119.99,
+  "in_use": true,
+  "from": 388,
+  "changed": [
+    {
+      "page": "app/work.md",
+      "line": "[A copy to show](window/copy.md) is written by Work too:"
+    },
+    {
+      "page": "app/work.md",
+      "line": "`share` writes the folder with the window and its `project.json`. That has `docked`, without a part and for each docked part, and says for `standing` and `status` what the project and each page get."
+    },
+    {
+      "page": "app/work.md",
+      "line": "With a `folder` that ends in `.html` it writes [one file](window/docked.md#in-a-copy): `docked.js` and `docked.css` of the window, the answer of `docked` for that part with the words of its description as `text`, and nothing else. Nothing in the file names a folder of this computer. If a file with that name is there already, it needs `agreed`."
+    }
+  ],
+  "made_from": {
+    "app/work.md": "3735732e529faa6e2ad1f6fc3e3176fec38493c36db6e7be73bdb9f4bf78404e",
+    "app/work/say.md": "fc32f8baeb88c1d06253e79e75619fe568f3de085bf2037bd5cb4c7f2b0d683d",
+    "app/work/tickets.md": "53639f2113d33f5583758132fa396112a1981acbd224b337ef447aa56ff0a02e",
+    "app/work/proposals.md": "e108a173adc803c8c35640e7b7006fac7e17f4c1322744c5700e6de639e57959",
+    "app/work/making.md": "fd12648cf01e41ae9beb0a3122bcab87b56cb018bd989b9b0b2ef2323cf9c5ac",
+    "app/work/verifying.md": "b842a487d0ea1df5d77b829ea09b3ff04e03ee0da88fa64b7c7274dce4338c48",
+    "app/work/decide.md": "1f57b493bacd5fd493a808bce21032f37ff402021bf292ae5a6bc8bcbb99c4af",
+    "app/work/money.md": "10e89d291e40120b3f2af1f25513e4f7852b61ce094bce22cd4b62b3fef3cf8d",
+    "app/work/workers.md": "7880b497b6836174653ee9fb73ed1e75f9fb3dac2cf6ff554634d92a3563be8d",
+    "app/work/harbour.md": "c5581a40bbd25efdb44dfd6fd55a685cdf5de95b2c01835e18a9e4a05fb908ab",
+    "app/work/running.md": "40146c7f35096a07fda5460ea9024f10cf4aa10b3c8429910ba35cf18d97d649",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "e15dac465f7f327ff6393a0190598abd64c24a0c456e642f541457fc2f00d99a",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/verify": "39dc4b6d21ecdbe22c2ed9269b732ee03691c0ebc5d0e576d7295cbfe2cf05f2",
+    "parts/keeper": "8f502dc6964285fd758dea0b8e2db9dbd11813ff0b440ac8aae6701d8e63d97c",
+    "parts/window": "d78b883dfefb24d81948d406ad3e99580f0f7958f27cd1d83c22246cc2aed620",
+    "parts/command": "9ed17c90c7b70a883c50f1aefeb83bec68dc5ebc32234d40455343c6e1e1f224",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d"
+  },
+  "harbour": {
+    "job": "79013827-da85-4b8b-b84c-9286c8d8fd6d",
+    "dispatch_id": "a5f6819d-fa49-48e0-9123-d45615e969f0",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "1fb3d2b7a4adcb5c388c89bb3eddae0bf4c78b62ac632f4ea3e7c4f3f2154813",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-31T17:20:51.314Z",
+      null
+    ]
+  ]
+}

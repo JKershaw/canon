@@ -1,0 +1,102 @@
+{
+  "number": 390,
+  "kind": "build",
+  "part": "command",
+  "pages": [
+    "app/command.md",
+    "app/command/order.md"
+  ],
+  "lines": 5,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-31T16:52:45.494Z",
+  "ended": "2026-12-31T17:00:10.347Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.22,
+  "dollars": 10.49,
+  "minutes": 120,
+  "in_use": false,
+  "from": 385,
+  "changed": [
+    {
+      "page": "app/command.md",
+      "line": "`canon dock [PART]`: [Asks both](keeper/docked.md#asking-both), the software in use and the one made from its description, with the project's own command, and says how many answers were the same, what has changed since the last time, and what nobody has explained. It costs nothing. `--trust` agrees to the command beforehand"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon docked [PART]`: What is known about [a part that exists twice](keeper/docked.md), as text: how the two differ, by kind, the questions with their choices, and what the owner has answered. `--proof` has everything that was asked, and `--history` the generations. `--answer QUESTION CHOICE` keeps an answer of the owner's, with `--words \"…\"` for their own words, also in place of CHOICE. The names of questions and choices stand beside them"
+    },
+    {
+      "page": "app/command.md",
+      "line": "`canon share FOLDER`: Writes a [copy to show](window/copy.md). `canon share FILE.html` writes [one file](window/docked.md#in-a-copy) with a docked part, which `--part` names. `--compare FROM` chooses what its comparison starts from"
+    },
+    {
+      "page": "app/command.md",
+      "line": "The exit code is 0 when it was done, 1 when it wasn't, and 2 when the command wasn't understood. `check` gives 1 when something isn't true, `dock` when something came out different that nobody has explained, or when it couldn't be done, `verify` when a `no` in `verified` isn't marked `test` or a part couldn't be tried, and `wait` 3 when the time was up first. `status` gives 0, also when something isn't true."
+    },
+    {
+      "page": "app/command.md",
+      "line": "**An AI never speaks for the owner.** Without a terminal, what `answer` and `matters` say is written down as given by an AI, is shown so, and counts like a checker's. `accept`, `decide`, `docked` with `--answer`, and `answer` with `mend`, need `--owner \"WORDS\"` there, with what the owner said, and these words stand in the record."
+    }
+  ],
+  "made_from": {
+    "app/command.md": "92dabd84cf2130dea9c70c98731176359b741f2bf24d8c9b887688cc9b72b732",
+    "app/command/order.md": "0ddc0c2e7e7909fd3096ee43733a2a95d67536fe4fdc957ee5e39f9dfc0a9ecd",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "8e3474647cbb24555d60bc9b359ba37d76a7346885efac577a073bdb46f4040f",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/picture": "f651deb8f5d7a82b9cc56cf63868354e38e1831313e9505593c6019fd90279f3",
+    "parts/workbench": "0042705f20aa4591c10e51529b915c67c51c49f00791fec245a90f33151a0b86",
+    "parts/verify": "39dc4b6d21ecdbe22c2ed9269b732ee03691c0ebc5d0e576d7295cbfe2cf05f2",
+    "parts/keeper": "c31123457422a1d49166f763353b6f87debc16f8b132dcb75cfaa6dfa7ad2d57",
+    "parts/work": "5bdf8f4953cbbe1c79c94c99e551d5cbd062d1e11d9d3bd922136d26aab0b178",
+    "parts/window": "8efb474d7a8ea5cb5eabd49a64518d6fb282bc5830f4575fd8bae97ae7e2bc12"
+  },
+  "harbour": {
+    "job": "49cb3445-b267-4285-a57d-4b2483b78c8a",
+    "dispatch_id": "100f0907-f050-43d6-a508-3b357a413c58",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "9ed17c90c7b70a883c50f1aefeb83bec68dc5ebc32234d40455343c6e1e1f224",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-31T17:00:10.587Z",
+      "2026-12-31T17:20:51.314Z"
+    ]
+  ],
+  "was_in_use": "2026-12-31T17:20:51.314Z"
+}

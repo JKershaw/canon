@@ -78,7 +78,8 @@ export function wants(ctx) {
     await k.sorted(number, { decide, matters: Array.isArray(result.matters) ? result.matters.filter(isObject).map(row => ({ ...row, page: pageId(row.page) })) : undefined, ...(isObject(result.care) ? { care: result.care } : {}) })
     const known = looks.known('decide.json', []), ask = known.filter(one => one.job === number && one.state === 'open' && !before.has(one.number)).map(one => one.number)
     const found = (Array.isArray(result.found) ? result.found : []).filter(isObject), rows = found.filter(one => isObject(one.change)).map(one => ({ row: one, is: change(l, one.change) }))
-    const parts = Array.isArray(result.parts) ? result.parts.filter(one => isObject(one) && words(one.name) && words(one.page)) : [], cut = parts.length > 1
+    // What is cut into parts already isn't cut again: parts that are named all the same are left aside.
+    const parts = !l.cut && Array.isArray(result.parts) ? result.parts.filter(one => isObject(one) && words(one.name) && words(one.page)) : [], cut = parts.length > 1
     let made = null
     // Only what is carried into the proposal is counted.
     const carried = rows.filter(one => one.is), gaps = n => `${many(n, 'gap')} in the pages would be closed, so that a builder doesn't have to guess.`

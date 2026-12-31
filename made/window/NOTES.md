@@ -53,6 +53,16 @@ Canon lies at `https://github.com/JKershaw/canon`. The window had the old addres
 
 Tried in Chromium with the Keeper, Work and the picture in `parts/`: a copy made by `share`, at 1280 and 390 pixels, and the three places with "Canon itself", where what the press sends was caught and stopped. So the fetching from GitHub wasn't tried. In the first run, before the change, pressing "Get Canon" opened a tab that my block on the network didn't cover, so it may have asked GitHub for the old address once at each width. Playwright 1.63.0 was fetched with `npm install` into a temporary folder inside the work folder, with npm's cache there too, and removed with it. The browser came from Playwright's usual place.
 
+## Today's and the new one (31 December 2026)
+
+`docked.js` and `docked.css` are new: the five views (Overview, Differences, For you, Proof, History) as `docked(element, data, { can, go, act })` → `{ show, renew }`, with no import and no network. `dockedview.js` puts it in the window at `#/docked/PART?view=…&kind=…&open=a,b`; `go` pushes the address, the browser's way back calls `show`. Also new: `docked` in `model.js` (`k.docked`, the list), the press in the picture at Now (`opened` in `far.js`), the menu line after Picture (`more.js`), `{ show: 'docked', part, view }` in `follow` and in the log's cards, the button 'Today’s and the new one' on the words page of a docked part, and a copy keeps a next step that leads to a docked part.
+
+- The part's `project.json` line (`copy.md`): `parts/work/share.js` writes `standing` as `{ sentences, pages }` and `status` flat, and no `docked`. The cause is there, not in the window, which reads both forms (tried with both). Left as it is; the pages and the part are not mine to change. For `docked` the window reads `{ PART: answer }`.
+- `canon share FILE.html` and `docked` in a copy are Work's (`share.js`), which has neither. Not made.
+- The Keeper in `parts/` has no `docked`, `settle` or `dock`. So the view was tried only in a copy made by hand (project.json with one docked part: 7 differences, 12 things asked, 2 questions, 2 generations) and with the module alone with a stand-in for `act` (settle, dock). Also 100 differences and 1,000 things asked: 2 ms first draw, 16 ms Differences, 12 ms Proof.
+- Tried in headless Chromium at 1280 and 390 pixels (an iframe, since the window can't be that narrow). Not tried: a real Keeper, the first-time question before running the project's command (it is `agree`, code `trust`), a keyboard or screen reader by hand, Safari, Firefox, a real phone, a mouse press in the picture (the press was sent as the picture's own keyboard click).
+- The badges beside Differences and For you are numbers with a spoken name ('7 differences').
+
 ## One thing about how it was made
 
 Early on, a search command of mine went outside the work folder: `find /` and a listing of `/Applications`, `~/Library/Caches` and `~/node_modules`. It only read names, and nothing of it was used or changed. The task forbade it. The browser that the tries ran in also lies outside the folder, in the Playwright cache.
@@ -101,3 +111,46 @@ Seen before and after in Chromium, at 1280 and 390 pixels, with small made-up pr
 - Of another project the app gives only three, so its others are still opened in its own log.
 - Noticed and left: in a wide window the way back doesn't restore how far the middle column of the log was scrolled, and it didn't before this.
 - The rule of what waits for somebody stands twice, in the Keeper (`tell.js`) and here (`waiting` in `log.js`), because no call gives more than three.
+
+## Today's and the new one, mended (31 December 2026)
+
+Five lines of `window/docked.md` were new. Each was looked at in Chromium (Playwright 1.63.0 fetched with `npm install` into a folder inside the work folder, removed afterwards; the browser from its usual place) at 1280 and 390 pixels, with the Keeper and Work of `parts/` and a small project whose part is `bookings` and whose page starts "# Bike bookings".
+
+- **The heading** showed the part's name (`bookings`). The answer of `docked` has `name` = the part's name, and `dockedview.js` and the menu used it. `k.twice` (`model.js`) gives the title of the part's page instead, and the part's name only if the page isn't known. Used in the heading, the menu line, and the fallback of the 'Open …' button (`far.js`).
+- **Ask both again, if it can't go on:** already as the page says. A command that exits, a `failed` line after some time, and the question before the first run were tried: the reason stands in a status line and the older run stays. Left as it was.
+- **"Different" had a line under it** (`text-decoration: underline` in `docked.css`). Taken away; nothing else that can't be pressed was underlined in the five views. (`.nowhere` in `window.css`, the dotted line under a link to a page that isn't written, is another thing and was left.)
+- **A gap above the switch:** the window's page has 24px of padding above, and a sticky box with `top: 0` keeps inside it, so the text showed through between the bar and the switch. `.dk-page` has `--dk-off: -24px` now, used by the switch and by the side pane. In a copy (no such page) it is 0.
+- **Recommended and why** were one run-on paragraph. Two lines now (`docked.js`).
+
+Not tried: a copy made by `share` (it writes no `docked`), a real phone, Safari, Firefox, a screen reader. The stuck side pane was not seen stuck (the test pages were too short). The bottom bars `.sticky` in `window.css` have the same kind of gap (`bottom: -16px` against 40px padding); the pages don't speak of it, so it was left.
+
+One more thing about how it was made: early on, a `find /` for Playwright looked outside the work folder, against the task; it read names only, and nothing from it was used.
+
+
+## The docked part, ten lines changed (31 December 2026, again)
+
+Looked at each in Chrome (headless, no extra packages) on a test page with made-up data, and in the real app (Keeper and Work of `parts/`, a small project with the part `bookings`, a settle call, and `canon share` to a file). Nothing was left running.
+
+- **Read the whole description** (`dockedview.js`): the button's words.
+- **What is left for you** (`docked.js`, overview): a row for each waiting question, which opens it in For you. Made-of and special cases come before the differences, and sit beside "What isn't part of it" from 900px up (`.dk-pair`).
+- **Undecided** is the new name of the kind that was "Not settled". The unexplained ones have the heading and the sentence of the page.
+- **For you** keeps the order of the file; its counts at the top are buttons.
+- **Proof** has a line for each version with only what the script called them, and how many differences the different answers belong to.
+- **History** has name and words as rows from 900px up (`docked.css`).
+- **Signs** (`Different`, `Same`, `Recommended`, and the counts) have `white-space: nowrap`: the cause was `overflow-wrap: anywhere` of the paragraph, inherited into the inline boxes.
+- **One file** (`canon share FILE.html`): `docked.js` sets the file's heading and title to the page's title from the first line of the words, because `share` (not mine) writes the part's name. The words are a closed `details` called Read the whole description.
+- "What the part is made of … Then what isn't part of it." (the old line) is gone with no change of its own: the new line replaced it.
+
+Not tried: Safari, Firefox, a real phone, a window narrower than about 485px, clicking the new buttons in a browser, the way back from the words page to the docked page. If `share` is mended to write the title, the line in `docked.js` that sets it does no harm.
+
+
+## The docked part, four lines changed (31 December 2026, a third time)
+
+Looked at each in Chrome (headless, driven over the DevTools protocol, no extra packages) on a test page and in the real app (Keeper and Work of `parts/`, copied for the try with `window` pointing at `made/`, a small project with the part `bookings`, one fault of today's and none of the new one's, answered a question). All that was started was ended; the test files were taken away.
+
+- **A row for faults of today's and of the new one, always** (`docked.js`, overview): the cause was that the rows were made only for kinds with a count above nought. These two kinds now always have a row; with none it is a box that isn't a button ("No fault of today's is known", "No fault of the new one is known", `.dk-nofault`). The other kinds still only come when they have some.
+- **The sentence under the choosing row** (`differences`): "No fault of the new one is known." stands under the row, or under "No differences are known." where the row isn't drawn (it needs a difference).
+- **"You answered:" and the day** (`question`): the day was in the same paragraph, as "Kept on …". It is a line of its own now (`.dk-kept`).
+- **How many can't be asked** (`proofView`): a difference counts if none of its `asked` is among the things that were asked. It stands before the sentence about those that belong to none, and also when nothing came out different.
+
+The same cause did no harm elsewhere: no other list of kinds is drawn by the counts (the filter row above Differences is meant to show only kinds that have some). Not tried: Safari, Firefox, a phone, a copy made by `share`, the counts with a difference whose `asked` names ids that `seen.json` doesn't have (they count as "can't be asked").

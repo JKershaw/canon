@@ -1,0 +1,55 @@
+/* Today's and the new one. Uses the window's colours by their names, with a value of its own where they aren't there. */
+.dk { --dk-ground: var(--ground, #fff); --dk-ink: var(--ink, #14222e); --dk-quiet: var(--quiet, #50606c); --dk-line: var(--line, #d3dde0); --dk-felt: var(--felt, #eef2f4); --dk-sign: var(--sign, #14304a); --dk-on: var(--on-sign, #fff); --dk-focus: var(--true, #0f766e); --dk-today: #2f5f9e; --dk-new: #8a4a14; color: var(--dk-ink); font: 400 1rem/1.5 Inter, system-ui, sans-serif; padding-bottom: 40px }
+@media (prefers-color-scheme: dark) { .dk { --dk-ground: var(--ground, #0e151c); --dk-ink: var(--ink, #e8edf0); --dk-quiet: var(--quiet, #a7b4bd); --dk-line: var(--line, #2a3944); --dk-felt: var(--felt, #1a252e); --dk-sign: var(--sign, #dbe7ee); --dk-on: var(--on-sign, #14222e); --dk-today: #8db6f0; --dk-new: #e8b072 } }
+.dk * { box-sizing: border-box } .dk h2 { font-size: 1.375rem; margin: 20px 0 12px } .dk h3 { font-size: 1.0625rem; margin: 24px 0 8px } .dk h4 { font-size: .9375rem; margin: 16px 0 4px } .dk h2:focus { outline: none }
+.dk p, .dk li { overflow-wrap: anywhere } .dk-view p, .dk-view li, .dk-view label { max-width: 75ch } .dk-lead { font-size: 1.0625rem }
+.dk-quiet { color: var(--dk-quiet) } .dk button:focus-visible, .dk a:focus-visible, .dk summary:focus-visible, .dk textarea:focus-visible, .dk input:focus-visible, .dk pre:focus-visible { outline: 3px solid var(--dk-focus); outline-offset: 2px }
+.dk button { min-height: 44px; min-width: 44px; padding: 8px 14px; border: 1px solid var(--dk-ink); border-radius: 9px; background: var(--dk-ground); color: inherit; font: inherit; font-size: .9375rem; cursor: pointer; text-align: left }
+.dk button.main { background: var(--dk-sign); border-color: var(--dk-sign); color: var(--dk-on); font-weight: 600 } .dk button:disabled { opacity: .5; cursor: default }
+.dk button.dk-link { border: 0; background: none; padding: 0 2px; min-height: 0; text-decoration: underline; text-underline-offset: 3px; display: inline; font-size: inherit }
+.dk textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--dk-quiet); border-radius: 9px; background: var(--dk-ground); color: inherit; font: inherit; margin-top: 4px }
+.dk .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 }
+/* the switch */
+.dk-switch { position: sticky; top: var(--dk-off, 0px); z-index: 2; display: flex; gap: 3px; padding: 8px 0; background: var(--dk-ground); border-bottom: 1px solid var(--dk-line) }
+.dk-switch button { flex: 1 1 0; min-width: 0; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; text-align: center; font-size: .75rem; line-height: 1.2; border-color: var(--dk-line); overflow-wrap: normal; word-break: keep-all }
+.dk-switch button[aria-current] { background: var(--dk-sign); color: var(--dk-on); border-color: var(--dk-sign); font-weight: 600 }
+.dk-n { font-size: .75rem; font-weight: 600; border-radius: 9px; padding: 0 6px; background: var(--dk-felt); color: var(--dk-ink); margin-top: 2px } .dk-switch button[aria-current] .dk-n { background: var(--dk-on); color: var(--dk-sign) }
+@media (min-width: 600px) { .dk-switch button { flex-direction: row; gap: 8px; font-size: .9375rem } .dk-n { margin-top: 0 } }
+/* today's and the new one */
+.dk-dot { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; background: var(--dk-today) } .dk-new .dk-dot { background: var(--dk-new); border-radius: 50% }
+.dk-twolines p { margin: 0 0 4px } .dk-twolines .dk-today b, .dk-side.dk-today .dk-name { color: var(--dk-today) } .dk-twolines .dk-new b, .dk-side.dk-new .dk-name { color: var(--dk-new) }
+.dk-two { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 8px 0 }
+.dk-side { border: 1px solid var(--dk-line); border-left: 4px solid var(--dk-today); border-radius: 6px; padding: 8px 12px } .dk-side.dk-new { border-left-color: var(--dk-new); border-left-style: dashed } .dk-side p { margin: 0 0 4px } .dk-name { font-weight: 600; font-size: .875rem }
+@media (min-width: 700px) { .dk-two { grid-template-columns: 1fr 1fr } }
+/* lists */
+.dk-kinds, .dk-big, .dk-plain, .dk-items { list-style: none; padding: 0; margin: 0 } .dk-kinds li, .dk-plain li { margin: 0 0 8px } .dk-plain li { padding: 4px 0 }
+.dk-row, .dk-card, .dk-title { display: block; width: 100%; max-width: 75ch; font-weight: 400 } .dk-card { border-color: var(--dk-line) !important; margin-bottom: 8px } .dk-card b { display: block }
+.dk-title { border-color: var(--dk-line) !important; margin: 0 0 6px } .dk-on > .dk-title, .dk-title[aria-expanded=true] { border-color: var(--dk-ink) !important; border-width: 2px }
+.dk-gone { color: var(--dk-quiet); font-size: .875rem; font-weight: 400 }
+.dk-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 } .dk-filter button[aria-pressed=true] { background: var(--dk-sign); color: var(--dk-on); border-color: var(--dk-sign) }
+.dk-split { display: grid; grid-template-columns: minmax(280px, 2fr) 3fr; gap: 24px; align-items: start } .dk-split > * { min-width: 0 } .dk-pane { position: sticky; top: calc(72px + var(--dk-off, 0px)); max-height: calc(100dvh - 140px); overflow-y: auto; border: 1px solid var(--dk-line); border-radius: 9px; padding: 0 16px 16px } .dk-pane h3 { margin-top: 16px }
+.dk-detail { padding: 4px 0 12px } .dk-unex { border: 2px solid var(--dk-ink); border-radius: 9px; padding: 0 16px 8px; margin: 16px 0 }
+.dk-same, .dk-diff { display: inline-block; padding: 0 8px; border-radius: 9px; font-size: .8125rem; font-weight: 600; border: 1px solid var(--dk-line) } .dk-diff { border: 2px solid var(--dk-ink) } .dk-same, .dk-diff, .dk-rec, .dk-n { text-decoration: none; white-space: nowrap; overflow-wrap: normal; word-break: keep-all }
+.dk-ask { margin: 12px 0 } .dk-ask > p { margin: 0 0 4px } .dk-note, .dk-wrong { border-left: 4px solid var(--dk-ink); padding: 4px 12px; background: var(--dk-felt); margin: 8px 0 }
+.dk-groups details { border-top: 1px solid var(--dk-line) } .dk-groups summary, .dk-prog summary { cursor: pointer; min-height: 44px; padding: 10px 0 } .dk-prog pre { white-space: pre-wrap; border: 1px solid var(--dk-line); border-radius: 9px; padding: 12px; max-height: 40vh; overflow: auto; font: .8125rem/1.5 'JetBrains Mono', ui-monospace, monospace }
+.dk-ask li, li.dk-ask { border-top: 1px solid var(--dk-line); margin: 0 }
+/* questions */
+.dk-q { border: 1px solid var(--dk-line); border-radius: 9px; padding: 0 16px 16px; margin: 12px 0; max-width: 820px } .dk-q.dk-waits { border-color: var(--dk-ink); border-width: 2px } .dk-q fieldset { border: 0; padding: 0; margin: 8px 0 }
+.dk-q legend { font-size: .875rem; color: var(--dk-quiet); padding: 0 } .dk-option { display: flex; gap: 12px; padding: 8px 0; align-items: flex-start } .dk-option input { width: 20px; height: 20px; margin: 4px 0 0; flex: none }
+.dk-means { display: block; color: var(--dk-quiet); font-size: .9375rem } .dk-rec { font-weight: 600; font-size: .8125rem; border: 1px solid var(--dk-ink); border-radius: 9px; padding: 0 8px; margin-left: 4px } .dk-words { display: block; font-size: .875rem; color: var(--dk-quiet); margin-top: 8px }
+/* overview */
+.dk-pair { display: grid; grid-template-columns: 1fr; gap: 0 32px } @media (min-width: 900px) { .dk-pair { grid-template-columns: 1fr 1fr } .dk-pair > * { min-width: 0 } }
+.dk-versions { list-style: none; padding: 0; margin: 0 0 8px } .dk-versions .dk-today b { color: var(--dk-today) } .dk-versions .dk-new b { color: var(--dk-new) }
+.dk-count { font-weight: 600 } .dk-count .dk-link { font-weight: 600 }
+.dk-text > summary { cursor: pointer; min-height: 44px; padding: 10px 0; font-weight: 600 } .dk-text h3 { margin-top: 0 }
+/* history */
+.dk-cards { display: grid; grid-template-columns: 1fr; gap: 16px } @media (min-width: 900px) { .dk-cards { grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)) } }
+.dk-card2, article.dk-card { border: 1px solid var(--dk-line); border-radius: 9px; padding: 0 16px 12px } article.dk-card h3 { margin-top: 16px }
+@media (min-width: 900px) { .dk-cards { grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)) } article.dk-card section { display: grid; grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr); gap: 0 16px; border-top: 1px solid var(--dk-line); padding: 8px 0 } article.dk-card section h4 { margin: 0 } article.dk-card section p { margin: 0 0 4px } }
+.dk-text pre { white-space: pre-wrap; border: 1px solid var(--dk-line); border-radius: 9px; padding: 12px; font: .8125rem/1.5 'JetBrains Mono', ui-monospace, monospace }
+@media (prefers-reduced-motion: no-preference) { .dk-view { animation: dk-in .15s ease-out } @keyframes dk-in { from { opacity: .6 } to { opacity: 1 } } }
+
+/* the window's page has 24px of padding above, and what sticks stays below that: so it is drawn up over it */
+.page.dk-page { --dk-off: -24px } .page.dk-page > * { max-width: 1240px } .dk-page > h1 { max-width: 75ch }
+.dk-nofault { display: block; width: 100%; max-width: 75ch; margin: 0; padding: 8px 14px; border: 1px dashed var(--dk-line); border-radius: 9px; color: var(--dk-quiet); font-size: .9375rem }
+.dk-kept p { margin: 0 0 4px }

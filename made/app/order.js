@@ -82,6 +82,9 @@ export async function order(ctx) {
   const view = { step: 'looking', names: [], every: [], left: new Set(), usual: null, cost: 0, unknown: 0, parts: [], jobs: [] }
   let usedBy = null
   let shown = '', shownAt = 0
+  // Since when only questions have been left, and the proposals that this run has begun to make.
+  let idle = null
+  const begun = new Set()
 
   // ---- what it says
 
@@ -139,7 +142,70 @@ export async function order(ctx) {
    */
   const agreedAlready = one => order.yes === true && one.kind === 'not_true' && Boolean(buildAnswer(one)) && (one.about ?? []).some(at => at.text)
     && (one.by === 'app' || Boolean(one.anew) || (!one.answers.some(row => row.changes?.length) && view.parts.some(part => part.lines.some(line => wrongNow(line) && isAbout(one, line)))))
-  const openItems = async () => ((await s.ask('decide')).list ?? []).filter(one => ['open', undefined].includes(one.state) && one.number > box.state.old.decide)
+  /** Everything of the list: the five that are shown, and those that wait beyond them. */
+  const items = async input => { const { list = [], waits = [] } = await s.ask('decide', input); return [...list, ...waits] }
+  /** Every question that has come since the order began, with those that hold one of its rounds. */
+  async function openItems() {
+    const shown = (await items()).filter(one => ['open', undefined].includes(one.state) && one.number > box.state.old.decide)
+    const holding = (await stoppedRounds()).flatMap(one => one.questions).filter(one => one.state !== 'later' && !shown.some(two => two.number === one.number))
+    return [...shown, ...holding]
+  }
+
+  // ---- rounds that have stopped
+
+  const ownRounds = async () => (await s.ask('rounds')).filter(one => one.round > box.state.old.round).sort((a, b) => a.round - b.round)
+  /**
+   * The rounds of this order that stopped with `asking`, each with the questions that hold it. One that has none to answer
+   * stopped for a proposal. Nothing says which, so it is the one of a reader that waits when this is first seen.
+   */
+  async function stoppedRounds() {
+    const rounds = (await ownRounds()).filter(one => one.state === 'asking')
+    if (!rounds.length) return []
+    // A round can wait for a question that the list doesn't show, because its line isn't failing. Among the old ones it
+    // stands as settled, but nobody has settled it at any time.
+    const open = (await items({ old: true })).flatMap(one => ['open', 'later', undefined].includes(one.state) ? [one] : one.state === 'settled' && !one.when ? [{ ...one, state: 'open' }] : [])
+    const jobs = await s.ask('jobs'), all = await proposals()
+    const uncut = !view.parts.some(part => part.name === '*')
+    return rounds.flatMap(round => {
+      const questions = open.filter(one => one.round === round.round || jobs.some(job => job.number === one.job && job.round === round.round))
+      if (questions.length) return [{ round, questions, proposal: null }]
+      const bound = box.state.stoppedFor?.[round.round]
+      let proposal = all.find(one => one.number === bound)
+      // What is cut into parts already isn't cut again, so only a thing without parts stops like this.
+      if (bound === undefined && uncut) proposal = all.find(one => one.state === 'waits' && one.from?.kind === 'read')
+      if (!proposal || ['made', 'making'].includes(proposal.state)) return []
+      if (bound === undefined) { (box.state.stoppedFor ??= {})[round.round] = proposal.number; box.keep() }
+      return [{ round, questions, proposal: proposal.state === 'waits' ? proposal : null }]
+    })
+  }
+  /**
+   * A proposal that a round stopped for: with `yes` it is agreed to, and otherwise it is asked about, and stands in `still`
+   * while no answer is there. Gives true once something was begun.
+   */
+  async function agreeTo(still) {
+    for (const { round, proposal } of await stoppedRounds()) {
+      if (!proposal) continue
+      const id = `proposal-${proposal.number}`, got = answerTo(id)
+      const question = `Shall this be made? ${proposal.name}. ${proposal.about ?? ''}`.trim()
+      if (got !== null) { box.state.answers[id] = got; box.keep() }
+      if (order.yes !== true && got === null) { ask(id, `${question} ${price(proposal.usual)}`, ['yes', 'no'], 'yes', round.parts); still.push({ text: question }); continue }
+      if (order.yes !== true && got !== 'yes') { wait(got === 'no' ? `It wasn't agreed to: ${proposal.name}. ${round.why}` : `Said to "${question}": ${got}`); continue }
+      if (begun.has(proposal.number)) continue
+      begun.add(proposal.number)
+      if (left() <= 0.005 || minutesLeft() <= 0) { wait(`${proposal.name} wasn't made, because the money or the time that was ordered is used up.`); continue }
+      if (tooMuch(proposal.usual)) await anyway('Making what is proposed', proposal.usual, null, round.parts)
+      if (!await start('make', () => ({ number: proposal.number, ...bounds() }))) continue
+      // The parts that it made are what was ordered now.
+      await look()
+      const parts = view.parts.map(part => part.name).filter(name => name !== '*')
+      for (const name of parts) box.state.before[name] ??= null
+      view.every = parts
+      view.names = [...new Set([...view.names, ...parts])].filter(name => parts.includes(name))
+      box.state.names = [...view.names]; box.keep()
+      return true
+    }
+    return false
+  }
 
   // ---- answers
 
@@ -174,6 +240,8 @@ export async function order(ctx) {
     const ended = view.jobs.filter(job => job.ended).length
     view.parts = status.parts; view.jobs = jobs
     await count_(jobs)
+    // What a round of this order builds was ordered, also where a proposal named it.
+    for (const name of (await ownRounds()).flatMap(one => one.parts ?? [])) if (name !== '*' && !view.names.includes(name) && view.parts.some(part => part.name === name)) view.names.push(name)
     if (jobs.length && !box.state.first) { box.state.first = Date.now(); box.keep() }
     if (view.usual == null && jobs.filter(job => job.ended).length !== ended) expect(await fromCosts())
   }
@@ -233,7 +301,6 @@ export async function order(ctx) {
 
   /** Stays with the work that is going on, and with what is asked meanwhile, until nothing goes on any more. */
   async function follow(last = false) {
-    let idle = null
     for (;;) {
       await look()
       check()
@@ -255,9 +322,10 @@ export async function order(ctx) {
       if (!busy) {
         const still = (await openItems()).filter(one => !agreedAlready(one))
         if (await goOn()) { idle = null; continue }
+        if (await agreeTo(still)) { idle = null; continue }
         // Once everything that was ordered has been begun, what is wrong is mended, before anybody is waited for.
         if (last && await mend()) { idle = null; continue }
-        if (!still.length) return
+        if (!still.length) { idle = null; return }
         idle ??= Date.now(); view.step = 'asking'; now()
         if (inputOver || Date.now() - idle >= patience) { for (const one of still) wait(one.text); return }
       } else idle = null
@@ -267,7 +335,8 @@ export async function order(ctx) {
 
   /** A round that broke off or that waited for an answer goes on, once, at the piece where it was. */
   async function goOn() {
-    const last = (await s.ask('rounds')).filter(one => one.round > box.state.old.round).sort((a, b) => a.round - b.round).at(-1)
+    // One whose questions are answered goes on, also if another round was begun after it.
+    const rounds = await ownRounds(), last = rounds.findLast(one => one.state === 'waiting') ?? rounds.at(-1)
     if (!last || !['cut_off', 'waiting', 'stopped'].includes(last.state) || box.state.tried === `${process.pid} ${last.round}`) return false
     box.state.tried = `${process.pid} ${last.round}`; box.keep()
     try { const offer = await s.ask('offer', { kind: 'round', round: last.round }); await s.do('start', { offer: offer.offer, agreed: agreed() }); return true }
@@ -328,13 +397,13 @@ export async function order(ctx) {
     const status = await s.ask('status')
     if (!state.old) {
       const max = (list, key) => Math.max(0, ...list.map(one => one[key]))
-      const decide = await s.ask('decide')
-      state.old = { job: max(await s.ask('jobs'), 'number'), round: max(await s.ask('rounds'), 'round'), proposal: max(await s.ask('proposed'), 'number'), decide: max(decide.list ?? [], 'number') }
+      state.old = { job: max(await s.ask('jobs'), 'number'), round: max(await s.ask('rounds'), 'round'), proposal: max(await s.ask('proposed'), 'number'), decide: max(await items({ old: true }), 'number') }
       state.before = Object.fromEntries(status.parts.map(part => [part.name, part.built ?? null]))
       state.base = (await git(repo, ['rev-parse', 'HEAD'])).trim()
     }
     const all = status.parts.filter(part => part.name !== '*').map(part => part.name), wanted = order.what.parts ?? []
-    for (const name of wanted) if (name !== '*' && !all.includes(name)) missing.push(`There is no part ${name}. There ${all.length === 1 ? 'is' : 'are'} ${listed(all)}.`)
+    // Only at the first start: the order may itself have cut the thing into parts since.
+    if (!state.names) for (const name of wanted) if (name !== '*' && !all.includes(name)) missing.push(`There is no part ${name}. There ${all.length === 1 ? 'is' : 'are'} ${listed(all)}.`)
     state.names ??= wanted.includes('*') ? dueParts(status.parts).map(part => part.name) : wanted.filter(name => all.includes(name))
     view.names = [...state.names]; view.every = all
   }
@@ -405,9 +474,11 @@ export async function order(ctx) {
     await one()
   }
   const proposals = async () => (await s.ask('proposed')).filter(one => one.number > box.state.old.proposal)
+  /** A proposal of what was ordered that hasn't been made. What a reader or a sorter proposes isn't ordered. */
+  const asked_ = one => one.state === 'waits' && ['said', 'tickets'].includes(one.from?.kind)
   /** If the tickets and the words made a proposal each, the lines of the second one go into the first. */
   async function one() {
-    const [first, ...others] = (await proposals()).filter(one => one.state === 'waits' && ['said', 'tickets'].includes(one.from?.kind))
+    const [first, ...others] = (await proposals()).filter(asked_)
     for (const other of others) {
       const added = {}, lines = other.lines.map(line => {
         const about = { page: line.page, ...(line.for?.length ? { for: line.for } : {}) }
@@ -423,7 +494,7 @@ export async function order(ctx) {
   /** The price, what is left out for it, and the one question. */
   async function agreeing() {
     const { state } = box
-    const open = (await proposals()).filter(one => one.state === 'waits')
+    const open = (await proposals()).filter(asked_)
     // What the proposal changes is built by making it, and everything else by a round of its own.
     const building = (await s.ask('rounds')).some(one => one.round > state.old.round)
     let offer = null, names = state.names.filter(name => !view.left.has(name))
@@ -486,7 +557,9 @@ export async function order(ctx) {
     await follow(!open.length && !names.length)
     for (const proposal of open) { if (await start('make', () => ({ number: proposal.number, ...bounds() }))) await follow(proposal === open.at(-1) && !names.length) }
     // The parts that were ordered and that no round has built yet.
-    const due = names.filter(name => view.parts.find(part => part.name === name)?.built === box.state.before[name] && !view.jobs.some(job => job.kind === 'build' && job.part === name))
+    // A round that has stopped builds its parts when it goes on, so nobody else does, which would pay for them twice.
+    const held = new Set((await stoppedRounds()).flatMap(one => one.round.parts))
+    const due = names.filter(name => !held.has(name) && view.parts.some(part => part.name === name && part.built === box.state.before[name]) && !view.jobs.some(job => job.kind === 'build' && job.part === name))
     if (due.length && left() > 0.005) {
       const offer = await s.ask('offer', { kind: 'round', parts: due, ...bounds() }).catch(error => { wait(error.message); return null })
       if (offer && await start('start', () => ({ offer: offer.offer }))) await follow(true)
@@ -534,6 +607,23 @@ export async function order(ctx) {
 
   // ---- the end
 
+  /** Puts into `waits` why something that was ordered isn't built. */
+  async function explain() {
+    if (!s || !box.state.old) return
+    const stopped = await stoppedRounds(), held = new Set(stopped.flatMap(one => one.round.parts))
+    for (const one of stopped) for (const question of one.questions) wait(question.text)
+    for (const one of (await proposals()).filter(asked_)) wait(`What was asked for isn't made: ${one.name}.`)
+    const unbuilt = view.names.filter(name => {
+      const part = view.parts.find(one => one.name === name)
+      return !view.left.has(name) && (!part?.built || dueParts([part]).length > 0 || (held.has(name) && part.built === box.state.before[name]))
+    })
+    if (!unbuilt.length) return
+    const why = (await ownRounds()).reverse().find(one => one.state !== 'done' && one.why && unbuilt.some(name => one.parts.includes(name)))?.why
+    // Where a line about the part says it already, once is enough.
+    const silent = unbuilt.filter(name => why || !waits.some(said => said.startsWith(`${name} `)))
+    if (silent.length) wait(`${listed(silent)} ${silent.length === 1 ? 'isn\'t' : 'aren\'t'} built.${why ? ` ${why}` : ''}`)
+  }
+
   function count() {
     const lines = view.parts.filter(part => view.names.includes(part.name) && !view.left.has(part.name)).flatMap(part => part.lines)
     const yes = lines.filter(line => line.accepted || (line.answer === true && !line.stale)).length, no = lines.filter(line => !line.accepted && line.answer === false && !line.stale).length
@@ -579,7 +669,7 @@ export async function order(ctx) {
     await looking()
     await reading()
     await round(await agreeing())
-    await look(); await hand()
+    await look(); await hand(); await explain()
     box.state.over = true
     stillWrong()
     const parts = view.parts.filter(part => view.names.includes(part.name)), right = !waits.length && !view.left.size && parts.every(allRight)
@@ -593,10 +683,10 @@ export async function order(ctx) {
       state = stopping ? 'stopped' : box?.state.first ? 'partly' : 'could not begin'; message = `Something went wrong: ${error.message}`
     }
     for (const one of error.waits ?? []) wait(one)
-    if (error.waits === undefined) wait(message)
+    if (!error.waits?.length) wait(message)
     try {
       // Harbour is told first, then what is finished is handed over, and all within 50 seconds.
-      if (s) { await halt((stopping?.at ?? Date.now()) + 35000); await hand() }
+      if (s) { await halt((stopping?.at ?? Date.now()) + 35000); await hand(); await explain() }
     } catch (two) { wait(`While it was ending: ${two.message}`) }
     if (stopping && state !== 'stopped') state = 'stopped'
     if (box) box.state.over = true

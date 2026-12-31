@@ -2,7 +2,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import * as say from './messages.js'
-import { asideOf, floorOf, lastCost, leastOf, needOf, share, sparedForTurning, usedBy, waitSays } from './money.js'
+import { BUT, OVER, asideOf, floorOf, lastCost, leastOf, needOf, share, sparedForTurning, unknownIn, unknownSays, usedBy, waitSays } from './money.js'
 import { mayStart, othersOf } from './workers.js'
 import { chunks } from './plans.js'
 import { linesOf, wouldBe } from './lines.js'
@@ -87,6 +87,7 @@ export function offers(ctx) {
         for (const one of out.jobs) if (!unbuilt.includes(one)) one.dollars = 0
       } else out.jobs.forEach(one => { one.dollars = down_(left / out.jobs.length) })
       out.says.push(`It goes on where it broke off, with the ${money(left)} that are left of what you agreed to.`)
+      { const none = unknownSays(unknownIn(l.jobs.filter(job => ctx.mem.get('jobs', job.number)?.round === S.round), null)); if (none) out.says.push(none) }
       for (const worker of [S.worker, S.checker]) mayStart(place, worker, input)
       for (const name of S.parts) { const one = S.first?.[name] ?? await plans.toBuild(l, name, S.news), was = S.fresh?.[name]; out.says.push(anewSays(l, name, was && was.anew !== one.anew ? { anew: was.anew, why: 'that is how it was begun' } : one)) }
       out.building = S.parts; out.proposal = S.proposal
@@ -576,7 +577,7 @@ export function offers(ctx) {
     const price = await k.price({ kind: 'take', tickets: fresh.length }); let dollars = Math.min(price.dollars, l.left ?? Infinity); const asked = amount(input.dollars, 'dollars'); if (asked) dollars = Math.min(asked, l.left ?? Infinity)
     enough(l, 'take', dollars)
     const minutes = amount(input.minutes, 'minutes') ?? price.minutes, message = more => say.take({ name: l.name, tickets: fresh, ...more }), aside = l.free.some(part => l.inUse(part.name)) && dollars >= 1 ? floorOf(l, leastOf(l.jobs, { kind: 'check', lines: 1 })) : 0, reading = down_(dollars - aside), out = { needs: new Set(), commands: [], files: [], says: [] }; await trust(out, null, worker)
-    if (l.left === null && !agreed.includes('cost')) throw new Refusal('cost', `Reading ${many(fresh.length, 'ticket')} costs ${price.usual === null ? `at most ${money(dollars)}. Nobody has done this yet.` : `about ${money(price.usual)}, and never more than ${money(dollars)}.`}`, 'Agree to `cost` to have it done.', { usual: price.usual, dollars, minutes, says: [...notes, ...out.says, REPORTED], tickets: fresh.length })
+    if (l.left === null && !agreed.includes('cost')) throw new Refusal('cost', `Reading ${many(fresh.length, 'ticket')} costs ${price.usual === null ? `at most ${money(dollars)}. Nobody has done this yet.` : `about ${money(price.usual)}, and never more than ${money(dollars)}, ${BUT}.`}`, 'Agree to `cost` to have it done.', { usual: price.usual, dollars, minutes, says: [...notes, ...out.says, REPORTED], tickets: fresh.length })
     await agree(out, agreed)
     await k.tickets(fresh.map(one => ({ ...one, by: one.by ?? by, waits: true, lines: [], question: null })))
     const { number } = await k.begin({ kind: 'take', worker: worker.kind, model: worker.model, effort: worker.effort, dollars, minutes, state: 'waiting' }); ctx.tell(['jobs', 'tickets', 'status'])
@@ -611,7 +612,7 @@ export function offers(ctx) {
 
   /** Which parts the lines of a proposal touch: `names` is null for one that cuts the thing into parts. */
   function scope(l, number, live = wants.rawOf(number).lines.filter(line => line.out == null)) {
-    const cut = mem.get('rounds', `cut ${number}`), real = live.filter(line => line.was !== line.text && !line.same), mine = new Set(real.map(line => wants.partOf(l, line.page) ?? (l.pages.has(line.page) ? null : partOfNew(l, line))))
+    const cut = l.cut ? null : mem.get('rounds', `cut ${number}`), real = live.filter(line => line.was !== line.text && !line.same), mine = new Set(real.map(line => wants.partOf(l, line.page) ?? (l.pages.has(line.page) ? null : partOfNew(l, line))))
     return { cut, real, names: cut ? null : !l.cut ? real.length ? [l.free[0].name] : [] : l.free.filter(part => mine.has(part.name)).map(part => part.name) }
   }
   /** The most that making these can cost: the limit of each part, for everything that is done to it together. */
@@ -654,7 +655,7 @@ export function offers(ctx) {
     }
     const out = { needs: new Set(), commands: [], files: [], says }; if (!names || names.length) { const worker = plans.who(l, 'build', input), checker = plans.who(l, 'check', input); await trust(out, worker, checker) }
     for (const name of names ?? []) out.files.push(...made.foreign(l, name))
-    if (l.left === null && !agreed.includes('cost') && (!names || names.length)) throw new Refusal('cost', `Making this costs ${price.usual === null ? `at most ${money(price.dollars)}. Nobody has done this yet.` : `about ${money(price.usual)}, and never more than ${money(price.dollars)}.`}`, 'Agree to `cost` to have it made.', { ...price, says: [...says, REPORTED] })
+    if (l.left === null && !agreed.includes('cost') && (!names || names.length)) throw new Refusal('cost', `Making this costs ${price.usual === null ? `at most ${money(price.dollars)}. Nobody has done this yet.` : `about ${money(price.usual)}, and never more than ${money(price.dollars)}, ${BUT}.`}`, 'Agree to `cost` to have it made.', { ...price, says: [...says, REPORTED] })
     // Also what costs nothing is said before, if somebody else gets to hear of it.
     if (l.left === null && !agreed.includes('cost') && tells && names && !names.length) throw new Refusal('cost', `Making this costs nothing. ${tells}`, 'Agree to `cost` to have it made.', { usual: 0, dollars: 0, minutes: 0, says })
     await agree(out, agreed)
@@ -686,7 +687,7 @@ export function offers(ctx) {
     const ways = []; for (const name of names) ways.push(anewSays(l, name, await rounds.firstPlan(l, { proposal: number, beside: true, news: {} }, name)))
     const tells = await wants.willTell([...new Set(live.flatMap(line => [line.for ?? []].flat()))])
     offer.says = ['It is built beside what is in use. Neither the pages nor what is in use change.', ...(tells ? [`If you take it: ${tells}`] : []), ...ways, ...offer.says.filter(text => !/ (made anew|changed), because /.test(text))]; offer.files = []; offer.needs.delete('replace')
-    if (offer.needs.has('cost') && !agreed.includes('cost')) throw new Refusal('cost', `Trying this first costs ${offer.usual === null ? `at most ${money(offer.dollars)}. Nobody has done this yet.` : `about ${money(offer.usual)}, and never more than ${money(offer.dollars)}.`}`, 'Agree to `cost` to have it built.', { usual: offer.usual, dollars: offer.dollars, minutes: offer.minutes, says: offer.says })
+    if (offer.needs.has('cost') && !agreed.includes('cost')) throw new Refusal('cost', `Trying this first costs ${offer.usual === null ? `at most ${money(offer.dollars)}. Nobody has done this yet.` : `about ${money(offer.usual)}, and never more than ${money(offer.dollars)}, ${BUT}.`}`, 'Agree to `cost` to have it built.', { usual: offer.usual, dollars: offer.dollars, minutes: offer.minutes, says: offer.says })
     await agree(offer, agreed)
     // What was tried is only worth something as long as these are the same: the pages as they were, and the lines.
     const id = `proposal ${number}`, old = mem.get('trials', id), pages = Object.fromEntries([...l.pages].map(([id, page]) => [id, hash(page.text)]))
@@ -760,8 +761,8 @@ export function offers(ctx) {
     const lasts = turned.length ? builds.every(job => job.price?.last) ? builds.map(job => job.price.last) : [] : out.jobs.length && out.jobs.every(same) ? out.jobs.map(one => one.price.last) : []; out.last = lasts.length ? { cost: cents(lasts.reduce((all, one) => all + one.cost, 0)), minutes: cents(lasts.reduce((all, one) => all + one.minutes, 0)) } : null
     if (l.left === null && !out.free) out.needs.add('cost'); if (out.commands.length) out.needs.add('trust'); if (out.files.length) out.needs.add('replace')
     if (out.usual_.dollars !== null) { const from = ['canon', 'project', 'part'].find(one => named.some(job => job.price.from === one)); if (from && !named.every(job => job.price.other)) out.says.push(`What it usually costs is ${FROM[from]}.`) } else out.says.push('Nobody has done this yet, so only the most that it can cost is known.')
-    out.says.push(REPORTED)
-    if (l.left !== null) out.says.push(`${money(l.left)} are left of the budget, and this counts towards it.`)
+    out.says.push(REPORTED, OVER)
+    if (l.left !== null) { out.says.push(`${money(l.left)} are left of the budget, and this counts towards it.`); const none = unknownSays(unknownIn(l.jobs, ctx.budgetSince())); if (none) out.says.push(none) }
     if (ctx.stays === false) { out.says.push('Keep this open. It stops when the phone is locked.'); if (process.env.CANON_HARBOUR_SPOOL) out.says.push('A worker at Harbour goes on without it.') }
     if (out.commands.length) out.says.push(`This came with the project, and would run on this computer: ${out.commands.map(shown).join(' and ')}`)
     if (out.files.length) out.says.push(`${many(out.files.length, 'file')} that Canon didn't put there would be replaced: ${listed(out.files.slice(0, 5))}.`)
@@ -834,7 +835,7 @@ export function offers(ctx) {
     if (asker) for (const job of out.jobs) mayStart(place, job.who, { from_worker: asker, worker: out.input.worker })
     const l = await looks.look()
     if (print(l) !== out.print) { open.delete(name); throw stale() }
-    if (out.needs.has('cost') && !list.includes('cost')) throw new Refusal('cost', out.usual === null ? `This can cost up to ${money(out.dollars)}. Nobody has done it yet.` : `This costs about ${money(out.usual)}, and never more than ${money(out.dollars)}.`, 'Agree to `cost` to have it done.', { usual: out.usual, dollars: out.dollars, minutes: out.minutes })
+    if (out.needs.has('cost') && !list.includes('cost')) throw new Refusal('cost', out.usual === null ? `This can cost up to ${money(out.dollars)}. Nobody has done it yet.` : `This costs about ${money(out.usual)}, and never more than ${money(out.dollars)}, ${BUT}.`, 'Agree to `cost` to have it done.', { usual: out.usual, dollars: out.dollars, minutes: out.minutes })
     if (l.left !== null && l.left + 0.005 < Math.min(out.dollars, 0.4)) throw new Refusal('budget', `Only ${money(l.left)} are left of the budget by now.`, 'Set a new one, or ask for less.')
     await agree(out, list); if (mine) mine.since = Math.max(0, ...l.jobs.map(job => job.number)); return out.run(new Set(list))
   }

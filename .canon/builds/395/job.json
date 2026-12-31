@@ -1,0 +1,135 @@
+{
+  "number": 395,
+  "kind": "build",
+  "part": "window",
+  "pages": [
+    "app/window.md",
+    "app/window/log.md",
+    "app/window/words.md",
+    "app/window/served.md",
+    "app/window/docked.md",
+    "app/window/evidence.md",
+    "app/window/copy.md"
+  ],
+  "lines": 10,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-31T17:31:53.101Z",
+  "ended": "2026-12-31T17:35:55.091Z",
+  "state": "done",
+  "why": "window: the builder couldn't try 3 lines: \"Everything can be reached with the keyboard and is read out in a good order.\" (Every control is a real button, radio, field or details, in the order of the page, with names that tell the number, and the switch is a nav. Not tried with a…); \"`project.json` is `{ day, ask }`, where `ask` holds the answers of [Asking and…\" (Not as the pages say, and not the window's: parts/work/share.js writes standing as { sentences, pages } and status flat, with pages in it, and no docked at…); \"`canon share FILE.html` writes only a docked part, [into one file](docked.md#in-a-copy).\" (Same as line 204: share.js in parts/work doesn't write FILE.html. Not made here).",
+  "cost": 0.86,
+  "dollars": 5.13,
+  "minutes": 119.99,
+  "in_use": false,
+  "from": 392,
+  "changed": [
+    {
+      "page": "app/window/docked.md",
+      "line": "Pressing a docked part in the [picture](../picture.md), at **Now**, opens this in place of its [words](words.md). The words are one press away, **Read the whole description**, and there **Today's and the new one** leads back. Both stand at the top, where one sees them without scrolling."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "**What is left for you**: the questions that wait, each in its own words as a row to press, which opens it in **For you**. If none waits, one sentence says so."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "What the part is made of, and its special cases, each with its name in bold and one or two sentences. Nothing of it has to be opened first. Then what isn't part of it. In a wide window the two stand side by side."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "What nobody has explained stands above all others, under **New, and nobody has looked at them yet**, with one sentence that says what that means: they came out different, and it isn't known yet why. That is something else than a difference that isn't settled, which is known and called **Undecided** in the row above: somebody still has to say which of the two is right."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "**For you** has every question in full, one after the other, in the order of the file: the question, what one has to know for it, each choice with what it would mean, which one is recommended, and why."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "Choosing and **Keep this answer** are two steps. A field takes one's own words, with a choice or in place of one. Afterwards the question stays where it is, with \"You answered\", what was kept and when, and **Change it**, which opens it again. At the top stands how many wait and how many are answered, and pressing either leads to the first of them."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "When that was last done, with which version of each, how many answers were the same and how many weren't. The versions have a line each, **Today's** and **The new one**, with only what the script called them. Then to how many differences the answers that weren't the same belong, with the sentence that one difference often shows in several things that were asked, and whether any belongs to none."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "**History** has the generations, the newest first. Above them stand in two sentences how one goes, how many there were, and what they cost together. Each is a card with its number and day, and under names of their own: **The description** as it was then, **What was built** from it, **What we found**, **What we put right in the description**, and **What it cost**. In a wide window each is a row as wide as the others, the names on the left and the words beside them."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "What can't be pressed doesn't look as if it could: the signs \"Different\", \"Same\" and \"Recommended\" have no line under them. Such a sign is never cut in two at the end of a line."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "`canon share FILE.html` writes the docked part alone into **one file**, with everything in it, that opens by itself with a double click, on a phone too, without a server and without the internet. It has the five views, looks the same, and has the same heading. The words of the whole description stand at its end, closed, under **Read the whole description**, which opens them on the spot. If more than one part is docked, `--part` chooses, and without it the first is taken."
+    }
+  ],
+  "made_from": {
+    "app/window.md": "262035fd277856ec164e13d8407942c2ca47290d4d92318cdc115e4a0fc9386c",
+    "app/window/log.md": "aa09bf42f4a447a06f4b3a39ed146f3f039f275a2a0fff8e761e820a76e6934f",
+    "app/window/words.md": "b99db3853eb392a84948c55ac76ccad4d7990bf3b26d89a7482a4af6a5761e43",
+    "app/window/served.md": "9a6c0e1dbded693e96357001600da137e333d49168e40732b0c7aa13fdf838b5",
+    "app/window/docked.md": "d05a32b80a5a1c4d7c4793e1c5e43c2584bb323efac09088d7ec73c5a7c065c0",
+    "app/window/evidence.md": "e0e84dc4c6ee3adde52b89867348a8cfae69f462a96629d110783e1ed49f34e9",
+    "app/window/copy.md": "f10d4f9035fa0d512ae061150c4eeaa9dc1f19739575c2a18224523bcba4a548",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "e15dac465f7f327ff6393a0190598abd64c24a0c456e642f541457fc2f00d99a",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/picture": "f651deb8f5d7a82b9cc56cf63868354e38e1831313e9505593c6019fd90279f3",
+    "parts/workbench": "0042705f20aa4591c10e51529b915c67c51c49f00791fec245a90f33151a0b86",
+    "parts/keeper": "8f502dc6964285fd758dea0b8e2db9dbd11813ff0b440ac8aae6701d8e63d97c",
+    "parts/work": "1fb3d2b7a4adcb5c388c89bb3eddae0bf4c78b62ac632f4ea3e7c4f3f2154813",
+    "packs/static-page.md": "0d33d57a6b02d4a46145df6cf9c12e33a7d6462381316f286a696e945148a215"
+  },
+  "harbour": {
+    "job": "bba1f09e-884c-4cc4-98b6-913206376ac2",
+    "dispatch_id": "8e005594-ab56-46df-aa4d-60b6ebe5cfad",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "22abdc8ad933e2b5bd123fc591f7231fad525fff4133c4c12e76346cd07ac21c",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "static-page",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-31T17:41:56.997Z",
+      "2026-12-31T18:58:16.960Z"
+    ]
+  ],
+  "was_in_use": "2026-12-31T18:58:16.960Z"
+}

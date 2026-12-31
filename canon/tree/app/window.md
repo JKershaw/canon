@@ -28,6 +28,7 @@ One switch stands above the picture, with three words. The picture stays exactly
 - **Could be**: the parts in which something is proposed, or agreed to and not made yet, have an orange edge, with how many lines, as "+3". All others are pale. The sentence says how many lines in how many parts, and where they come from: "7 new lines in 5 parts, from what you said on Monday". The button says what making them usually costs, and **Read the lines** goes to the first.
 - A proposal in the log opens here at **Could be**, and a project at **Now**, or at **Wrong** if a line isn't true any more that was true before. One that is only for looking always opens at **Now**.
 - Pressing a part that has pages in it goes into it, and the switch stays. In a part, the same is shown of the pages in it, and of its lines when they can be seen.
+- Pressing a part that [exists twice](window/docked.md) opens at **Now** what is known about the two.
 - Pressing a page that has no others in it, or in a part the sheet of the part itself, opens its [words](window/words.md): at **Now** from the beginning, at **Wrong** at the first line that isn't true or that nobody could tell, and at **Could be** at the first one that is proposed.
 
 ## The next step
@@ -38,12 +39,13 @@ There is always one, as a sentence and a button. It is the first of these that f
 2. work that failed and needs somebody
 3. what has been built and not opened yet, unless it has to be mended
 4. what is [theirs to decide](work/decide.md)
-5. what is [proposed](work/proposals.md)
-6. what others have changed
-7. [taking stock](keeper/standing.md#taking-stock), when it is good enough and something has changed since the last time
-8. what has to be mended, built or tried
-9. what is loose in the light
-10. if there is nothing: "Nothing waits. What would you like next?", with the field
+5. questions about a [docked part](window/docked.md) that have no answer yet
+6. what is [proposed](work/proposals.md)
+7. what others have changed
+8. [taking stock](keeper/standing.md#taking-stock), when it is good enough and something has changed since the last time
+9. what has to be mended, built or tried
+10. what is loose in the light
+11. if there is nothing: "Nothing waits. What would you like next?", with the field
 
 - The last of the [first sentences](keeper/standing.md#the-first-sentences) is always this step.
 - For example: "App is built. Open it.", "Who may see a note is yours to decide. Look at it." or "You changed three lines since this was built. Build it again."
@@ -64,7 +66,7 @@ There is always one, as a sentence and a button. It is the first of these that f
   - A sentence that somebody chooses there is put on the page, where they can still change it before it is saved.
   - If somebody says there that the software is what is wrong, that part has to be mended. If no line speaks of it yet, the sentence goes onto the page first, because the next builder wouldn't know.
   - The button next to it goes to the next loose page.
-- **The project's name** opens its menu, with everything else, in this order: **Picture**, what is [yours to decide](work/decide.md), the parts and how each stands, [what has changed](keeper/projects.md#what-has-changed), wishes and what could be better, the [packs](keeper/packs.md), the work and what it cost, the last explanation, **Take stock** and what was taken stock of before, **Send it** and **Get the newest** if the project is in git, **[How it stands](window/evidence.md)** in full, and the other projects. What is nought isn't mentioned. At its end stand **Take this project off the list** and how to remove the app: "To take Canon off this computer, type `canon remove`."
+- **The project's name** opens its menu, with everything else, in this order: **Picture**, the [docked parts](window/docked.md), what is [yours to decide](work/decide.md), the parts and how each stands, [what has changed](keeper/projects.md#what-has-changed), wishes and what could be better, the [packs](keeper/packs.md), the work and what it cost, the last explanation, **Take stock** and what was taken stock of before, **Send it** and **Get the newest** if the project is in git, **[How it stands](window/evidence.md)** in full, and the other projects. What is nought isn't mentioned. At its end stand **Take this project off the list** and how to remove the app: "To take Canon off this computer, type `canon remove`."
 
 ## Changing a page
 

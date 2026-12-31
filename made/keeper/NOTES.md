@@ -140,3 +140,15 @@ Tried with Verify from parts/, the Screens pack and small apps, and with the who
 For the other parts: nothing in the calls changed. Work writes `words.json` into the worker's folder, which is gone before `k.turned`, so no form hands the Keeper the words themselves.
 
 Tried: the Keeper's calls with a pack of my own (two steps, two sights), and the app from parts/ with a fixed answer for the worker, in a browser at 1400 and 390 pixels (a stand-in for Picture). Not tried: the new Verify, Work and Command (parts/command has no `verify` command here), stories run for real, a worker started by Canon (.canon-worker above this folder), Linux and Windows.
+
+## A part that exists twice (docked)
+
+- `docked.js` holds all of it: reads `canon/docking/PART/` (`docked.json`, `seen.json`, `decided.json`) from what was read of the project, so it is the same for a folder and for a repository. It gives `ask('docked')`, `do('settle')`, `k.asked` and `k.asking`.
+- Written only through the one way of writing (`core.write`): `k.asked` writes `seen.json`, `settle` writes `decided.json`. `docked.json` is never written. `when` of `seen.json` is taken after the app has noticed the pages, so that a page changed before asking isn't "changed since".
+- `stale` is the page's last commit, the last time the app saved it or found it changed (not the very first look), or the file's time if it isn't committed.
+- Files of `canon/docking/` are left out of the pages and of "other files among the pages" in `load.js`. Without that every builder was given them, which the docking process forbids. Software lying beside a docked part isn't taken for its own (`own.js`), or the app offered to check it.
+- A docked part that was never built keeps the state `never_built` (the list of states has no other) and has `docked: true` in `status`. `next`, `goodEnough` and the first sentences leave it out. Work's offers still treat `never_built` as to be built, which is Work's.
+- What I couldn't try: Work's `dock` (the command that asks both) and its question about trusting the command (`k.agreed` / `k.agree` take any text), the window's view of it, a project only for looking with docked files, a docked part that was built here, and more than 20 runs.
+- `settle` takes `by: 'ai'` as `answer` does; a choice for a difference is refused, only words are taken for it.
+- Test runs without `CANON_HOME` wrote to `~/.canon-app/` (the list of projects), because the folders were opened as projects.
+

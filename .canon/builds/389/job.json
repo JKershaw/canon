@@ -1,0 +1,295 @@
+{
+  "number": 389,
+  "kind": "build",
+  "part": "window",
+  "pages": [
+    "app/window.md",
+    "app/window/log.md",
+    "app/window/words.md",
+    "app/window/served.md",
+    "app/window/docked.md",
+    "app/window/evidence.md",
+    "app/window/copy.md"
+  ],
+  "lines": 51,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-31T16:46:50.626Z",
+  "ended": "2026-12-31T16:58:47.436Z",
+  "state": "failed",
+  "why": "1 line has nothing beside it that says what was seen. It is kept and wasn't put in use. It can be all the same: `canon use window 389`. window: the builder couldn't try 4 lines: \"Everything can be reached with the keyboard and is read out in a good order.\" (Every control is a real button, radio, field or details, in the order of the page, with names that tell the number, and the switch is a nav. Not tried with a…); \"`canon share FILE.html` writes the docked part alone into **one file**, with everything in it, that…\" (That is the writing of canon share in parts/work (share.js), which has nothing about docked or about FILE.html. I can't change it. docked.js and docked.css…); \"`project.json` is `{ day, ask }`, where `ask` holds the answers of [Asking and…\" (Not as the pages say, and not the window's: parts/work/share.js writes standing as { sentences, pages } and status flat, with pages in it, and no docked at…); \"`canon share FILE.html` writes only a docked part, [into one file](docked.md#in-a-copy).\" (Same as line 204: share.js in parts/work doesn't write FILE.html. Not made here).",
+  "cost": 2.28,
+  "dollars": 6.36,
+  "minutes": 120,
+  "in_use": false,
+  "from": 370,
+  "changed": [
+    {
+      "page": "app/window.md",
+      "line": "Pressing a part that [exists twice](window/docked.md) opens at **Now** what is known about the two."
+    },
+    {
+      "page": "app/window.md",
+      "line": "questions about a [docked part](window/docked.md) that have no answer yet"
+    },
+    {
+      "page": "app/window.md",
+      "line": "**The project's name** opens its menu, with everything else, in this order: **Picture**, the [docked parts](window/docked.md), what is [yours to decide](work/decide.md), the parts and how each stands, [what has changed](keeper/projects.md#what-has-changed), wishes and what could be better, the [packs](keeper/packs.md), the work and what it cost, the last explanation, **Take stock** and what was taken stock of before, **Send it** and **Get the newest** if the project is in git, **[How it stands](window/evidence.md)** in full, and the other projects. What is nought isn't mentioned. At its end stand **Take this project off the list** and how to remove the app: \"To take Canon off this computer, type `canon remove`.\""
+    },
+    {
+      "page": "app/window/copy.md",
+      "line": "`canon share FOLDER` writes the project into a folder of plain files, for looking at in a browser. It is the same window, with the picture, the pages, the answers, the [light](../workbench.md) with its pictures, the [docked parts](docked.md), the changes, the notes, the cost and the last explanation."
+    },
+    {
+      "page": "app/window/copy.md",
+      "line": "`project.json` is `{ day, ask }`, where `ask` holds the answers of [Asking and doing](../service.md) under their names. Under `bench`, `job`, `versions` and `docked` there is one for each page, number or part, and `standing` and `status` are each `{ project, pages }`: the answer for the project itself, and an object with one answer under the `id` of each page. `compare` starts from the side that `share` was given, and ends at the project as it is. A window that finds this file beside itself takes its answers from there."
+    },
+    {
+      "page": "app/window/copy.md",
+      "line": "`canon share FILE.html` writes only a docked part, [into one file](docked.md#in-a-copy)."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "What somebody sees of a [part that exists twice](../keeper/docked.md): the software in use, and one made from its description. It is for the owner, who runs the software and has never read its code. They find out by themselves, on a phone as well as on a computer:"
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "what this part does, how it is built up, and what its special cases are"
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "where the two differ, and what each does, side by side"
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "which of that is on purpose, whose fault the rest is, and what isn't settled"
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "how anybody knows: what was asked, what each answered, when, and whether it would come out the same now"
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "how the description and the software changed from one generation to the next, what each found, and what it cost"
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "what is left for them, what each choice would mean, and what is recommended"
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "If they have to work to find it, it isn't done, even if all of it is there."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "Pressing a docked part in the [picture](../picture.md), at **Now**, opens this in place of its [words](words.md). The words are one press away, **The whole description**, and there **Today's and the new one** leads back. Both stand at the top, where one sees them without scrolling."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "In the project's menu it stands right after **Picture**, as \"Bookings: today's and the new one\", one line for each docked part. A sentence and a button of the [first sentences](../keeper/standing.md#for-a-docked-part) lead here as well."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "It has the address `#/docked/PART`, with the view and what is open in it behind that, so that the browser's way back goes to what was open before, and an address can be kept."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "One switch leads to them: **Overview**, **Differences**, **For you**, **Proof** and **History**. It stays in sight while one reads. **Differences** has how many there are beside it, and **For you** how many questions wait. On a phone all five fit without moving sideways, and each can be pressed with a thumb. Changing the view begins at its top, and coming back finds what was open."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "**Overview** can be read in two minutes:"
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "What the part is, then the two as two short lines that can't be mixed up: today's is the software that is running and in use, the new one was made from the description and isn't in use. Then where it stands."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "If questions wait, how many, in one sentence, with a button to them."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "How many differences there are, one row for each kind that has some: how many, and in words what that means, such as \"5: today's is at fault, and the new one does it better\". Pressing a row opens **Differences** with only these."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "**What matters most**: the few that are marked so, each with what today's does and what the new one does, in full. Pressing one opens it."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "What the part is made of, and its special cases, each with its name in bold and one or two sentences. Nothing of it has to be opened first. Then what isn't part of it."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "**Differences** is the list, under a heading for each kind, today's faults first, then those of the new one, those that aren't settled, those on purpose, and what doesn't matter. A row above chooses one kind or all."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "Each has its title. Pressing it opens it on the spot, and in a wide window beside the list, where the first one is open already. Open, it has today's and the new one side by side, under each other on a phone, each under its name, then why, then **How we know**."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "**How we know** has each thing that was asked: what was done, what today's did, what the new one did, and the day. One press further is what was sent, for programmers."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "If a question is about it, one line says so and leads there. If the owner has answered, it says what they said."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "One that isn't seen any more says so beside its title."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "What nobody has explained stands above all others, under \"Nobody has explained these yet\"."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "**For you** has every question in full, one after the other, those that wait first: the question, what one has to know for it, each choice with what it would mean, which one is recommended, and why."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "It says at the top that the work goes on without an answer, and what an answer does: it is kept in the project, and whoever leads the next round goes by it. Nothing starts from it."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "Choosing and **Keep this answer** are two steps. A field takes one's own words, with a choice or in place of one. Afterwards it says what was kept and when, and **Change it** opens it again."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "Under a difference, **I see it differently** takes a sentence as well. It then stands among the answers."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "At its end stands what was thought of for later, as ideas and not as questions."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "**Proof** says how anybody knows:"
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "First in plain words what happens: the project's own script starts both, with invented data, asks both the same, and ends them. It touches nothing that people use, and costs nothing."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "When that was last done, with which version of each, how many answers were the same and how many weren't, and whether every one that wasn't belongs to a known difference."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "Whether it came out the same as the time before, with the day of that, and if not, what has changed. If it was done only once, it says so. If the description has changed since, it says that too."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "**Ask both again** does it now. It says how long that takes and what it needs. While it runs, it says so, and one can go on reading. The first time it asks before it runs a command that came with the project."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "Then everything that was asked, by its groups, each group with how many there are and how many came out different. What is different has the word \"Different\" beside it as a sign, and what is the same has \"Same\"."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "**History** has the generations, the newest first. Above them stand in two sentences how one goes, how many there were, and what they cost together. Each is a card with its number and day, and under names of their own: **The description** as it was then, **What was built** from it, **What we found**, **What we put right in the description**, and **What it cost**."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "As [the window](../window.md#how-it-looks) does everywhere. In a wide window the text is no wider than 75 letters, and what is left of the width is used: the list and what is open stand side by side, and so do the cards."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "Today's and the new one have the same place, name and colour everywhere, today's always first. The colours aren't those for true and not true."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "No name of a field, no id, no code and no number of an answer stands in what the owner reads, except behind **What was sent, for programmers**."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "Counts are written so that somebody sees what they count: \"12 differences\", never a bare number."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "It is quick with 100 differences and 1,000 things asked."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "Everything can be reached with the keyboard and is read out in a good order."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "[A copy to show](copy.md) has all of it but what does something: no **Ask both again**, and no answers to give. The questions, with their choices and what is recommended, are there, with the answers that were given, and one sentence says that they are answered in Canon."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "`canon share FILE.html` writes the docked part alone into **one file**, with everything in it, that opens by itself with a double click, on a phone too, without a server and without the internet. It has the five views, looks the same, and has the words of the whole description at its end, as text. If more than one part is docked, `--part` chooses, and without it the first is taken."
+    },
+    {
+      "page": "app/window/docked.md",
+      "line": "So what draws the five views is one module, `docked.js` in the window's folder, which needs no other file and no network: `docked(element, data, { can, go, act })`. `data` is what [`docked`](../service.md#asking-the-project) answers, with `text` as the page's words if they are to stand at the end. `can` is false in a copy. `go(where)` is called when somebody goes to another view or opens something, and `act(name, input)` does something and gives a promise. It gives back `{ show(where), renew(data) }`. Its look is in `docked.css` beside it, which uses the window's colours by their names, with a value of its own for each where they aren't there."
+    }
+  ],
+  "made_from": {
+    "app/window.md": "262035fd277856ec164e13d8407942c2ca47290d4d92318cdc115e4a0fc9386c",
+    "app/window/log.md": "aa09bf42f4a447a06f4b3a39ed146f3f039f275a2a0fff8e761e820a76e6934f",
+    "app/window/words.md": "b99db3853eb392a84948c55ac76ccad4d7990bf3b26d89a7482a4af6a5761e43",
+    "app/window/served.md": "9a6c0e1dbded693e96357001600da137e333d49168e40732b0c7aa13fdf838b5",
+    "app/window/docked.md": "dbd4ed8737869d30b66ee335964dcee2c636fc2b132d3835f4271f1fe5a1b388",
+    "app/window/evidence.md": "e0e84dc4c6ee3adde52b89867348a8cfae69f462a96629d110783e1ed49f34e9",
+    "app/window/copy.md": "f10d4f9035fa0d512ae061150c4eeaa9dc1f19739575c2a18224523bcba4a548",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "8e3474647cbb24555d60bc9b359ba37d76a7346885efac577a073bdb46f4040f",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/picture": "f651deb8f5d7a82b9cc56cf63868354e38e1831313e9505593c6019fd90279f3",
+    "parts/workbench": "0042705f20aa4591c10e51529b915c67c51c49f00791fec245a90f33151a0b86",
+    "parts/keeper": "c31123457422a1d49166f763353b6f87debc16f8b132dcb75cfaa6dfa7ad2d57",
+    "parts/work": "5bdf8f4953cbbe1c79c94c99e551d5cbd062d1e11d9d3bd922136d26aab0b178",
+    "packs/static-page.md": "0d33d57a6b02d4a46145df6cf9c12e33a7d6462381316f286a696e945148a215"
+  },
+  "harbour": {
+    "job": "305ca7bb-9be8-4201-8f17-bb27db8b2313",
+    "dispatch_id": "8ade3b40-928e-41c5-a555-dc7638f5bca4",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "d78b883dfefb24d81948d406ad3e99580f0f7958f27cd1d83c22246cc2aed620",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "static-page",
+      "chosen": true
+    }
+  ],
+  "used": [
+    [
+      "2026-12-31T17:00:32.890Z",
+      "2026-12-31T17:20:51.314Z"
+    ]
+  ],
+  "was_in_use": "2026-12-31T17:20:51.314Z"
+}

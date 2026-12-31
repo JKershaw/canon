@@ -42,6 +42,8 @@ export const COMMANDS = {
   build: one(MADE, 'build [PART...]', 'Builds these parts, or those that need it. --new makes them anew, --change changes them, --inputs only shows what would go out', { max: 999, options: { new: 0, change: 0, inputs: 0 }, work: true }),
   check: one(MADE, 'check [PART...]', 'Has the lines tried that need it. --matters, --again, --carried or --lines 12,15 choose others, --by lines,wish,missed says who looks, --missed looks for what the last one missed, --inputs only shows what would go out', { max: 999, options: { matters: 0, again: 0, carried: 0, lines: 1, by: 1, missed: 0, inputs: 0, text: 1 }, work: true }),
   verify: one(MADE, 'verify [PART...]', 'Tries the tests from the pages, for nothing. --quick only the quick ones, --faults plants all faults again, --everywhere tries every thing in every place, --only "TEXT" only tests with this text, --lanes NUMBER so many at a time, --list prints them and tries none', { max: 999, options: { quick: 0, faults: 0, everywhere: 0, only: 1, lanes: 1, list: 0 }, work: true }),
+  dock: one(MADE, 'dock [PART]', 'Asks both, the software in use and the one made from its description, with the project\'s own command, for nothing. --trust agrees to that command beforehand', { max: 1, options: { trust: 0 } }),
+  docked: one(MADE, 'docked [PART]', 'What is known about a part that exists twice: how the two differ, the questions and what the owner answered. --proof has everything that was asked, --history the generations, --answer QUESTION CHOICE keeps an answer of the owner\'s, with --words "…" for their own words', { max: 1, options: { proof: 0, history: 0, answer: [1, 2], words: 1, owner: 1 } }),
   light: one(MADE, 'light [PAGE...]', 'Asks others what they would make of these pages, and shows what is loose. --show only shows what is known', { max: 999, options: { show: 0 }, work: true }),
   again: one(MADE, 'again [NUMBER]', 'Does again only what failed in the last piece of work, or in this one', { max: 1, work: true }),
   wait: one(MADE, 'wait [NUMBER]', 'Waits for the work that is going on, and says how it ended. --minutes MINUTES waits no longer than that', { max: 1, options: { minutes: 1 }, needs: 'page' }),
@@ -62,7 +64,7 @@ export const COMMANDS = {
   pack: one(OTHERS, 'pack [NAME]', 'Shows a pack, or lists all. --keep PART puts it on that part\'s page, --without PART says that it isn\'t wanted, --from ADDRESS gets it from another project, --update takes over what is new', { max: 1, options: { keep: 1, without: 1, from: 1, update: 0 }, needs: 'page' }),
   bring: one(OTHERS, 'bring', 'Gets the newest from git, if nothing here is lost by that', { needs: 'page' }),
   send: one(OTHERS, 'send "WHAT"', 'Sends everything here to a branch of its own in git', { min: 1, max: 1, needs: 'page' }),
-  share: one(OTHERS, 'share FOLDER', 'Writes a copy to show. --compare FROM chooses what its comparison starts from', { min: 1, max: 1, options: { compare: 1, replace: 0 } }),
+  share: one(OTHERS, 'share FOLDER|FILE.html', 'Writes a copy to show. With a file that ends in .html it writes one file with a docked part, which --part names. --compare FROM chooses what its comparison starts from', { min: 1, max: 1, options: { compare: 1, replace: 0, part: 1 } }),
   link: one(OTHERS, 'link [NUMBER]', 'Which Harbour dispatch each job is linked to. --refuse refuses that link', { max: 1, options: { refuse: 0 }, needs: 'page' }),
   relay: one(OTHERS, 'relay', 'The owner\'s relay to Harbour. `canon relay --help` shows its own options', { raw: true, needs: null }),
   order: one(OTHERS, 'order FILE', 'Does a whole order by itself, from the clone to the push, with the work done in Harbour. --answers FILE gives it the answers to what it asked', { min: 1, max: 1, options: { answers: 1 }, needs: null }),
@@ -80,7 +82,7 @@ function nameIn(words) {
   for (let i = 0; i < words.length; i++) {
     const hit = /^--([a-z-]+)(=)?/.exec(words[i])
     if (!hit) return isOption(words[i]) ? null : i
-    if (!hit[2]) i += arity(ALL[hit[1]] ?? COST[hit[1]] ?? { owner: 1, text: 1, page: 1 }[hit[1]] ?? 0)[0]
+    if (!hit[2]) i += arity(ALL[hit[1]] ?? COST[hit[1]] ?? { owner: 1, text: 1, page: 1, part: 1, words: 1 }[hit[1]] ?? 0)[0]
   }
   return null
 }
@@ -113,6 +115,16 @@ export function read(argv) {
     if (args.length < min) throw misread(`Something is missing after \`canon ${name}\`.`, name)
     if (args.length > max) throw misread(`That is more than \`canon ${name}\` takes: ${args.slice(max).map(one => `"${one}"`).join(' ')}. Words that belong together go into quotes.`, name)
     if (args.some(one => !one.trim())) throw misread('One of the words is empty.', name)
+  }
+  if (name === 'docked' && !options.help) {
+    if (options.words !== undefined && options.answer === undefined) throw misread('--words belongs to --answer, which keeps the answer.', name)
+    if (options.answer !== undefined && (options.proof || options.history)) throw misread('--answer keeps an answer and shows nothing else.', name)
+    if (options.answer !== undefined && options.answer.length < 2 && options.words === undefined) throw misread('--answer needs the question and the choice, or the question and --words "…".', name)
+  }
+  if (name === 'share' && !options.help) {
+    const file = /\.html$/i.test(args[0] ?? '')
+    if (options.part !== undefined && !file) throw misread('--part names the docked part for a file that ends in .html. A folder holds the whole project.', name)
+    if (file && options.compare !== undefined) throw misread('--compare is for a folder. A file holds one docked part, and no comparison.', name)
   }
   if (!name && args.length) throw misread(`There is no command \`${args[0]}\`.`)
   for (const key of ['max', 'minutes']) if (options[key] !== undefined) options[key] = amount(options[key], `--${key}`, name, { none: name === 'wait' })

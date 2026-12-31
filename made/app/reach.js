@@ -40,8 +40,8 @@ export const find = async (place, branch = null) => (await part('work')).find({ 
 
 // What only Work has. All else is the Keeper's.
 // What nobody can do in a project that is only for looking, so no app has to be started to hear that.
-const HANDS = ['offer', 'start', 'say', 'take', 'make', 'open', 'verify']
-const WORK = { ask: ['offer'], do: ['start', 'say', 'take', 'make', 'verify', 'stop', 'refuse', 'open', 'close', 'share', 'visit', 'choose'] }
+const HANDS = ['offer', 'start', 'say', 'take', 'make', 'open', 'verify', 'dock']
+const WORK = { ask: ['offer'], do: ['start', 'say', 'take', 'make', 'verify', 'dock', 'stop', 'refuse', 'open', 'close', 'share', 'visit', 'choose'] }
 
 /** `place` is a folder or an address. `apart` keeps everything that the Keeper remembers out of this person's folder. */
 export function reach({ place, branch = null, apart = false }) {

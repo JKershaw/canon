@@ -118,3 +118,38 @@ Forms that are missing between the parts:
 
 Tried with a pretended Harbour over HTTP on this computer and a pretended worker, with repositories on this disk and the parts that lay in `parts/` (not the Work that was being made at the same time). A test run of the tests from the pages got past `trust` and stopped because Playwright wasn't in the test project. No real Harbour, AI or https repository.
 
+
+## A round that stops, and questions beyond the five (31 December 2026)
+
+Causes, all in `order.js`:
+- It read only `list` of `decide`, both for what was asked and for where the order's own questions begin. It reads `waits` as well.
+- A round with the state `asking` wasn't looked at. `stoppedRounds` does now: one with questions waits for them (also for one that the list hides because its line isn't failing), and one without stopped for a proposal. A part of a held round isn't ordered in another round, which read and paid again.
+- With `yes`, only what `tickets` and `words` proposed is made by the order. Started again, it would have made a reader's proposal too.
+- `end` could come with an empty `waits` and nothing built. `explain` says why.
+- Also: the ten minutes for questions are counted once, not once for each step, and a second start after a cut no longer says that the whole, which was ordered, is no part.
+
+Forms that are missing between the parts:
+- Nothing says which proposal a round stopped for. `order.js` takes the reader's proposal that waits when it first sees the round, in a project without parts, with no question of that round open.
+- `proposed` has no `parts`. The order takes them from its rounds.
+
+Seen in the finished parts: Work asks a reader's question of the kind `not_true` or `cannot_tell` about a line, and Keeper leaves it off the list while that line isn't failing. The order asks it all the same; the window doesn't show it.
+
+A cut whose part wasn't built is pushed with a `canon.json` that names it, without its page, because pages go with their part. Read from the code, not tried.
+
+Tried with a pretended Harbour on a socket, pretended workers, repositories on this disk and the parts in `parts/` (the test copy of Work was told to overlook the worker's folder): a cut with yes, without (no, silence, then yes) and from `words`; a question number 1427 answered, unanswered and answered at a second start; refusal; SIGTERM. The window of two results in Chromium at 1280 and 390 pixels. Not tried: the new Work of this build, a real Harbour or AI, parts outside a held round, a cut that costs more than is left.
+
+## `dock`, `docked`, `share FILE.html` and the owner's words (31 December 2026)
+
+New in `docked.js`: `canon dock [PART]` asks both through Work's `dock` (`--trust` agrees to the project's command; without a terminal it is refused and says so), and says how many answers were the same, what has changed since the last time and what nobody has explained, with the names of the things beside the words. It gives 1 when something unexplained is left, or when Work refuses it, and 0 otherwise. `canon docked [PART]` shows the Keeper's `docked` as text (`--proof`, `--history`, `--json`), and `--answer QUESTION CHOICE` (also with `--words`, in place of CHOICE) calls `settle`, after `ownerOnly`, like `accept` and `decide`. `share` takes `FILE.html` with `--part`. In `reach.js` `dock` is Work's and is one of those that need hands (refused in a project that is only for looking).
+
+- Same cause elsewhere: a command that is Work's has to be in `WORK.do` of `reach.js`, and one that starts something in `HANDS`. Both lists were looked at for every command; only `dock` was missing.
+- Misuse that needs no app (`--words` without `--answer`, `--answer` with `--proof`, `--part` with a folder, `--compare` with a file) is found in `args.js`, so it is exit 2 before anything starts.
+- Tried only with a **stand-in** for `docked`, `dock`, `settle` and `share FILE.html` put into a test copy of `reach.js`, because the finished Keeper, Work and window here don't have them (the Keeper says "nothing called docked"; Work's `share` writes no file). A pretend terminal (`script`) for the answer without `--owner`. Not tried: the real Keeper and Work, a project only for looking, `dock` while another is running (`busy`), `dock` for 30 minutes, a browser opening the file.
+- `settle` now takes `by` (1 January: see below), so the command sends `by: 'ai'` without a terminal.
+- The test copy lies in `_t/` beside `made/` (test project, stand-in, test home). It isn't part of the package, and can be deleted.
+
+## After the two changed lines of `command.md` (31 December 2026)
+
+- `dock`, first time: Work's `dock` answers `changed: []` also when nothing was asked before (it takes `runs[0].changed ?? []`), so the command said "Nothing has changed since the last time". `docked.js` now looks at `seen` before asking, and says "nothing to compare with yet" for the first time, in `--json` as `changed: null`. The Keeper's own `seen.json` already had `null` there.
+- `docked --answer`: the command never sent `by`, so an answer passed on by an AI stood as the owner's. It sends `by: 'ai'` without a terminal now (as `matter` and `answer` did already; `accept` and `decide` were looked at and have their own way of saying it).
+- Tried: the finished Keeper and Work from `parts/` with a test project, `dock` three times (first, same, changed), `--json`, `docked --answer` without a terminal, with `--owner`, and in a pretend terminal (`script`). The test copy lies in `_t/` and isn't part of the package. Not tried: a corrupt `seen.json`, the window.
