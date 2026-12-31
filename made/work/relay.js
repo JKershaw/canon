@@ -5,7 +5,7 @@ import http from 'node:http'
 import https from 'node:https'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { LONG } from './kinds/harbour.js'
+import { LONG, TURN, begunAt } from './kinds/harbour.js'
 import { Refusal, copyTree, filesIn, hash, isFile, isFolder, isObject, json, many, money, now, plainError, readJson, readText, remove, short, sleep, words, workerFolder, writeWhole, inside } from './util.js'
 
 /** The addresses at the owner's client, as the pages have them. */
@@ -151,7 +151,7 @@ export async function relay(args, { print = text => console.log(text), wait: lat
     const id = item.id
     if (refused(one).includes(id)) { fail(one, 'link', `Harbour gives the job ${id} for it, which the owner refused.`); return null }
     one.put('receipt.json', item)
-    const value = { job: one.id, dispatch_id: id, clientId, workspace: about.name ?? null, at: item.startedAt ?? item.createdAt ?? now(), linked: now() }
+    const value = { job: one.id, dispatch_id: id, clientId, workspace: about.name ?? null, at: item.createdAt ?? now(), linked: now(), ...(begunAt(item.startedAt) ? { began: item.startedAt } : {}) }
     one.put('dispatch.json', value); fs.rmSync(one.at('failure.json'), { force: true })
     return value
   }
@@ -208,7 +208,7 @@ export async function relay(args, { print = text => console.log(text), wait: lat
     }
     if (words(made.clientId) && made.clientId !== clientId) { fail(one, 'send', `Harbour answered the sending of ${clientId} with a job for ${made.clientId}. That answer isn't used, and nothing is linked. The next pass asks for the receipt.`); return }
     const done = await link(one, made, clientId); fs.rmSync(one.at('sending.json'), { force: true })
-    if (done) print(`${one.id.slice(0, 8)}: sent to Harbour as ${done.dispatch_id}.`)
+    if (done) print(`${one.id.slice(0, 8)}: sent to Harbour as ${done.dispatch_id}.${done.began ? '' : ' It waits there for its turn.'}`)
   }
 
   async function item(one, id) {
@@ -227,6 +227,15 @@ export async function relay(args, { print = text => console.log(text), wait: lat
   async function receiptOf(one, link) {
     const client = link.clientId ?? one.get('clientid.json')?.clientId, got = client ? await receipt(one, client, true) : null
     return got && got.id === link.dispatch_id ? got : null
+  }
+  /** Writes into the link when Harbour has begun with the job, as its receipt says. Gives that time, or null. */
+  function noted(one, link, got) {
+    if (!link.began && begunAt(got?.startedAt)) { link.began = got.startedAt; one.put('dispatch.json', link); print(`${one.id.slice(0, 8)}: Harbour has begun with it.`) }
+    return begunAt(link.began)
+  }
+  async function turn(one) {
+    const link = linkOf(one)
+    if (link && !link.began && waits(one) && !one.has('stop.requested')) noted(one, link, await receiptOf(one, link))
   }
   /**
    * What the job cost by its receipts, or null as long as that isn't known. A link that the owner refused can have left
@@ -252,16 +261,18 @@ export async function relay(args, { print = text => console.log(text), wait: lat
     print(`${one.id.slice(0, 8)}: its cost is known now, ${money(cost)}.`)
   }
   async function bring(one) {
-    const link = linkOf(one), work = one.at('work'), done = readJson(path.join(work, 'DONE.json'))
+    const link = linkOf(one), work = one.at('work')
     if (!link || one.has('result/answer.json') || one.has('late.json') || one.has('stop.requested')) return false
     const decided = one.get('outcome.json'), about_ = await item(one, link.dispatch_id), state = stateOf(about_)
-    const over = about_ && ended(state)
+    // Read after Harbour was asked: a worker writes it before its job ends.
+    const over = about_ && ended(state), done = readJson(path.join(work, 'DONE.json'))
     if (!isObject(done) && !over) { if (state === 'gone' && !decided) fail(one, 'look', `Harbour doesn't know ${link.dispatch_id} any more, and it left no answer.`); return false }
     // A worker can write its answer and still be at work on the rest.
     if (!over && Date.now() - changed(work) < QUIET) { print(`${one.id.slice(0, 8)}: it says that it is done. It is brought back when nothing in its folder has changed for two minutes.`); return false }
     const got = await receiptOf(one, link), finished = about_?.finishedAt ?? got?.finishedAt ?? (isObject(done) ? fs.statSync(path.join(work, 'DONE.json')).mtime.toISOString() : now())
+    const began = noted(one, link, got)
     if (decided) {
-      const limit = Date.parse(link.at) + one.manifest.minutes * 60000, early = Date.parse(finished) < limit
+      const limit = began ? Date.parse(began) + one.manifest.minutes * 60000 : Date.parse(link.at) + TURN, early = Date.parse(finished) < limit
       one.put('late.json', { finished, decided: decided.at ?? null, used: false, says: `Nothing of it was used, because the app had decided about it already.${early ? ' The worker finished before the app\'s limit, so it was collected too late and has to be asked for again.' : ''}` })
       print(`${one.id.slice(0, 8)}: it came after the app had decided. Nothing of it was used.${early ? ' It was collected too late, so ask for it again.' : ''}`); return false
     }
@@ -316,7 +327,7 @@ export async function relay(args, { print = text => console.log(text), wait: lat
   async function pass() {
     let brought = 0
     const each = async f => { for (const id of jobs()) { const one = files(id), free = hold(one); if (!free) continue; try { if (await f(one)) brought++ } finally { free() } } }
-    if (!given['no-send']) await each(bring)
+    if (!given['no-send']) { await each(turn); await each(bring) }
     await each(stop)
     if (!given['no-send']) await each(price)
     await each(async one => { if (!linkOf(one) && !over_(one) && !one.has('outcome.json') && !one.has('stop.requested') && !one.has('stop.confirmed')) await send(one) })
@@ -328,20 +339,21 @@ export async function relay(args, { print = text => console.log(text), wait: lat
     for (const id of jobs()) {
       const one = files(id), link = linkOf(one), about_ = link && process.env.HARBOUR_LOCAL_BASE && waits(one) ? await item(one, link.dispatch_id) : null, done = isFile(path.join(one.at('work'), 'DONE.json'))
       const asks = about_ && stateOf(about_) === 'blocked' ? short(words((await receiptOf(one, link))?.finalMessage) ?? words(about_.finalMessage) ?? 'It doesn\'t say what it asks.', 600) : null
-      out.push({ one, link, asks, state: about_ ? stateOf(about_) : link ? 'not known' : 'not sent yet', finished: done || (about_ ? ended(stateOf(about_)) : false), left: link ? (Date.parse(link.at) + one.manifest.minutes * 60000 - Date.now()) / 60000 : null })
+      const began = link ? begunAt(link.began) ?? (about_ ? begunAt((await receiptOf(one, link))?.startedAt) : null) : null, over = done || (about_ ? ended(stateOf(about_)) : false)
+      out.push({ one, link, asks, turn: waits(one) && !began && !over && !one.has('stop.requested'), state: about_ ? stateOf(about_) : link ? 'not known' : 'not sent yet', finished: over, left: began ? (Date.parse(began) + one.manifest.minutes * 60000 - Date.now()) / 60000 : null })
     }
     return out
   }
   if (given.pending) {
-    const list = (await rows()).filter(({ one }) => waits(one)).sort((a, b) => b.finished - a.finished || (a.left ?? Infinity) - (b.left ?? Infinity)), out = list.map(({ one, link, state, left, finished, asks }) => ({ ...(asks ? { waits_for_person: asks } : {}), job: one.id, kind: one.manifest.kind, dispatch_id: link?.dispatch_id ?? null, state, finished, minutes_left: left === null ? null : Math.round(left) }))
-    if (given.json) print(JSON.stringify(out)); else print(out.length ? out.map(one => `${one.job}  ${one.kind}  ${one.dispatch_id ?? 'not linked yet'}  ${one.finished ? 'has finished' : one.state}${one.minutes_left === null ? '' : one.minutes_left >= 0 ? `, ${one.minutes_left} minutes left` : `, ${-one.minutes_left} minutes over its limit`}${one.waits_for_person ? `\n  It waits for a person: ${one.waits_for_person}` : ''}`).join('\n') : 'Nothing is on its way.')
+    const list = (await rows()).filter(({ one }) => waits(one)).sort((a, b) => b.finished - a.finished || (a.left ?? Infinity) - (b.left ?? Infinity)), out = list.map(({ one, link, state, left, finished, asks, turn }) => ({ ...(asks ? { waits_for_person: asks } : {}), ...(turn ? { waits_for_turn: true, minutes: one.manifest.minutes } : {}), job: one.id, kind: one.manifest.kind, dispatch_id: link?.dispatch_id ?? null, state, finished, minutes_left: left === null ? null : Math.round(left) }))
+    if (given.json) print(JSON.stringify(out)); else print(out.length ? out.map(one => `${one.job}  ${one.kind}  ${one.dispatch_id ?? 'not linked yet'}  ${one.finished ? 'has finished' : one.state}${one.waits_for_turn ? `, waits for its turn: the time for it, ${many(Math.max(1, Math.round(one.minutes)), 'minute')}, begins when Harbour has begun with it` : ''}${one.minutes_left === null ? '' : one.minutes_left >= 0 ? `, ${one.minutes_left} minutes left` : `, ${-one.minutes_left} minutes over its limit`}${one.waits_for_person ? `\n  It waits for a person: ${one.waits_for_person}` : ''}`).join('\n') : 'Nothing is on its way.')
     return 0
   }
   if (given.report) {
-    const asking = new Map((await rows()).filter(row => row.asks).map(row => [row.one.id, row.asks]))
+    const all = await rows(), asking = new Map(all.filter(row => row.asks).map(row => [row.one.id, row.asks])), queued = new Set(all.filter(row => row.turn).map(row => row.one.id))
     const out = jobs().map(files).map(one => { const link = linkOf(one), answer = one.get('result/answer.json'), outcome = one.get('outcome.json'), late = one.get('late.json'), failure = one.get('failure.json'), stopped = one.get('stop.confirmed'), asked = one.get('stop.requested')
-      return { job: one.id, kind: one.manifest.kind, workspace: link?.workspace ?? about.name ?? null, dispatch_id: link?.dispatch_id ?? null, clientId: one.get('clientid.json')?.clientId ?? null, manifest_sha256: hash(fs.readFileSync(one.at('manifest.json'))), refused: refused(one), brought: answer?.files.length ?? null, left_out: one.get('left-out.json') ?? [], outcome, stop: stopped ? { state: 'confirmed', ...stopped } : asked ? { state: 'asked', ...asked } : null, failure, late: stopped || asked ? null : late, cost: answer?.cost ?? one.get('result/cost.json')?.cost ?? null, needs: !stopped && failure ? failure.message : !(stopped || asked) && late ? late.says : asking.has(one.id) ? `It waits for a person: ${asking.get(one.id)}` : null } })
-    if (given.json) print(JSON.stringify(out)); else print(out.length ? out.map(one => [`${one.job}, a ${one.kind}`, `  Workspace: ${one.workspace ?? 'not named'}`, `  Harbour job: ${one.dispatch_id ?? 'not linked yet'}`, `  clientId: ${one.clientId ?? 'none yet'}`, `  Manifest: ${one.manifest_sha256}`, one.refused.length ? `  Refused by the owner: ${one.refused.join(', ')}` : null, `  Came back: ${one.brought === null ? 'nothing yet' : many(one.brought, 'file')}${one.left_out.length ? `, and left out: ${one.left_out.map(two => `${two.path} (${two.why})`).join(', ')}` : ''}`, `  The app: ${one.outcome ? `${one.outcome.state}${one.outcome.in_use ? ', and put in use' : ''}${one.outcome.why ? `. ${one.outcome.why}` : ''}` : 'hasn\'t decided yet'}`, one.stop ? `  Stop: ${one.stop.state}, ${one.stop.at}${one.stop.says ? `. ${one.stop.says}` : ''}` : null, one.late ? `  Late: ${one.late.says}` : null, one.failure ? `  Went wrong: ${one.failure.message}` : null, `  Estimated cost: ${one.cost === null ? 'not known' : money(one.cost)}`, one.needs ? `  Needs you: ${one.needs}` : null].filter(Boolean).join('\n')).join('\n\n') : 'There are no jobs in the spool.')
+      return { waits_for_turn: queued.has(one.id), began: link?.began ?? null, job: one.id, kind: one.manifest.kind, workspace: link?.workspace ?? about.name ?? null, dispatch_id: link?.dispatch_id ?? null, clientId: one.get('clientid.json')?.clientId ?? null, manifest_sha256: hash(fs.readFileSync(one.at('manifest.json'))), refused: refused(one), brought: answer?.files.length ?? null, left_out: one.get('left-out.json') ?? [], outcome, stop: stopped ? { state: 'confirmed', ...stopped } : asked ? { state: 'asked', ...asked } : null, failure, late: stopped || asked ? null : late, cost: answer?.cost ?? one.get('result/cost.json')?.cost ?? null, needs: !stopped && failure ? failure.message : !(stopped || asked) && late ? late.says : asking.has(one.id) ? `It waits for a person: ${asking.get(one.id)}` : null } })
+    if (given.json) print(JSON.stringify(out)); else print(out.length ? out.map(one => [`${one.job}, a ${one.kind}`, `  Workspace: ${one.workspace ?? 'not named'}`, `  Harbour job: ${one.dispatch_id ?? 'not linked yet'}`, one.waits_for_turn ? '  It waits for its turn, and the time for it begins when Harbour has begun with it.' : null, one.began ? `  Harbour began with it: ${one.began}` : null, `  clientId: ${one.clientId ?? 'none yet'}`, `  Manifest: ${one.manifest_sha256}`, one.refused.length ? `  Refused by the owner: ${one.refused.join(', ')}` : null, `  Came back: ${one.brought === null ? 'nothing yet' : many(one.brought, 'file')}${one.left_out.length ? `, and left out: ${one.left_out.map(two => `${two.path} (${two.why})`).join(', ')}` : ''}`, `  The app: ${one.outcome ? `${one.outcome.state}${one.outcome.in_use ? ', and put in use' : ''}${one.outcome.why ? `. ${one.outcome.why}` : ''}` : 'hasn\'t decided yet'}`, one.stop ? `  Stop: ${one.stop.state}, ${one.stop.at}${one.stop.says ? `. ${one.stop.says}` : ''}` : null, one.late ? `  Late: ${one.late.says}` : null, one.failure ? `  Went wrong: ${one.failure.message}` : null, `  Estimated cost: ${one.cost === null ? 'not known' : money(one.cost)}`, one.needs ? `  Needs you: ${one.needs}` : null].filter(Boolean).join('\n')).join('\n\n') : 'There are no jobs in the spool.')
     return 0
   }
   if (!process.env.HARBOUR_LOCAL_BASE && !given['no-send']) { for (const id of jobs()) { const one = files(id), free = hold(one); if (free) try { await stop(one) } finally { free() } } print('There is no Harbour client on this computer that can be asked: HARBOUR_LOCAL_BASE isn\'t set. Nothing was sent.\nThis is the missing step: start your own Harbour client, which is signed in, and run this again from there.'); return 1 }

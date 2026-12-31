@@ -1,5 +1,16 @@
 # Changes
 
+## 2.3.1
+
+What a first real `canon order` showed:
+
+- Every job gets an empty folder of its own, unless the order says otherwise, so jobs can go on at the same time.
+- Time that a job only waits for its turn at Harbour doesn't count as its time any more.
+- `trust` covers every command of the project, also one that a build has only just brought along. The tests from the pages now run there too.
+- With `yes`, nobody is asked whether the software has to do what its pages say. It is mended, as far as the money goes.
+- A finished part is pushed as soon as it is in use.
+- The cost at the end is that of the whole round, and it says when the cost of a job isn't known.
+
 ## 2.3.0
 
 - Canon makes tests from the pages by itself. After every build it finds everything that can be pressed or typed into, tries what the pages say about it, and names each line with a "yes" or a "no" and what was seen. That costs nothing. `canon verify` does it at any time.

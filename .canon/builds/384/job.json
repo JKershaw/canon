@@ -1,0 +1,111 @@
+{
+  "number": 384,
+  "kind": "build",
+  "part": "work",
+  "pages": [
+    "app/work.md",
+    "app/work/say.md",
+    "app/work/tickets.md",
+    "app/work/proposals.md",
+    "app/work/making.md",
+    "app/work/verifying.md",
+    "app/work/decide.md",
+    "app/work/money.md",
+    "app/work/workers.md",
+    "app/work/harbour.md",
+    "app/work/running.md"
+  ],
+  "lines": 1,
+  "again": 0,
+  "worker": "harbour",
+  "model": null,
+  "started": "2026-12-30T23:59:31.904Z",
+  "ended": "2026-12-31T00:14:52.723Z",
+  "state": "done",
+  "why": null,
+  "cost": 1.89,
+  "dollars": 10.23,
+  "minutes": 119.89,
+  "in_use": true,
+  "from": 381,
+  "changed": [
+    {
+      "page": "app/work/harbour.md",
+      "line": "**A job's minutes begin when Harbour has begun with it,** which is `startedAt` in the receipt. Until then it waits for its turn, for two hours at most, and wherever the job is shown it says so. The relay writes that time into `dispatch.json` as `began`."
+    }
+  ],
+  "made_from": {
+    "app/work.md": "89fb1bb0f85b3de5bf398fa86e95174a3d47fb8de8d8f073f0a525abd6dad0aa",
+    "app/work/say.md": "fc32f8baeb88c1d06253e79e75619fe568f3de085bf2037bd5cb4c7f2b0d683d",
+    "app/work/tickets.md": "53639f2113d33f5583758132fa396112a1981acbd224b337ef447aa56ff0a02e",
+    "app/work/proposals.md": "e108a173adc803c8c35640e7b7006fac7e17f4c1322744c5700e6de639e57959",
+    "app/work/making.md": "f21d9dcac0a299c7358a6ebabf0789ea885f6c66b14e5c1c23c7db157fc7795e",
+    "app/work/verifying.md": "b842a487d0ea1df5d77b829ea09b3ff04e03ee0da88fa64b7c7274dce4338c48",
+    "app/work/decide.md": "1f57b493bacd5fd493a808bce21032f37ff402021bf292ae5a6bc8bcbb99c4af",
+    "app/work/money.md": "b43e357f42df8ddc0f8a5ce7049d8ed31b32737dd67db9e458d5a82be31d80ca",
+    "app/work/workers.md": "7880b497b6836174653ee9fb73ed1e75f9fb3dac2cf6ff554634d92a3563be8d",
+    "app/work/harbour.md": "c5581a40bbd25efdb44dfd6fd55a685cdf5de95b2c01835e18a9e4a05fb908ab",
+    "app/work/running.md": "40146c7f35096a07fda5460ea9024f10cf4aa10b3c8429910ba35cf18d97d649",
+    "canon.md": "bd94b3be3f40d22bc86a206b6b64770a137522d39777188b8945a006d0ce0c5d",
+    "app/service.md": "f81b41ded15055566418ec5f347d88e8ba1fd3417d627f92c684fd1dc26fae86",
+    "packs/node.md": "6392431e02a850816a5ec7773533c27b9da2ad2252703e9ea5ac3a9854bcd635",
+    "packs/ships-log.md": "2c42ac7100a0ec73791d112efd4466a11bad8c1c442257a4c79563a343fc901e",
+    "packs/phone.md": "536a209673d232c5c1a4b1dc83042cb245ee08262ffcb1e93baf56b6e7b401b5",
+    "packs/plain-words.md": "d35cc0c96a37e33314f56448d772385bce1945efccddfa58fcf0db787f12a24a",
+    "packs/claude-code.md": "61e1c258ca73bacfb66b895f394fd7f4040b323cefcd0e841f7ca6b32cbe1062",
+    "parts/verify": "39dc4b6d21ecdbe22c2ed9269b732ee03691c0ebc5d0e576d7295cbfe2cf05f2",
+    "parts/keeper": "c31123457422a1d49166f763353b6f87debc16f8b132dcb75cfaa6dfa7ad2d57",
+    "parts/window": "8efb474d7a8ea5cb5eabd49a64518d6fb282bc5830f4575fd8bae97ae7e2bc12",
+    "parts/command": "74dbe41614b7b5c74ee00daf0682a9388cba6698aec736e2ebe228b3edae8553",
+    "packs/storage.md": "44d766684965db135e2c0ad687b3b3814a05aeff55858ac6f79ea33bf3761d2f",
+    "packs/background-jobs.md": "d25e40f8cb48cc059c9d85d02f9af8a73969265c8bbeb0ee7c7d9986646a484d"
+  },
+  "harbour": {
+    "job": "5d4d8fba-74be-4bc8-95ee-f6b23be76eca",
+    "dispatch_id": "91add4b4-7f76-4621-8fe3-88a64744f67a",
+    "refused": [],
+    "stop": null,
+    "stop_at": null
+  },
+  "files": "0a266bde46495495db46e235d4b3a67000e9bf12b78e7d84f9e5d2b6b2fe1fff",
+  "packs": [
+    {
+      "name": "node",
+      "chosen": false
+    },
+    {
+      "name": "ships-log",
+      "chosen": false
+    },
+    {
+      "name": "phone",
+      "chosen": false
+    },
+    {
+      "name": "plain-words",
+      "chosen": false
+    },
+    {
+      "name": "claude-code",
+      "chosen": false
+    },
+    {
+      "name": "storage",
+      "chosen": true
+    },
+    {
+      "name": "background-jobs",
+      "chosen": true
+    }
+  ],
+  "tests": {
+    "passed": true,
+    "not_ok": []
+  },
+  "used": [
+    [
+      "2026-12-31T00:19:22.110Z",
+      null
+    ]
+  ]
+}

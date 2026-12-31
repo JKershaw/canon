@@ -28,6 +28,18 @@ export function works(ctx) {
   const free = () => { busy--; const most = Math.max(1, Math.floor(looks.config().limits?.at_once ?? 3)); while (queue.length && busy < most) { busy++; const next = queue.shift(); next.one.holds = true; next.done(true) } }
   /** The other parts that somebody is building at this moment. */
   const alongside = spec => [...new Set([...live.values()].filter(other => other.holds && other.spec.kind === 'build' && other.spec.part !== spec.part).map(other => other.spec.part))]
+  /**
+   * The time in which jobs only waited for their turn at Harbour, and none was at work. It counts against nobody's
+   * minutes: not against a job's, and not against those of the round or the offer that it belongs to.
+   */
+  let aside = 0, since = null
+  const mark = () => { const all = [...live.values()], is = all.some(one => one.turn) && !all.some(one => one.holds && !one.turn); if (is && since === null) since = Date.now(); else if (!is && since !== null) { aside += Date.now() - since; since = null } }
+  const waited = () => aside + (since === null ? 0 : Date.now() - since)
+  /** Runs from now. `ms` is what counts as used by now, and what is done in `apart` doesn't count either. */
+  function clock() {
+    const from = Date.now(), was = waited(); let apart = 0
+    return { ms: () => Date.now() - from - (waited() - was) - apart, apart: async promise => { const at = Date.now(), had = waited(); const got = await promise; apart += Date.now() - at - (waited() - had); return got } }
+  }
   /** Jobs of this app that were stopped before anybody came to do them. */
   const cancelled = new Set()
 
@@ -47,10 +59,11 @@ export function works(ctx) {
     if (!spec.saved) { await Promise.race([slot(one), one.halt]) ; if (one.stopped) { const i = queue.findIndex(other => other.one === one); if (i >= 0) queue.splice(i, 1); else free(); one.slotless = true; return { ok: false, answer: '', cost: 0, over: 'stop', why: 'It was stopped before it began.', folder: null, never: true } } } else { busy++; one.holds = true }
     // What those before it have used beyond their share is known only now.
     if (spec.allot && !spec.saved) { const got = spec.allot(); if (got === null) { free(); one.slotless = true; return { ok: false, answer: '', cost: 0, over: null, short: true, why: 'It wasn\'t started, because those before it have used up more than their share, and what is left isn\'t enough to begin with.', folder: null, never: true } } spec.dollars = got }
-    const began = Date.now(), waitedAll = { ms: 0 }
+    const time = clock(), waitedAll = { ms: 0 }, atHarbour = worker.kind === 'harbour'
+    one.turn = atHarbour; mark()
     const session = spec.kind === 'build' ? crypto.randomUUID() : null
     if (!one.folder) {
-      await k.job(number, { state: 'running', started: now(), dollars: spec.dollars, minutes: cents(spec.minutes), why: null })
+      await k.job(number, { state: atHarbour ? 'waiting' : 'running', started: atHarbour ? null : now(), dollars: spec.dollars, minutes: cents(spec.minutes), why: null })
       one.folder = await k.folder(number, { builds: spec.builds ?? [], ...(spec.proposal != null ? { proposal: spec.proposal } : {}) })
       await spec.before?.(one.folder)
       if (spec.then) await asThen(number, one.folder, spec)
@@ -63,13 +76,17 @@ export function works(ctx) {
       for (;;) {
         // Stopped while its folder was being made: nobody is started, and nothing is sent.
         if (one.stopped && !spec.saved && !again) return { ok: false, answer: '', cost: 0, over: 'stop', why: 'It was stopped before it began.', never: true }
-        const dollars = Math.max(0.01, cents(spec.dollars - cost)), minutes = Math.max(0.05, spec.minutes - (Date.now() - began - waitedAll.ms) / 60000), text = message({ folder: one.folder, dollars, minutes: again ? minutes : spec.minutes, ...(spec.kind === 'build' ? { beside: alongside(spec) } : {}) })
+        const dollars = Math.max(0.01, cents(spec.dollars - cost)), minutes = Math.max(0.05, spec.minutes - (time.ms() - waitedAll.ms) / 60000), text = message({ folder: one.folder, dollars, minutes: again ? minutes : spec.minutes, ...(spec.kind === 'build' ? { beside: alongside(spec) } : {}) })
         if (!again && !spec.saved) await k.wrote(number, { message: text })
         const task = { kind: spec.kind, place, folder: one.folder, message: text, dollars, minutes, command: worker.command, model: worker.model, effort: worker.effort, session, again, harbour: spec.record }
         one.handle = kind.start(task, {
-          saved: spec.saved ?? null, noted: pids => mem.set('jobs', number, { pids }), heard: () => { one.seen = Date.now() }, beat: times.beat,
+          saved: spec.saved ?? null, noted: pids => mem.set('jobs', number, { pids }), heard: () => { one.seen = Date.now() }, beat: times.beat, turn: times.turn,
           save: async saved => { mem.set('jobs', number, { saved }); await k.job(number, { harbour: { job: saved.job, dispatch_id: null, refused: [], stop: null, stop_at: null } }) },
-          linked: async state => { spec.record = state; await k.job(number, { harbour: state, ...(state.dispatch_id ? { state: 'running', why: null } : { state: 'waiting', why: 'It isn\'t linked to a job at Harbour yet. `canon relay` carries it there.' }) }); ctx.tell(['jobs', 'job', 'status']) },
+          linked: async (state, begun) => {
+            spec.record = state; one.turn = !begun; mark()
+            const turn = `Harbour hasn't given it its turn yet. The time for it, ${say.span(spec.minutes)}, begins when Harbour has begun with it.`
+            await k.job(number, { harbour: state, started: begun, ...(begun ? { state: 'running', why: null } : { state: 'waiting', why: state.dispatch_id ? turn : `It isn't linked to a job at Harbour yet. \`canon relay\` carries it there. ${turn}` }) }); ctx.tell(['jobs', 'job', 'status'])
+          },
         })
         if (one.stopped) one.handle.stop()
         const end = await one.handle.done
@@ -78,7 +95,7 @@ export function works(ctx) {
         if (one.stopped) return { ...end, ok: false, over: 'stop', why: 'It was stopped.' }
         if (end.ok || !end.passes) return end
         // A reason that passes: it waits and tries again, for six hours in all.
-        if (waitedAll.ms >= times.patience) return { ...end, why: `${stop_(end.why)} It was tried again for ${say.limits({ dollars: 0, minutes: Math.round(times.patience / 60000) }).split(' and ')[1]}, and it didn't pass.` }
+        if (waitedAll.ms >= times.patience) return { ...end, why: `${stop_(end.why)} It was tried again for ${say.span(Math.round(times.patience / 60000))}, and it didn't pass.` }
         const pause = Math.min(times.retry * 2 ** Math.min(5, one.tries = (one.tries ?? 0) + 1), times.patience - waitedAll.ms, times.retry * 30), next = new Date(Date.now() + pause)
         await k.job(number, { state: 'waiting', why: `${stop_(short(end.why, 300))} That usually passes. It is tried again at ${String(next.getHours()).padStart(2, '0')}:${String(next.getMinutes()).padStart(2, '0')}.` })
         const from = Date.now(); await Promise.race([sleep(pause), one.halt]); waitedAll.ms += Date.now() - from
@@ -86,7 +103,7 @@ export function works(ctx) {
         await k.job(number, { state: 'running', why: null })
       }
     }
-    const full = end => end && { ...end, folder: one.folder, cost: unknown ? null : cents(cost), left: { dollars: unknown ? 0 : cents(spec.dollars - cost), minutes: spec.minutes - (Date.now() - began - waitedAll.ms) / 60000 } }
+    const full = end => end && { ...end, folder: one.folder, cost: unknown ? null : cents(cost), left: { dollars: unknown ? 0 : cents(spec.dollars - cost), minutes: spec.minutes - (time.ms() - waitedAll.ms) / 60000 } }
     const first = full(await attempt(spec.message, false))
     if (first) first.again = async message => full(await attempt(message, true))
     return first
@@ -122,12 +139,12 @@ export function works(ctx) {
     if (typeof end.answer === 'string' && end.answer) await k.wrote(number, { answer: end.answer }).catch(() => {})
     const apart = costsApart(end.claimed, end.cost)
     if (apart) why = [why, apart].filter(Boolean).join(' ')
-    await k.job(number, { state, why, ended: now(), cost: end.never ? null : end.cost, ...(typeof end.claimed === 'number' ? { cost_said: end.claimed } : {}), ...(end.model ? { model: end.model } : {}), ...more })
+    await k.job(number, { state, why, ended: now(), cost: end.never ? null : end.cost, ...(typeof end.claimed === 'number' ? { cost_said: end.claimed } : {}), ...(end.model ? { model: end.model } : {}), ...(end.started ? { started: end.started } : {}), ...more })
     const one = live.get(number), saved = mem.get('jobs', number)?.saved
     if (saved) harbour.outcome(path.join(saved.spool, saved.job), { job: saved.job, dispatch_id: one?.spec.record?.dispatch_id ?? null, at: now(), canon_job: number, state, in_use: false, why, tests: null, stop: one?.spec.record?.stop ?? null, stop_at: one?.spec.record?.stop_at ?? null })
     one?.spec.book?.(usedBy({ cost: end.never ? 0 : end.cost, worker: 1, dollars: one.spec.dollars }))
     if (one && !one.slotless) free()
-    live.delete(number)
+    live.delete(number); mark()
     mem.set('mine', number, null)
     mem.set('given', number, null)
     cancelled.delete(number)
@@ -138,7 +155,7 @@ export function works(ctx) {
   function became(number, more) { const saved = mem.get('jobs', number)?.saved; if (!saved) return; const at = path.join(saved.spool, saved.job); const { used, ...rest } = more; harbour.outcome(at, { ...readJson(path.join(at, 'outcome.json'), {}), ...rest, ...(used === undefined ? {} : { in_use: used }), ...(rest.stop_at ? { stop: 'confirmed' } : {}) }) }
   /** Why something went wrong, in the words for a person. */
   function whyOf(end, spec) {
-    if (end.over === 'time') { const time = say.limits({ dollars: 0, minutes: spec.minutes }).split(' and ')[1]; return `The ${time} for it ${/^1 \w+$/.test(time) ? 'was' : 'were'} used up.` }
+    if (end.over === 'time') { const time = say.span(spec.minutes); return `The ${time} for it ${/^1 \w+$/.test(time) ? 'was' : 'were'} used up.` }
     if (end.over === 'money') return `The ${money(spec.dollars)} for it were used up.`
     return [end.why && stop_(end.why), end.next].filter(Boolean).join(' ') || 'It didn\'t say why.'
   }
@@ -356,5 +373,5 @@ export function works(ctx) {
     await ends(spec.number, { answer: '', cost: null }, 'failed', why).catch(() => {}); tidy(one?.folder)
     return { number: spec.number, state: 'failed', fine: false, why, cost: null, used: one ? spec.dollars : 0, answers: [], left: (spec.lines ?? []).map(line => line.number), result: null, decided: [], over: async () => {} }
   } }
-  return { hand, ends, build: safe(build), check: safe(check), plain: safe(plain), files, sent, stop, confirm, sweep, became, ours, throwAway, alongside, live, going: () => live.size, leave() { for (const one of live.values()) if (one.handle?.leave) one.handle.leave() }, async endAll() { await Promise.all([...live.values()].map(one => one.handle?.leave ? one.handle.leave() : one.stop?.())) } }
+  return { clock, hand, ends, build: safe(build), check: safe(check), plain: safe(plain), files, sent, stop, confirm, sweep, became, ours, throwAway, alongside, live, going: () => live.size, leave() { for (const one of live.values()) if (one.handle?.leave) one.handle.leave() }, async endAll() { await Promise.all([...live.values()].map(one => one.handle?.leave ? one.handle.leave() : one.stop?.())) } }
 }

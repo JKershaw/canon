@@ -7,6 +7,8 @@ const fill = (text, pairs) => { for (const [from, to] of pairs) { if (!text.incl
 const row = line => `${line.number}. ${flat(line.text ?? line.line)}`
 const time = minutes => minutes >= 60 && minutes % 60 === 0 ? many(minutes / 60, 'hour') : many(Math.round(minutes * 10) / 10, 'minute')
 export const limits = ({ dollars, minutes }) => `${money(dollars)} and ${time(minutes)}`
+/** Some minutes, in the words for a person. */
+export const span = minutes => time(minutes)
 const PLACES = 'Everything you need is in the folder that you are in, and the paths here are meant from there. Don\'t look at or change anything outside it. If you need temporary files, make a folder for them in here. End every program that you start.'
 const JSONL = 'Write it with one JSON object in each line.'
 const IDEAS = 'If something comes to mind that the pages don\'t ask for, write it into `tries/ideas.jsonl`, one in each line: `{ "text": "…", "page": "…" }`.'

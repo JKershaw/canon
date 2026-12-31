@@ -194,7 +194,7 @@ export function offers(ctx) {
 
   /** Only building: each part takes its place as soon as all are done. */
   async function buildAlone(l, rows, { dollars, minutes, worker, agreed }) {
-    const bag = purse(dollars), until = Date.now() + minutes * 60000, begun = [], fine = []
+    const bag = purse(dollars), time = works.clock(), begun = [], fine = []
     for (const one of rows) {
       const { number } = await k.begin({ kind: 'build', part: one.name, worker: worker.kind, model: worker.model, effort: worker.effort, dollars: one.dollars, minutes: one.is.minutes, state: 'waiting', ...(one.one.from != null ? { from: one.one.from, about: one.one.given } : {}) })
       bag.set(number, one.dollars); begun.push({ ...one, number })
@@ -203,7 +203,7 @@ export function offers(ctx) {
     const over = (async () => {
       for (const level of rounds.levels(l, [...new Set(begun.map(one => one.name))])) await Promise.all(begun.filter(one => level.includes(one.name)).map(async one => {
         const { message, before } = await plans.buildParts(l, one.one, { beside: level.filter(name => name !== one.name) })
-        const end = await works.build({ kind: 'build', number: one.number, part: one.name, call: l.call(one.name), worker, dollars: one.dollars, minutes: Math.max(0.01, Math.min(one.is.minutes, (until - Date.now()) / 60000)), builds: fine.map(one => one.number), message, before, lines: null, book: used => bag.book(one.number, used), allot: () => bag.allot(one.number, leastOf(l.jobs, { kind: 'build', part: one.name, lines: one.lines }), one.is.price.dollars) })
+        const end = await works.build({ kind: 'build', number: one.number, part: one.name, call: l.call(one.name), worker, dollars: one.dollars, minutes: Math.max(0.01, Math.min(one.is.minutes, minutes - time.ms() / 60000)), builds: fine.map(one => one.number), message, before, lines: null, book: used => bag.book(one.number, used), allot: () => bag.allot(one.number, leastOf(l.jobs, { kind: 'build', part: one.name, lines: one.lines }), one.is.price.dollars) })
         if (end.left) return
         bag.done(one.number, end.used); if (end.fine) fine.push({ ...one, ...end })
       }))
@@ -278,8 +278,8 @@ export function offers(ctx) {
     out.run = () => checkAlone(l, list, { dollars, minutes: whole(minutes), checker, aside, caps, names })
   }
   async function checkAlone(l, list, { dollars, minutes, checker, aside, caps = new Map(), again = false, names = [] }) {
-    const bag = purse(dollars); let until = Date.now() + minutes * 60000
-    const left = () => Math.max(0.01, (until - Date.now()) / 60000), limit = (part, eyes) => caps.get(`${part} ${eyes}`) ?? dollars
+    const bag = purse(dollars), time = works.clock()
+    const left = () => Math.max(0.01, minutes - time.ms() / 60000), limit = (part, eyes) => caps.get(`${part} ${eyes}`) ?? dollars
     bag.set('sort', aside); checking.count++
     let first_, late, early, testing, held = [], unpaid = [], release = () => {}
     const numbers = [], options = { bag, limit, minutes: left, worker: checker }, verdicts = new Map(), noes = new Map()
@@ -332,7 +332,7 @@ export function offers(ctx) {
     const over = (async () => {
       const rows = [], never = []
       let gone = false
-      const from = Date.now(); if (testing) await testing.then(() => { until += Date.now() - from })
+      if (testing) await time.apart(testing)
       const take = async go => { const got = await go.over; gone ||= got.gone; rows.push(...got.list); never.push(...go.leftOut) }
       const halted = () => rows.some(row => row.state === 'stopped')
       if (first_) await take(first_)
@@ -488,21 +488,21 @@ export function offers(ctx) {
     if (numbers === null && waiting.length) out.says.push(`${many(waiting.length, 'other thing')} that ${waiting.length === 1 ? 'was' : 'were'} kept for later ${waiting.length === 1 ? 'waits' : 'wait'} beside it.`)
     out.fixed = { dollars, minutes: is.minutes }; await trust(out, null, worker)
     out.run = async () => {
-      const mine = numbers ?? await wants.keep([{ text: input.text, picture: input.picture ? picture.small(input.picture) : null, state: 'waiting' }]), bag = purse(dollars), until = Date.now() + is.minutes * 60000
+      const mine = numbers ?? await wants.keep([{ text: input.text, picture: input.picture ? picture.small(input.picture) : null, state: 'waiting' }]), bag = purse(dollars), time = works.clock(), left = () => is.minutes - time.ms() / 60000
       const begin = async list => { const { number } = await k.begin({ kind: 'say', worker: worker.kind, model: worker.model, effort: worker.effort, dollars: down_(Math.max(0.01, bag.left())), minutes: is.minutes, state: 'waiting' }); await k.job(number, { said: list }); return number }
       const first = await begin(mine); ctx.tell(['said', 'jobs', 'status'])
       ctx.background((async () => {
         let list = mine, number = first, tries = 0
         const leftNow = numbers => wants.changeSaid(all => all.map(one => numbers.includes(one.number) && one.state === 'waiting' ? { ...one, left: true } : one.left && one.state !== 'waiting' ? { ...one, left: false } : one))
         for (;;) {
-          const things = wants.saidNow().filter(one => list.includes(one.number)), end = await works.plain({ kind: 'say', number, worker, dollars: down_(Math.max(0.01, bag.left())), minutes: Math.max(0.01, (until - Date.now()) / 60000), message: message(things) })
+          const things = wants.saidNow().filter(one => list.includes(one.number)), end = await works.plain({ kind: 'say', number, worker, dollars: down_(Math.max(0.01, bag.left())), minutes: Math.max(0.01, left()), message: message(things) })
           if (end.left) return
           bag.done(number, end.used); if (!end.result || end.state === 'stopped') { await leftNow(list); break }
           const got = await wants.heard(number, list, end.result); ctx.tell(['said', 'proposed', 'decide', 'status', 'ideas'])
           // What was too much for one go is done in the next.
           await leftNow(got.left); ctx.tell(['said', 'status', 'decide'])
           // A go that dealt with nothing wouldn't deal with more the next time.
-          if (!got.left.length || !got.used || bag.left() < leastOf(l.jobs, { kind: 'say' }) || Date.now() > until - 60000 || ++tries > 50) break
+          if (!got.left.length || !got.used || bag.left() < leastOf(l.jobs, { kind: 'say' }) || left() < 1 || ++tries > 50) break
           list = got.left; number = await begin(list)
         }
         await ctx.after()
@@ -530,7 +530,7 @@ export function offers(ctx) {
     }
   }
   async function lit(l, pages, { number, dollars, minutes, reader, others, begin }) {
-    const old = readJson(looks.file('light', 'light.json'), { rounds: [] }).rounds?.flatMap(one => one.things ?? []).filter(one => pages.includes(one.page)) ?? [], last = [...new Map(old.map(one => [one.id, { id: one.id, page: one.page, kind: one.kind, name: one.name, ask: one.ask }])).values()], built = l.free.some(part => l.inUse(part.name)), until = Date.now() + minutes * 60000, left = () => Math.max(0.01, (until - Date.now()) / 60000)
+    const old = readJson(looks.file('light', 'light.json'), { rounds: [] }).rounds?.flatMap(one => one.things ?? []).filter(one => pages.includes(one.page)) ?? [], last = [...new Map(old.map(one => [one.id, { id: one.id, page: one.page, kind: one.kind, name: one.name, ask: one.ask }])).values()], built = l.free.some(part => l.inUse(part.name)), time = works.clock(), left = () => Math.max(0.01, minutes - time.ms() / 60000)
     const one = await works.plain({ kind: 'light', number, worker: reader, dollars: down_(dollars * 0.3), minutes: left(), open: true, message: more => say.reader({ name: l.name, pages, built, old: last, ...more }) })
     if (one.left) return 'stop'
     const things = (Array.isArray(one.result?.things) ? one.result.things : []).filter(row => isObject(row) && pages.includes(row.page) && words(row.ask)).map((row, i) => ({ ...row, id: words(row.id) ?? `t${i + 1}` })), keep = one.folder && path.join(place, '.canon', '.light-' + random(4))

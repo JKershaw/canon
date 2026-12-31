@@ -837,6 +837,39 @@
       "undone": "hardly",
       "by": "builder",
       "build": 380
+    },
+    {
+      "number": 1424,
+      "page": "app/command/order.md",
+      "line": "With `yes`, nobody is asked whether the software has to do what its page says clearly. It has to, and that is mended within `most`. What is still wrong afterwards stands in `waits`, each line once.",
+      "asked": "Which questions are about that, and how often is it mended?",
+      "decided": "A question about a line that isn't true, with an answer that changes the software, isn't asked. One that offers other words for a page is still asked. After the round there is at most one more for what wasn't mended yet.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 383
+    },
+    {
+      "number": 1425,
+      "page": "app/command/order.md",
+      "line": "`trust` says the same about every command that the project has for this computer, its `Start:` and `Prepare:` lines, its own tests and its packs, also one that a build of this order has only just brought along or changed. So the [tests from the pages](../work/verifying.md) run in an order's round as in any other. Without it, that is part of the same question.",
+      "asked": "Without `trust`, is it asked where the project has no command yet?",
+      "decided": "Yes, once, also with `yes`, because what gets built brings its own command.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 383
+    },
+    {
+      "number": 1426,
+      "page": "app/command/order.md",
+      "line": "`{ \"end\": { state, sentence, cost, minutes, pushed: [{ branch, commit, part }], lines: { true, not_true, not_tried }, waits: [TEXT] } }`, once and last. `state` is `right`, `partly`, `stopped` or `could not begin`. `cost` is what all its jobs cost together, the same as in the round's record. If the cost of one isn't known, the sentence says so. `waits` is what is left for the owner, or what was missing.",
+      "asked": "What does a job count whose cost isn't known?",
+      "decided": "All that it was allowed, as in the round's record. The sentence says it.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 383
     }
   ],
   "work": [
@@ -1282,6 +1315,28 @@
       "undone": "easily",
       "by": "builder",
       "build": 381
+    },
+    {
+      "number": 1422,
+      "page": "app/work/harbour.md",
+      "line": "**A job's minutes begin when Harbour has begun with it,** which is `startedAt` in the receipt. Until then it waits for its turn, for two hours at most, and wherever the job is shown it says so. The relay writes that time into `dispatch.json` as `began`.",
+      "asked": "Does the time of a round count while its jobs only wait for their turn at Harbour?",
+      "decided": "No. Neither does that of a build, a check or anything else that is offered, while none of its jobs is at work. So a round can end later by the clock than its minutes say.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 384
+    },
+    {
+      "number": 1423,
+      "page": "app/work/harbour.md",
+      "line": "**A job's minutes begin when Harbour has begun with it,** which is `startedAt` in the receipt. Until then it waits for its turn, for two hours at most, and wherever the job is shown it says so. The relay writes that time into `dispatch.json` as `began`.",
+      "asked": "What happens after two hours without a turn?",
+      "decided": "The job fails, says why, and Harbour is asked to stop it. That is also so if it did begin and `canon relay` never came back to say so.",
+      "why": null,
+      "undone": "easily",
+      "by": "builder",
+      "build": 384
     }
   ],
   "window": [

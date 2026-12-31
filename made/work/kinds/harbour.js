@@ -8,6 +8,10 @@ import { Refusal, copyTree, filesIn, hash, inside, isFile, isFolder, isObject, j
 export const away = true
 /** A message longer than this doesn't go into the request to Harbour. */
 export const LONG = 200000
+/** How long a job waits for its turn at most. Its own minutes begin only when Harbour has begun with it. */
+export const TURN = 120 * 60000
+/** When Harbour has begun with the job of this link or receipt, or null as long as it hasn't. */
+export const begunAt = value => Number.isFinite(Date.parse(value ?? '')) ? value : null
 /** The words without the place of the spool: what the project keeps names a job's folder by its ID alone. */
 export function unplaced(text, spool, id) {
   if (typeof text !== 'string') return text
@@ -64,7 +68,7 @@ export function askStop(folder) { if (isFolder(folder) && !isFile(path.join(fold
 export const outcome = (folder, what) => { if (isFolder(folder)) writeWhole(path.join(folder, 'outcome.json'), json(what)) }
 
 /** `saved` is { spool, job } of one that was sent before. `linked` is told whenever the link or Stop is another one. */
-export function start(task, { saved = null, save = async () => {}, linked = async () => {}, beat = 1000 } = {}) {
+export function start(task, { saved = null, save = async () => {}, linked = async () => {}, beat = 1000, turn = TURN } = {}) {
   let ended = false, stopped = false, folder = saved ? path.join(saved.spool, saved.job) : null
   const work = async () => {
     if (!saved) {
@@ -82,18 +86,21 @@ export function start(task, { saved = null, save = async () => {}, linked = asyn
       if (stopped) askStop(draft)
       fs.renameSync(draft, folder)
     }
-    let last = null, since = null
+    let last = null, told = null, queued = null
     for (;; await sleep(beat)) {
       if (ended) return null
-      const state = stateOf(folder, last ?? task.harbour ?? {}), told = JSON.stringify(state)
+      const state = stateOf(folder, last ?? task.harbour ?? {}); last = state
+      // The link is read each time: when Harbour has begun is written into it later.
+      const read = state.dispatch_id ? readJson(path.join(folder, 'dispatch.json')) : null, link = read?.dispatch_id === state.dispatch_id ? read : null, began = begunAt(link?.began)
+      if (state.dispatch_id !== queued?.id) queued = state.dispatch_id ? { id: state.dispatch_id, since: Date.parse(link?.at ?? '') || Date.now() } : null
       if (state.gone) return { ok: false, answer: '', cost: null, over: null, why: 'Its folder in the spool is gone. Nothing was sent in its place.' }
-      if (told !== JSON.stringify(last)) { last = state; await linked(state) }
+      const now_ = JSON.stringify([state, began])
+      if (now_ !== told) { told = now_; await linked(state, began) }
       // Also one that was asked to stop before the app was started again.
       if (stopped || state.stop) return { ok: false, answer: '', cost: null, over: 'stop', why: 'It was stopped.' }
       // Harbour would refuse the same request again, so it isn't sent again, and this is the end.
       const failure = state.dispatch_id ? null : readJson(path.join(folder, 'failure.json'))
       if (failure?.final) return { ok: false, answer: '', cost: 0, over: null, why: unplaced(String(failure.message), path.dirname(folder), path.basename(folder)), unsent: true }
-      if (state.dispatch_id) since ??= Date.parse(readJson(path.join(folder, 'dispatch.json'))?.at ?? '') || Date.now()
       if (state.dispatch_id && isFile(path.join(folder, 'result', 'answer.json'))) {
         const fault = faultIn(folder)
         if (fault) return { ok: false, answer: '', cost: null, over: null, why: `What came back from Harbour wasn't taken, because ${fault}. What is in use stays.` }
@@ -110,9 +117,10 @@ export function start(task, { saved = null, save = async () => {}, linked = asyn
           writeWhole(path.join(folder, 'brought.json'), json({ job: path.basename(folder), dispatch_id: answer.dispatch_id, at: now(), files: names }))
         }
         const said = unplaced(String(answer.result ?? ''), path.dirname(folder), path.basename(folder)), cost = answer.cost ?? laterCost(folder, answer.dispatch_id)
-        return { ok: !answer.is_error, answer: said, cost, claimed: answer.cost_said ?? null, over: cost !== null && cost >= task.dollars ? 'money' : null, why: answer.is_error ? said || 'It didn\'t say why.' : null, model: answer.model_sent ?? null, sent: true }
+        return { ok: !answer.is_error, answer: said, cost, claimed: answer.cost_said ?? null, over: cost !== null && cost >= task.dollars ? 'money' : null, why: answer.is_error ? said || 'It didn\'t say why.' : null, model: answer.model_sent ?? null, sent: true, started: began ?? link?.at ?? null }
       }
-      if (since && Date.now() - since > task.minutes * 60000) { askStop(folder); return { ok: false, answer: '', cost: null, over: 'time', why: 'The time for it was up. Harbour was asked to stop it.' } }
+      if (began && Date.now() - Date.parse(began) > task.minutes * 60000) { askStop(folder); return { ok: false, answer: '', cost: null, over: 'time', why: 'The time for it was up. Harbour was asked to stop it.' } }
+      if (!began && queued && Date.now() - queued.since > turn) { askStop(folder); return { ok: false, answer: '', cost: null, over: null, unsent: true, why: `It waited ${turn === TURN ? 'two hours' : 'as long as it may'} for its turn at Harbour, and nothing here says that Harbour has begun with it. Harbour was asked to stop it. If \`canon relay\` wasn't running, run it while the work goes on.` } }
     }
   }
   // An error of the file system names the folder, and it goes into the record of the job.

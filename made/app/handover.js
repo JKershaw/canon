@@ -20,6 +20,11 @@ export function git(cwd, args, { stop = () => false, seconds = 600 } = {}) {
 export async function problemOf(repo, branch, seconds) {
   let head; try { head = await git(repo, ['ls-remote', '--symref', 'origin', 'HEAD'], { seconds }) } catch (error) { return `The repository can't be asked which branch is its default: ${error.message.slice(0, 200)}` }
   const usual = /^ref: refs\/heads\/(\S+)\tHEAD/m.exec(head)?.[1]
+  return protectedProblem(branch, usual)
+}
+
+/** The same, from the name alone. `usual` is the default branch of the repository, where that is known. */
+export function protectedProblem(branch, usual) {
   // Some computers take `Main` and `main` for the same.
   const same = name => name && name.toLowerCase() === branch.toLowerCase()
   return same(usual) || same('main') || same('master') ? `Nothing is pushed to ${branch}, because ${same(usual) ? 'it is the default branch of the repository' : 'it is a main branch'}. Order another branch.` : null

@@ -49,7 +49,7 @@ export async function service({ keeper: k, place, home, shelf, window: folders, 
     tried: async (number, answers, ...rest) => under.tried(number, Array.isArray(answers) ? await unquoted(answers) : answers, ...rest),
     do: async (name, input, ...rest) => under.do(name, name === 'answer' && input ? (await unquoted([input]))[0] : input, ...rest)
   })
-  const ctx = { k, place: at, mem, how: claude.HOW, stays, times: { beat: 1000, retry: minutes('CANON_RETRY_MINUTES', 60000), patience: minutes('CANON_PATIENCE_MINUTES', 6 * 3600000), offer: minutes('CANON_OFFER_MINUTES', 3600000) }, get leaving() { return leaving } }
+  const ctx = { k, place: at, mem, how: claude.HOW, stays, times: { beat: 1000, turn: minutes('CANON_TURN_MINUTES', 120 * 60000), retry: minutes('CANON_RETRY_MINUTES', 60000), patience: minutes('CANON_PATIENCE_MINUTES', 6 * 3600000), offer: minutes('CANON_OFFER_MINUTES', 3600000) }, get leaving() { return leaving } }
 
   // ---- news
   const flush = () => { timer = null; const list = [...waits]; waits.clear(); if (list.length) for (const f of [...listeners]) try { f(list) } catch (error) { console.error(error) } }
@@ -174,7 +174,7 @@ export async function service({ keeper: k, place, home, shelf, window: folders, 
     return out
   }
   /** A job that goes on at another computer is shown as that, with when it began. */
-  function there(job) { return job && ['running', 'waiting'].includes(job.state) && !works.ours(job.number) ? { ...job, elsewhere: true, why: `It goes on at another computer${job.started ? `, since ${new Date(job.started).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}` : ''}.` } : job }
+  function there(job) { return job && ['running', 'waiting'].includes(job.state) && !works.ours(job.number) ? { ...job, elsewhere: true, why: `It goes on at another computer${job.started ? `, since ${new Date(job.started).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}` : ''}.${job.harbour && job.state === 'waiting' && job.why ? ` ${job.why}` : ''}` } : job }
   const HANDED = { ask: ['offer', 'job'], do: ['start', 'say', 'stop', 'seen'] }
   const mustBeCurrent = () => { if (outdated && busy()) throw new Refusal('busy', UPDATED, AFTER) }
   const guard = async f => { if (ended) throw new Refusal('failed', 'This project was closed.', 'Open it again.'); lastUse = Date.now(); try { return await f() } catch (error) { if (process.env.CANON_DEBUG && !error.next) console.error(error); throw error.next ? error : Object.assign(new Refusal('failed', `Something went wrong: ${error.message}`, 'Try it again.'), { cause: error }) } }

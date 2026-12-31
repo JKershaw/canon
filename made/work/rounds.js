@@ -232,8 +232,7 @@ export function rounds(ctx) {
     // Whoever stopped them doesn't want to wait, so this round doesn't begin them again.
     if (S.noTests) return new Map()
     // How long they take is no reason to leave anything out, so it doesn't count against the round's time.
-    const from = Date.now(), tried = await tryTests(testParts(l, S), { builds: builds(), proposal: byProposal, round: S.round, suite, faults, record: !S.beside, begun: n => one.first([n]), stopped: () => one.stopped || one.leaving })
-    one.testMs = (one.testMs ?? 0) + Date.now() - from
+    const tried = await one.time.apart(tryTests(testParts(l, S), { builds: builds(), proposal: byProposal, round: S.round, suite, faults, record: !S.beside, begun: n => one.first([n]), stopped: () => one.stopped || one.leaving }))
     if (Object.values(tried).some(got => got.halted) && !one.stopped && !one.leaving) S.noTests = true
     S.byTests ??= {}
     for (const [part, got] of Object.entries(tried)) {
@@ -304,9 +303,9 @@ export function rounds(ctx) {
   }
 
   async function drive(one) {
-    const { S } = one, bag = purse(S.dollars, S.spent), began = Date.now(), usedBefore = S.used, waited = () => one.testMs ?? 0
-    const minutesLeft = () => S.minutes - usedBefore - (Date.now() - began - waited()) / 60000
-    const note = () => { S.used = usedBefore + (Date.now() - began - waited()) / 60000; S.spent = bag.spent(); mem.save() }
+    const { S } = one, bag = purse(S.dollars, S.spent), time = one.time = works.clock(), usedBefore = S.used
+    const minutesLeft = () => S.minutes - usedBefore - time.ms() / 60000
+    const note = () => { S.used = usedBefore + time.ms() / 60000; S.spent = bag.spent(); mem.save() }
     const over = async () => { note(); if (one.leaving) return true; if (one.stopped) { await stopped(one); return true } if (minutesLeft() <= 0.05) { await finish(one, 'cut_off', 'The time for it was used up. What is finished is kept.'); return true } return false }
     let l = asThen(await looks.look(), S)
     const partMinutes = name => async () => Math.max(0.01, Math.min((await k.price({ kind: 'build', part: name })).minutes, minutesLeft()))

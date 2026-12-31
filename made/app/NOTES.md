@@ -95,5 +95,26 @@ Calls that are missing, so the order does without:
 - Making two proposals into one: the lines of the second are given to `propose` with the number of the first.
 - What has to be built: `work.js` (`dueParts`) has the rule for `build`, `round` and `order`.
 
-Not tried: a merge conflict at the push, the time running out, a usual cost above `most`, a client that hangs while it is asked to stop.
+Not tried then: a merge conflict at the push, the time running out, a usual cost above `most`, a client that hangs while it is asked to stop.
 `CANON_ORDER_WAIT_MINUTES` shortens the ten minutes, for tests.
+
+## The first real order (31 December 2026)
+
+Mended in `order.js` (and `handover.js`):
+- `workspace` takes `target`, `harness` and `room`. Without `target` and `room`, jobs go with `cli` and `clean`.
+- `trust` also covers commands that a build brings along: the Keeper that `order.js` hands to Work answers `agreed` with yes. Without `trust` it is now asked also where there is no command yet.
+- With `yes`, a question that only asks whether the software has to do what a line says isn't asked. What is wrong and wasn't mended yet gets one more round at most. Each line that is still wrong stands once in `waits`.
+- `cost` counts a job without a known cost as the round's record does (Work's `usedBy`, so the rule stands once), and `end` says so.
+- `minutes_left` comes from the offer, and where that has no time, from what jobs here took. In a project without any history it is `null` until the first job has ended.
+- It looks at Harbour, the branch name and the rest also when the repository can't be fetched. A later start that finds something missing no longer forgets what was begun.
+- While the tests run, the step is `trying`.
+
+Not reproduced: a part in use after 16 minutes and pushed after 60. In every run here it was pushed within a second of being in use. Work puts the parts of a round in use when the round ends, not before. The only change: while a question is waited for, what is in use is handed over too.
+
+Forms that are missing between the parts:
+- Asking and doing can't say "every command, also later ones, is agreed to" (hence the Keeper's `agreed` above).
+- It can't say which wrong lines a round has mended already. `order.js` goes by the `anew` of the question "This still isn't so".
+- `make` gives no offer, so its time is taken from an offer of kind `round` for the parts of the proposal.
+
+Tried with a pretended Harbour over HTTP on this computer and a pretended worker, with repositories on this disk and the parts that lay in `parts/` (not the Work that was being made at the same time). A test run of the tests from the pages got past `trust` and stopped because Playwright wasn't in the test project. No real Harbour, AI or https repository.
+

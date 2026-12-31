@@ -22,6 +22,7 @@ All of the rest of this page is firm, except for the wording.
 ## The link
 
 - Whoever sends the job writes the ID that Harbour gave it into `dispatch.json`, as `{ dispatch_id, at }`. The app reads it and writes it into the job's record. That is the one link between the two, and it doesn't change afterwards.
+- **A job's minutes begin when Harbour has begun with it,** which is `startedAt` in the receipt. Until then it waits for its turn, for two hours at most, and wherever the job is shown it says so. The relay writes that time into `dispatch.json` as `began`.
 - The job's record has it as `harbour`: `{ job, dispatch_id, refused, stop, stop_at }`. `refused` lists the IDs that the owner refused, `stop` is `asked`, `confirmed` or `null`, and `stop_at` since when.
 - Until anything that came back has been taken in, the owner can refuse the link. The app writes `link.refused` into the job's folder, `{ refused: [dispatch_id], at }`. That ID is never linked to this job again, and the job waits for `dispatch.json` to name another one.
 - Once something has been taken in, only Stop ends the job, and the app says so.

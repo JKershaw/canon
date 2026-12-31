@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-export const VERSION = '2.3.0'
+export const VERSION = '2.3.1'
 export const NAME = '@jkershaw/canon'
 export const NEWEST = `npm install -g ${NAME}`
 export const PARTS = ['verify', 'keeper', 'work', 'window', 'picture', 'workbench']
